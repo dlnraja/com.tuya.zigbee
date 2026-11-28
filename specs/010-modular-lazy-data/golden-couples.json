@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-22T03:24:08.777Z",
+ "generated": "2026-11-28T21:11:20.481Z",
  "drivers": 392,
  "snapshot": {
   "air_purifier": {
@@ -81,9 +81,9 @@
    "pidSha": "455c46e8c8549693"
   },
   "air_quality_co2": {
-   "mfr": 28,
+   "mfr": 29,
    "pid": 5,
-   "mfrSha": "1e13d804c807909c",
+   "mfrSha": "c85402107361e2d1",
    "pidSha": "b6008010923a3ead"
   },
   "air_quality_comprehensive": {
@@ -279,9 +279,9 @@
    "pidSha": "3427697d0c296c9d"
   },
   "climate_sensor": {
-   "mfr": 506,
+   "mfr": 505,
    "pid": 32,
-   "mfrSha": "72762ed8f0bfdbff",
+   "mfrSha": "7069ae1c3cbb2ece",
    "pidSha": "4809a771f46a5606"
   },
   "climate_sensor_device": {
@@ -339,9 +339,9 @@
    "pidSha": "455c46e8c8549693"
   },
   "co_sensor": {
-   "mfr": 10,
+   "mfr": 12,
    "pid": 3,
-   "mfrSha": "6eee7e73f5790ef0",
+   "mfrSha": "dbd867eb44f517b4",
    "pidSha": "98aaec19a4fb45ff"
   },
   "contact_sensor": {
@@ -579,9 +579,9 @@
    "pidSha": "455c46e8c8549693"
   },
   "device_radiator_valve": {
-   "mfr": 96,
+   "mfr": 98,
    "pid": 2,
-   "mfrSha": "94935795f5b75862",
+   "mfrSha": "54a1911bb1d99ec7",
    "pidSha": "eb014cbe97d74de9"
   },
   "device_radiator_valve_smart": {
@@ -783,9 +783,9 @@
    "pidSha": "720ce7b7ec09a25f"
   },
   "energy_meter_3phase": {
-   "mfr": 21,
+   "mfr": 22,
    "pid": 2,
-   "mfrSha": "c80f1e5a976c9f4b",
+   "mfrSha": "c27a979d1c248673",
    "pidSha": "1e6b96caf8d5722c"
   },
   "energy_meter_din": {
@@ -975,9 +975,9 @@
    "pidSha": "09fff199fe173c21"
   },
   "ir_blaster": {
-   "mfr": 40,
+   "mfr": 43,
    "pid": 5,
-   "mfrSha": "941fcd15cc2997b4",
+   "mfrSha": "cd01eccaaf01bda9",
    "pidSha": "22e4403748643810"
   },
   "ir_remote": {
@@ -1053,9 +1053,9 @@
    "pidSha": "64ee7873940d7e1e"
   },
   "led_strip_rgbw": {
-   "mfr": 9,
+   "mfr": 10,
    "pid": 27,
-   "mfrSha": "33327ba34dc80a61",
+   "mfrSha": "e62bac18a90f0938",
    "pidSha": "37f997a4a19de5a3"
   },
   "light_bulb_dimmable_tunable": {
@@ -1227,9 +1227,9 @@
    "pidSha": "4e00cbb3c4a786ba"
   },
   "power_clamp_meter": {
-   "mfr": 9,
+   "mfr": 10,
    "pid": 11,
-   "mfrSha": "81c4f009eb80cd4b",
+   "mfrSha": "a47be117c3139382",
    "pidSha": "74df414b6b5ef7ae"
   },
   "power_meter": {
@@ -1881,9 +1881,9 @@
    "pidSha": "b46b96d17990cf37"
   },
   "switch_1gang": {
-   "mfr": 357,
+   "mfr": 358,
    "pid": 38,
-   "mfrSha": "19c7a2133da75777",
+   "mfrSha": "ff0a84b5374d97d3",
    "pidSha": "fd65b1d55ed8db6a"
   },
   "switch_2_gang": {
@@ -1917,9 +1917,9 @@
    "pidSha": "1c2e035cec82b333"
   },
   "switch_3gang": {
-   "mfr": 75,
+   "mfr": 76,
    "pid": 46,
-   "mfrSha": "af8a7dfa993b2b04",
+   "mfrSha": "d28131d3f50dd68f",
    "pidSha": "870729bf5269aac9"
   },
   "switch_4_gang_metering": {
