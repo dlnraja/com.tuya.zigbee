@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-28T21:17:13.573Z",
+ "updated": "2026-11-28T23:17:47.866Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -6497,6 +6497,15 @@
    "kind": "general",
    "mailDate": "2026-10-19T05:23:11.000Z"
   },
+  "diag:042ddf099981195d": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "659e2bb5999bddb2",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T08:57:31.000Z"
+  },
   "diag:045462dd394e2440": {
    "status": "pending",
    "date": "2026-11-05",
@@ -6860,6 +6869,15 @@
    "by": "tuya-deep-diag",
    "kind": "general",
    "mailDate": "2026-10-19T06:04:15.000Z"
+  },
+  "diag:0c3eafc71dcb6ec7": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "1d0ff5b9de1f2b4b",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T21:46:10.000Z"
   },
   "diag:0c645b63f7503cb6": {
    "status": "done",
@@ -7354,6 +7372,15 @@
    "kind": "bug_report",
    "mailDate": "2026-11-02T20:07:52.000Z",
    "errors": 1
+  },
+  "diag:1904383d2060758f": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "1cb3d29e47e0a20b",
+   "note": "device_issue mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "device_issue",
+   "mailDate": "2026-11-28T22:40:13.000Z"
   },
   "diag:191843f6a01bf3a7": {
    "status": "done",
@@ -9043,6 +9070,15 @@
    "kind": "general",
    "mailDate": "2026-10-27T00:19:05.000Z"
   },
+  "diag:44f162d56dfa4380": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "06f126cf49db81dd",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T22:25:09.000Z"
+  },
   "diag:44f65206ee504192": {
    "status": "done",
    "date": "2026-11-01",
@@ -9317,6 +9353,15 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-11-23T06:37:13.000Z"
+  },
+  "diag:4e7044df42f90007": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "399e0c6e530055be",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:46:09.000Z"
   },
   "diag:4e784c9e59a54af2": {
    "status": "done",
@@ -9786,6 +9831,15 @@
     "presence_sensor_radar"
    ]
   },
+  "diag:59356d922eca5b35": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "47b4565159795521",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:48:09.000Z"
+  },
   "diag:5965ac51ce6bd6fa": {
    "status": "done",
    "date": "2026-10-24",
@@ -10179,6 +10233,15 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-10-27T17:34:21.000Z"
+  },
+  "diag:63d6ded56d18d5d4": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "53fb923f2be67276",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T20:59:20.000Z"
   },
   "diag:63f01f574c0d6179": {
    "status": "done",
@@ -10730,6 +10793,15 @@
    "kind": "general",
    "mailDate": "2026-10-20T00:36:39.000Z"
   },
+  "diag:73bae59f35ff2172": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "d591fc87c093f9af",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:24:09.000Z"
+  },
   "diag:74302bc5ec981786": {
    "status": "done",
    "date": "2026-10-24",
@@ -10820,6 +10892,15 @@
    "by": "gmail-diagnostics",
    "kind": "github",
    "mailDate": "2026-10-22T12:15:55.000Z"
+  },
+  "diag:76e193cd0a050422": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "ceb207b9baefe236",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T21:34:43.000Z"
   },
   "diag:77572820fea93ff6": {
    "status": "done",
@@ -11123,6 +11204,15 @@
    "kind": "github",
    "mailDate": "2026-10-19T16:41:37.000Z"
   },
+  "diag:8057a588d1771639": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "bde6492dd8053abf",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T21:34:57.000Z"
+  },
   "diag:806a12e26dfc5d0d": {
    "status": "done",
    "date": "2026-11-03",
@@ -11158,6 +11248,15 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-10-25T15:42:31.000Z"
+  },
+  "diag:814ddb3d08acec29": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "bd5a99cdb5b999ed",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T08:16:26.000Z"
   },
   "diag:817e66da2131bb12": {
    "status": "pending",
@@ -11444,6 +11543,15 @@
    "kind": "general",
    "mailDate": "2026-10-18T23:45:08.000Z"
   },
+  "diag:87025b901a97530a": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "2f4f00b5be625100",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T21:01:23.000Z"
+  },
   "diag:8736326ec9dbf89b": {
    "status": "done",
    "date": "2026-11-01",
@@ -11479,6 +11587,15 @@
    "by": "gmail-diagnostics",
    "kind": "github",
    "mailDate": "2026-10-23T11:57:55.000Z"
+  },
+  "diag:88f00a134f635129": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "04c1383f268629f8",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:24:23.000Z"
   },
   "diag:88ff76b31774ec2d": {
    "status": "done",
@@ -11983,6 +12100,24 @@
    "kind": "general",
    "mailDate": "2026-11-08T07:04:41.000Z"
   },
+  "diag:94c03715515e44ef": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "3eed993a7b9ce13a",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T08:55:11.000Z"
+  },
+  "diag:9529cf499e972739": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "ebeeb3aa370ae399",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T20:59:08.000Z"
+  },
   "diag:952dc8fababfdb66": {
    "status": "done",
    "date": "2026-10-24",
@@ -12000,6 +12135,15 @@
    "by": "tuya-deep-diag",
    "kind": "general",
    "mailDate": "2026-10-19T17:48:34.000Z"
+  },
+  "diag:958636f52c0c697c": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "75dde329b73f5f85",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:03:29.000Z"
   },
   "diag:9598c5061db024cd": {
    "status": "done",
@@ -12271,6 +12415,15 @@
    "by": "tuya-deep-diag",
    "kind": "general",
    "mailDate": "2026-10-19T08:34:50.000Z"
+  },
+  "diag:9c7431a66a84bf54": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "425b03b2eafeee86",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:37:28.000Z"
   },
   "diag:9c949230e72ac2f4": {
    "status": "done",
@@ -12997,6 +13150,15 @@
    "kind": "general",
    "mailDate": "2026-11-23T06:20:18.000Z"
   },
+  "diag:af1acba2eb6d298c": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "b4ad85c3c282f9ba",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T08:18:24.000Z"
+  },
   "diag:af1d3720df9c5a38": {
    "status": "done",
    "date": "2026-10-24",
@@ -13213,6 +13375,15 @@
    "kind": "github",
    "mailDate": "2026-11-02T15:28:20.000Z",
    "errors": 1
+  },
+  "diag:b454550cb678761e": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "73a8b30fa1cf55c0",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:45:55.000Z"
   },
   "diag:b48a15b104e72729": {
    "status": "done",
@@ -13798,6 +13969,15 @@
    "kind": "general",
    "mailDate": "2026-10-19T06:06:48.000Z"
   },
+  "diag:c3d28529fd6e2e56": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "a5d85d01f5de803c",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T08:16:12.000Z"
+  },
   "diag:c3dd3cb2a693c3ba": {
    "status": "done",
    "date": "2026-11-01",
@@ -14104,6 +14284,15 @@
    "by": "tuya-deep-diag",
    "kind": "general",
    "mailDate": "2026-10-19T08:35:44.000Z"
+  },
+  "diag:cb078be502de6556": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "cc405fcff5a10b56",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:24:17.000Z"
   },
   "diag:cb7a16b6038b7f35": {
    "status": "done",
@@ -14513,6 +14702,15 @@
    "kind": "general",
    "mailDate": "2026-10-20T13:58:41.000Z"
   },
+  "diag:d697cf06dc15a1de": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "83fc8a0931be719b",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:03:45.000Z"
+  },
   "diag:d6c5859a41b8c002": {
    "status": "done",
    "date": "2026-10-20",
@@ -14765,6 +14963,15 @@
    "kind": "general",
    "mailDate": "2026-10-21T13:24:45.000Z"
   },
+  "diag:dcbbe700fc96279b": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "a9e6dcd25be9b203",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:37:47.000Z"
+  },
   "diag:dd0070cbee035a95": {
    "status": "done",
    "date": "2026-10-20",
@@ -14791,6 +14998,15 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-11-15T17:37:13.000Z"
+  },
+  "diag:dd85db2f300276b1": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "d51144931b293478",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:03:39.000Z"
   },
   "diag:dd8a373177c07351": {
    "status": "done",
@@ -14898,6 +15114,15 @@
    "kind": "general",
    "mailDate": "2026-11-01T00:10:57.000Z"
   },
+  "diag:e0cd848b71d5399e": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "05695dd96085ba14",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:26:42.000Z"
+  },
   "diag:e124363cc876074b": {
    "status": "done",
    "date": "2026-10-25",
@@ -14942,6 +15167,15 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-11-22T19:16:11.000Z"
+  },
+  "diag:e23d713379c05038": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "4789bf165d1d33d4",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T08:55:24.000Z"
   },
   "diag:e26a579a054c5d7f": {
    "status": "done",
@@ -15476,6 +15710,15 @@
    "kind": "general",
    "mailDate": "2026-11-17T00:18:41.000Z"
   },
+  "diag:f12f2a632842495a": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "b2bed4a9b5ceb6ea",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T22:25:24.000Z"
+  },
   "diag:f19c1e7831a567fd": {
    "status": "done",
    "date": "2026-10-20",
@@ -15636,6 +15879,15 @@
    "mailDate": "2026-10-20T13:45:40.000Z",
    "errors": 1
   },
+  "diag:f673d2611bffc194": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "0ff78717817f806c",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T09:49:13.000Z"
+  },
   "diag:f6765f9da160c8ed": {
    "status": "done",
    "date": "2026-11-16",
@@ -15671,6 +15923,15 @@
    "by": "tuya-deep-diag",
    "kind": "general",
    "mailDate": "2026-10-21T11:07:41.000Z"
+  },
+  "diag:f7a63c4e3b868451": {
+   "status": "done",
+   "date": "2026-11-28",
+   "hash": "6d81c3cdc55bcbb5",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-11-28T22:25:18.000Z"
   },
   "diag:f7aa9141d54cdf12": {
    "status": "done",
