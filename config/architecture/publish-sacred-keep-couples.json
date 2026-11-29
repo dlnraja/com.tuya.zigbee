@@ -3,24 +3,6 @@
   "why": "Budget truncation can drop observed mfrs from broad drivers (button_wireless_1 had 31→2 pids). Sacred locks stay pin-first.",
   "couples": [
     {
-      "mfr": "_TZE284_ltwbm23f",
-      "pid": "TS0601",
-      "driverId": "device_radiator_valve",
-      "note": "GH#632 sibling on the same Z2M TRV602Z fingerprint as _TZE204_ltwbm23f / _TZE204_qyr2m29i. https://www.zigbee2mqtt.io/devices/TRV602Z.html https://github.com/Koenkk/zigbee-herdsman-converters/blob/c18c32d94c77f683fa768618d1fd32b348fdd7b9/src/devices/tuya.ts#L12037"
-    },
-    {
-      "mfr": "_TZE204_qyr2m29i",
-      "pid": "TS0601",
-      "driverId": "device_radiator_valve",
-      "note": "TRV602Z sibling of GH#632 _TZE204_ltwbm23f. Same zhc fingerprint (tuya.ts#L12037). Already in device_radiator_valve and already compacted out of the publish payload; pin so the shared definition survives."
-    },
-    {
-      "mfr": "_TZE204_ltwbm23f",
-      "pid": "TS0601",
-      "driverId": "device_radiator_valve",
-      "note": "GH#632 TRV602Z/TRV601Z _TZE204_ltwbm23f+TS0601. Was climate_sensor then compacted/dropped (Unknown Zigbee). Z2M https://www.zigbee2mqtt.io/devices/TRV602Z.html zhc https://github.com/Koenkk/zigbee-herdsman-converters/blob/c18c32d94c77f683fa768618d1fd32b348fdd7b9/src/devices/tuya.ts#L12037"
-    },
-    {
       "mfr": "_TZE200_p3dbf6qs",
       "pid": "TS0601",
       "driverId": "radiator_valve",
@@ -89,50 +71,8 @@
     {
       "mfr": "_TZE284_hodyryli",
       "pid": "TS0601",
-      "driverId": "climate_sensor_zt08",
-      "note": "Issue #513 ZT08 climate sensor sacred keep; P3070 moved the pin from climate_sensor to its hardware driver (P133 one couple, one driver)"
-    },
-    {
-      "mfr": "_TZ3210_7vgttna6",
-      "pid": "TS0001",
-      "driverId": "fingerbot",
-      "note": "P3055 one couple one driver: Tuya Zigbee fingerbot plus (Z2M tuya.ts TS0001_fingerbot + ZHA tuya_fingerbot); was listed on sensor_motion_presence, a wrong-class driver, and missing from the store build; drivers/fingerbot/device.js already handles this mfr"
-    },
-    {
-      "mfr": "_TZ3210_a04acm9s",
-      "pid": "TS0001",
-      "driverId": "fingerbot",
-      "note": "P3055 one couple one driver: Tuya Zigbee fingerbot plus (Z2M tuya.ts TS0001_fingerbot + ZHA tuya_fingerbot); was listed on sensor_motion_presence, a wrong-class driver, and missing from the store build; drivers/fingerbot/device.js already handles this mfr"
-    },
-    {
-      "mfr": "_TZ3210_cm9mbpr1",
-      "pid": "TS0001",
-      "driverId": "fingerbot",
-      "note": "P3055 one couple one driver: Tuya Zigbee fingerbot plus (Z2M tuya.ts TS0001_fingerbot); was listed on sensor_motion_presence, a wrong-class driver, and missing from the store build; drivers/fingerbot/device.js already handles this mfr"
-    },
-    {
-      "mfr": "_TZ3000_0t4zjtia",
-      "pid": "TS0001",
-      "driverId": "wall_switch_1gang_1way",
-      "note": "P3055 compaction-shuffle guard: SmartThings Tuya Zigbee switch fingerprint for this couple, its only driver; not in the 9.0.1574 baseline, so the fingerbot pins let pass2 drop it"
-    },
-    {
-      "mfr": "_TZE200_tz32mtza",
-      "pid": "TS0601",
-      "driverId": "wall_switch_3gang_1way",
-      "note": "P3055 compaction-shuffle guard: Z2M moes.ts ZTS-EU_3gang wall touch switch (3 gang), also ZHA and Blakadder; only case variants were in the payload, and the fingerbot pins let pass2 drop them"
-    },
-    {
-      "mfr": "_TZE200_3ejwxpmu",
-      "pid": "TS0601",
-      "driverId": "air_quality_co2",
-      "note": "P3055 compaction-shuffle guard: Z2M tuya.ts TS0601_temperature_humidity_co2_sensor (CO2 sensor), also ZHA; not in the 9.0.1574 baseline, so freeing budget elsewhere let pass2 drop it"
-    },
-    {
-      "mfr": "_TZE284_8zizsafo",
-      "pid": "TS0601",
-      "driverId": "valve_irrigation",
-      "note": "P3055 compaction-shuffle guard: Z2M tuya.ts GIEX GX03 2-zone watering timer, also ZHA and Hubitat; only case variants were in the payload and P3055 budget changes let pass2 drop them"
+      "driverId": "climate_sensor",
+      "note": "Issue #513 ZT08 climate sensor sacred keep"
     },
     {
       "mfr": "_TZ3000_mrpevh8p",
@@ -1308,7 +1248,7 @@
       "mfr": "HEIMAN",
       "pid": "RC-EF-3.0",
       "driverId": "heiman_keyfob",
-      "note": "PCr2-1 2026-10-04 ZHC heiman.ts HM1RC-2-E — keep through publish compaction | P2921 2026-10-21: moved to dedicated heiman_keyfob (IAS ACE arm/disarm/emergency)"
+      "note": "PCr2-1 2026-10-04 ZHC heiman.ts HM1RC-2-E — keep through publish compaction | P2974 2026-10-24: moved to dedicated heiman_keyfob (IAS ACE arm/disarm/emergency)"
     },
     {
       "mfr": "_TZE204_8fffc3kb",
@@ -1593,6 +1533,12 @@
       "note": "QS-Zigbee-D02-TRIAC-LN 1-gang dimmer module"
     },
     {
+      "mfr": "heobian",
+      "pid": "ZG-101ZL",
+      "driverId": "button_wireless_1",
+      "note": "P2677 HOBEIAN typo form (Athom compose); stripped by v9.0.1430 bot, pinned 2026-10-13"
+    },
+    {
       "mfr": "_TZE284_myd45weu",
       "pid": "TS0601",
       "driverId": "soil_sensor",
@@ -1749,88 +1695,28 @@
       "note": "P2821 ne4pikwm TZE200"
     },
     {
-      "mfr": "_TZE284_9ern5sfh",
-      "pid": "TS0601",
-      "driverId": "lcdtemphumidsensor_3",
-      "note": "P3204 GH#598 owner lcdtemphumidsensor_3 (bindings 4/5/61184 match the node); was P2823 Kizabgd #2263 LCD RSH-HS03 — was climate-only so LCD add-flow Unknown"
-    },
-    {
-      "mfr": "_TZE204_9ern5sfh",
-      "pid": "TS0601",
-      "driverId": "lcdtemphumidsensor_3",
-      "note": "P3204 GH#598 owner lcdtemphumidsensor_3 (bindings 4/5/61184 match the node); was P2823 Kizabgd #2263 LCD RSH-HS03 — was climate-only so LCD add-flow Unknown"
-    },
-    {
-      "mfr": "_TZE200_9ern5sfh",
-      "pid": "TS0601",
-      "driverId": "lcdtemphumidsensor_3",
-      "note": "P3204 GH#598 owner lcdtemphumidsensor_3 (bindings 4/5/61184 match the node); was P2823 Kizabgd #2263 LCD RSH-HS03 — was climate-only so LCD add-flow Unknown"
-    },
-    {
-      "mfr": "SONOFF",
-      "pid": "SWV-ZFU",
-      "driverId": "water_valve_garden",
-      "note": "P2836 #zigbee T157743 + Z2M — Sonoff Zigbee water valve ZCL"
-    },
-    {
-      "mfr": "eWeLink",
-      "pid": "SWV-ZFU",
-      "driverId": "water_valve_garden",
-      "note": "P2836 eWeLink sibling for Sonoff SWV-ZFU"
-    },
-    {
-      "mfr": "SONOFF",
-      "pid": "SWV",
-      "driverId": "water_valve_garden",
-      "note": "P2836 older Sonoff SWV modelId"
-    },
-    {
-      "mfr": "_TZE284_vuwtqx0t",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P2837 tip 101901/8 Steve_Wilson interview — Zemismart 214C ultrasonic valve EF00+[0,4,5,61184] (+0xED00 observed, never compose)"
-    },
-    {
-      "mfr": "_TZE200_vuwtqx0t",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P2837 vuwtqx0t TZE200 sibling — Z2M TS0601_water_valve"
-    },
-    {
-      "mfr": "_TZE204_rzdkn5rx",
-      "pid": "TS0601",
-      "driverId": "boiler_switch_energy",
-      "note": "2026-10-18 forum-routing-regressions: exact couple had silently become an orphan when 732e11caa9 emptied boiler_switch_energy; restored and pinned (OCR _TZE28C1000* forms stay out, registry p2509)"
-    },
-    {
       "mfr": "HEIMAN",
       "pid": "WarningDevice",
       "driverId": "heiman_siren",
-      "note": "P2921 2026-10-21 HS2WD-E: zigbee-herdsman-converters #3429 genBasic dump + deCONZ DDF #6400 (BabaIsYou)"
+      "note": "P2974 port of P2921 HS2WD-E: zigbee-herdsman-converters #3429 genBasic dump + deCONZ DDF #6400 (BabaIsYou)"
     },
     {
       "mfr": "HEIMAN",
       "pid": "WarningDevice-EF-3.0",
       "driverId": "heiman_siren",
-      "note": "P2921 2026-10-21 HS2WD-E: zigbee-herdsman-converters #3429 genBasic dump + deCONZ DDF #6400 (BabaIsYou)"
+      "note": "P2974 port of P2921 HS2WD-E: zigbee-herdsman-converters #3429 genBasic dump + deCONZ DDF #6400 (BabaIsYou)"
     },
     {
       "mfr": "Heiman",
       "pid": "WarningDevice",
       "driverId": "heiman_siren",
-      "note": "P2921 2026-10-21 HS2WD-E: zigbee-herdsman-converters #3429 genBasic dump + deCONZ DDF #6400 (BabaIsYou)"
+      "note": "P2974 port of P2921 HS2WD-E: zigbee-herdsman-converters #3429 genBasic dump + deCONZ DDF #6400 (BabaIsYou)"
     },
     {
       "mfr": "Heiman",
       "pid": "WarningDevice-EF-3.0",
       "driverId": "heiman_siren",
-      "note": "P2921 2026-10-21 HS2WD-E: zigbee-herdsman-converters #3429 genBasic dump + deCONZ DDF #6400 (BabaIsYou)"
-    },
-    {
-      "mfr": "HEIMAN",
-      "pid": "RC-EF-3.0",
-      "driverId": "button_emergency_sos",
-      "note": "PCr2-1 2026-10-04 ZHC heiman.ts HM1RC-2-E — keep through publish compaction"
+      "note": "P2974 port of P2921 HS2WD-E: zigbee-herdsman-converters #3429 genBasic dump + deCONZ DDF #6400 (BabaIsYou)"
     },
     {
       "mfr": "HEIMAN",
@@ -1839,568 +1725,16 @@
       "note": "P2974 port of P2919: Homey interview on JohanBendz/com.tuya.zigbee #190 (forum 26439#2296)"
     },
     {
-      "mfr": "_TZE200_yenbr4om",
-      "pid": "TS0601",
-      "driverId": "curtain_motor",
-      "note": "P3037 2026-10-25 GitHub #576 (migueleap): curtain module interview EP1 [0,4,5,61184], paired generic because compaction dropped the couple"
-    },
-    {
-      "mfr": "_TZE2841000000_8se38w3c",
-      "pid": "TS0601",
-      "driverId": "climate_sensor",
-      "note": "P3037 2026-10-25 forum 140352#2265 (okidoki): exact long-prefix mfr seen on the device; in compose but dropped by compaction"
-    },
-    {
-      "mfr": "_TZE284_z7a2jmyy",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 forum 140352#2268 (seikossss) NEO NAS-WV05B2-L + Z2M neo.ts NAS-WV03B; moved off climate_sensor"
-    },
-    {
-      "mfr": "_TZ3000_kstbkt6a",
-      "pid": "TS0207",
-      "driverId": "water_leak_sensor",
-      "note": "P3037 2026-10-25 user diag GitHub mail 2026-10-23 (ledger diag:de39aea8f8283519); in compose but dropped by compaction"
-    },
-    {
-      "mfr": "_TZE204_ijxvkhd0",
-      "pid": "TS0601",
-      "driverId": "presence_sensor_radar",
-      "note": "P3037 2026-10-25 user diag GitHub mail 2026-10-23 (ledger diag:de39aea8f8283519); in compose but dropped by compaction"
-    },
-    {
-      "mfr": "_TZE284_awepdiwi",
-      "pid": "TS0601",
-      "driverId": "soil_sensor",
-      "note": "P3037 2026-10-25 user diag GitHub mail 2026-10-20 (ledger diag:854eebd1a216648c); in compose but dropped by compaction"
-    },
-    {
-      "mfr": "_TZE204_z7a2jmyy",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
-      "mfr": "_TZE204_rzrrjkz2",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
-      "mfr": "_TZE204_uab532m0",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
-      "mfr": "_TZE204_a9ojznj8",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
-      "mfr": "_TZE204_nnhwcvbk",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
-      "mfr": "_TZE284_rzrrjkz2",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
-      "mfr": "_TZE284_uab532m0",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
-      "mfr": "_TZE284_a9ojznj8",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
-      "mfr": "_TZE284_nnhwcvbk",
-      "pid": "TS0601",
-      "driverId": "water_valve_smart",
-      "note": "P3037 2026-10-25 NEO sprinkler (Z2M neo.ts eb77ec10 L145-256); moved off climate_sensor, never shipped before"
-    },
-    {
       "mfr": "_TZ3000_bjawzodf",
       "pid": "TY0201",
       "driverId": "lcdtemphumidsensor",
       "note": "P3038b 2026-10-25 Homey interview docs/data/interviews/TY0201__TZ3000_bjawzodf.json: LCD temp/humidity sensor; per-driver budget dropped it from the publish payload, so it paired on no driver (owner yes 25/10)"
     },
     {
-      "mfr": "_TZE200_7deq70b8",
-      "pid": "TS0601",
-      "driverId": "switch_2gang",
-      "note": "P3067-covers 2026-10-26: Z2M TS0601_switch (same entry as _TZE200_nkjintbl), ZHA TuyaDoubleSwitchGP, blakadder ZY-US 2 wall switch 2 gang. Was wrongly listed in curtain_motor (never published there)."
-    },
-    {
-      "mfr": "_TZE200_vawy74yh",
-      "pid": "TS0601",
-      "driverId": "smoke_sensor",
-      "note": "P3067 family 4: Moes ZSS-HM-SSD01 smoke detector (Z2M moes.ts, ZHA tuya_smoke.py, blakadder) moved from co_sensor/climate_sensor"
-    },
-    {
-      "mfr": "_TZE204_vawy74yh",
-      "pid": "TS0601",
-      "driverId": "smoke_sensor",
-      "note": "P3067 family 4: Moes ZSS-HM-SSD01 smoke detector (Z2M moes.ts, ZHA tuya_smoke.py, blakadder) moved from co_sensor/climate_sensor"
-    },
-    {
-      "mfr": "_TZE284_vawy74yh",
-      "pid": "TS0601",
-      "driverId": "smoke_sensor",
-      "note": "P3067 family 4: Moes ZSS-HM-SSD01 smoke detector (Z2M moes.ts, ZHA tuya_smoke.py, blakadder) moved from co_sensor/climate_sensor"
-    },
-    {
-      "mfr": "_TZE200_cxakecfo",
-      "pid": "TS0601",
-      "driverId": "device_radiator_valve",
-      "note": "P3067 family 5: AVATTO/Girier ME168 TRV (Z2M avatto.ts ME168_AVATTO, Domoticz z4d TS0601-ME168), ME167-core DP profile"
-    },
-    {
-      "mfr": "_TZE200_ybsqljjg",
-      "pid": "TS0601",
-      "driverId": "device_radiator_valve",
-      "note": "P3067 family 5: AVATTO/Girier ME168 TRV (Z2M avatto.ts ME168_AVATTO, Domoticz z4d TS0601-ME168), ME167-core DP profile"
-    },
-    {
-      "mfr": "_TZE200_4aijvczq",
-      "pid": "TS0601",
-      "driverId": "device_radiator_valve",
-      "note": "P3067 family 5: AVATTO/Girier ME168 TRV (Z2M avatto.ts ME168_AVATTO, Domoticz z4d TS0601-ME168), ME167-core DP profile"
-    },
-    {
-      "mfr": "_TZE200_r5ksy7qo",
-      "pid": "TS0601",
-      "driverId": "device_radiator_valve",
-      "note": "P3067 family 5: AVATTO/Girier ME168 TRV (Z2M avatto.ts ME168_AVATTO, Domoticz z4d TS0601-ME168), ME167-core DP profile"
-    },
-    {
-      "mfr": "_TZE200_kzm5w4iz",
-      "pid": "TS0601",
-      "driverId": "vibration_sensor",
-      "note": "P3067 family 7: TS0601 vibration/contact sensor (Z2M tuya.ts TS0601_vibration_sensor, ZHA quirk DP1/3/10) moved from button_emergency_sos"
-    },
-    {
-      "mfr": "_TZE200_jowqowye",
-      "pid": "TS0601",
-      "driverId": "wall_dimmer_tuya",
-      "note": "P3068 (t568u): Mercator Ikuu SISWD11-ZB inline dimmer (Z2M mercator.ts), moved from ceiling_fan"
-    },
-    {
-      "mfr": "_tze200_jowqowye",
-      "pid": "TS0601",
-      "driverId": "wall_dimmer_tuya",
-      "note": "P3068 (t568u): Mercator Ikuu SISWD11-ZB inline dimmer (Z2M mercator.ts), moved from ceiling_fan"
-    },
-    {
-      "mfr": "_TZE284_ikul00sx",
-      "pid": "TS0601",
-      "driverId": "fan_light_tuya_5_levels",
-      "note": "P3068 (t568u): fan 5 speeds + light 5 levels (Z2M tuya.ts TS0601_fan_5_levels_and_light_5_levels), moved from humidifier"
-    },
-    {
-      "mfr": "_tze284_ikul00sx",
-      "pid": "TS0601",
-      "driverId": "fan_light_tuya_5_levels",
-      "note": "P3068 (t568u): fan 5 speeds + light 5 levels (Z2M tuya.ts TS0601_fan_5_levels_and_light_5_levels), moved from humidifier"
-    },
-    {
-      "mfr": "_TZE200_snfdqllf",
-      "pid": "TS0601",
-      "driverId": "air_conditioner_aetz01",
-      "note": "P3068 (t568u): Tuya AETZ01_AC air conditioner (Z2M tuya.ts AETZ01_AC), moved from device_radiator_valve"
-    },
-    {
-      "mfr": "_tze200_snfdqllf",
-      "pid": "TS0601",
-      "driverId": "air_conditioner_aetz01",
-      "note": "P3068 (t568u): Tuya AETZ01_AC air conditioner (Z2M tuya.ts AETZ01_AC), moved from device_radiator_valve"
-    },
-    {
-      "mfr": "VABRATE",
-      "pid": "Excellux",
-      "driverId": "vibration_sensor_excellux_zg103v",
-      "note": "P3068 (t568u): Excellux ZG-103V vibration sensor (Z2M tuya.ts ZG-103V), moved from motion_sensor_switch"
-    },
-    {
-      "mfr": "vabrate",
-      "pid": "Excellux",
-      "driverId": "vibration_sensor_excellux_zg103v",
-      "note": "P3068 (t568u): Excellux ZG-103V vibration sensor (Z2M tuya.ts ZG-103V), moved from motion_sensor_switch"
-    },
-    {
-      "mfr": "Vabrate",
-      "pid": "Excellux",
-      "driverId": "vibration_sensor_excellux_zg103v",
-      "note": "P3068 (t568u): Excellux ZG-103V vibration sensor (Z2M tuya.ts ZG-103V), moved from motion_sensor_switch"
-    },
-    {
-      "mfr": "_TYZB01_m6ec2pgj",
-      "pid": "TS0222",
-      "driverId": "illuminance_sensor",
-      "note": "P3055 compaction-shuffle guard: Z2M tuya.ts TS0222 light intensity sensor fingerprint (also deCONZ, Blakadder, Hubitat kkossev per couple-driver-pins); not in the 9.0.1574 baseline, so freeing budget elsewhere let pass2 drop it"
-    },
-    {
-      "mfr": "_TZ3000_rid8lzvo",
-      "pid": "TS0203",
-      "driverId": "sensor_contact_zigbee",
-      "note": "P3055 compaction-shuffle guard: Z2M tuya.ts TS0203 door sensor whitelabel Wing WZDA1; exact wire string was not kept by pass2 (only other case forms)"
-    },
-    {
-      "mfr": "_TZE284_tre6haif",
-      "pid": "TS0601",
-      "driverId": "sensor_motion_presence",
-      "note": "P3055 compaction-shuffle guard: Z2M tuya.ts TS0601_pir_solar Solar PIR occupancy sensor fingerprint; kept so budget freed by the parasite removal cannot move the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZ3000_ynmowqk2",
-      "pid": "TS011F",
-      "driverId": "smartplug",
-      "note": "P3055 compaction-shuffle guard: Z2M lidl.ts TS011F plug fingerprint; kept so budget freed by the parasite removal cannot move the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZ3000_nbnmw9nc",
-      "pid": "TS0501A",
-      "driverId": "bulb_dimmable",
-      "note": "P3077 one couple one driver: Lidl/Livarno dimmable bulb (TS0501A.py); dropped from wrong-class dimmer_wall_1gang, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZ3000_nosnx7im",
-      "pid": "TS0501A",
-      "driverId": "bulb_dimmable",
-      "note": "P3077 one couple one driver: Lidl/Livarno dimmable bulb (TS0501A.py); dropped from wrong-class dimmer_wall_1gang, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZ3210_dbilpfqk",
-      "pid": "TS0501B",
-      "driverId": "bulb_dimmable",
-      "note": "P3077 one couple one driver: single-colour dimmable LED (ts0501bs) (ts0501bs.py); dropped from wrong-class dimmer_wall_1gang, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZ3210_dxroobu3",
-      "pid": "TS0501B",
-      "driverId": "bulb_dimmable",
-      "note": "P3077 one couple one driver: single-colour dimmable LED (ts0501bs) (ts0501bs.py); dropped from wrong-class dimmer_wall_1gang, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZB210_zdvrsts8",
-      "pid": "TS0503B",
-      "driverId": "bulb_rgb",
-      "note": "P3077 one couple one driver: Skydance WZ5 RGB controller (RGB only, no white channel) (skydance.ts#L59); dropped from wrong-class bulb_rgbw, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZ3000_xwh1e22x",
-      "pid": "TS1002",
-      "driverId": "button_wireless_4",
-      "note": "P3077 one couple one driver: MiBoxer FUT089Z remote (not a light) (miboxer.ts#L302); dropped from wrong-class bulb_rgbw, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZ3210_ttkgurpb",
-      "pid": "TS0504B",
-      "driverId": "bulb_rgbw",
-      "note": "P3077 one couple one driver: MiBoxer FUT038Z RGBW LED controller (miboxer.ts#L286); dropped from wrong-class wall_dimmer_tuya, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZ3000_nsa76jai",
-      "pid": "TS0004",
-      "driverId": "switch_4gang",
-      "note": "P3077 one couple one driver: Zemismart KES-606US-L4 4-gang switch (zemismart.ts#L1173); dropped from wrong-class climate_sensor, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZ3000_upjrsxh1",
-      "pid": "TS011F",
-      "driverId": "plug",
-      "note": "P3077 one couple one driver: Lidl HG06337 plug (https://www.zigbee2mqtt.io/devices/HG06337.html); dropped from wrong-class button_wireless_2, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZE204_pkpfn9hc",
-      "pid": "TS0601",
-      "driverId": "air_quality_co2",
-      "note": "P3077 compaction-shuffle guard: attested by z2m TS0601_co2_temperature_humidity_sensor (https://www.zigbee2mqtt.io/devices/TS0601_co2_temperature_humidity_sensor.html); budget freed by the P3055/P3077 removals moved the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZ3000_uwaort14",
-      "pid": "TS0121",
-      "driverId": "plug_smart",
-      "note": "P3077 compaction-shuffle guard: attested by johan smartplug (https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/smartplug/driver.compose.json); budget freed by the P3055/P3077 removals moved the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZ3210_5ct6e7ye",
-      "pid": "TS0121",
-      "driverId": "plug_smart",
-      "note": "P3077 compaction-shuffle guard: attested by johan smartplug (https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/smartplug/driver.compose.json); budget freed by the P3055/P3077 removals moved the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZ3000_fqoynhku",
-      "pid": "TS0121",
-      "driverId": "smartplug",
-      "note": "P3077 compaction-shuffle guard: attested by johan smartplug (https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/smartplug/driver.compose.json); budget freed by the P3055/P3077 removals moved the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZ3000_fqoynhku",
-      "pid": "TS011F",
-      "driverId": "smartplug",
-      "note": "P3077 compaction-shuffle guard: attested by johan smartplug (https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/smartplug/driver.compose.json); budget freed by the P3055/P3077 removals moved the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZ3000_fqoynhku",
-      "pid": "TSO121",
-      "driverId": "smartplug",
-      "note": "P3077 compaction-shuffle guard: attested by johan smartplug (https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/smartplug/driver.compose.json); budget freed by the P3055/P3077 removals moved the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZE204_ugekduaj",
-      "pid": "TS0601",
-      "driverId": "valve_irrigation",
-      "note": "P3077 compaction-shuffle guard: attested by z2m SDM01 (https://www.zigbee2mqtt.io/devices/SDM01.html); budget freed by the P3055/P3077 removals moved the pass2 cut onto it"
-    },
-    {
-      "mfr": "_TZ3000_cymsnfvf",
-      "pid": "TS011F",
-      "driverId": "plug",
-      "note": "P3077 one couple one driver: ZP-LZ-FR2U smart plug (zigbee2mqtt.io/devices/ZP-LZ-FR2U.html); dropped from wrong-class button_wireless_2, so pinned here so compaction always ships its real couple"
-    },
-    {
-      "mfr": "_TZ3000_yupc0pb7",
-      "pid": "TS0201",
-      "driverId": "climate_sensor",
-      "note": "P3200 GH#581 (hogseto, 2026-10-28): TS0201 outdoor temp/hum, listed in climate_sensor compose but dropped by publish compaction (1949 mfrs -> ~19) -> Unknown Zigbee device"
-    },
-    {
-      "mfr": "_TZ3000_isw9u95y",
-      "pid": "TS0201",
-      "driverId": "climate_sensor",
-      "note": "P3248 GH#516 (finnamu): listed in climate_sensor compose but dropped by publish compaction (reported-couples survival gate) -> Unknown Zigbee device"
-    },
-    {
-      "mfr": "_TZE200_wzk0x7fq",
-      "pid": "TS0601",
-      "driverId": "vibration_sensor",
-      "note": "P3252 KB daily 2026-11-03: HOBEIAN ZG-102ZM moved from curtain_motor (wrong class) to vibration_sensor; was in the payload under curtain_motor, pinned so the move does not drop it"
-    },
-    {
-      "mfr": "_TZE284_qoi1aqxg",
+      "mfr": "_TZE200_yenbr4om",
       "pid": "TS0601",
       "driverId": "curtain_motor",
-      "note": "P3252 KB daily 2026-11-03: Moes FWJZCEH18A001 roller blind moved from button_wireless (wrong class) to curtain_motor; was in the payload under button_wireless, pinned so the move does not drop it"
-    },
-    {
-      "mfr": "_TZ3000_r6buo8ba",
-      "pid": "TS011F",
-      "driverId": "smartplug",
-      "note": "P3252 KB daily 2026-11-03: source-confirmed couple kept in the payload (would be displaced by the P3252 wrong-class move pins); zero-loss compensation"
-    },
-    {
-      "mfr": "_TZ3000_r6buo8ba",
-      "pid": "TS0121",
-      "driverId": "smartplug",
-      "note": "P3252 KB daily 2026-11-03: source-confirmed couple kept in the payload (would be displaced by the P3252 wrong-class move pins); zero-loss compensation"
-    },
-    {
-      "mfr": "_TZE204_sdykkwsu",
-      "pid": "TS0601",
-      "driverId": "dimmer_2_gang_tuya",
-      "note": "P3253 KB daily 2026-11-03: AVATTO ZDMS16-US-W2 2-channel dimmer (Z2M/ZHC avatto.ts; DP1/2/7/8 = V1_MULTI_GANG_DIMMER layout of dimmer_2_gang_tuya); moved from energy_meter_3phase (wrong class), pinned so the move does not drop it"
-    },
-    {
-      "mfr": "_TZE204_zxkwaztm",
-      "pid": "TS0601",
-      "driverId": "wall_thermostat",
-      "note": "P3253 KB daily 2026-11-03: Moes ZHT-S03 wall thermostat (Z2M/ZHC moes.ts; DP1 on, DP16 setpoint /10, DP24 temp /10, DP40 lock = wall_thermostat BHT layout); moved from curtain_motor (wrong class), pinned so the move does not drop it"
-    },
-    {
-      "mfr": "_TZ3000_nrfkrgf4",
-      "pid": "TS0046",
-      "driverId": "button_wireless_6",
-      "note": "Forum 140352#2264 Leinad 6-gang scene switch. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE28C1000000_gxbdnfrh",
-      "pid": "TS0601",
-      "driverId": "switch_wall_6gang",
-      "note": "P3343 KB daily 2026-11-16: Z2M zhc f368dcd tuya.ts: Nova Digital SA-6 whitelabel of _TZE204_gxbdnfrh (fix(detect) #13815)"
-    },
-    {
-      "mfr": "_TZE28C1000000_uqfph8ah",
-      "pid": "TS0601",
-      "driverId": "curtain_motor",
-      "note": "P3343 KB daily 2026-11-16: Z2M zhc bseed.ts BSEED_TS0601_cover (fix(detect) #13822), sibling of _TZE200_yenbr4om/_TZE204_bdblidq3"
-    },
-    {
-      "mfr": "_TZE28C1000000_ntqql63p",
-      "pid": "TS0601",
-      "driverId": "presence_sensor_radar",
-      "note": "P3343 KB daily 2026-11-16: Z2M zhc girier.ts TS0601_GIRIER ceiling presence sensor (feat(add) #13824)"
-    },
-    {
-      "mfr": "_TZ3002_wowrpxxu",
-      "pid": "TS0726",
-      "driverId": "switch_1gang",
-      "note": "P3343 KB daily 2026-11-16: Z2M zhc tuya.ts TS0726_1_gang, sibling of _TZ3000_ovbvmhiq"
-    },
-    {
-      "mfr": "_TZB210_azjhlyvy",
-      "pid": "TS0505B",
-      "driverId": "light_bulb_rgb_rgbw",
-      "note": "P3343 KB daily 2026-11-16: Z2M zhc tuya.ts TS0505B_2 / MiBoxer FUTC04ZR whitelabel, sibling of _TZ3210_it1u8ahz"
-    },
-    {
-      "mfr": "_TZ3000_g5pzotdr",
-      "pid": "TS0001",
-      "driverId": "switch_1gang",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts TS0001_power (MoveSmart MS-M2Z whitelabel, #13621), sibling ids already on switch_1gang. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZ3210_aracgljk",
-      "pid": "TS0003",
-      "driverId": "switch_3gang",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts Nova Digital SA-3 / NFZB-03 3-gang switch, siblings _TZ3000_fawk5xjv/_TZ3000_bvij6kod on switch_3gang. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZ3210_xfbmf71h",
-      "pid": "TS0003",
-      "driverId": "switch_3gang",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts TS0003_switch_3_gang_with_backlight (Nova Digital SA-WK-2C whitelabel), siblings on switch_3gang. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZD200_7khnomgh",
-      "pid": "TS0601",
-      "driverId": "soil_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc hobeian.ts ZG-303Z (HYSYIOT HS303Z whitelabel), sibling _TZE200_wqashyqo, ZG-303Z DP map. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZD200_gt1gge3x",
-      "pid": "TS0601",
-      "driverId": "rain_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc hobeian.ts ZG-223Z rain sensor, sibling _TZE200_gt1gge3x on rain_sensor. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE2841000000_nlrfgpny",
-      "pid": "TS0601",
-      "driverId": "siren",
-      "note": "Weekly upstream 2026-11-16: zhc neo.ts NEO NAS-AB06B2 (#13646), siblings _TZE200/_TZE204/_TZE284_nlrfgpny on siren. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE284_1iii6x0y",
-      "pid": "TS0601",
-      "driverId": "switch_wall_6gang",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts TS0601_switch_6_gang (JWCOM SA-ZB417F-BR whitelabel, #13630), DP1-6 like _TZE204_gxbdnfrh. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE204_bb5xlia1",
-      "pid": "TS0601",
-      "driverId": "switch_wall_6gang",
-      "note": "Weekly upstream 2026-11-16: zhc nova_digital.ts SA-WK 4X4 6-channel switch (#13758), DP1-6 state, DP101 all-channels. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE204_tayx2ud6",
-      "pid": "TS0601",
-      "driverId": "wall_switch_4_gang_tuya",
-      "note": "Weekly upstream 2026-11-16: zhc nova_digital.ts TS0601_ND_4Gang 4-gang touch switch (#13722), DP1-4 state. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE28C1000000_lbhh5o6z",
-      "pid": "TS0601",
-      "driverId": "wall_switch_4_gang_tuya",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts TS0601_switch_4_gang_1 (AVATTO ZWSMD-4 whitelabel), DP1-4 state. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE204_0corc0ph",
-      "pid": "TS0601",
-      "driverId": "gas_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts Xenon Smart X7633 / Zorro Alert JT-ZL2010Z natural gas detector, DP1 gas. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE204_mqij5jas",
-      "pid": "TS0601",
-      "driverId": "gas_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts Jikaida JKD-839Z gas sensor, DP1 gas / DP2 gas value. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE284_lqhqj73n",
-      "pid": "TS0601",
-      "driverId": "curtain_motor_2",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts outdoor roller blind motor (#13793), DP1 control, DP2/3 position, DP13 battery (curtain_motor is full, continuation curtain_motor_2). Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE284_pfbtmgo1",
-      "pid": "TS0601",
-      "driverId": "water_leak_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc nous.ts Nous E13 / Sygonix W08-Z10T water leak or shortage sensor (#13763), DP1 water, DP102 water_leak. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE200_7sa1ogeny",
-      "pid": "TS0601",
-      "driverId": "soil_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts HYSYIOT HS300TF solar soil sensor, DP3 moisture / DP5 temperature / DP15 battery / DP101 humidity / DP102 lux. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZD200_7sa1ogeny",
-      "pid": "TS0601",
-      "driverId": "soil_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts HYSYIOT HS300TF solar soil sensor (same definition). Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE200_sa1ogeny",
-      "pid": "TS0601",
-      "driverId": "soil_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts HYSYIOT HS300TF solar soil sensor (fertility variant). Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZD200_sa1ogeny",
-      "pid": "TS0601",
-      "driverId": "soil_sensor",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts HYSYIOT HS300TF solar soil sensor (fertility variant). Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZ3210_3632cjza",
-      "pid": "TS0502B",
-      "driverId": "light_cct_ts0502b",
-      "note": "Weekly upstream 2026-11-16: zhc tuya.ts TS0502B whitelabel ECODO DR-MW-2436 tunable white LED driver (#13725). Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZ3002_l8bfzlcd",
-      "pid": "TS0726",
-      "driverId": "switch_1gang",
-      "note": "Weekly upstream 2026-11-16: wrong driver: zhc tuya.ts TS0726_1_gang lists it with _TZ3000_ovbvmhiq and _TZ3002_wowrpxxu (1-gang switch with neutral), not a 4-gang; moved to switch_1gang. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE284_1di7ujzp",
-      "pid": "TS0601",
-      "driverId": "water_leak_sensor",
-      "note": "Weekly upstream 2026-11-16: wrong driver: zhc nous.ts Nous E13 water leak or shortage sensor (same definition as _TZE284_pfbtmgo1), not a climate sensor; moved to water_leak_sensor. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE204_lbhh5o6z",
-      "pid": "TS0601",
-      "driverId": "wall_switch_4_gang_tuya",
-      "note": "Weekly upstream 2026-11-16: wrong driver: zhc tuya.ts TS0601_switch_4_gang_1 (AVATTO ZWSMD-4 4-gang switch) and JohanBendz wall_switch_4_gang_tuya; not a cover; moved to wall_switch_4_gang_tuya. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE284_lbhh5o6z",
-      "pid": "TS0601",
-      "driverId": "wall_switch_4_gang_tuya",
-      "note": "Weekly upstream 2026-11-16: wrong driver: zhc tuya.ts TS0601_switch_4_gang_1 (AVATTO ZWSMD-4 4-gang switch); not a cover; moved to wall_switch_4_gang_tuya. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "_TZE204_iik0pquw",
-      "pid": "TS0601",
-      "driverId": "wall_switch_4_gang_tuya",
-      "note": "Weekly upstream 2026-11-16: wrong driver: zhc tuya.ts TS0601_switch_4_gang_1 (ZYXH TY-04Z 4-gang switch) and JohanBendz wall_switch_4_gang_tuya; not a cover; moved to wall_switch_4_gang_tuya. Pin so publish compaction cannot drop the couple."
-    },
-    {
-      "mfr": "heobian",
-      "pid": "ZG-101ZL",
-      "driverId": "button_wireless_1",
-      "note": "P2677 HOBEIAN typo form (Athom compose); stripped by v9.0.1430 bot, pinned 2026-10-13"
+      "note": "P3038b port of master P3037 (2dc7ff9ac3) 2026-10-25 GitHub #576 (migueleap): curtain module interview EP1 [0,4,5,61184], paired generic because compaction dropped the couple"
     },
     {
       "mfr": "_TZE200_3ymoslep",
@@ -2479,6 +1813,12 @@
       "pid": "TS0601",
       "driverId": "wall_dimmer_tuya",
       "note": "P3038c 2026-10-25 TS0601 coverage compensation after P3038 wildcard removal; zhc ZDMS16-1: https://github.com/Koenkk/zigbee-herdsman-converters/blob/cff1de4731a14a84094a8568d8bbf92aa5feb0db/src/devices/avatto.ts#L434"
+    },
+    {
+      "mfr": "_TZE204_nnhwcvbk",
+      "pid": "TS0601",
+      "driverId": "water_valve_smart",
+      "note": "P3038c 2026-10-25 TS0601 coverage compensation after P3038 wildcard removal; zhc NAS-WV03B2: https://github.com/Koenkk/zigbee-herdsman-converters/blob/cff1de4731a14a84094a8568d8bbf92aa5feb0db/src/devices/neo.ts#L257"
     },
     {
       "mfr": "_TZE204_pxbjch8m",
@@ -2835,6 +2175,12 @@
       "note": "P3038c 2026-10-25 TS0601 coverage compensation after P3038 wildcard removal; zhc EZCP04: https://github.com/Koenkk/zigbee-herdsman-converters/blob/cff1de4731a14a84094a8568d8bbf92aa5feb0db/src/devices/lincukoo.ts#L638"
     },
     {
+      "mfr": "_TZE28C1000000_gt5al3bl",
+      "pid": "TS0601",
+      "driverId": "led_controller_spi_tuya",
+      "note": "P3038c 2026-10-25 TS0601 coverage compensation after P3038 wildcard removal; zhc GL-SPI-206P: https://github.com/Koenkk/zigbee-herdsman-converters/blob/cff1de4731a14a84094a8568d8bbf92aa5feb0db/src/devices/gledopto.ts#L1259"
+    },
+    {
       "mfr": "_TZE28C1000000_huu3td85",
       "pid": "TS0601",
       "driverId": "wall_dimmer_tuya",
@@ -2911,6 +2257,114 @@
       "pid": "TS0601",
       "driverId": "wall_switch_6_gang_tuya",
       "note": "P3038c 2026-10-25 TS0601 coverage compensation after P3038 wildcard removal; zhc MH03-6Z-OLED: https://github.com/Koenkk/zigbee-herdsman-converters/blob/cff1de4731a14a84094a8568d8bbf92aa5feb0db/src/devices/manhot.ts#L438"
+    },
+    {
+      "mfr": "_TZE200_vawy74yh",
+      "pid": "TS0601",
+      "driverId": "smoke_sensor",
+      "note": "P3067 family 4: Moes ZSS-HM-SSD01 smoke detector (Z2M moes.ts, ZHA tuya_smoke.py, blakadder) moved from co_sensor/climate_sensor"
+    },
+    {
+      "mfr": "_TZE204_vawy74yh",
+      "pid": "TS0601",
+      "driverId": "smoke_sensor",
+      "note": "P3067 family 4: Moes ZSS-HM-SSD01 smoke detector (Z2M moes.ts, ZHA tuya_smoke.py, blakadder) moved from co_sensor/climate_sensor"
+    },
+    {
+      "mfr": "_TZE284_vawy74yh",
+      "pid": "TS0601",
+      "driverId": "smoke_sensor",
+      "note": "P3067 family 4: Moes ZSS-HM-SSD01 smoke detector (Z2M moes.ts, ZHA tuya_smoke.py, blakadder) moved from co_sensor/climate_sensor"
+    },
+    {
+      "mfr": "_TZ3000_yupc0pb7",
+      "pid": "TS0201",
+      "driverId": "climate_sensor",
+      "note": "P3200 GH#581 (hogseto, 2026-10-28): listed in climate_sensor compose but dropped by publish compaction -> Unknown Zigbee device"
+    },
+    {
+      "mfr": "_TZE284_awepdiwi",
+      "pid": "TS0601",
+      "driverId": "soil_sensor",
+      "note": "P3200 GH#584 (stephanmaastricht, diag 8742e6bd) + Z2M; dropped by publish compaction (master pin P3037)"
+    },
+    {
+      "mfr": "_TZE284_9ern5sfh",
+      "pid": "TS0601",
+      "driverId": "lcdtemphumidsensor_3",
+      "note": "P3204 GH#598 owner lcdtemphumidsensor_3 (bindings 4/5/61184 match the node); was P2823 Kizabgd #2263 LCD RSH-HS03 — was climate-only so LCD add-flow Unknown"
+    },
+    {
+      "mfr": "_TZE204_9ern5sfh",
+      "pid": "TS0601",
+      "driverId": "lcdtemphumidsensor_3",
+      "note": "P3204 GH#598 owner lcdtemphumidsensor_3 (bindings 4/5/61184 match the node); was P2823 Kizabgd #2263 LCD RSH-HS03 — was climate-only so LCD add-flow Unknown"
+    },
+    {
+      "mfr": "_TZE200_9ern5sfh",
+      "pid": "TS0601",
+      "driverId": "lcdtemphumidsensor_3",
+      "note": "P3204 GH#598 owner lcdtemphumidsensor_3 (bindings 4/5/61184 match the node); was P2823 Kizabgd #2263 LCD RSH-HS03 — was climate-only so LCD add-flow Unknown"
+    },
+    {
+      "mfr": "_TZ3000_isw9u95y",
+      "pid": "TS0201",
+      "driverId": "climate_sensor",
+      "note": "P3248 GH#516 (finnamu): listed in climate_sensor compose but dropped by publish compaction (reported-couples survival gate) -> Unknown Zigbee device"
+    },
+    {
+      "mfr": "_TZ3000_nrfkrgf4",
+      "pid": "TS0046",
+      "driverId": "button_wireless_6",
+      "note": "Forum 140352#2264. 6-button scene switch. Pin so publish compaction cannot drop it."
+    },
+    {
+      "mfr": "_TZE2841000000_8se38w3c",
+      "pid": "TS0601",
+      "driverId": "climate_sensor",
+      "note": "Forum 140352#2265 TZ-ZT01_GA4 long manufacturer name. DP1 temp/10, DP2 humidity, DP3 battery_state, DP38 probe/10. Z2M tuya.ts TZ-ZT01_GA4."
+    },
+    {
+      "mfr": "_TZE284_z7a2jmyy",
+      "pid": "TS0601",
+      "driverId": "water_valve_smart",
+      "note": "Forum 140352#2268 NEO NAS-WV05B2-L. Z2M neo.ts NAS-WV03B2. Moved off climate_sensor."
+    },
+    {
+      "mfr": "_TZE204_z7a2jmyy",
+      "pid": "TS0601",
+      "driverId": "water_valve_smart",
+      "note": "NEO NAS-WV03B2 sibling of _TZE284_z7a2jmyy. Z2M neo.ts."
+    },
+    {
+      "mfr": "_TZE28C1000000_gxbdnfrh",
+      "pid": "TS0601",
+      "driverId": "switch_wall_6gang",
+      "note": "P3343 KB daily 2026-11-16: Z2M zhc f368dcd tuya.ts: Nova Digital SA-6 whitelabel of _TZE204_gxbdnfrh (fix(detect) #13815)"
+    },
+    {
+      "mfr": "_TZE28C1000000_uqfph8ah",
+      "pid": "TS0601",
+      "driverId": "curtain_motor",
+      "note": "P3343 KB daily 2026-11-16: Z2M zhc bseed.ts BSEED_TS0601_cover (fix(detect) #13822), sibling of _TZE200_yenbr4om/_TZE204_bdblidq3"
+    },
+    {
+      "mfr": "_TZE28C1000000_ntqql63p",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3343 KB daily 2026-11-16: Z2M zhc girier.ts TS0601_GIRIER ceiling presence sensor (feat(add) #13824)"
+    },
+    {
+      "mfr": "_TZ3002_wowrpxxu",
+      "pid": "TS0726",
+      "driverId": "switch_1gang",
+      "note": "P3343 KB daily 2026-11-16: Z2M zhc tuya.ts TS0726_1_gang, sibling of _TZ3000_ovbvmhiq"
+    },
+    {
+      "mfr": "_TZB210_azjhlyvy",
+      "pid": "TS0505B",
+      "driverId": "light_bulb_rgb_rgbw",
+      "note": "P3343 KB daily 2026-11-16: Z2M zhc tuya.ts TS0505B_2 / MiBoxer FUTC04ZR whitelabel, sibling of _TZ3210_it1u8ahz"
     },
     {
       "mfr": "hobeian",

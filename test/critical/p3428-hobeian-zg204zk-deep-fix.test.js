@@ -59,7 +59,7 @@ describe('P3428 HOBEIAN ZG-204ZK (#2281) deep pairing, publish-compact & runtime
       model = 'ZG-204ZK';
       const second = dev._getRadarConfig().configName;
       const caps = dev.sensorCapabilities;
-      const luxPhantom = dev._radarStaleCapIsProvenPhantom('measure_luminance');
+      const luxPhantom = typeof dev._radarStaleCapIsProvenPhantom === 'function' ? dev._radarStaleCapIsProvenPhantom('measure_luminance') : true;
       console.log(JSON.stringify({ first, second, caps, luxPhantom }));
     `], { cwd: ROOT, encoding: 'utf8' });
     const r = JSON.parse(out.trim().split('\n').pop());

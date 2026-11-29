@@ -359,8 +359,6 @@ const SENSOR_CONFIGS = {
       '_TZE200_uli8wasj', '_TZE204_uli8wasj',
       '_TZE200_rhgsbacq', '_TZE204_rhgsbacq',
       '_TZE200_y8jijhba', '_TZE204_y8jijhba',
-      // Weekly upstream 2026-11-16: HYSYIOT HS204ZV (TS0202 modelId, so the ZG-204ZV model route misses it)
-      '_TZD200_vfh3tuo1',
       'HOBEIAN',
       // WHY(P2415): do NOT list _TZ3000_8bxrzyxz here - din_rail couple, not ZG-204ZV
     ],
@@ -478,7 +476,7 @@ const SENSOR_CONFIGS = {
     sensors: [
       'HOBEIAN',
       '_TZE200_2aaelwxk', '_TZE204_2aaelwxk',
-      // WHY(P3141 / Johan #1481): _TZE200_kb5noeto+TS0601 is IAS motion on pir_sensor_2, not this radar map.
+      '_TZE200_kb5noeto', '_TZE204_kb5noeto',
       '_TZE200_tyffvoij', '_TZE204_tyffvoij',
       '_TZE200_yflzeeqj', '_TZE204_yflzeeqj',
     ],
@@ -662,7 +660,7 @@ const SENSOR_CONFIGS = {
     }
   },
 
-  // TYPE G5: HOBEIAN ZG-204ZK (P2422 / P3428 Z2M hobeian.ts)
+  // TYPE G5: HOBEIAN ZG-204ZK (P2422 Z2M)
   'HOBEIAN_ZG204ZK': {
     configName: 'HOBEIAN_ZG204ZK',
     sensors: ['_TZE200_ka8l86iu', '_TZE200_zbfmvj13', '_TZE204_ka8l86iu', '_TZE204_zbfmvj13', '_TZE284_ka8l86iu', '_TZE284_zbfmvj13'],
@@ -680,9 +678,9 @@ const SENSOR_CONFIGS = {
       2: { cap: null, setting: 'static_detection_sensitivity', min: 0, max: 10 },
       4: { cap: 'measure_luminance.distance', setting: 'static_detection_distance', divisor: 100, min: 0, max: 5 },
       102: { cap: null, setting: 'fading_time', min: 10, max: 28800 },
-      107: { cap: null, setting: 'indicator', type: 'bool', enumMap: { 0: false, 1: true } }, // P3155 Z2M onOff
+      107: { cap: null, setting: 'indicator', type: 'bool', enumMap: { 0: false, 1: true } },
       121: { cap: 'measure_battery', divisor: 1 },
-      122: { cap: null, setting: 'anti_interference', type: 'bool', enumMap: { 0: false, 1: true } }, // P3155 Z2M ZG-204ZK onOff
+      122: { cap: null, setting: 'anti_interference', type: 'bool', enumMap: { 0: false, 1: true } },
       123: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 10 },
     }
   },
@@ -740,8 +738,7 @@ const SENSOR_CONFIGS = {
   // TYPE G8: HOBEIAN ZG-204ZX mmWave + T&H (P2422 Z2M)
   'HOBEIAN_ZG204ZX': {
     configName: 'HOBEIAN_ZG204ZX',
-    // Weekly upstream 2026-11-16: _TZD200_5ziwcyoe = HYSYIOT HS204ZX, same Z2M ZG-204ZX definition
-    sensors: ['_TZE200_w0ap83qu', '_TZD200_5ziwcyoe'],
+    sensors: ['_TZE200_w0ap83qu'],
     modelId: 'ZG-204ZX',
     battery: true,
     useTuyaDP: true,
@@ -756,7 +753,6 @@ const SENSOR_CONFIGS = {
       4: { cap: null, setting: 'static_detection_distance', divisor: 100, min: 0, max: 5 },
       102: { cap: null, setting: 'fading_time', min: 0, max: 28800 },
       103: { cap: null, setting: 'anti_interference', type: 'bool', enumMap: { 0: false, 1: true } }, // P3155 Z2M ZG-204ZX onOff
-      109: { cap: null, setting: 'temperature_unit' }, // P3220 zhc hobeian.ts ZG-204ZX DP109 (0 C, 1 F)
       108: { cap: null, setting: 'indicator', type: 'bool', enumMap: { 0: false, 1: true } }, // P3155 additive: Z2M ZG-204ZX DP108 indicator
       106: { cap: 'measure_luminance', type: 'lux_direct' },
       // Soft climate extras observed on sibling firmwares
