@@ -192,3 +192,11 @@ Merged without changing W1–W11 / P1–P7; where they overlap, they make an exi
   written in English, never French, whatever the reporter's language. Scripts/templates that
   generate GitHub comments default to `en` (config/architecture/github-reply-language-ssot.json,
   docs/rules/GITHUB_HUMANIZE.md).
+- R25. Homey SDK3 Energy, Alarms & Alerts compliance (P3431, 2026-11-29): follow official Athom docs
+  (`apps.developer.homey.app`, `apps-sdk-v3.developer.homey.app`, `homey-lib v2.52.0`) codified in
+  `config/architecture/homey-sdk3-energy-alarms-ssot.json` and `docs/rules/HOMEY_SDK3_ENERGY_ALARMS.md`:
+  never combine `measure_battery` + `alarm_battery`; declare valid `energy.batteries` (19 Athom types);
+  strict `energy.approximation` (`oneOf` `usageOn+usageOff` or `usageConstant`, never with `measure_power`/`meter_power`);
+  mark dynamic estimated `measure_power` with `approximated: true`; call `Device.setEnergy()` only on init/dirty
+  transitions; never shadow system capabilities (`>=12.2.0`); pair persistent `setWarning()` with `unsetWarning()`;
+  and never rely on `onZoneEnrollRequest` (Homey `>=13.1.2` handles cluster `1280` IAS enrollment automatically).

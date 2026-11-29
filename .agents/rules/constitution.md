@@ -116,6 +116,13 @@ Specs live in `specs/NNN-*/{spec,plan,tasks}.md`. This file overrides any spec/p
   0xFCC0, IKEA, Philips 0xFC03, Schneider, …) are supported fully and locally, with no cloud
   dependency, as optional additive layers with circuit breakers that never block pairing, and are
   registered in the native/non-native matrix. Sources (Z2M, ZHA, deCONZ) are credited by name.
+- W13. One reliable source suffices for an exact pid / mfr+pid couple: One reliable source is enough for an exact productId and an exact mfr+pid couple (user rule 2026-10-11): Z2M, ZHA, deCONZ, Johan, blakadder, SmartThings/Hubitat lists, Z2S, a user diagnostic. Record the source per couple (registry/pins/mfs_db). Never invent; skip only when the pid is ambiguous (the source lists several pids for the mfr). Place in the driver matching the device type, W4 move with curated removals and pins. Quirks/behaviour workarounds keep their own ≥2-source rule. SSOT: `docs/rules/COUPLE_SOURCE_POLICY.md`.
+- W12. Daily resume enrichment mode. Standing runbook: `docs/rules/DAILY_RESUME_ENRICHMENT.md`
+  (max coverage per exact couple, one couple one driver, case-insensitive shared helper, lazy load
+  + app.json < 4 MB, other-app threads/comments as sources, credits kept current, firmware quirks
+  with ≥2 sources, stable=compat / master=smart, defer never skip, additive interviews, non-native
+  clusters never mandatory for pairing, heuristic as opt-in failover, native Homey first then DP).
+
 
 ## Preferences (PC harvest round 2, 2026-10-04)
 - P1. Case-insensitive everywhere (mfr/pid/lookups).
@@ -177,6 +184,23 @@ Merged without changing W1–W11 / P1–P7; where they overlap, they make an exi
   chunks (sharded fingerprint/mfs data per pid or prefix, on demand, LRU-bounded cache); lazy and
   progressive module loading (require on first use, non-critical layers after init). Migrate
   incrementally without degrading anything and measure boot time and heap before/after (spec 010).
+- R23. Automation first (2026-10-31): the project must keep running on free GitHub Actions alone, with
+  no external agent, box or routine. Every new fix or lesson ships in the same change with its GHA
+  automation (workflow step, gate or ratchet) and its test. A script under tools/ or scripts/ that no
+  workflow, package.json script or other script calls is flagged by the unwired-script ratchet (P3097).
+  See docs/rules/AUTOMATION_FIRST.md and docs/knowledge/AUTONOMY_MAP.md.
+- R24. GitHub reply language (P3254, 2026-11-03): all GitHub replies (issues, PRs, comments) are
+  written in English, never French, whatever the reporter's language. Scripts/templates that
+  generate GitHub comments default to `en` (config/architecture/github-reply-language-ssot.json,
+  docs/rules/GITHUB_HUMANIZE.md).
+- R25. Homey SDK3 Energy, Alarms & Alerts compliance (P3431, 2026-11-29): follow official Athom docs
+  (`apps.developer.homey.app`, `apps-sdk-v3.developer.homey.app`, `homey-lib v2.52.0`) codified in
+  `config/architecture/homey-sdk3-energy-alarms-ssot.json` and `docs/rules/HOMEY_SDK3_ENERGY_ALARMS.md`:
+  never combine `measure_battery` + `alarm_battery`; declare valid `energy.batteries` (19 Athom types);
+  strict `energy.approximation` (`oneOf` `usageOn+usageOff` or `usageConstant`, never with `measure_power`/`meter_power`);
+  mark dynamic estimated `measure_power` with `approximated: true`; call `Device.setEnergy()` only on init/dirty
+  transitions; never shadow system capabilities (`>=12.2.0`); pair persistent `setWarning()` with `unsetWarning()`;
+  and never rely on `onZoneEnrollRequest` (Homey `>=13.1.2` handles cluster `1280` IAS enrollment automatically).
 
 ## Agent safety (generated)
 - Never post, comment, reply or send on GitHub, the Homey forum, email or chat on your own: draft and ask the maintainer.

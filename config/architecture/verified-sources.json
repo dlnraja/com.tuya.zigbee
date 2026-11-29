@@ -1,7 +1,7 @@
 {
   "_meta": {
     "version": "1.0.0",
-    "updated": "2026-08-23",
+    "updated": "2026-11-29",
     "neverInventPid": true,
     "softHypothesisNotLock": true
   },
@@ -60,9 +60,15 @@
     },
     {
       "id": "homey-sdk3-docs",
-      "tier": 2,
+      "tier": 1,
       "trust": "high",
-      "role": "Flow card / capability schema truth"
+      "role": "Official Homey SDK3 Energy, Capabilities, Alarms, Alerts, Zigbee & App Store schema truth",
+      "urls": [
+        "https://apps.developer.homey.app/",
+        "https://apps-sdk-v3.developer.homey.app/",
+        "https://athombv.github.io/node-homey-zigbeedriver/",
+        "https://github.com/athombv/node-homey-lib"
+      ]
     }
   ]
 }

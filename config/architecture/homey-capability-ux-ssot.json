@@ -1,14 +1,20 @@
 {
   "_meta": {
     "id": "P2500-homey-capability-ux-ssot",
-    "updated": "2026-11-21",
+    "updated": "2026-11-29",
     "classify": "BOTH",
-    "why": "Lock Athom capabilityOptions + Device Capabilities (T43287) UX lessons so Homey UI/Insights/Flows stay coherent — Contre quoi Peter getable:false battery hide; P2687 interaction list cards MASTER_ONLY"
+    "why": "Lock Athom capabilityOptions + Device Capabilities (T43287) UX lessons so Homey UI/Insights/Flows stay coherent — Contre quoi Peter getable:false battery hide; P2687 interaction list cards MASTER_ONLY",
+    "p3431": "Synced official Homey SDK3 Alarms, Alerts, Zone Activity, uiState (>=13.5.0), no system cap shadowing (>=12.2.0) & IAS Zone auto-enroll (>=13.1.2)"
   },
   "sources": {
     "athom": [
       "https://apps.developer.homey.app/the-basics/devices/capabilities",
-      "https://apps.developer.homey.app/the-basics/devices"
+      "https://apps.developer.homey.app/the-basics/devices",
+      "https://apps.developer.homey.app/the-basics/devices/energy",
+      "https://apps.developer.homey.app/the-basics/devices/best-practices/battery-status",
+      "https://apps.developer.homey.app/upgrade-guides/device-capabilities",
+      "https://apps.developer.homey.app/wireless/zigbee",
+      "https://apps-sdk-v3.developer.homey.app/Device.html"
     ],
     "forumSilentReadOnly": [
       {
@@ -187,5 +193,20 @@
     "patch": "P3272/P3362",
     "rule": "Do not eagerly parse large JSON at startup (product-reference, mfs_db, dp_registry, driver-mapping). Lazy, shard, or BoundedJsonCache only.",
     "gate": "scripts/ci/apple-home-coherence.cjs --check / test/critical/p3362-standard-capability-units.test.js"
+  },
+  "alarmAndAlertRules": {
+    "ssotRef": "config/architecture/homey-sdk3-energy-alarms-ssot.json",
+    "zoneActivityCapabilities": [
+      "alarm_motion",
+      "alarm_contact",
+      "alarm_vibration",
+      "alarm_occupancy",
+      "alarm_presence"
+    ],
+    "neverCombineMeasureAndAlarmBattery": true,
+    "neverShadowSystemCapabilitiesSince": "12.2.0",
+    "uiStateMinHomeyVersion": "13.5.0",
+    "setWarningPersistentMustPairWithUnsetWarning": true,
+    "iasZoneAutoEnrollmentSince": "13.1.2"
   }
 }

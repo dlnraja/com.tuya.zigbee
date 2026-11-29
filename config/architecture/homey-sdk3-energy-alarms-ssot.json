@@ -1,0 +1,240 @@
+{
+  "_meta": {
+    "id": "P3431-homey-sdk3-energy-alarms-ssot",
+    "version": "1.0.0",
+    "updated": "2026-11-29",
+    "homeyLibRefVersion": "2.52.0",
+    "classify": "ALL_3_TRACKS",
+    "why": "Authoritative Homey SDK v3 rules for Energy, Batteries, Alarms, Alerts, Capabilities, and Zigbee IAS Zone v13.1.2 crawled directly from apps.developer.homey.app, apps-sdk-v3.developer.homey.app, athombv/node-homey-zigbeedriver, and athombv/node-homey-lib v2.52.0."
+  },
+  "officialSources": {
+    "developerDocs": [
+      "https://apps.developer.homey.app/the-basics/devices/energy",
+      "https://apps.developer.homey.app/the-basics/devices/capabilities",
+      "https://apps.developer.homey.app/the-basics/devices/best-practices/battery-status",
+      "https://apps.developer.homey.app/the-basics/devices/best-practices/lights",
+      "https://apps.developer.homey.app/the-basics/devices/best-practices/window-coverings",
+      "https://apps.developer.homey.app/the-basics/devices/settings",
+      "https://apps.developer.homey.app/wireless/zigbee",
+      "https://apps.developer.homey.app/app-store/guidelines",
+      "https://apps.developer.homey.app/upgrade-guides/device-capabilities",
+      "https://apps.developer.homey.app/upgrade-guides/node-22"
+    ],
+    "sdkV3ApiReference": [
+      "https://apps-sdk-v3.developer.homey.app/Device.html",
+      "https://apps-sdk-v3.developer.homey.app/ManagerNotifications.html"
+    ],
+    "athombvRepos": [
+      "https://athombv.github.io/node-homey-zigbeedriver/ZigBeeDevice.html",
+      "https://github.com/athombv/node-homey-lib"
+    ]
+  },
+  "energy": {
+    "validSchemaKeys": [
+      "approximation",
+      "cumulative",
+      "cumulativeImportedCapability",
+      "cumulativeExportedCapability",
+      "electricCar",
+      "evCharger",
+      "excludedByDefault",
+      "homeBattery",
+      "meterPowerImportedCapability",
+      "meterPowerExportedCapability",
+      "batteries"
+    ],
+    "legacyNonSchemaKeysForbiddenForNewDrivers": [
+      "mains"
+    ],
+    "validBatteryTypes": [
+      "LS14250",
+      "C",
+      "AA",
+      "AAA",
+      "AAAA",
+      "A23",
+      "A27",
+      "PP3",
+      "CR123A",
+      "CR2",
+      "CR1632",
+      "CR2032",
+      "CR2430",
+      "CR2450",
+      "CR2477",
+      "CR3032",
+      "CR14250",
+      "INTERNAL",
+      "OTHER"
+    ],
+    "batteryRules": {
+      "neverCombineMeasureAndAlarmBattery": true,
+      "requireEnergyBatteriesExceptHomeBatteryAndEv": true,
+      "hybridMainsBatteryDriversOptInAtRuntime": [
+        "presence_sensor_radar"
+      ]
+    },
+    "approximationRules": {
+      "strictOneOf": [
+        [
+          "usageOn",
+          "usageOff"
+        ],
+        [
+          "usageConstant"
+        ]
+      ],
+      "forbiddenWithPowerMeterCapsInCompose": [
+        "measure_power",
+        "meter_power"
+      ],
+      "dynamicEstimatedPowerRequiresOption": {
+        "capability": "measure_power",
+        "option": "approximated",
+        "value": true
+      },
+      "constantPowerUsageExcludedClasses": [
+        "button",
+        "windowcoverings",
+        "blinds",
+        "curtain",
+        "sunshade",
+        "kettle",
+        "coffeemachine",
+        "remote",
+        "solarpanel",
+        "vacuumcleaner",
+        "thermostat"
+      ]
+    },
+    "setEnergyRules": {
+      "overwritesAllProperties": true,
+      "disablesFutureComposeEnergyPropagation": true,
+      "callOnlyOnInitOrDirtyTransition": true,
+      "neverCallInPollingLoops": true
+    },
+    "cumulativeAndMeterRules": {
+      "monotonicPositiveOnly": [
+        "meter_power",
+        "meter_gas",
+        "meter_water"
+      ],
+      "neverResetDaily": true,
+      "wholeHomeImportExportMinHomeyVersion": "12.3.0",
+      "deviceBidirectionalImportExportMinHomeyVersion": "12.4.5",
+      "excludedByDefaultMinHomeyVersion": "13.6.0"
+    },
+    "signConventions": {
+      "solarpanelClass": "measure_power positive when generating, negative when consuming",
+      "socketClassAsSolarPanel": "measure_power negative when generating (Homey auto-inverts)",
+      "homeBatteryAndEvCharger": "measure_power positive when charging (consuming), negative when discharging (producing)"
+    },
+    "targetPowerRules": {
+      "minHomeyVersion": "12.13.0",
+      "rangeMustIncludeZero": "min <= 0 <= max",
+      "excludeRangeMustIncludeZero": "excludeMin <= 0 <= excludeMax",
+      "targetPowerModeMustIncludeHomeyAndOneNonHomey": true,
+      "reservedModePrefix": "homey_",
+      "preferRegisterMultipleCapabilityListener": true
+    },
+    "multiPurposeHardwareRequiresSeparateDevices": true
+  },
+  "alarmsAndAlerts": {
+    "systemAlarmCapabilities": [
+      "alarm_battery",
+      "alarm_bin_full",
+      "alarm_bin_missing",
+      "alarm_cleaning_pad_missing",
+      "alarm_co",
+      "alarm_co2",
+      "alarm_cold",
+      "alarm_connectivity",
+      "alarm_contact",
+      "alarm_door_fault",
+      "alarm_fire",
+      "alarm_freeze_risk",
+      "alarm_gas",
+      "alarm_generic",
+      "alarm_heat",
+      "alarm_light",
+      "alarm_lost",
+      "alarm_moisture",
+      "alarm_motion",
+      "alarm_night",
+      "alarm_noise",
+      "alarm_occupancy",
+      "alarm_open",
+      "alarm_pm01",
+      "alarm_pm1",
+      "alarm_pm10",
+      "alarm_pm25",
+      "alarm_power",
+      "alarm_presence",
+      "alarm_problem",
+      "alarm_pump_device",
+      "alarm_pump_supply",
+      "alarm_rain",
+      "alarm_running",
+      "alarm_safety",
+      "alarm_smoke",
+      "alarm_stuck",
+      "alarm_tamper",
+      "alarm_tank_empty",
+      "alarm_tank_missing",
+      "alarm_tank_open",
+      "alarm_vibration",
+      "alarm_water"
+    ],
+    "zoneActivityCapabilities": [
+      "alarm_motion",
+      "alarm_contact",
+      "alarm_vibration",
+      "alarm_occupancy",
+      "alarm_presence"
+    ],
+    "zoneActivityDisableOption": "capabilitiesOptions[cap].zoneActivity = false",
+    "tileBehavior": {
+      "alarmPrefixAutoGroupedOnTile": true,
+      "alarmBatteryUsesEmptyBatteryIcon": true,
+      "trueAlarmsFlashRedInSensorComponent": true,
+      "uiStateMinHomeyVersion": "13.5.0",
+      "booleanOptions": [
+        "insightsTitleTrue",
+        "insightsTitleFalse",
+        "titleTrue",
+        "titleFalse",
+        "uiState"
+      ]
+    },
+    "customCapabilityRules": {
+      "neverShadowSystemCapabilitySinceHomey": "12.2.0",
+      "reason": "Homey v12.2.0+ favors custom capability over system capability and drops auto-generated system Flow cards.",
+      "legacyShadowRatchetAllowlist": [
+        "fan_mode"
+      ],
+      "subCapabilitiesDoNotAutoGenerateFlowCards": true,
+      "maintenanceActionExtendsButtonWithOption": "maintenanceAction: true"
+    },
+    "deviceAlertsAndNotifications": {
+      "setWarningIsPersistent": true,
+      "mustCallUnsetWarningOnRecovery": true,
+      "setUnavailableOnlyWhenTrulyUnreachable": true,
+      "mustCallSetAvailableOnRecovery": true,
+      "timelineNotificationsOnlyOnMeaningfulTransitions": true,
+      "neverSpamNotificationsInPolls": true
+    }
+  },
+  "zigbeeSdk3Rules": {
+    "iasZoneAutoEnrollmentMinHomeyVersion": "13.1.2",
+    "iasZoneRules": [
+      "Add cluster 1280 (IAS Zone) to driver.compose.json clusters array for automatic enrollment.",
+      "Homey v13.1.2+ handles full IAS Zone enrollment automatically, assigns zoneId: 0, and no longer forwards onZoneEnrollRequest to apps.",
+      "Drivers must not block init or fail if onZoneEnrollRequest is never invoked."
+    ],
+    "sleepyEndDeviceRules": [
+      "SEDs stay awake only briefly after pairing; perform critical reads/binds immediately.",
+      "Send one request at a time to the parent Router to avoid dropping queued SED frames.",
+      "Configure attribute reporting so Homey can detect SED liveness."
+    ]
+  }
+}
