@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-29T12:33:40.893Z",
+ "updated": "2026-11-29T15:50:14.697Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -295,6 +295,24 @@
    "counts": {
     "dps": 0,
     "diag": 1,
+    "fixCommits": 0
+   }
+  },
+  "autopilot-issue:674": {
+   "status": "deferred",
+   "date": "2026-11-29",
+   "hash": "3c52f9b20aba775d",
+   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "needs-info",
+   "author": "ericnobel",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/674",
+   "mfrs": [],
+   "pids": [],
+   "drivers": [],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
     "fixCommits": 0
    }
   },
