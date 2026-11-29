@@ -134,6 +134,90 @@
         "fr": "Bouton physique éteint"
       },
       "args": []
+    },
+    {
+      "id": "water_valve_smart_sprinkler_status_changed",
+      "title": {
+        "en": "Sprinkler status changed",
+        "fr": "Statut de l'arroseur modifié",
+        "de": "Bewässerungsstatus geändert",
+        "nl": "Sproeierstatus gewijzigd"
+      },
+      "hint": {
+        "en": "NEO sprinkler timers: off, on_auto, button_locked, on_manual_app or on_manual_button."
+      },
+      "tokens": [
+        {
+          "name": "status",
+          "type": "string",
+          "title": {
+            "en": "Status",
+            "fr": "Statut"
+          },
+          "example": "on_manual_app"
+        }
+      ],
+      "args": [],
+      "titleFormatted": {
+        "en": "Sprinkler status changed ({status})",
+        "fr": "Statut de l'arroseur modifié ({status})"
+      }
+    },
+    {
+      "id": "water_valve_smart_countdown_left_changed",
+      "title": {
+        "en": "Watering time left changed",
+        "fr": "Temps d'arrosage restant modifié",
+        "de": "Verbleibende Bewässerungszeit geändert",
+        "nl": "Resterende sproeitijd gewijzigd"
+      },
+      "hint": {
+        "en": "NEO sprinkler timers report the minutes left before the valve closes."
+      },
+      "tokens": [
+        {
+          "name": "minutes",
+          "type": "number",
+          "title": {
+            "en": "Minutes left",
+            "fr": "Minutes restantes"
+          },
+          "example": 10
+        }
+      ],
+      "args": [],
+      "titleFormatted": {
+        "en": "Watering time left changed ({minutes} min)",
+        "fr": "Temps d'arrosage restant modifié ({minutes} min)"
+      }
+    },
+    {
+      "id": "water_valve_smart_fault_reported",
+      "title": {
+        "en": "Sprinkler fault reported",
+        "fr": "Défaut de l'arroseur signalé",
+        "de": "Bewässerungsfehler gemeldet",
+        "nl": "Sproeierstoring gemeld"
+      },
+      "hint": {
+        "en": "NEO sprinkler timers: fires when the device reports a non-zero fault code."
+      },
+      "tokens": [
+        {
+          "name": "fault_code",
+          "type": "number",
+          "title": {
+            "en": "Fault code",
+            "fr": "Code de défaut"
+          },
+          "example": 1
+        }
+      ],
+      "args": [],
+      "titleFormatted": {
+        "en": "Sprinkler fault reported ({fault_code})",
+        "fr": "Défaut de l'arroseur signalé ({fault_code})"
+      }
     }
   ],
   "conditions": [
@@ -257,6 +341,81 @@
       "titleFormatted": {
         "en": "Set valve state [[value]]",
         "fr": "Régler l'état de la vanne [[value]]"
+      }
+    },
+    {
+      "id": "water_valve_smart_open_with_timer",
+      "title": {
+        "en": "Open valve with timer",
+        "fr": "Ouvrir la vanne avec minuterie",
+        "de": "Ventil mit Timer öffnen",
+        "nl": "Klep openen met timer"
+      },
+      "hint": {
+        "en": "Opens the valve and closes it after the set number of minutes (1-240). NEO sprinkler timers run the countdown on the device."
+      },
+      "args": [
+        {
+          "name": "minutes",
+          "type": "number",
+          "min": 1,
+          "max": 240,
+          "step": 1,
+          "placeholder": {
+            "en": "1-240",
+            "fr": "1-240"
+          },
+          "title": {
+            "en": "Minutes",
+            "fr": "Minutes"
+          }
+        }
+      ],
+      "titleFormatted": {
+        "en": "Open valve for [[minutes]] minutes",
+        "fr": "Ouvrir la vanne pendant [[minutes]] minutes"
+      }
+    },
+    {
+      "id": "water_valve_smart_set_child_lock",
+      "title": {
+        "en": "Set child lock",
+        "fr": "Régler le verrouillage enfant",
+        "de": "Kindersicherung einstellen",
+        "nl": "Kinderslot instellen"
+      },
+      "hint": {
+        "en": "NEO sprinkler timers only: locks or unlocks the button on the device."
+      },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "title": {
+            "en": "State",
+            "fr": "État"
+          },
+          "values": [
+            {
+              "id": "lock",
+              "title": {
+                "en": "Locked",
+                "fr": "Verrouillé"
+              }
+            },
+            {
+              "id": "unlock",
+              "title": {
+                "en": "Unlocked",
+                "fr": "Déverrouillé"
+              }
+            }
+          ]
+        }
+      ],
+      "titleFormatted": {
+        "en": "Set child lock to [[state]]",
+        "fr": "Régler le verrouillage enfant sur [[state]]"
       }
     }
   ]
