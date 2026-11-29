@@ -91,6 +91,27 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
     return this._neoCached;
   }
 
+  get isBatteryValve() {
+    try { return !!(this.isNeoSprinkler || this.isGardenTimer || this.isZemismart214c); } catch (_e) { return false; }
+  }
+
+  get mainsPowered() { return !this.isBatteryValve; }
+
+  async _restoreBatteryValve() {
+    if (!this.isBatteryValve) {return false;}
+    try {
+      const energy = (typeof this.getEnergy === 'function' && this.getEnergy()) || {};
+      if (energy.mains === true || !Array.isArray(energy.batteries) || !energy.batteries.length) {
+        const batteries = this.isNeoSprinkler
+          ? ['AA', 'AA', 'AA', 'AA']
+          : this.driver?.manifest?.energy?.batteries || ['AA'];
+        if (typeof this.setEnergy === 'function') {await this.setEnergy({ batteries }).catch(() => {});}
+      }
+    } catch (_e) { /* soft */ }
+    if (!this.hasCapability('measure_battery')) {await this.addCapability('measure_battery').catch(() => {});}
+    return true;
+  }
+
   get isNeoLitreModel() {
     const mfr = this.getSetting('zb_manufacturer_name') || this.getData?.()?.manufacturerName || '';
     return NEO_LITRE_MFRS.some((m) => containsCI(mfr, m));
@@ -111,6 +132,12 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
         15: this.isNeoLitreModel
           ? { capability: 'meter_water', divisor: 1000000 }
           : { capability: null, internal: 'water_total_raw' }, // reserved: raw total; litre models use meter_water
+        3: { capability: null, internal: 'sprinkler_status' },
+        5: { capability: null, internal: 'countdown_min' },
+        6: { capability: null, internal: 'countdown_left' },
+        19: { capability: null, internal: 'faults' },
+        104: { capability: null, internal: 'child_lock' },
+        109: { capability: null, internal: 'on_with_countdown' },
       };
     }
     // WHY(P2864): Zemismart 214C - DP map from Z2M TS0601_water_valve + Zemismart 214c.py (see above).
@@ -213,10 +240,11 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
         forcePureTuyaDp(this, { force: true });
         this.log('[WATER-VALVE] P2864 Zemismart 214C EF00-only - pure Tuya DP (valve = DP13)');
       }
+      if (this.isBatteryValve) {await this._restoreBatteryValve();}
       await super.onNodeInit({ zclNode });
       try {
         const mgr = this.tuyaEF00Manager || this._tuyaEF00Manager;
-        if (this.isFrankeverValve && mgr && zclNode && typeof mgr.initialize === 'function') {
+        if ((this.isFrankeverValve || this.isNeoSprinkler || this.isZemismart214c) && mgr && zclNode && typeof mgr.initialize === 'function') {
           await mgr.initialize(zclNode);
           this.log('[WATER-VALVE] P2473 TuyaEF00Manager.initialize armed');
         }
@@ -332,6 +360,16 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
     } catch (err) {
       this.error(`[WATER-VALVE] _safeTriggerFlow('${triggerId}') exception: ${err.message}`);
       return Promise.resolve();
+    }
+  }
+
+  async onEndDeviceAnnounce() {
+    if (typeof super.onEndDeviceAnnounce === 'function') {
+      await super.onEndDeviceAnnounce().catch(() => {});
+    }
+    // P3434b (Z2M neo.ts queryOnDeviceAnnounce / forum #2268): query sleepy 4xAA NEO sprinkler on wake.
+    if (this.isNeoSprinkler) {
+      await this.refreshValveStatus().catch(() => {});
     }
   }
 
