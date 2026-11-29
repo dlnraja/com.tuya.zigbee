@@ -367,7 +367,7 @@
     },
     "routine-feed.yml": {
       "group": "autopilot",
-      "what": "Three times a weekday: gathers public CI, publish, PR/issue and forum 140352 facts plus Athom build states into one small summary the scheduled routines read first. No AI, no post text, leak-scanned before it is committed."
+      "what": "Three times a weekday: gathers public CI, publish, PR/issue and forum 140352 facts plus Athom build states into one small summary the routines read first. No AI, no post text, leak-scanned before commit."
     },
     "safe-sync-stable.yml": {
       "group": "autopilot",

@@ -1,7 +1,7 @@
 # >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
 # What it does: Three times a weekday: gathers public CI, publish, PR/issue and forum 140352 facts plus Athom
-#   build states into one small summary the scheduled routines read first. No AI, no post text, leak-scanned
-#   before it is committed.
+#   build states into one small summary the routines read first. No AI, no post text, leak-scanned before
+#   commit.
 # Ideas from (thank you): Renovate and Dependabot for the merge-when-green pattern; the actions/stale and
 #   actions/labeler maintainers.
 # Ground rules: free GitHub minutes; any AI step is optional and stays inside included free quotas; public
