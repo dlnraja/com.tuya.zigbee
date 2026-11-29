@@ -639,33 +639,14 @@ const SENSOR_CONFIGS = {
 
   // TYPE H: KA8L86IU Battery Presence Sensor (haadeess #374/#382/#399/#406)
   'KA8L86IU_BATTERY': {
-    configName: 'KA8L86IU_BATTERY',
-    sensors: [
-      '_TZE200_ka8l86iu', '_tze200_ka8l86iu', '_TZE200_KA8L86IU', '_tze200_KA8L86IU',
-      '_TZE284_ka8l86iu', '_tze284_ka8l86iu', '_TZE284_KA8L86IU', '_tze284_KA8L86IU',
-    ],
-    battery: true,
-    hasIlluminance: true,
-    noTemperature: true,
-    noHumidity: true,
-    needsPolling: true,
-    invertPresence: false,
-    presenceEnumMapping: { 0: true, 1: false },
-    dpMap: {
-      1: { cap: 'alarm_motion', type: 'presence_enum', enumMap: { 0: true, 1: false } },
-      4: { cap: 'measure_luminance.distance', smartDivisor: true }, // detection_distance (dp_registry/Z2M ZG-204ZK)
-      106: { cap: 'measure_luminance', type: 'lux_direct' },
-      110: { cap: 'measure_battery', divisor: 1 },
-      121: { cap: 'measure_battery', divisor: 1 }, // battery (dp_registry/Z2M ZG-204ZK - alt DP to 110)
-    }
-  },
-
-  // TYPE G5: HOBEIAN ZG-204ZK (P2422 Z2M)
-  'HOBEIAN_ZG204ZK': {
+    // WHY(P3429): Z2M hobeian.ts + deCONZ#8573 + ZHA#4837 + HA-Battery-Notes#5171 prove
+    // _TZE200_ka8l86iu is HOBEIAN ZG-204ZK (CR2450, no lux, DP1 trueFalse1). Keep key for
+    // backward-compat references while HOBEIAN_ZG204ZK owns the sensors SSOT.
     configName: 'HOBEIAN_ZG204ZK',
-    sensors: ['_TZE200_ka8l86iu', '_TZE200_zbfmvj13', '_TZE204_ka8l86iu', '_TZE204_zbfmvj13', '_TZE284_ka8l86iu', '_TZE284_zbfmvj13'],
+    sensors: [],
     modelId: 'ZG-204ZK',
     battery: true,
+    batteries: ['CR2450'],
     useTuyaDP: true,
     hasRelay: false,
     hasIlluminance: false,
@@ -678,9 +659,41 @@ const SENSOR_CONFIGS = {
       2: { cap: null, setting: 'static_detection_sensitivity', min: 0, max: 10 },
       4: { cap: 'measure_luminance.distance', setting: 'static_detection_distance', divisor: 100, min: 0, max: 5 },
       102: { cap: null, setting: 'fading_time', min: 10, max: 28800 },
+      106: { cap: null, internal: 'unused_illuminance' },
       107: { cap: null, setting: 'indicator', type: 'bool', enumMap: { 0: false, 1: true } },
       121: { cap: 'measure_battery', divisor: 1 },
       122: { cap: null, setting: 'anti_interference', type: 'bool', enumMap: { 0: false, 1: true } },
+      123: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 10 },
+    }
+  },
+
+  // TYPE G5: HOBEIAN ZG-204ZK (P2422 Z2M)
+  'HOBEIAN_ZG204ZK': {
+    configName: 'HOBEIAN_ZG204ZK',
+    sensors: ['_TZE200_ka8l86iu', '_TZE200_zbfmvj13', '_TZE204_ka8l86iu', '_TZE204_zbfmvj13', '_TZE284_ka8l86iu', '_TZE284_zbfmvj13'],
+    modelId: 'ZG-204ZK',
+    battery: true,
+    // WHY(P3429 / HA-Battery-Notes#5171 / ZHA#4837 / SmartHomeScene): physical hardware uses 1x CR2450
+    batteries: ['CR2450'],
+    useTuyaDP: true,
+    hasRelay: false,
+    hasIlluminance: false,
+    noTemperature: true,
+    noHumidity: true,
+    // WHY(deCONZ#8573): IAS Zone 0x0500 sticks at 0x0001 after enroll; rely on Tuya DP1
+    noIasMotion: true,
+    writableDPs: [2, 4, 102, 107, 122, 123],
+    dpMap: {
+      1: { cap: 'alarm_motion', type: 'presence_bool' },
+      2: { cap: null, setting: 'static_detection_sensitivity', min: 0, max: 10 },
+      4: { cap: 'measure_luminance.distance', setting: 'static_detection_distance', divisor: 100, min: 0, max: 5 },
+      102: { cap: null, setting: 'fading_time', min: 10, max: 28800 },
+      // WHY(P3429 / SmartThings Edge general_2.lua): some ZG-204ZK firmwares emit DP106 without photodiode;
+      // keep internal so _handleDP never leaks to super._handleDP / DynCap to spawn phantom lux.
+      106: { cap: null, internal: 'unused_illuminance' },
+      107: { cap: null, setting: 'indicator', type: 'bool', enumMap: { 0: false, 1: true } }, // P3155 Z2M onOff
+      121: { cap: 'measure_battery', divisor: 1 },
+      122: { cap: null, setting: 'anti_interference', type: 'bool', enumMap: { 0: false, 1: true } }, // P3155 Z2M ZG-204ZK onOff
       123: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 10 },
     }
   },
@@ -738,7 +751,7 @@ const SENSOR_CONFIGS = {
   // TYPE G8: HOBEIAN ZG-204ZX mmWave + T&H (P2422 Z2M)
   'HOBEIAN_ZG204ZX': {
     configName: 'HOBEIAN_ZG204ZX',
-    sensors: ['_TZE200_w0ap83qu'],
+    sensors: ['_TZE200_w0ap83qu', '_TZD200_5ziwcyoe'],
     modelId: 'ZG-204ZX',
     battery: true,
     useTuyaDP: true,
@@ -797,17 +810,18 @@ for (const [configName, config] of Object.entries(SENSOR_CONFIGS)) {
 
 function getSensorConfig(manufacturerName, modelId = null) {
   // WHY(P2421/P2422): route by modelId first, then verified TZE mfr - never invent pid.
-  const model = modelId && modelId !== 'null' ? String(modelId).toUpperCase() : '';
+  const cleanMfr = manufacturerName && manufacturerName !== 'null' ? String(manufacturerName).trim() : '';
+  const model = modelId && modelId !== 'null' ? String(modelId).trim().toUpperCase() : '';
   if (model.includes('ZG-204ZH') || model.includes('AY208Z')) {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZH, configName: 'HOBEIAN_ZG204ZH' };
   }
-  if (model.includes('ZG-204ZX')) {
+  if (model.includes('ZG-204ZX') || model.includes('HS204ZX')) {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZX, configName: 'HOBEIAN_ZG204ZX' };
   }
-  if (model.includes('ZG-204ZK') || model.includes('AY-204ZX')) {
+  if (model.includes('ZG-204ZK') || model.includes('AY-204ZX') || model.includes('ZG-204ZP') || model.includes('TZ-24G-MZ')) {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZK, configName: 'HOBEIAN_ZG204ZK' };
   }
-  if (model.includes('ZG-204ZE')) {
+  if (model.includes('ZG-204ZE') || containsCI(cleanMfr, 'ZG-204ZE')) {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZE, configName: 'HOBEIAN_ZG204ZE' };
   }
   if (model.includes('ZG-204ZQ')) {
@@ -822,26 +836,29 @@ function getSensorConfig(manufacturerName, modelId = null) {
   if (model.includes('ZG-302ZL')) {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG302ZL, configName: 'HOBEIAN_ZG302ZL' };
   }
-  if (model.includes('ZG-204ZV') || model.includes('AY204T')) {
+  if (model.includes('ZG-204ZV') || model.includes('AY204T') || model.includes('HS204ZV')) {
     return { ...SENSOR_CONFIGS.ZG_204ZV_MULTISENSOR, configName: 'ZG_204ZV_MULTISENSOR' };
   }
 
-  if (containsCI(manufacturerName, 'HOBEIAN')) {
+  if (containsCI(cleanMfr, 'HOBEIAN') || containsCI(cleanMfr, 'HEOBIAN')) {
     // Brand-only: soft ZG204ZM (no climate phantoms) - never HOBEIAN_10G_MULTI
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZM, configName: 'HOBEIAN_ZG204ZM_FALLBACK' };
   }
 
-  const mfrKey = normalize(manufacturerName);
+  const mfrKey = normalize(cleanMfr);
   if (MANUFACTURER_CONFIG_MAP[mfrKey]) {return MANUFACTURER_CONFIG_MAP[mfrKey];}
 
   if (manufacturerName) {
     if (containsCI(manufacturerName, 'vuqzj1ej') || containsCI(manufacturerName, 'hdih4foa')) {
       return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZH, configName: 'HOBEIAN_ZG204ZH' };
     }
-    if (containsCI(manufacturerName, 'w0ap83qu')) {
+    if (containsCI(cleanMfr, 'w0ap83qu') || containsCI(cleanMfr, '5ziwcyoe')) {
       return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZX, configName: 'HOBEIAN_ZG204ZX' };
     }
-    if (containsCI(manufacturerName, 'ka8l86iu') || containsCI(manufacturerName, 'zbfmvj13')) {
+    if (containsCI(cleanMfr, 'vfh3tuo1')) {
+      return { ...SENSOR_CONFIGS.ZG_204ZV_MULTISENSOR, configName: 'ZG_204ZV_MULTISENSOR' };
+    }
+    if (containsCI(cleanMfr, 'ka8l86iu') || containsCI(cleanMfr, 'zbfmvj13')) {
       return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZK, configName: 'HOBEIAN_ZG204ZK' };
     }
     if (containsCI(manufacturerName, '4pm4pekt') || containsCI(manufacturerName, 'cq8lu23i')

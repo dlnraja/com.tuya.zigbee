@@ -2401,6 +2401,12 @@
       "pid": "TS0601",
       "driverId": "presence_sensor_radar",
       "note": "P3428 ZG-204ZK TZE284 sibling"
+    },
+    {
+      "mfr": "HOBEIAN",
+      "pid": "ZG-204ZP",
+      "driverId": "presence_sensor_radar",
+      "note": "P3429: HOBEIAN ZG-204ZP hardware alias of ZG-204ZK (deCONZ#8668 / Hubitat#150 / SmartHomeScene)"
     }
   ]
 }
