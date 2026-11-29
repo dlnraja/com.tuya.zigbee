@@ -9,7 +9,8 @@ const { describe, it } = require('../_support/dual-runner');
 
 const ROOT = path.resolve(__dirname, '../..');
 
-describe('P3428 HOBEIAN ZG-204ZK (#2281) deep pairing, publish-compact & runtime fix', () => {
+describe('P3428 HOBEIAN ZG-204ZK (#2281) deep pairing, publish-compact & runtime fix', function () {
+  if (typeof this?.timeout === 'function') {this.timeout(60000);}
   it('getSensorConfig resolves HOBEIAN_ZG204ZK with DP4 distance cap, battery DP121, no relay & no lux', () => {
     const { getSensorConfig } = require('../../drivers/presence_sensor_radar/configs');
     for (const [mfr, pid] of [

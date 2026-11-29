@@ -993,10 +993,17 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       this._armRadarDynCapGuards();
       await this._healRadarPhantomCaps();
       const mfr = (MfrHelper.getManufacturerName(this) || '').toLowerCase();
+      const cfg = this._getRadarConfig?.() || {};
       if (this.mainsPowered || MAINS_POWERED_RADARS.has(mfr) || MTG_RELAY_MFR_RE.test(mfr)) {
         await this._applyRadarCapabilityProfile().catch(() => {});
         // WHY(P2589): MCU amnesia zeros sensitivity/delay after power blip - re-push Homey settings
         this._scheduleRadarSettingsRestore('announce');
+      } else if (cfg.battery === true && cfg.useTuyaDP === true) {
+        // WHY(P3432b / #2283 HOBEIAN ZG-204ZK): sleepy end device just woke up - send one
+        // cooldown-protected magic read + single DP refresh while radio is actually awake.
+        this._hobeianMagicTried = false;
+        this._sendSleepyHobeianMagicOnce(this.zclNode);
+        await this._requestDPRefresh(this.zclNode).catch(() => {});
       }
       // WHY(P2602 / GH#550): remesh/announce - re-arm find_switch + EF00 query (distance cold)
       try {
@@ -1032,6 +1039,13 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    */
   _scheduleRadarSettingsRestore(reason = 'boot') {
     try {
+      // WHY(P3432b / #2283): never blast 6 unrequested settings DPs at a sleepy CR2450 radar
+      // on boot - it trips ZigbeeResilience TX cooldown and drains battery. Manual restore
+      // and user onSettings edits still push normally.
+      const cfg = this._getRadarConfig?.() || {};
+      if (cfg.battery === true && !this.mainsPowered && (reason === 'boot' || reason === 'node-announce')) {
+        return;
+      }
       const now = Date.now();
       if (this._lastSettingsRestoreAt && (now - this._lastSettingsRestoreAt) < 25_000) {
         return;
@@ -1627,6 +1641,12 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         value = minM;
       }
     } catch (_eClamp) { /* soft */ }
+    // WHY(P3432b): clamp numeric settings to declared dpMap min/max before scaling so compose
+    // defaults (e.g. static_detection_distance=6) never overflow hardware max (e.g. ZG-204ZK 5m).
+    if (typeof value === 'number' && Number.isFinite(value)) {
+      if (typeof mapping.min === 'number' && value < mapping.min) {value = mapping.min;}
+      if (typeof mapping.max === 'number' && value > mapping.max) {value = mapping.max;}
+    }
     if (mapping.radarRangeScale) {
       // WHY(P2650): soft-require - missing module must not crash Homey on settings TX (stable crash mail)
       try {

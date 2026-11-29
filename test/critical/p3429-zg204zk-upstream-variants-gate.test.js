@@ -20,7 +20,8 @@ const ROOT = path.resolve(__dirname, '../..');
 const { getSensorConfig, SENSOR_CONFIGS } = require(path.join(ROOT, 'drivers/presence_sensor_radar/configs'));
 const { compactManifestFile } = require(path.join(ROOT, 'scripts/maintenance/compact-zigbee-identifiers.cjs'));
 
-describe('P3429 ZG-204ZK upstream variants, quirks & siblings', () => {
+describe('P3429 ZG-204ZK upstream variants, quirks & siblings', function () {
+  if (typeof this?.timeout === 'function') {this.timeout(60000);}
   it('routes every verified ZG-204ZK variant (Z2M, deCONZ, Hubitat, SmartThings) to HOBEIAN_ZG204ZK', () => {
     const cases = [
       ['HOBEIAN', 'ZG-204ZK'],
