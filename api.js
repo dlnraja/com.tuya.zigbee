@@ -1,3 +1,104 @@
+// WHY(P3439): every key of module.exports is an API endpoint for Homey; the old
+// `_flowRemap` helper key logged "api endpoint _flowRemap is missing a specification" on each boot.
+async function flowRemap(homey, body, forceDry) {
+  const { planRemap, applyPlanToClone } = require('./lib/flow-remap/FlowRemapPlanner');
+  const { FLOW_CONVERTER, writesEnabled, CONFIRM_TOKEN, BACKUP_MAX } = require('./lib/flow-remap/constants');
+  const capMap = require('./lib/flow-remap/capability-map.json');
+  const oldId = body.oldId;
+  const newId = body.newId;
+  const dryRun = forceDry || body.dryRun !== false;
+  const confirm = body.confirm;
+
+  const flowManager = homey.flow || {};
+  let flows = {};
+  let advancedFlows = {};
+  let listError = null;
+  const canList = typeof flowManager.getFlows === 'function';
+  if (canList) {
+    try {
+      flows = (await flowManager.getFlows()) || {};
+      try { advancedFlows = (await flowManager.getAdvancedFlows()) || {}; }
+      catch (_e) { advancedFlows = {}; }
+    } catch (err) {
+      listError = err && err.message ? err.message : String(err);
+      flows = {};
+      advancedFlows = {};
+    }
+  } else {
+    listError = 'ManagerFlow.getFlows is not available in this app (no homey:manager:api).';
+  }
+
+  const plan = planRemap({ flows, advancedFlows, oldId, newId, capMap, dryRun, confirm });
+  plan.flowConverter = FLOW_CONVERTER;
+  if (listError) {
+    plan.listError = listError;
+    plan.guidance = 'This device app does not request the Web API permission. For a full remap of Flows, Advanced Flows, timers and Insights, use the optional Flow Converter app (preview first). ' + FLOW_CONVERTER.forum;
+  }
+  if (!plan.ok) {return plan;}
+
+  const wantWrite = !dryRun && confirm === CONFIRM_TOKEN;
+  if (!wantWrite) {
+    return plan;
+  }
+  if (!writesEnabled((homey.app && homey.settings) ? { flow_remap_writes_enabled: homey.settings.get && homey.settings.get('flow_remap_writes_enabled') } : {})) {
+    plan.applyAllowed = false;
+    plan.dryRun = true;
+    plan.error = 'Flow remap writes are disabled (kill switch). Use Flow Converter or enable writes only after a documented store-review decision.';
+    return plan;
+  }
+  if (typeof flowManager.updateFlow !== 'function') {
+    plan.applyAllowed = false;
+    plan.dryRun = true;
+    plan.error = 'Cannot write flows from this app. Use Flow Converter.';
+    return plan;
+  }
+
+  // Bounded backup of the JSON we are about to change
+  try {
+    const backup = {
+      at: new Date().toISOString(),
+      oldId,
+      newId,
+      standard: plan.standard,
+      advanced: plan.advanced,
+    };
+    const prev = (homey.settings && typeof homey.settings.get === 'function' && homey.settings.get('flow_remap_backups')) || [];
+    const next = [backup].concat(Array.isArray(prev) ? prev : []).slice(0, BACKUP_MAX);
+    if (homey.settings && typeof homey.settings.set === 'function') {
+      await homey.settings.set('flow_remap_backups', next);
+    }
+  } catch (_e) { /* backup is best-effort */ }
+
+  let flowsUpdated = 0;
+  let advancedFlowsUpdated = 0;
+  for (const item of plan.standard) {
+    const flow = flows[item.id] || Object.values(flows).find((f) => f && f.id === item.id);
+    if (!flow) {continue;}
+    const patched = applyPlanToClone(flow, oldId, newId, capMap);
+    await flowManager.updateFlow({
+      id: item.id,
+      flow: { trigger: patched.trigger, actions: patched.actions, conditions: patched.conditions },
+    });
+    flowsUpdated++;
+  }
+  if (typeof flowManager.updateAdvancedFlow === 'function') {
+    for (const item of plan.advanced) {
+      const af = advancedFlows[item.id] || Object.values(advancedFlows).find((f) => f && f.id === item.id);
+      if (!af) {continue;}
+      const patched = applyPlanToClone(af, oldId, newId, capMap);
+      await flowManager.updateAdvancedFlow({ id: item.id, advancedflow: { cards: patched.cards } });
+      advancedFlowsUpdated++;
+    }
+  }
+  return {
+    success: true,
+    dryRun: false,
+    flowsUpdated,
+    advancedFlowsUpdated,
+    flowConverter: FLOW_CONVERTER,
+  };
+}
+
 module.exports = {
   /**
    * Fetch all devices configured in this Homey Pro.
@@ -175,7 +276,7 @@ module.exports = {
    */
   async previewFlowRemap({ homey, query, body }) {
     const src = Object.assign({}, query || {}, body || {});
-    return module.exports._flowRemap(homey, src, true);
+    return flowRemap(homey, src, true);
   },
 
   async getFlowRecoveryCandidates({ homey }) {
@@ -195,105 +296,7 @@ module.exports = {
    * Dry-run by default. See previewFlowRemap.
    */
   async replaceDevice({ homey, body }) {
-    return module.exports._flowRemap(homey, body || {}, false);
+    return flowRemap(homey, body || {}, false);
   },
 
-  async _flowRemap(homey, body, forceDry) {
-    const { planRemap, applyPlanToClone } = require('./lib/flow-remap/FlowRemapPlanner');
-    const { FLOW_CONVERTER, writesEnabled, CONFIRM_TOKEN, BACKUP_MAX } = require('./lib/flow-remap/constants');
-    const capMap = require('./lib/flow-remap/capability-map.json');
-    const oldId = body.oldId;
-    const newId = body.newId;
-    const dryRun = forceDry || body.dryRun !== false;
-    const confirm = body.confirm;
-
-    const flowManager = homey.flow || {};
-    let flows = {};
-    let advancedFlows = {};
-    let listError = null;
-    const canList = typeof flowManager.getFlows === 'function';
-    if (canList) {
-      try {
-        flows = (await flowManager.getFlows()) || {};
-        try { advancedFlows = (await flowManager.getAdvancedFlows()) || {}; }
-        catch (_e) { advancedFlows = {}; }
-      } catch (err) {
-        listError = err && err.message ? err.message : String(err);
-        flows = {};
-        advancedFlows = {};
-      }
-    } else {
-      listError = 'ManagerFlow.getFlows is not available in this app (no homey:manager:api).';
-    }
-
-    const plan = planRemap({ flows, advancedFlows, oldId, newId, capMap, dryRun, confirm });
-    plan.flowConverter = FLOW_CONVERTER;
-    if (listError) {
-      plan.listError = listError;
-      plan.guidance = 'This device app does not request the Web API permission. For a full remap of Flows, Advanced Flows, timers and Insights, use the optional Flow Converter app (preview first). ' + FLOW_CONVERTER.forum;
-    }
-    if (!plan.ok) {return plan;}
-
-    const wantWrite = !dryRun && confirm === CONFIRM_TOKEN;
-    if (!wantWrite) {
-      return plan;
-    }
-    if (!writesEnabled((homey.app && homey.settings) ? { flow_remap_writes_enabled: homey.settings.get && homey.settings.get('flow_remap_writes_enabled') } : {})) {
-      plan.applyAllowed = false;
-      plan.dryRun = true;
-      plan.error = 'Flow remap writes are disabled (kill switch). Use Flow Converter or enable writes only after a documented store-review decision.';
-      return plan;
-    }
-    if (typeof flowManager.updateFlow !== 'function') {
-      plan.applyAllowed = false;
-      plan.dryRun = true;
-      plan.error = 'Cannot write flows from this app. Use Flow Converter.';
-      return plan;
-    }
-
-    // Bounded backup of the JSON we are about to change
-    try {
-      const backup = {
-        at: new Date().toISOString(),
-        oldId,
-        newId,
-        standard: plan.standard,
-        advanced: plan.advanced,
-      };
-      const prev = (homey.settings && typeof homey.settings.get === 'function' && homey.settings.get('flow_remap_backups')) || [];
-      const next = [backup].concat(Array.isArray(prev) ? prev : []).slice(0, BACKUP_MAX);
-      if (homey.settings && typeof homey.settings.set === 'function') {
-        await homey.settings.set('flow_remap_backups', next);
-      }
-    } catch (_e) { /* backup is best-effort */ }
-
-    let flowsUpdated = 0;
-    let advancedFlowsUpdated = 0;
-    for (const item of plan.standard) {
-      const flow = flows[item.id] || Object.values(flows).find((f) => f && f.id === item.id);
-      if (!flow) {continue;}
-      const patched = applyPlanToClone(flow, oldId, newId, capMap);
-      await flowManager.updateFlow({
-        id: item.id,
-        flow: { trigger: patched.trigger, actions: patched.actions, conditions: patched.conditions },
-      });
-      flowsUpdated++;
-    }
-    if (typeof flowManager.updateAdvancedFlow === 'function') {
-      for (const item of plan.advanced) {
-        const af = advancedFlows[item.id] || Object.values(advancedFlows).find((f) => f && f.id === item.id);
-        if (!af) {continue;}
-        const patched = applyPlanToClone(af, oldId, newId, capMap);
-        await flowManager.updateAdvancedFlow({ id: item.id, advancedflow: { cards: patched.cards } });
-        advancedFlowsUpdated++;
-      }
-    }
-    return {
-      success: true,
-      dryRun: false,
-      flowsUpdated,
-      advancedFlowsUpdated,
-      flowConverter: FLOW_CONVERTER,
-    };
-  },
 };
