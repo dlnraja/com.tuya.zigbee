@@ -3,22 +3,22 @@
  "note": "P3073 upstream cursors: last thing seen per source (read-only watch).",
  "sources": {
   "zhc": {
-   "last": "64c312d6513d6229c23f12db21cddb2df1bedb03",
-   "checkedAt": "2026-11-27T14:56:33.814Z",
+   "last": "0d298966f58bc0701657e3b369582c948f9ea6f3",
+   "checkedAt": "2026-11-29T14:08:57.736Z",
    "kind": "commits",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-11-27T14:56:33.814Z"
+   "changedAt": "2026-11-29T14:08:57.736Z"
   },
   "zhc-rel": {
-   "last": "v26.137.0",
-   "checkedAt": "2026-11-27T14:56:33.814Z",
+   "last": "v26.139.0",
+   "checkedAt": "2026-11-29T14:08:57.736Z",
    "kind": "releases",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-11-25T15:29:19.421Z"
+   "changedAt": "2026-11-29T14:08:57.736Z"
   },
   "zha-quirks": {
    "last": "b17fd22d6db3e2049f9f5abd863e52bbe58e231e",
-   "checkedAt": "2026-11-27T14:56:33.814Z",
+   "checkedAt": "2026-11-29T14:08:57.736Z",
    "kind": "commits",
    "what": "zigpy/zha-device-handlers",
    "changedAt": "2026-11-25T15:29:19.421Z"
@@ -32,7 +32,7 @@
   },
   "johan": {
    "last": "61577d8ec2572bf8c7c4c2ff210284575acd295b",
-   "checkedAt": "2026-11-27T14:56:33.814Z",
+   "checkedAt": "2026-11-29T14:08:57.736Z",
    "kind": "commits",
    "what": "JohanBendz/com.tuya.zigbee"
   },
@@ -124,11 +124,11 @@
    "backoffUntil": "2026-12-05T14:06:59.701Z"
   },
   "r-tuya": {
-   "checkedAt": "2026-11-22T13:16:08.081Z",
+   "checkedAt": "2026-11-29T14:08:57.736Z",
    "kind": "reddit",
    "what": "r/tuya",
    "lastError": "403",
-   "backoffUntil": "2026-11-29T13:16:08.081Z"
+   "backoffUntil": "2026-12-06T14:08:57.736Z"
   }
  },
  "forum": {
@@ -216,5 +216,5 @@
    }
   }
  },
- "updatedAt": "2026-11-28T14:06:59.701Z"
+ "updatedAt": "2026-11-29T14:08:57.736Z"
 }

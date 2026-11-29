@@ -1,30 +1,30 @@
 {
-  "at": "2026-11-28T14:08:07.189Z",
+  "at": "2026-11-29T14:10:09.635Z",
   "checked": 69,
   "findings": [
     {
       "kind": "repeated-failure",
       "sig": "ci-2a1553568063",
       "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "4 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: unknown)"
+      "detail": "7 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: code-or-test)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-351d901e2c87",
       "wf": ".github/workflows/node22-tests.yml",
-      "detail": "6 failures in 72 h: Node 22 runtime tests failed on stable-v5 (test / Full suite on Node 22: no-log)"
+      "detail": "17 failures in 72 h: Node 22 runtime tests failed on master (test / Full suite on Node 22: no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-4343ee8f200b",
       "wf": ".github/workflows/syntax-check.yml",
-      "detail": "7 failures in 72 h: 🔍 Syntax Check & SDK3 Validation failed on master (syntax-check / P2138 BSEED dimmer + Poll Control tests: no-log)"
+      "detail": "11 failures in 72 h: 🔍 Syntax Check & SDK3 Validation failed on stable-v5 (syntax-check / P2138 BSEED dimmer + Poll Control tests: no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-d1ec9f0993a2",
       "wf": ".github/workflows/code-quality.yml",
-      "detail": "5 failures in 72 h: code-quality failed on stable-v5 (Quality Checks / Anti-bot + P2138 sacred-couple matrix + P244x flow/knob: no-log)"
+      "detail": "8 failures in 72 h: code-quality failed on stable-v5 (Quality Checks / Anti-bot + P2138 sacred-couple matrix + P244x flow/knob: no-log)"
     },
     {
       "kind": "repeated-failure",
@@ -42,19 +42,25 @@
       "kind": "repeated-failure",
       "sig": "ci-57f650364735",
       "wf": ".github/workflows/node22-tests.yml",
-      "detail": "3 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
+      "detail": "5 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-6b7f6cfbf7a6",
       "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "4 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: no-log)"
+      "detail": "14 failures in 72 h: Autonomous review failed on bastien-home (critical tests / Full critical suite: no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-7c75a5a143eb",
       "wf": ".github/workflows/code-quality.yml",
-      "detail": "3 failures in 72 h: code-quality failed on master (Quality Checks / P244x flow/knob + family gates: no-log)"
+      "detail": "4 failures in 72 h: code-quality failed on master (Quality Checks / P244x flow/knob + family gates: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-e5b3caf7e01a",
+      "wf": ".github/workflows/ci-self-check.yml",
+      "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on stable-v5 (self-check / Report ratchet (about headers, no pasted third-party text, report shape â€” may only shrink): no-log)"
     }
   ]
 }

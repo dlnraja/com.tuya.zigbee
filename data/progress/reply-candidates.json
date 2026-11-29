@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T14:08:20.960Z",
+  "generated": "2026-11-29T14:10:23.134Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,22 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 24
+    "issues": 22
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 2281,
+      "reason": "not found"
+    },
+    {
+      "issue": 588,
+      "reason": "closed"
+    },
+    {
+      "issue": 3719,
+      "reason": "not found"
+    },
     {
       "issue": 94305,
       "reason": "not found"
@@ -58,7 +70,7 @@
       "commit": "26dfb9362d",
       "commitAt": "2026-11-23T08:34:23Z",
       "ci": "pending",
-      "lastAuthor": "Lalla80111",
+      "lastAuthor": "dlnraja",
       "reason": "CI pending"
     },
     {
@@ -112,26 +124,6 @@
     {
       "issue": 864,
       "reason": "not found"
-    },
-    {
-      "issue": 3684,
-      "reason": "not found"
-    },
-    {
-      "issue": 488,
-      "reason": "pull request"
-    },
-    {
-      "issue": 3715,
-      "reason": "not found"
-    },
-    {
-      "issue": 3716,
-      "reason": "not found"
-    },
-    {
-      "issue": 656,
-      "reason": "pull request"
     }
   ]
 }

@@ -1145,6 +1145,110 @@
    "ref": "2026.11.3",
    "title": "2026.11.3",
    "url": "https://github.com/home-assistant/core/releases/tag/2026.11.3"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "3a3ba79f28",
+   "title": "feat: Slacky-DIY OS_Thermostats: expose thermostat faults and schedules (#13983)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/3a3ba79f2811353c98dd63b3d888f3003ebb4d32"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "b0a32b0f21",
+   "title": "fix: Tuya ZT08: fix temperature occasionally reported as -6553.6 near 0 °C https://github.com/Koenkk",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/b0a32b0f212ed9daea8e46e24f62df220d026962"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "fe49ce403a",
+   "title": "feat(add): LS-L05E https://github.com/Koenkk/zigbee2mqtt/issues/33847",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/fe49ce403a41f36f5b8f7e23599186b397d2f791"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "16cc40a448",
+   "title": "fix: Tuya ZT08: fix incorrect temperature below 0 °C https://github.com/Koenkk/zigbee-herdsman-conve",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/16cc40a448435018c7b1af4f0ccdf37e654d4bdc"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "c77d7e46a9",
+   "title": "fix: Tuya TS110E_1gang_1: fix configuration failing for _TZ3210_zxbtub8r (#13945)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/c77d7e46a9b62813d0d60f6455063be1b9363be2"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "0efe3de0d0",
+   "title": "fix: Tuya TS110E_1gang_2: keep `switch_type` and `light_type` settings independent (#13974)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/0efe3de0d0ca373b6ede288c12e6896f0aba597d"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "ed4686558f",
+   "title": "feat(add): TS0601_air_quality_sensor_3 (#13972)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/ed4686558fece7810a7e8260c26e172a3881a4aa"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "40b610499f",
+   "title": "fix(detect): Detect `_TZE284_73llxjvf` as Ourtop ATMS10013Z3 (#13970)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/40b610499ffa0279166252ac8776b24f157818ce"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "d9d213cef0",
+   "title": "fix(detect): Detect `_TZ3000_djhsq2ff` as Tuya TS0001_switch_1_gang and `_TZ3000_3hjasqun` as Tuya T",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/d9d213cef098eb7cab724ba8e77ac7e0e86106fb"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "cf978c91cb",
+   "title": "fix: Tuya TS0301_dual_rail: report measured rail positions correctly (#13853)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/cf978c91cbc0175370c5bfbae9ac93d3405e4b79"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "1e2f6c6ae5",
+   "title": "fix: Tuya TS0601_switch_2_gang: fix configuration failing on every startup https://github.com/Koenkk",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/1e2f6c6ae54abb6cca55c86b86085dfd0e7916ff"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.139.0",
+   "title": "v26.139.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.139.0"
+  },
+  {
+   "at": "2026-11-29T14:08:57.736Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.138.0",
+   "title": "v26.138.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.138.0"
   }
  ]
 }
