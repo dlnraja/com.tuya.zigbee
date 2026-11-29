@@ -186,6 +186,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
       if (cap === 'measure_temperature') {return isCeiling || (known && !!cfg.noTemperature);}
       if (cap === 'measure_humidity') {return isCeiling || (known && !!cfg.noHumidity);}
+      if (cap === 'measure_luminance') {return known && cfg.hasIlluminance === false;}
       if (/^alarm_motion\.zone|^measure_luminance\.distance\.zone|^measure_motion\.classification$/.test(cap)) {
         return known && !cfg.hasMultiZone;
       }
@@ -200,7 +201,13 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // WHY(P2391 / VicHY #2224): never freeze DEFAULT when mfr arrives late -
     // wrong cache can attach HOBEIAN battery DP121 -> Homey "low battery" on mains MTG.
     const mfr = MfrHelper.getManufacturerName(this);
-    const modelId = this.getStoreValue('modelId') || this.getSetting?.('zb_model_id');
+    const modelId = this.getStoreValue?.('modelId')
+      || this.getSetting?.('zb_model_id')
+      || this.getStoreValue?.('productId')
+      || this.getData?.()?.modelId
+      || this.getData?.()?.productId
+      || this.zclNode?.modelId
+      || '';
     const resolved = getSensorConfig(mfr, modelId);
     if (!this._cachedRadarConfig) {
       this._cachedRadarConfig = resolved;
@@ -208,7 +215,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     }
     const cachedName = this._cachedRadarConfig.configName || 'DEFAULT';
     const nextName = resolved.configName || 'DEFAULT';
-    if ((cachedName === 'DEFAULT' || !mfr) && nextName !== cachedName && mfr) {
+    // P3428 (#2281 HOBEIAN ZG-204ZK): upgrade when cached config was a blank-modelId *_FALLBACK too
+    if ((cachedName === 'DEFAULT' || /_FALLBACK$/.test(cachedName) || !mfr)
+      && nextName !== cachedName && nextName !== 'DEFAULT' && mfr) {
       this.log(`[RADAR] P2391 config upgrade ${cachedName} -> ${nextName} (mfr resolved)`);
       this._cachedRadarConfig = resolved;
       // WHY(P2459 / VicHY #2227): Homey app update often resolves mfr AFTER first heal -

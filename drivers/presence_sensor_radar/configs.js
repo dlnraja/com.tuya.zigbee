@@ -662,13 +662,14 @@ const SENSOR_CONFIGS = {
     }
   },
 
-  // TYPE G5: HOBEIAN ZG-204ZK (P2422 Z2M)
+  // TYPE G5: HOBEIAN ZG-204ZK (P2422 / P3428 Z2M hobeian.ts)
   'HOBEIAN_ZG204ZK': {
     configName: 'HOBEIAN_ZG204ZK',
-    sensors: ['_TZE200_ka8l86iu', '_TZE200_zbfmvj13', '_TZE284_ka8l86iu'],
+    sensors: ['_TZE200_ka8l86iu', '_TZE200_zbfmvj13', '_TZE204_ka8l86iu', '_TZE204_zbfmvj13', '_TZE284_ka8l86iu', '_TZE284_zbfmvj13'],
     modelId: 'ZG-204ZK',
     battery: true,
     useTuyaDP: true,
+    hasRelay: false,
     hasIlluminance: false,
     noTemperature: true,
     noHumidity: true,
@@ -677,7 +678,7 @@ const SENSOR_CONFIGS = {
     dpMap: {
       1: { cap: 'alarm_motion', type: 'presence_bool' },
       2: { cap: null, setting: 'static_detection_sensitivity', min: 0, max: 10 },
-      4: { cap: null, setting: 'static_detection_distance', divisor: 100, min: 0, max: 5 },
+      4: { cap: 'measure_luminance.distance', setting: 'static_detection_distance', divisor: 100, min: 0, max: 5 },
       102: { cap: null, setting: 'fading_time', min: 10, max: 28800 },
       107: { cap: null, setting: 'indicator', type: 'bool', enumMap: { 0: false, 1: true } }, // P3155 Z2M onOff
       121: { cap: 'measure_battery', divisor: 1 },

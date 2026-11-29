@@ -2911,6 +2911,42 @@
       "pid": "TS0601",
       "driverId": "wall_switch_6_gang_tuya",
       "note": "P3038c 2026-10-25 TS0601 coverage compensation after P3038 wildcard removal; zhc MH03-6Z-OLED: https://github.com/Koenkk/zigbee-herdsman-converters/blob/cff1de4731a14a84094a8568d8bbf92aa5feb0db/src/devices/manhot.ts#L438"
+    },
+    {
+      "mfr": "hobeian",
+      "pid": "zg-204zk",
+      "driverId": "presence_sensor_radar",
+      "note": "P3428 #2281 HOBEIAN ZG-204ZK lowercase"
+    },
+    {
+      "mfr": "Hobeian",
+      "pid": "ZG-204ZK",
+      "driverId": "presence_sensor_radar",
+      "note": "P3428 #2281 Hobeian ZG-204ZK titlecase"
+    },
+    {
+      "mfr": "AOYAN",
+      "pid": "AY-204ZX",
+      "driverId": "presence_sensor_radar",
+      "note": "P3428 Z2M ZG-204ZK OEM AOYAN"
+    },
+    {
+      "mfr": "_TZE200_ka8l86iu",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3428 Z2M ZG-204ZK Tuya mfr 1"
+    },
+    {
+      "mfr": "_TZE200_zbfmvj13",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3428 Z2M ZG-204ZK Tuya mfr 2"
+    },
+    {
+      "mfr": "_TZE284_ka8l86iu",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3428 ZG-204ZK TZE284 sibling"
     }
   ]
 }
