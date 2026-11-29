@@ -365,6 +365,10 @@
       "group": "autopilot",
       "what": "Daily pass over open PRs and issues without posting: merges green bot PRs, notes the rest."
     },
+    "routine-feed.yml": {
+      "group": "autopilot",
+      "what": "Three times a weekday: gathers public CI, publish, PR/issue and forum 140352 facts plus Athom build states into one small summary the scheduled routines read first. No AI, no post text, leak-scanned before it is committed."
+    },
     "safe-sync-stable.yml": {
       "group": "autopilot",
       "what": "Daily careful sync of reliability fixes from master to stable-v5."

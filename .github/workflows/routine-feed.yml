@@ -1,0 +1,189 @@
+# >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
+# What it does: Three times a weekday: gathers public CI, publish, PR/issue and forum 140352 facts plus Athom
+#   build states into one small summary the scheduled routines read first. No AI, no post text, leak-scanned
+#   before it is committed.
+# Ideas from (thank you): Renovate and Dependabot for the merge-when-green pattern; the actions/stale and
+#   actions/labeler maintainers.
+# Ground rules: free GitHub minutes; any AI step is optional and stays inside included free quotas; public
+#   posting stays off or ledger-gated.
+# <<< about
+# Routine feed (P3433) - AI-free, public-data-only summary for the scheduled Grok routines.
+# Triggers: cron (Paris 06:25, 12:25, 14:25 on weekdays; 14:25 on weekends; DST-safe through tz-guard) + workflow_dispatch
+# Secrets: GITHUB_TOKEN (read scopes, commit job only gets contents: write); HOMEY_PAT (athom job only, read-only build states)
+# Output: docs/progress/routine-feed.json + .md, committed with [skip ci] only when the content changed.
+# Confidentiality: public repo, so only public facts go in (CI metadata, public forum handles, Tuya mfr/pid, Athom states).
+#   No mail, diagnostics, notebook, Homey ids, post text; every string is sanitised and the final files are leak-scanned twice.
+# Never posts anywhere. Kill switch: config/autonomy-paused[.watch]. Does not run in pull_request context.
+name: Routine feed (read-only summary)
+on:
+  schedule:
+    - cron: '25 4 * * 1-5'
+    - cron: '25 5 * * 1-5'
+    - cron: '25 10 * * 1-5'
+    - cron: '25 11 * * 1-5'
+    - cron: '25 12 * * *'
+    - cron: '25 13 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: routine-feed
+  cancel-in-progress: false
+env:
+  AI_FORCE_LOCAL: 'true'
+  AI_ALLOW_REMOTE: 'false'
+  GMAIL_DIAG_AI_MAX: '0'
+defaults:
+  run:
+    shell: bash
+jobs:
+  gate:
+    name: Paris-time + kill-switch guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: master
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/digest/tz-guard.js
+            config
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+      - name: Decide
+        id: g
+        env:
+          SCHED: ${{ github.event.schedule }}
+        run: |
+          run=true
+          if [ -f config/autonomy-paused ] || [ -f config/autonomy-paused.watch ]; then run=false; echo 'paused'; fi
+          if [ -n "$SCHED" ]; then
+            # weekday slots Paris 06h / 12h / 14h; weekend slot 14h only; the cron string (not the clock) decides
+            ok=false
+            for h in 6 12 14; do
+              GITHUB_OUTPUT="$RUNNER_TEMP/tz.$h" node scripts/digest/tz-guard.js --schedule="$SCHED" --paris-hour="$h" || true
+              grep -qx 'run=true' "$RUNNER_TEMP/tz.$h" 2>/dev/null && ok=true
+            done
+            [ "$ok" = true ] || run=false
+            case "$(TZ=Europe/Paris date +%u)" in 6|7) [ "$(TZ=Europe/Paris date +%H)" -ge 13 ] || run=false ;; esac
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  athom:
+    name: Athom build states (read-only, states only)
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+      - name: Install homey CLI (same pin as athom-build-history)
+        run: mkdir -p "$RUNNER_TEMP/h" && cd "$RUNNER_TEMP/h" && npm init -y >/dev/null && npm install --no-audit --no-fund homey@4.4.1
+      - name: List builds (no token is printed; raw files stay on the runner)
+        env:
+          HOMEY_PAT: ${{ secrets.HOMEY_PAT }}
+          HOMEY_BUILD_LIMIT: '8'
+          HOMEY_API_TIMEOUT_MS: '120000'
+        run: |
+          for app in com.dlnraja.tuya.zigbee com.dlnraja.tuya.zigbee.stable com.dlnraja.tuya.zigbee.bastien; do
+            (cd "$RUNNER_TEMP/h" && node "$GITHUB_WORKSPACE/scripts/ci/homey-build-status.js" "$app" > /dev/null 2>&1) || true
+          done
+          node scripts/ci/routine-feed.js --summarize-athom=data/status --athom-out="$RUNNER_TEMP/athom-summary.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: routine-feed-athom
+          path: ${{ runner.temp }}/athom-summary.json
+          retention-days: 1
+          if-no-files-found: ignore
+
+  collect:
+    name: Collect public data (read scopes only)
+    needs: [gate, athom]
+    if: always() && needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      pull-requests: read
+    outputs:
+      changed: ${{ steps.feed.outputs.changed }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        continue-on-error: true
+        with:
+          name: routine-feed-athom
+          path: ${{ runner.temp }}/athom
+      - name: Build the feed
+        id: feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          a=""
+          [ -f "$RUNNER_TEMP/athom/athom-summary.json" ] && a="--athom=$RUNNER_TEMP/athom/athom-summary.json"
+          node scripts/ci/routine-feed.js $a
+          node scripts/ci/routine-feed.js --verify
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: steps.feed.outputs.changed == 'true'
+        with:
+          name: routine-feed
+          path: |
+            docs/progress/routine-feed.json
+            docs/progress/routine-feed.md
+          retention-days: 1
+
+  commit:
+    name: Commit the feed (only when changed)
+    needs: collect
+    if: needs.collect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: routine-feed
+          path: docs/progress
+      - name: Re-verify (integrity + leak patterns) then commit through the gated helper
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SAFE_AUTO_COMMIT_NO_COMMENT: '1'
+        run: |
+          node scripts/ci/routine-feed.js --verify
+          node scripts/ci/digest-guard.js docs/progress/routine-feed.json docs/progress/routine-feed.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/ci/safe-auto-commit.js --id=routine-feed --max-per-day=8 \
+            --message="chore(feed): routine feed (no AI)" \
+            --paths="docs/progress/routine-feed.json docs/progress/routine-feed.md"
