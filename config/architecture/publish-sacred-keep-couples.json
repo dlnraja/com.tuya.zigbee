@@ -3,6 +3,12 @@
   "why": "Budget truncation can drop observed mfrs from broad drivers (button_wireless_1 had 31→2 pids). Sacred locks stay pin-first.",
   "couples": [
     {
+      "mfr": "_TZE284_hdml1aav",
+      "pid": "TS0601",
+      "driverId": "soil_sensor",
+      "note": "P3434d / forum 140352#2278/#2279 Tore_Grotte ZS-301Z 5-in-1 soil sensor (EC + moisture + temp + lux). Pin so publish compaction never drops it."
+    },
+    {
       "mfr": "_TZE200_p3dbf6qs",
       "pid": "TS0601",
       "driverId": "radiator_valve",

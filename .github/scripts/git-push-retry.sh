@@ -74,6 +74,14 @@ gap_wait() {
   w=$(( last + GAP_MIN * 60 - now )); [ "$w" -gt 0 ] && echo "$w" || echo 0
 }
 
+# P3434a (same root cause as P3299 in version-writeback.sh): npm ci runs `prepare` which sets
+# core.hooksPath=.githooks. In GitHub Actions, node22-tests.yml already runs the full Mocha suite
+# (and P3036 blocks publish unless CI is green), so bot `git push` inside git-push-retry.sh must keep
+# all fast pre-push gates active while skipping the redundant 30+ min full Mocha suite.
+if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+  export HOOKS_SKIP_FULL_SUITE=1
+fi
+
 # Fail closed on the repo pre-push gate even when core.hooksPath has no pre-push hook.
 if [ -f scripts/automation/pre-push-dual-layer-gate.js ]; then
   log "pre-push dual-layer gate (fail closed)"
