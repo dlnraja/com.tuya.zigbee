@@ -483,6 +483,10 @@ jobs:
       - name: P3036 publish gate
         id: gate
         uses: ./.github/actions/athom-publish-gate
+        env:
+          # P3436 (owner rule 2026-11-29): at most ONE successful master upload per 24 h, any origin.
+          ATHOM_MAX_SUCCESS_PER_24H: '1'
+          ATHOM_RELEASE_HELD_EXTRA_PER_24H: '0'
         with:
           app_id: com.dlnraja.tuya.zigbee
           github_token: ${{ secrets.GITHUB_TOKEN }}

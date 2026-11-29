@@ -42,6 +42,16 @@ class WaterValveSmartDriver extends ZigBeeDriver {
       return true;
     });
 
+    // P3436 (forum 140352#2268, Z2M neo.ts): NEO DP109/DP101 on_with_countdown and DP104 child lock.
+    safeRegister('water_valve_smart_open_with_timer', async (args) => {
+      if (!args.device) {return false;}
+      return args.device.openWithTimer(args.minutes);
+    });
+    safeRegister('water_valve_smart_set_child_lock', async (args) => {
+      if (!args.device) {return false;}
+      return args.device.setChildLock(args.state === 'lock');
+    });
+
     this.log('[FLOW] WaterValveSmart flow cards registered');
   }
 

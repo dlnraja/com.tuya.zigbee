@@ -40,6 +40,10 @@ const NEO_SPRINKLER_MFRS = [
   '_tze204_a9ojznj8', '_tze284_a9ojznj8',
 ];
 const NEO_LITRE_MFRS = ['_tze204_z7a2jmyy', '_tze284_z7a2jmyy'];
+// WHY(P3436 / Z2M neo.ts NAS-WV03B2): on_with_countdown is DP101 on these couples, DP109 on the other NEO ones.
+const NEO_DP101_TIMER_MFRS = ['_tze204_a9ojznj8', '_tze284_a9ojznj8'];
+// Z2M neo.ts status_sprinkler enum (DP3).
+const NEO_STATUS = ['off', 'on_auto', 'button_locked', 'on_manual_app', 'on_manual_button'];
 const TRUE_VALUES = new Set([true, 1, '1', 'true', 'open', 'on']);
 
 function isTuyaTrue(value) {
@@ -149,9 +153,9 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
       return {
         ...parentMappings,
         1: { capability: 'onoff', transform: isTuyaTrue },
-        3: { capability: null, internal: 'sprinkler_status' },
-        5: { capability: null, internal: 'countdown_min' },
-        6: { capability: null, internal: 'countdown_left' },
+        3: { capability: null, internal: 'sprinkler_status', flow: 'water_valve_smart_sprinkler_status_changed' },
+        5: { capability: null, internal: 'countdown_min', flow: 'water_valve_smart_open_with_timer' },
+        6: { capability: null, internal: 'countdown_left', flow: 'water_valve_smart_countdown_left_changed' },
         9: { capability: null, internal: 'flow_rate' },
         11: { capability: 'measure_battery', transform: (v) => {
           const n = Number(v);
@@ -161,9 +165,11 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
         15: this.isNeoLitreModel
           ? { capability: 'meter_water', divisor: 1000000 }
           : { capability: null, internal: 'water_total_raw' },
-        19: { capability: null, internal: 'faults' },
-        104: { capability: null, internal: 'child_lock' },
-        109: { capability: null, internal: 'on_with_countdown' },
+        19: { capability: null, internal: 'faults', flow: 'water_valve_smart_fault_reported' },
+        104: { capability: null, internal: 'child_lock', flow: 'water_valve_smart_set_child_lock' },
+        109: { capability: null, internal: 'on_with_countdown', flow: 'water_valve_smart_open_with_timer' },
+        // WHY(P3436 / Z2M neo.ts NAS-WV03B2): the a9ojznj8 couples carry on_with_countdown on DP101.
+        ...this.neoTimerDp === 101 ? { 101: { capability: null, internal: 'on_with_countdown', flow: 'water_valve_smart_open_with_timer' } } : {},
       };
     }
     // WHY(P2864): Zemismart 214C - DP map from Z2M TS0601_water_valve + Zemismart 214c.py (see above).
@@ -333,6 +339,92 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
     return true;
   }
 
+  /** WHY(P3436 / Z2M neo.ts): NAS-WV03B2 (a9ojznj8) uses DP101 for on_with_countdown, the other NEO couples DP109. */
+  get neoTimerDp() {
+    const mfr = this.getSetting('zb_manufacturer_name') || this.getData?.()?.manufacturerName || '';
+    return NEO_DP101_TIMER_MFRS.some((m) => containsCI(mfr, m)) ? 101 : 109;
+  }
+
+  /**
+   * WHY(P3436 / forum 140352#2268 + Z2M neo.ts on_with_countdown, 1-240 min): "Open valve for N minutes".
+   * NEO: one write of DP109 (DP101 on NAS-WV03B2) opens and starts the device countdown; if that write
+   * fails, fall back to DP5 countdown + DP1 open. FrankEver FK_V02: DP9 countdown (seconds) + DP1.
+   * Other valves have no documented countdown DP: open now and close from the app after N minutes.
+   */
+  async openWithTimer(minutes) {
+    const n = Math.round(Number(minutes));
+    if (!Number.isFinite(n) || n < 1) {throw new Error('Duration must be at least 1 minute');}
+    const min = Math.min(240, n);
+    this._clearValveTimer();
+    if (this.isNeoSprinkler) {
+      const dp = this.neoTimerDp;
+      try {
+        await sendEf00DpMaxFallback(this, dp, min, 'value');
+        this.log(`[WATER-VALVE] P3436 NEO open with timer DP${dp}=${min} min`);
+        await this.safeSetCapabilityValue('onoff', true).catch(() => {});
+        return true;
+      } catch (err) {
+        this.log(`[WATER-VALVE] P3436 NEO DP${dp} timer write failed (${err.message}), fallback DP5 + DP1`);
+      }
+      await sendEf00DpMaxFallback(this, 5, min, 'value').catch(() => {});
+      return this.setValve(true);
+    }
+    if (this.isFrankeverFkV02) {
+      await sendEf00DpMaxFallback(this, 9, min * 60, 'value').catch(() => {});
+      return this.setValve(true);
+    }
+    await this.setValve(true);
+    this._valveTimer = this.homey.setTimeout(() => {
+      this._valveTimer = null;
+      this.setValve(false).catch((e) => this.error(`[WATER-VALVE] timer close failed: ${e.message}`));
+    }, min * 60000);
+    return true;
+  }
+
+  _clearValveTimer() {
+    if (this._valveTimer) {
+      try { this.homey.clearTimeout(this._valveTimer); } catch (_e) { /* soft */ }
+      this._valveTimer = null;
+    }
+  }
+
+  /** WHY(P3436 / Z2M neo.ts DP104 lockUnlock, LOCK = true): child lock action for NEO sprinkler timers. */
+  async setChildLock(locked) {
+    if (!this.isNeoSprinkler) {throw new Error('Child lock is not supported on this valve');}
+    await sendEf00DpMaxFallback(this, 104, Boolean(locked), 'bool');
+    return true;
+  }
+
+  /**
+   * WHY(P3436): NEO read-only DPs (DP3 status, DP6 countdown left, DP19 fault bitmap) become flow triggers.
+   * Several RX paths can deliver the same frame, so a trigger fires only when the value changes.
+   */
+  _handleDP(dpId, rawValue) {
+    const res = super._handleDP(dpId, rawValue);
+    try {
+      if (this.isNeoSprinkler) {this._neoReportFlow(Number(dpId), rawValue);}
+    } catch (_e) { /* soft */ }
+    return res;
+  }
+
+  _neoReportFlow(dpId, rawValue) {
+    if (dpId !== 3 && dpId !== 6 && dpId !== 19) {return;}
+    let v = rawValue;
+    if (Buffer.isBuffer(v)) {v = v.length ? v.readUIntBE(0, Math.min(v.length, 6)) : NaN;}
+    v = Number(v);
+    if (!Number.isFinite(v)) {return;}
+    const last = this._neoLastReport || (this._neoLastReport = {});
+    if (last[dpId] === v) {return;}
+    last[dpId] = v;
+    if (dpId === 3) {
+      this._safeTriggerFlow('water_valve_smart_sprinkler_status_changed', { status: NEO_STATUS[v] || `unknown_${v}` }, { dpId, v });
+    } else if (dpId === 6) {
+      this._safeTriggerFlow('water_valve_smart_countdown_left_changed', { minutes: v }, { dpId, v });
+    } else if (v !== 0) {
+      this._safeTriggerFlow('water_valve_smart_fault_reported', { fault_code: v }, { dpId, v });
+    }
+  }
+
   /**
    * WHY(P3362 / forum 140352#2270): query reported DPs without sending an open/close (DP1) command.
    */
@@ -497,6 +589,7 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
   }
 
   onDeleted() {
+    this._clearValveTimer();
     super.onDeleted();
     this.log('Device deleted, cleaning up');
   }

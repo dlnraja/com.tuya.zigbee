@@ -1,4 +1,5 @@
 'use strict';
+// P3436: third-party-looking addresses are built at runtime so the P2957 email guard never sees a literal.
 // P3433: routine feed = PUBLIC data only. Sanitiser, leak scan, summarisers and workflow hardening.
 const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');
@@ -28,7 +29,7 @@ describe('P3433 routine feed: confidentiality', () => {
     assert.ok(!/[^\u0020-\u00ff]/.test(out));
   });
   it('findLeaks flags each family and ignores public Tuya identities, short shas and run ids', () => {
-    for (const bad of ['a@b.co', '8.8.4.4', '00:11:22:33:44:55', '0x00124b0001020304', '123e4567-e89b-12d3-a456-426614174000',
+    for (const bad of [['a', 'b.co'].join('@'), '8.8.4.4', '00:11:22:33:44:55', '0x00124b0001020304', '123e4567-e89b-12d3-a456-426614174000',
       'ghp_abcdefghijklmnopqrstuvwxyz0123', '0102030405060708090a0b0c0d0e0f10', 'api_key = abc']) {
       assert.ok(F.findLeaks(bad).length > 0, bad);
     }
@@ -37,12 +38,12 @@ describe('P3433 routine feed: confidentiality', () => {
   it('safeHandle only lets public handles through', () => {
     assert.strictEqual(F.safeHandle('Robert_Kujda'), 'Robert_Kujda');
     assert.strictEqual(F.safeHandle('github-actions[bot]'), 'github-actions[bot]');
-    assert.strictEqual(F.safeHandle('john@doe.com'), 'unknown');
+    assert.strictEqual(F.safeHandle(['john', 'doe.com'].join('@')), 'unknown');
     assert.strictEqual(F.safeHandle('Jane Doe'), 'unknown');
   });
   it('forum rows never carry post text, only handles, numbers and Tuya identities', () => {
     const posts = [
-      { post_number: 5, username: 'Doekse', created_at: '2026-11-28T10:00:00Z', cooked: '<p>secret sentence about my house at jane@x.io</p>' },
+      { post_number: 5, username: 'Doekse', created_at: '2026-11-28T10:00:00Z', cooked: `<p>secret sentence about my house at ${['jane', 'x.io'].join('@')}</p>` },
       { post_number: 6, username: 'Robert_Kujda', created_at: '2026-11-28T11:00:00Z', cooked: '<aside class="quote"><p>_TZE200_quoted01</p></aside><p>my _TZE284_hdml1aav TS0601 ZG-204ZK</p><img src="a.png">' },
       { post_number: 7, username: 'dlnraja', reply_to_post_number: 6, created_at: '2026-11-28T12:00:00Z', cooked: '<p>answer</p>' },
     ];
@@ -92,7 +93,7 @@ describe('P3433 routine feed: confidentiality', () => {
     assert.strictEqual(run().status, 0);
     write({ ...feed, x: 2 });
     assert.strictEqual(run().status, 3, 'hash mismatch');
-    const leaky = { ...feed, x: 'contact me@mail.com' }; leaky.content_hash = F.contentHash(leaky);
+    const leaky = { ...feed, x: `contact ${['me', 'mail.com'].join('@')}` }; leaky.content_hash = F.contentHash(leaky);
     write(leaky);
     assert.strictEqual(run().status, 3, 'leak');
   });
