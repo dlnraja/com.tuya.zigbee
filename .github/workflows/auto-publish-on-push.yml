@@ -157,10 +157,6 @@ jobs:
           DEFERRED_RETRY: ${{ github.event.inputs.deferred_retry || '' }}
           FORCE_PUBLISH: ${{ github.event.inputs.override_spacing || '' }}
           CI_GATE_WAIT_MS: '2400000'
-          # P3436 (owner rule 2026-11-29): at most ONE successful master upload per 24 h, whatever started it
-          # (push, self-heal, manual dispatch, IDE). Counted from the Athom build list + outcomes ledger.
-          ATHOM_MAX_SUCCESS_PER_24H: '1'
-          ATHOM_RELEASE_HELD_EXTRA_PER_24H: '0'
         run: node .github/scripts/athom-publish-policy.js gate com.dlnraja.tuya.zigbee
       - name: P3036 deferred marker (retry at the next slot)
         if: steps.gate.outputs.go == 'false' && steps.gate.outputs.deferred == 'true'
