@@ -11,7 +11,7 @@
 ## CRITICAL BUGS TO AVOID
 
 ### Settings Keys (ALWAYS use these exact keys):
-- `zb_model_id` NOT zb_modelId
+- `zb_product_id` is Homey's real key (P3439); `zb_model_id` only via the ZbIdentityAlias read alias
 - `zb_manufacturer_name` NOT zb_manufacturerName
 
 ### Flow Card IDs must match exactly:
@@ -165,7 +165,7 @@ const TuyaZigbeeDevice = require('../../lib/TuyaZigbeeDevice');
 ```
 
 ### Device Shows as "unknown/unknown"
-- Check settings keys: `zb_model_id`, `zb_manufacturer_name`
+- Check settings keys: `zb_product_id`, `zb_manufacturer_name`
 - Verify fingerprints in driver.compose.json
 
 ### Double-Division in Sensor Values

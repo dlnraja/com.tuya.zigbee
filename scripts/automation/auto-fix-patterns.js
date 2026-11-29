@@ -225,8 +225,9 @@ function processFile(filePath) {
   let original = content;
   let fileFixCount = 0;
 
-  // Fix 1: zb_product_id -> zb_model_id
-  const fix1 = fixZbProductId(content, filePath);
+  // Fix 1 DISABLED (P3439): zb_product_id IS Homey's real key (homey-zigbeedriver ZigBeeDevice,
+  // Developer Tools dumps). Rewriting it to zb_model_id made model-gated code read '' on devices.
+  const fix1 = { changed: false, content, count: 0 };
   if (fix1.changed) {
     content = fix1.content;
     stats.zbProductId.fixed += fix1.count;

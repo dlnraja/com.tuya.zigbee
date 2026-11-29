@@ -245,7 +245,8 @@ function main() {
       continue;
     }
 
-    checkZbProductId(content, file);
+    // P3439: zb_product_id is Homey's real key - no longer a violation (check kept for history).
+    void checkZbProductId;
     checkBareSetInterval(content, file);
     checkMissingDestroyGuard(content, file);
     checkConsoleLog(content, file);

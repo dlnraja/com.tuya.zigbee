@@ -135,7 +135,8 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // WHY(P2391 / VicHY #2224): never freeze DEFAULT when mfr arrives late -
     // wrong cache can attach HOBEIAN battery DP121 -> Homey "low battery" on mains MTG.
     const mfr = MfrHelper.getManufacturerName(this);
-    const modelId = this.getStoreValue?.('modelId') || this.getSetting?.('zb_model_id') || this.getStoreValue?.('productId') || this.getData?.()?.modelId || this.getData?.()?.productId || this.zclNode?.modelId || '';
+    // WHY(P3439): Homey keeps the product id in zb_product_id (zb_model_id is never set by Homey).
+    const modelId = this.getStoreValue?.('modelId') || this.getSetting?.('zb_product_id') || this.getSetting?.('zb_model_id') || this.getStoreValue?.('productId') || this.getData?.()?.modelId || this.getData?.()?.productId || this.zclNode?.modelId || '';
     const resolved = getSensorConfig(mfr, modelId);
     if (!this._cachedRadarConfig) {
       this._cachedRadarConfig = resolved;
