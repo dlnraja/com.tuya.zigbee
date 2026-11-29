@@ -391,7 +391,13 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
   async _ensureRadarMagicHandshake(zclNode) {
     try {
       const mfr = (MfrHelper.getManufacturerName(this) || '').toLowerCase();
-      if (!(/gkfbdvyx|laokfqwu/.test(mfr) || MTG_RELAY_MFR_RE.test(mfr)) && this.mainsPowered !== true) {return;}
+      if (!(/gkfbdvyx|laokfqwu/.test(mfr) || MTG_RELAY_MFR_RE.test(mfr)) && this.mainsPowered !== true) {
+        // WHY(P3432 / #2283 ZG-204ZK "dead"): Z2M hobeian.ts tuyaBase({dp:true}) sends the
+        // Tuya magic read (configureMagicPacket) at configure. Sleepy CR2450 radar: ONE
+        // non-forced, non-blocking attempt per init (no retry loop, no wake storm).
+        this._sendSleepyHobeianMagicOnce(zclNode);
+        return;
+      }
       const { sendTuyaMagicPacket } = require('../../lib/zigbee/TuyaMagicPacket');
       const node = zclNode || this.zclNode;
       if (!node?.endpoints?.[1] && !node?.endpoints?.[2]) {return;}
@@ -412,6 +418,25 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
     } catch (err) {
       this.log(`[RADAR] magic handshake soft-fail: ${err?.message || err}`);
+    }
+  }
+
+  _sendSleepyHobeianMagicOnce(zclNode) {
+    try {
+      if (this._hobeianMagicTried) {return;}
+      const mfr = MfrHelper.getManufacturerName(this) || '';
+      const modelId = MfrHelper.getModelId?.(this) || this.getSetting?.('zb_model_id') || '';
+      const { isHobeianDpRadar } = require('../../lib/protocol/HobeianDpRadarModels');
+      if (!isHobeianDpRadar(mfr, modelId)) {return;}
+      const node = zclNode || this.zclNode;
+      if (!node?.endpoints?.[1]) {return;}
+      this._hobeianMagicTried = true;
+      const { sendTuyaMagicPacket } = require('../../lib/zigbee/TuyaMagicPacket');
+      Promise.resolve(sendTuyaMagicPacket(this, node, 1, {}))
+        .then(() => this.log('[RADAR] P3432 HOBEIAN DP radar magic read sent'))
+        .catch((err) => this.log(`[RADAR] P3432 magic read soft-fail (sleepy): ${err?.message || err}`));
+    } catch (err) {
+      this.log(`[RADAR] P3432 magic skip: ${err?.message || err}`);
     }
   }
 

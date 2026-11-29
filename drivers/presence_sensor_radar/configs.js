@@ -636,6 +636,7 @@ const SENSOR_CONFIGS = {
     noTemperature: true,
     noHumidity: true,
     noIasMotion: true,
+    needsPolling: false, // P3432: same sleepy CR2450 radar as HOBEIAN_ZG204ZK
     writableDPs: [2, 4, 102, 107, 122, 123],
     dpMap: {
       1: { cap: 'alarm_motion', type: 'presence_bool' },
@@ -665,6 +666,9 @@ const SENSOR_CONFIGS = {
     noHumidity: true,
     // WHY(deCONZ#8573): IAS Zone 0x0500 sticks at 0x0001 after enroll; rely on Tuya DP1
     noIasMotion: true,
+    // WHY(P3432 / #2283): sleepy CR2450 radar reports DPs on its own (Z2M tuyaBase, no poll) -
+    // a 60 s dataQuery loop only queues frames the radio never wakes for and drains the cell.
+    needsPolling: false,
     writableDPs: [2, 4, 102, 107, 122, 123],
     dpMap: {
       1: { cap: 'alarm_motion', type: 'presence_bool' },
