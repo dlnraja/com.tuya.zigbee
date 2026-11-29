@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1640] - 2026-11-28
+## [9.0.1643] - 2026-11-29
+
+New: device support (TS0505B, TS1201, TS004F), IR remotes (TS1201), energy meters & lights and dimmers and climate sensors. Plus 15 other changes in the app core. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1640] - 2026-11-28
 
 Fixed: lights and dimmers & wall switches (TS0043). Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.
 ---

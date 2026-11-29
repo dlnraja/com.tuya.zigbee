@@ -1,15 +1,15 @@
 # Project Status
 
-> Auto-generated on 2026-11-28
+> Auto-generated on 2026-11-29
 
 ## Overview
 
 | Metric | Value |
 |--------|-------|
-| Version | v9.0.1642 |
-| Drivers | 476 |
-| Fingerprints | 18,843 |
-| Last Updated | 2026-11-28 |
+| Version | v9.0.1646 |
+| Drivers | 477 |
+| Fingerprints | 18,892 |
+| Last Updated | 2026-11-29 |
 
 ## Drivers by Category
 
@@ -21,7 +21,7 @@
 | other | 35 |
 | thermostat | 28 |
 | button | 27 |
-| remote | 18 |
+| remote | 19 |
 | fan | 14 |
 | windowcoverings | 14 |
 | heater | 7 |

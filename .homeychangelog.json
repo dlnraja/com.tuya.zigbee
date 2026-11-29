@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1646": {
+    "en": "New: safety sensors & memory and timers and device support (ZG-204ZK, ZG-204ZP). Fixed: general reliability (ZG-204ZK) and Flow cards. Plus 5 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : détecteurs de sécurité & mémoire et minuteries et prise en charge des appareils (ZG-204ZK, ZG-204ZP). Corrigé : fiabilité générale (ZG-204ZK) et cartes Flow. Et 5 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1643": {
-    "en": "New: device support (TS0505B, TS1201, TS004F), IR remotes (TS1201), energy meters & lights and dimmers and climate sensors. Plus 15 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : prise en charge des appareils (TS0505B, TS1201, TS004F), télécommandes IR (TS1201), compteurs d'énergie & éclairages et variateurs et capteurs d'ambiance. Et 15 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "New: device support (TS0505B, TS1201, TS004F), IR remotes (TS1201), energy meters & lights and dimmers and climate sensors. Plus 15 other changes in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1642": {
     "en": "v9.0.1642: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
@@ -980,17 +983,5 @@
   "9.0.1623": {
     "en": "Fixed: memory and timers and energy meters (TS011F). Plus 5 other changes in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "Corrigé : mémoire et minuteries et compteurs d'énergie (TS011F). Et 5 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
-  },
-  "9.0.1622": {
-    "en": "Fixed: pairing and device recognition. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : appairage et reconnaissance des appareils. En coulisses : tests et contrôles de publication."
-  },
-  "9.0.1621": {
-    "en": "Fixed: safety sensors & memory and timers, wall switches & pairing and device recognition and device settings. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : capteurs de sécurité & mémoire et minuteries, interrupteurs muraux & appairage et reconnaissance des appareils et réglages des appareils. Et 2 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
-  },
-  "9.0.1620": {
-    "en": "Changed: rename energy_source off the reserved energy_ prefix.",
-    "fr": "Modifié : rename energy_source off the reserved energy_ prefix."
   }
 }
