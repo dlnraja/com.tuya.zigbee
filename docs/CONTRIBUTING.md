@@ -62,9 +62,9 @@ card.registerRunListener(this._safeDeviceHandler(async (args) => {
 
 | Metric | Value |
 |--------|-------|
-| Version | v9.0.1646 |
+| Version | v9.0.1647 |
 | Drivers | 477 |
-| Fingerprints | 18,892 |
+| Fingerprints | 18,896 |
 | Last Updated | 2026-11-29 |
 
 
