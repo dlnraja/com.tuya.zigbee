@@ -1,6 +1,6 @@
 {
   "$comment": "Change-driven proposals from data/sources/registry.json. Identifiers + our own one-line summaries; review before landing (W4 couples, research first).",
-  "updated": "2026-11-28T10:54:51.790Z",
+  "updated": "2026-11-29T10:59:32.305Z",
   "proposals": [
     {
       "source": "z2m-issues",
@@ -39729,6 +39729,711 @@
       "quirk": true,
       "credit": "Homey Community Forum members (tag: zigbee)",
       "seenAt": "2026-11-28T10:54:48.281Z"
+    },
+    {
+      "source": "z2m-converters",
+      "kind": "converters",
+      "ref": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/66d9eb6f6af42ac3475066ab07db0f47a9d4b428/src/devices/control4.ts",
+      "summary": "modified src/devices/control4.ts (+133/-1) between 16cc40a..66d9eb6",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "Koen Kanters and zigbee-herdsman-converters contributors (MIT)",
+      "seenAt": "2026-11-29T10:59:02.841Z"
+    },
+    {
+      "source": "z2m-converters",
+      "kind": "converters",
+      "ref": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/66d9eb6f6af42ac3475066ab07db0f47a9d4b428/src/devices/efekta.ts",
+      "summary": "modified src/devices/efekta.ts (+2252/-1) between 16cc40a..66d9eb6",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee-herdsman-converters contributors (MIT)",
+      "seenAt": "2026-11-29T10:59:02.842Z"
+    },
+    {
+      "source": "z2m-converters",
+      "kind": "converters",
+      "ref": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/66d9eb6f6af42ac3475066ab07db0f47a9d4b428/src/devices/sygonix.ts",
+      "summary": "added src/devices/sygonix.ts (+142/-0) between 16cc40a..66d9eb6",
+      "mfrs": [
+        "_TZE284_hva0ao7p"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [
+        2,
+        3
+      ],
+      "bug": false,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee-herdsman-converters contributors (MIT)",
+      "seenAt": "2026-11-29T10:59:02.844Z"
+    },
+    {
+      "source": "z2m-converters",
+      "kind": "converters",
+      "ref": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/66d9eb6f6af42ac3475066ab07db0f47a9d4b428/src/devices/tuya.ts",
+      "summary": "modified src/devices/tuya.ts (+75/-5) between 16cc40a..66d9eb6",
+      "mfrs": [
+        "_TZB210_3zfp8mki",
+        "_TZB210_gj0ccsar",
+        "_TZ3210_jaap6jeb",
+        "_TZ3000_myaaknbq",
+        "_TZ3000_cpozgbrx",
+        "_TZ3000_drc9tuqb",
+        "_TZ3000_hk5bqzvk"
+      ],
+      "pids": [
+        "TS0505B",
+        "TS0601",
+        "TS0001"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee-herdsman-converters contributors (MIT)",
+      "seenAt": "2026-11-29T10:59:02.844Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/33850",
+      "summary": "issue #33850 (closed) by sergstepanenko, about: `_TZE284_hodyryli`",
+      "mfrs": [
+        "_TZE284_hodyryli"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [
+        1
+      ],
+      "bug": false,
+      "quirk": true,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-11-29T10:59:03.675Z"
+    },
+    {
+      "source": "z2m-device-pages",
+      "kind": "docs",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt.io/blob/6a7d529ea66d69a1a1074d9c6c0d62aec63aebe3/docs/devices/SBDV-00301.md",
+      "summary": "added docs/devices/SBDV-00301.md (+21/-0) between 09847bd..6a7d529",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigbee2mqtt.io documentation contributors",
+      "seenAt": "2026-11-29T10:59:05.843Z"
+    },
+    {
+      "source": "z2m-device-pages",
+      "kind": "docs",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt.io/blob/6a7d529ea66d69a1a1074d9c6c0d62aec63aebe3/docs/devices/SBDV-00302.md",
+      "summary": "added docs/devices/SBDV-00302.md (+24/-0) between 09847bd..6a7d529",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigbee2mqtt.io documentation contributors",
+      "seenAt": "2026-11-29T10:59:05.843Z"
+    },
+    {
+      "source": "z2m-device-pages",
+      "kind": "docs",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt.io/blob/6a7d529ea66d69a1a1074d9c6c0d62aec63aebe3/docs/devices/ZG-107Z.md",
+      "summary": "added docs/devices/ZG-107Z.md (+107/-0) between 09847bd..6a7d529",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "zigbee2mqtt.io documentation contributors",
+      "seenAt": "2026-11-29T10:59:05.843Z"
+    },
+    {
+      "source": "z2m-device-pages",
+      "kind": "docs",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt.io/blob/6a7d529ea66d69a1a1074d9c6c0d62aec63aebe3/docs/devices/ZG-307Z.md",
+      "summary": "added docs/devices/ZG-307Z.md (+256/-0) between 09847bd..6a7d529",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "zigbee2mqtt.io documentation contributors",
+      "seenAt": "2026-11-29T10:59:05.843Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5857",
+      "summary": "PR #5857 (open) by 9DG6, about: request",
+      "mfrs": [
+        "_TZE284_sonkaxrd"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-11-29T10:59:06.544Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5858",
+      "summary": "PR #5858 (open) by saropuglisi, about: `_TZ3210_ol1uhvza` `TS130F`",
+      "mfrs": [
+        "_TZ3210_ol1uhvza"
+      ],
+      "pids": [
+        "TS130F"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-11-29T10:59:06.544Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/4263",
+      "summary": "issue #4263 (closed) by sanglyb, about: safety sensor, request",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.739Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/3719",
+      "summary": "issue #3719 (closed) by acheronfail, about: request",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        111,
+        102,
+        112
+      ],
+      "bug": false,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.739Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/6109",
+      "summary": "issue #6109 (closed) by doremo2021, about: request",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        1,
+        4,
+        5,
+        9,
+        11,
+        18,
+        19,
+        21,
+        22
+      ],
+      "bug": false,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.740Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/6137",
+      "summary": "issue #6137 (open) by coccigelus, about: safety sensor, request",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        21,
+        1
+      ],
+      "bug": false,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.740Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/5380",
+      "summary": "issue #5380 (open) by Ju0506us, about: request",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        15,
+        103
+      ],
+      "bug": false,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.741Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/5109",
+      "summary": "issue #5109 (closed) by ArshSoni, about: unclassified",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.741Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/6140",
+      "summary": "issue #6140 (open) by holobeer, about: thermostat, request",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        1,
+        2,
+        3,
+        16,
+        24
+      ],
+      "bug": false,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.742Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/pull/6093",
+      "summary": "PR #6093 (closed) by msemenkin, about: unclassified",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        2,
+        5,
+        6,
+        101
+      ],
+      "bug": true,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.742Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/5945",
+      "summary": "issue #5945 (closed) by TheSimTek, about: cover",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.742Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/5017",
+      "summary": "issue #5017 (closed) by pierreyves258, about: unclassified",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.742Z"
+    },
+    {
+      "source": "tuya-local",
+      "kind": "converters",
+      "ref": "https://github.com/make-all/tuya-local/issues/3000",
+      "summary": "issue #3000 (closed) by epajfl00, about: unclassified",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Jason Rumney (make-all) and tuya-local contributors",
+      "seenAt": "2026-11-29T10:59:10.742Z"
+    },
+    {
+      "source": "ha-tuya-device-handlers",
+      "kind": "converters",
+      "ref": "https://github.com/home-assistant-libs/tuya-device-handlers/blob/1eebb34c9b62995cb30d78c5d5e5da18d12e0d0d/src/tuya_device_handlers/devices/cz/cz_37mnhia3pojleqfh.py",
+      "summary": "added src/tuya_device_handlers/devices/cz/cz_37mnhia3pojleqfh.py (+44/-0) between 83bb940..1eebb34",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        6,
+        5
+      ],
+      "bug": false,
+      "quirk": true,
+      "credit": "Home Assistant libs / tuya-device-handlers contributors (MIT): cloud product_id quirks used by the HA Tuya integration (Wi-Fi side)",
+      "seenAt": "2026-11-29T10:59:11.629Z"
+    },
+    {
+      "source": "ha-tuya-device-handlers",
+      "kind": "converters",
+      "ref": "https://github.com/home-assistant-libs/tuya-device-handlers/blob/1eebb34c9b62995cb30d78c5d5e5da18d12e0d0d/src/tuya_device_handlers/devices/fs/fs_g0ewlb1vmwqljzji.py",
+      "summary": "added src/tuya_device_handlers/devices/fs/fs_g0ewlb1vmwqljzji.py (+31/-0) between 83bb940..1eebb34",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        3
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "Home Assistant libs / tuya-device-handlers contributors (MIT): cloud product_id quirks used by the HA Tuya integration (Wi-Fi side)",
+      "seenAt": "2026-11-29T10:59:11.629Z"
+    },
+    {
+      "source": "ha-tuya-device-handlers",
+      "kind": "converters",
+      "ref": "https://github.com/home-assistant-libs/tuya-device-handlers/blob/1eebb34c9b62995cb30d78c5d5e5da18d12e0d0d/src/tuya_device_handlers/devices/wxkg/wxkg_abci1hiu.py",
+      "summary": "added src/tuya_device_handlers/devices/wxkg/wxkg_abci1hiu.py (+33/-0) between 83bb940..1eebb34",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        1
+      ],
+      "bug": true,
+      "quirk": false,
+      "credit": "Home Assistant libs / tuya-device-handlers contributors (MIT): cloud product_id quirks used by the HA Tuya integration (Wi-Fi side)",
+      "seenAt": "2026-11-29T10:59:11.629Z"
+    },
+    {
+      "source": "homed",
+      "kind": "converters",
+      "ref": "https://github.com/u236/homed-service-zigbee/blob/7d7944b750657ebe3e4162b2d8b9e46290203cb5/deploy/data/usr/share/homed-zigbee/ts0601.json",
+      "summary": "modified deploy/data/usr/share/homed-zigbee/ts0601.json (+4/-4) between 6a1802d..7d7944b",
+      "mfrs": [
+        "_TZE200_6y7kyjga",
+        "_TZE200_b6wax7g0",
+        "_TZE200_qsoecqlk"
+      ],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "u236 (HOMEd)",
+      "seenAt": "2026-11-29T10:59:14.559Z"
+    },
+    {
+      "source": "homey-forum",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/140352/2282",
+      "summary": "post #2282 by dlnraja",
+      "mfrs": [
+        "_TZE200_ka8l86iu",
+        "_TZE200_zbfmvj13"
+      ],
+      "pids": [],
+      "dps": [
+        4
+      ],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members",
+      "seenAt": "2026-11-29T10:59:18.948Z"
+    },
+    {
+      "source": "homey-forum",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/140352/2284",
+      "summary": "post #2284 by Jonasto",
+      "mfrs": [
+        "_TZE284_nt4pquef"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Homey Community Forum members",
+      "seenAt": "2026-11-29T10:59:18.948Z"
+    },
+    {
+      "source": "homey-sdk-sitemap",
+      "kind": "docs",
+      "ref": "https://apps.developer.homey.app/sitemap.md",
+      "summary": "page changed since last check (review manually)",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Athom B.V. developer docs",
+      "seenAt": "2026-11-29T10:59:19.508Z"
+    },
+    {
+      "source": "homey-news",
+      "kind": "news",
+      "ref": "https://homey.app/en-us/news/black-friday-deals/",
+      "summary": "2026-11-26 Black Friday deals 2026 (relevant to apps/drivers: review and queue)",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Athom B.V. (homey.app news)",
+      "seenAt": "2026-11-29T10:59:19.805Z"
+    },
+    {
+      "source": "athom-dev-blog",
+      "kind": "docs",
+      "ref": "https://apps.developer.homey.app/llms.txt",
+      "summary": "page changed since last check (review manually)",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Athom B.V. developer docs index",
+      "seenAt": "2026-11-29T10:59:23.825Z"
+    },
+    {
+      "source": "homey-forum-ecosystem",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/156/7622",
+      "summary": "post #7622 by Drako74",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members (Device Capabilities by Arie J. Godschalk; Aqara/Xiaomi; SONOFF Zigbee; Tuya Local; Tuya official; Homey Portal; Self-Hosted Server; AI Flow Builder threads)",
+      "seenAt": "2026-11-29T10:59:24.513Z"
+    },
+    {
+      "source": "homey-forum-ecosystem",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/36418/563",
+      "summary": "post #563 by Franck_VITKOVSKY",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "Homey Community Forum members (Device Capabilities by Arie J. Godschalk; Aqara/Xiaomi; SONOFF Zigbee; Tuya Local; Tuya official; Homey Portal; Self-Hosted Server; AI Flow Builder threads)",
+      "seenAt": "2026-11-29T10:59:24.785Z"
+    },
+    {
+      "source": "homey-forum-ecosystem",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/154077/542",
+      "summary": "post #542 by Simon_Salvin",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        9,
+        3,
+        1,
+        6,
+        7,
+        10,
+        11,
+        101
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "Homey Community Forum members (Device Capabilities by Arie J. Godschalk; Aqara/Xiaomi; SONOFF Zigbee; Tuya Local; Tuya official; Homey Portal; Self-Hosted Server; AI Flow Builder threads)",
+      "seenAt": "2026-11-29T10:59:25.066Z"
+    },
+    {
+      "source": "homey-forum-ecosystem",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/154077/543",
+      "summary": "post #543 by Andi",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members (Device Capabilities by Arie J. Godschalk; Aqara/Xiaomi; SONOFF Zigbee; Tuya Local; Tuya official; Homey Portal; Self-Hosted Server; AI Flow Builder threads)",
+      "seenAt": "2026-11-29T10:59:25.066Z"
+    },
+    {
+      "source": "homey-forum-ecosystem",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/154077/544",
+      "summary": "post #544 by Simon_Salvin",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members (Device Capabilities by Arie J. Godschalk; Aqara/Xiaomi; SONOFF Zigbee; Tuya Local; Tuya official; Homey Portal; Self-Hosted Server; AI Flow Builder threads)",
+      "seenAt": "2026-11-29T10:59:25.066Z"
+    },
+    {
+      "source": "homey-forum-ecosystem",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/146735/511",
+      "summary": "post #511 by Rene_Verwoerd",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members (Device Capabilities by Arie J. Godschalk; Aqara/Xiaomi; SONOFF Zigbee; Tuya Local; Tuya official; Homey Portal; Self-Hosted Server; AI Flow Builder threads)",
+      "seenAt": "2026-11-29T10:59:25.358Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/143075/192",
+      "summary": "post #192 by Jeppe_Ladefoged",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-11-29T10:59:27.235Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/162642/25",
+      "summary": "post #25 by Peter_Kawa",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-11-29T10:59:27.525Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/140352/2282",
+      "summary": "post #2282 by dlnraja",
+      "mfrs": [
+        "_TZE200_ka8l86iu",
+        "_TZE200_zbfmvj13"
+      ],
+      "pids": [],
+      "dps": [
+        4
+      ],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-11-29T10:59:27.826Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/140352/2284",
+      "summary": "post #2284 by Jonasto",
+      "mfrs": [
+        "_TZE284_nt4pquef"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-11-29T10:59:27.826Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/158711/113",
+      "summary": "post #113 by RonnyW",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-11-29T10:59:28.360Z"
+    },
+    {
+      "source": "homey-forum-tag-zigbee",
+      "kind": "forum-zigbee",
+      "ref": "https://community.homey.app/t/156/7622",
+      "summary": "post #7622 by Drako74",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members (tag: zigbee)",
+      "seenAt": "2026-11-29T10:59:29.712Z"
+    },
+    {
+      "source": "homey-forum-tag-zigbee",
+      "kind": "forum-zigbee",
+      "ref": "https://community.homey.app/t/140352/2282",
+      "summary": "post #2282 by dlnraja",
+      "mfrs": [
+        "_TZE200_ka8l86iu",
+        "_TZE200_zbfmvj13"
+      ],
+      "pids": [],
+      "dps": [
+        4
+      ],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members (tag: zigbee)",
+      "seenAt": "2026-11-29T10:59:29.894Z"
+    },
+    {
+      "source": "homey-forum-tag-zigbee",
+      "kind": "forum-zigbee",
+      "ref": "https://community.homey.app/t/140352/2284",
+      "summary": "post #2284 by Jonasto",
+      "mfrs": [
+        "_TZE284_nt4pquef"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Homey Community Forum members (tag: zigbee)",
+      "seenAt": "2026-11-29T10:59:29.895Z"
     }
   ]
 }
