@@ -6,4 +6,24 @@
 //   Koenkk/zigbee-herdsman-converters#6552 (pannal) - same unit can also report TS0001;
 //   zigpy/zha-device-handlers#3252 - mains router, clusters 0,3,4,5,6,0x000a,0x1000,0xE000,0xE001.
 // The TS0001 report stays on wall_switch_1gang_1way, which already lists this mfr with TS0001.
-module.exports = require('../wall_switch_1gang_1way/device');
+require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
+// P3441: inching (auto-off pulse) settings for WHD02, see lib/zigbee/TuyaInching.js.
+const Base = require('../wall_switch_1gang_1way/device');
+
+class SwitchModuleWhd02Device extends Base {
+  async onSettings(arg) {
+    const { newSettings = {}, changedKeys = [] } = arg || {};
+    if (changedKeys.includes('inching_enabled') || changedKeys.includes('inching_seconds')) {
+      require('../../lib/zigbee/TuyaInching').send(this, newSettings.inching_enabled === true, newSettings.inching_seconds).catch(() => {});
+    }
+    const rest = changedKeys.filter((k) => k !== 'inching_enabled' && k !== 'inching_seconds');
+    if (rest.length && typeof super.onSettings === 'function') {
+      return super.onSettings(Object.assign({}, arg, { changedKeys: rest }));
+    }
+    return undefined;
+  }
+}
+
+module.exports = SwitchModuleWhd02Device;
+return module.exports;
+});
