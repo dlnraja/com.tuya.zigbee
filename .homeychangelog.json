@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.267": {
+    "en": "Fixed: general reliability (ZG-204ZK) and Flow cards. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : fiabilité générale (ZG-204ZK) et cartes Flow. En coulisses : tests et contrôles de publication."
+  },
   "1.0.266": {
     "en": "Fixed: Flow cards and climate sensors: bastien green after - NEO sprinkler DPs as flow cards + implement refresh_status; port CI push hang fix, water_valve_smart refresh_status (P3436, P3434, #2270, #2268, GH#674, #2278).",
     "fr": "Corrigé : cartes Flow et capteurs d'ambiance : bastien green after - NEO sprinkler DPs as flow cards + implement refresh_status; port CI push hang fix, water_valve_smart refresh_status (P3436, P3434, #2270, #2268, GH#674, #2278)."
