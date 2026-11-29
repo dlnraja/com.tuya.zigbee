@@ -3654,6 +3654,7 @@
     {
       "key": "aoyan|ts0601",
       "drivers": [
+        "presence_sensor_radar",
         "soil_sensor",
         "water_leak_sensor"
       ],
@@ -3670,6 +3671,7 @@
     {
       "key": "aoyan|TS0601",
       "drivers": [
+        "presence_sensor_radar",
         "soil_sensor",
         "water_leak_sensor"
       ],
@@ -3877,6 +3879,13 @@
       "drivers": [
         "button_wireless_2",
         "ir_blaster"
+      ]
+    },
+    {
+      "key": "aoyan|AY204T",
+      "drivers": [
+        "presence_radar_aoyan_ay204t",
+        "presence_sensor_radar"
       ]
     }
   ]

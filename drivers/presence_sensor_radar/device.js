@@ -1,11 +1,15 @@
 'use strict';
 // P3389 lazy device class (P3389: body runs on first use; see lib/utils/LazyDeviceClass.js)
 require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
-const { safeFlowCard } = require('../../lib/flow/FlowCardPresence'); // P3068: undeclared legacy ids -> logged-once no-op
 
 const UnifiedSensorBase = require('../../lib/devices/UnifiedSensorBase');
 const FirmwareQuirks = require('../../lib/quirks/FirmwareQuirks');
-const { getSensorConfig, transformPresence } = require('./configs');
+const { RADAR_DIRECT_CAPS, radarDirectValue } = require('../../lib/sensors/RadarDirectMode');
+// P2931: the per-model config table loads on first use, not at app start.
+const { lazy } = require('../../lib/utils/lazyRequire');
+const _configs = lazy(() => require('./configs'), { name: 'radar-configs' });
+const getSensorConfig = (...a) => _configs.getSensorConfig(...a);
+const transformPresence = (...a) => _configs.transformPresence(...a);
 const IntelligentPresenceInference = require('../../lib/sensors/IntelligentPresenceInference');
 const IntelligentDPAutoDiscovery = require('../../lib/sensors/IntelligentDPAutoDiscovery');
 const MfrHelper = require('../../lib/helpers/ManufacturerNameHelper');
@@ -56,6 +60,12 @@ const MAINS_POWERED_RADARS = new Set([
  * PresenceSensorRadarDevice - v8.0.0 ULTIMATE
  * Universal Radar/mmWave sensor driver with intelligent inference and auto-discovery.
  */
+/** P3220: zhc hobeian.ts temperature_unit DP109 (0 celsius, 1 fahrenheit). */
+function radarTempToCelsius(v, unit) {
+  const f = unit === 1 || unit === '1' || unit === 'fahrenheit' || unit === 'F';
+  return f ? (v - 32) * 5 / 9 : v;
+}
+
 class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
   /**
@@ -131,11 +141,73 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
   /**
    * Cache the radar config lookup to avoid repeated calls.
    */
+  /** P3040b: true once the radar config comes from a resolved mfr (not the DEFAULT fallback). */
+  _radarConfigKnown() {
+    try {
+      const mfr = MfrHelper.getManufacturerName(this) || '';
+      const cfg = this._getRadarConfig() || {};
+      return !!mfr && !!cfg.configName && cfg.configName !== 'DEFAULT';
+    } catch (_e) { return false; }
+  }
+
+  /**
+   * WHY(P3040b, owner rule): a capability may only be removed from a radar when it is a phantom we
+   * added and that this radar can never feed, with the proof in code or a diag:
+   * - windowcoverings_* / dim: DynCap poison on a radar, never a radar feature (P2379/P2386/P2391, VicHY diags);
+   * - battery caps on a mains radar (P2511/P2599 VicHY #2252 OCR "Battery low" on mains MTG);
+   * - temperature/humidity when the resolved config states noTemperature/noHumidity, or a ceiling 24G;
+   * - zones/classification when the resolved config is single-zone;
+   * - onoff/button when the radar has no relay (P2595 GH#550 ceiling 24G).
+   * - a capability the driver does not declare, added at runtime by us, and never fed (value null;
+   *   Homey keeps the last value across restarts): nobody ever saw a value in it.
+   * Anything else (mostly: config not resolved yet and a value already shown) is kept inactive.
+   */
+  /** P3040b: runtime-added (not in compose) and never fed (null) => a phantom nobody saw a value in. */
+  _radarCapNeverFedRuntimeAdd(cap) {
+    try {
+      const declared = Array.isArray(this.driver?.manifest?.capabilities) && this.driver.manifest.capabilities.includes(cap);
+      if (declared || typeof this.getCapabilityValue !== 'function') {return false;}
+      const v = this.getCapabilityValue(cap);
+      return v === null || v === undefined;
+    } catch (_e) { return false; }
+  }
+
+  _radarStaleCapIsProvenPhantom(cap) {
+    try {
+      if (/^windowcoverings_/.test(cap) || cap === 'dim') {return true;}
+      if (this._radarCapNeverFedRuntimeAdd(cap)) {return true;}
+      const known = this._radarConfigKnown();
+      const cfg = this._getRadarConfig() || {};
+      const mfr = (MfrHelper.getManufacturerName(this) || '').toLowerCase();
+      const isCeiling = /gkfbdvyx|laokfqwu|ya4ft0w4/.test(mfr) || cfg.configName === 'ZY_M100_CEILING_24G';
+      const mains = this.mainsPowered || MAINS_POWERED_RADARS.has(mfr) || MTG_RELAY_MFR_RE.test(mfr) || isCeiling;
+      if (cap === 'measure_battery' || cap === 'alarm_battery' || cap === 'tuya_battery_low') {
+        return !!mfr && (mains || (known && !!(cfg.noBatteryCapability || cfg.suppressBatteryCapability)));
+      }
+      if (cap === 'measure_temperature') {return isCeiling || (known && !!cfg.noTemperature);}
+      if (cap === 'measure_humidity') {return isCeiling || (known && !!cfg.noHumidity);}
+      if (cap === 'measure_luminance') {return known && cfg.hasIlluminance === false;}
+      if (/^alarm_motion\.zone|^measure_luminance\.distance\.zone|^measure_motion\.classification$/.test(cap)) {
+        return known && !cfg.hasMultiZone;
+      }
+      if (cap === 'onoff' || cap === 'button.1' || cap === 'button') {
+        return !!mfr && (isCeiling || (known && cfg.hasRelay === false) || (known && !cfg.hasRelay && !MTG_RELAY_MFR_RE.test(mfr)));
+      }
+      return false;
+    } catch (_e) { return false; }
+  }
+
   _getRadarConfig() {
     // WHY(P2391 / VicHY #2224): never freeze DEFAULT when mfr arrives late -
     // wrong cache can attach HOBEIAN battery DP121 -> Homey "low battery" on mains MTG.
     const mfr = MfrHelper.getManufacturerName(this);
-    const modelId = this.getStoreValue('modelId') || this.getSetting?.('zb_model_id');
+    const modelId = this.getStoreValue?.('modelId')
+      || this.getSetting?.('zb_model_id')
+      || this.getStoreValue?.('productId')
+      || this.getData?.()?.modelId
+      || this.getData?.()?.productId
+      || this.zclNode?.modelId
+      || '';
     const resolved = getSensorConfig(mfr, modelId);
     if (!this._cachedRadarConfig) {
       this._cachedRadarConfig = resolved;
@@ -143,7 +215,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     }
     const cachedName = this._cachedRadarConfig.configName || 'DEFAULT';
     const nextName = resolved.configName || 'DEFAULT';
-    if ((cachedName === 'DEFAULT' || !mfr) && nextName !== cachedName && mfr) {
+    // P3428 (#2281 HOBEIAN ZG-204ZK): upgrade when cached config was a blank-modelId *_FALLBACK too
+    if ((cachedName === 'DEFAULT' || /_FALLBACK$/.test(cachedName) || !mfr)
+      && nextName !== cachedName && nextName !== 'DEFAULT' && mfr) {
       this.log(`[RADAR] P2391 config upgrade ${cachedName} -> ${nextName} (mfr resolved)`);
       this._cachedRadarConfig = resolved;
       // WHY(P2459 / VicHY #2227): Homey app update often resolves mfr AFTER first heal -
@@ -301,6 +375,11 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    * mirroring is consistent with the driver's own semantics.
    */
   async safeSetCapabilityValue(capability, value) {
+    // WHY(P2791 / GH#550): opt-in direct mode - only raw DP reports may paint presence/lux/distance;
+    // smoothing, inference, soft-clear and watchdog writes are dropped. Default off (no change).
+    if (this._radarDirectMode() && RADAR_DIRECT_CAPS.has(capability) && !this._radarDirectWrite) {
+      return false;
+    }
     // WHY(P2391): mains MTG/clrdrnya must never commit phantom battery or DIY DP caps
     if (this.mainsPowered && (capability === 'measure_battery' || capability === 'alarm_battery' || capability === 'tuya_battery_low')) {
       return false;
@@ -338,7 +417,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         if (!split || value === true) {this._triggerPresenceFlows(value);}
         else if (split && value === false) {
           try {
-            safeFlowCard(this.homey, 'getDeviceTriggerCard', 'presence_sensor_radar_motion_cleared')
+            this.homey.flow.getDeviceTriggerCard('presence_sensor_radar_motion_cleared')
               ?.trigger?.(this, {}).catch(() => {});
           } catch (_e) { /* soft - card may be absent */ }
         }
@@ -360,7 +439,32 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
       this._triggerPresenceFlows(value);
     }
+    // WHY(P2826 / VicHY #2255): declare=>wire lux/distance WHEN cards (compose had them
+    // but device never fired - Advanced Flows cards looked broken / kept reloading).
+    if (capability === 'measure_luminance' && Number.isFinite(Number(value))) {
+      this._emitRadarMeasureFlow('presence_sensor_radar_illuminance_changed', { lux: Number(value) }, 'lux');
+    } else if (capability === 'measure_luminance.distance' && Number.isFinite(Number(value))) {
+      this._emitRadarMeasureFlow('presence_sensor_radar_distance_changed', { distance: Number(value) }, 'distance');
+    }
     return result;
+  }
+
+  /**
+   * Debounced measure WHEN emit (min 2s or 5% delta) - Contre quoi: lux flood lags AF.
+   */
+  _emitRadarMeasureFlow(cardId, tokens, kind) {
+    try {
+      const now = Date.now();
+      const key = `_lastRadarFlow_${kind}`;
+      const last = this[key] || { t: 0, v: null };
+      const v = Number(tokens.lux ?? tokens.distance);
+      const elapsed = now - last.t;
+      const deltaOk = last.v == null || Math.abs(v - last.v) >= Math.max(1, Math.abs(last.v) * 0.05);
+      if (elapsed < 2000 && !deltaOk) {return;}
+      if (elapsed < 2000 && deltaOk && Math.abs(v - (last.v ?? v)) < 1) {return;}
+      this[key] = { t: now, v };
+      this.homey.flow.getDeviceTriggerCard(cardId)?.trigger?.(this, tokens).catch(() => {});
+    } catch (_e) { /* soft */ }
   }
 
   /**
@@ -677,13 +781,18 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         phantoms.push('button.1', 'button', 'onoff');
       }
     }
-    if (cfg.noTemperature || isCeiling) {
+    // WHY(P3040b, owner rule "a less complete interview never removes a capability"): the
+    // config-dependent phantoms below are only proven once the radar config is resolved from the
+    // mfr. With an empty mfr (short interview, mfr late) the DEFAULT config has no noTemperature/
+    // hasMultiZone facts, so stripping zones there deleted what a multi-zone radar user saw.
+    const cfgKnown = this._radarConfigKnown();
+    if ((cfgKnown && cfg.noTemperature) || isCeiling) {
       phantoms.push('measure_temperature');
     }
-    if (cfg.noHumidity || isCeiling) {
+    if ((cfgKnown && cfg.noHumidity) || isCeiling) {
       phantoms.push('measure_humidity');
     }
-    if (!cfg.hasMultiZone) {
+    if (cfgKnown && !cfg.hasMultiZone) {
       phantoms.push(
         'alarm_motion.zone1',
         'alarm_motion.zone2',
@@ -1500,15 +1609,27 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
     }
 
+    // WHY(P3040b, owner rule): staleCaps used to be removed whenever the current config did not
+    // list them, so a radar whose mfr was not resolved yet (DEFAULT config) lost its battery,
+    // temperature, humidity or zones. Only a phantom proven for THIS radar goes now; the rest stay
+    // inactive. See _radarStaleCapIsProvenPhantom for each case.
     for (const cap of staleCaps) {
       if (this.hasCapability(cap) && !requiredCaps.has(cap)) {
+        if (!this._radarStaleCapIsProvenPhantom(cap)) {
+          this.log(`[RADAR] P3040b kept ${cap} inactive (not a proven phantom for this radar)`);
+          continue;
+        }
         await this.removeCapability(cap).catch(e => this.log(`[RADAR] Could not remove stale ${cap}: ${e.message}`));
       }
     }
 
     if (this.mainsPowered) {
       // P120 / P2472a: always strip phantom energy/climate caps on mains radars (clrdrnya / MTG075)
+      // WHY(P3040b): temperature/humidity only when the config says the radar has none (a mains
+      // radar whose dpMap feeds them keeps them: requiredCaps protects it).
       for (const phantom of ['measure_battery', 'alarm_battery', 'tuya_battery_low', 'measure_temperature', 'measure_humidity']) {
+        if (requiredCaps.has(phantom)) {continue;}
+        if (!this._radarStaleCapIsProvenPhantom(phantom)) {continue;}
         if (this.hasCapability(phantom)) {
           await this.removeCapability(phantom).catch(e => this.log(`[RADAR] Could not strip phantom ${phantom}: ${e.message}`));
         }
@@ -1634,6 +1755,11 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     const dp = parseInt(dpId, 10);
     const config = this._getRadarConfig();
     const mapping = config.dpMap?.[dp];
+
+    // WHY(P2796): pair-scoped drop_zero_dp (ceiling V3 sensitivity 0) before paint
+    try {
+      if (FirmwareQuirks.shouldDropDp(this, dp, rawValue)) {return;}
+    } catch (_eDrop) { /* soft */ }
     // WHY(P3150 / ZHA PR #5514): 1youk3hj DP12 unset sentinel 0xFFFFFF08 -> keep value unknown
     if (require('../../lib/tuya/UpstreamDpGuards').isUnsetFadingTime(this.getSetting?.('zb_manufacturer_name'), dp, rawValue)) {return;}
 
@@ -1678,7 +1804,11 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     const config = this._getRadarConfig();
     const dp = parseInt(dpId, 10);
     const mapping = config.dpMap?.[dp];
-    // WHY(P3150 / ZHA PR #5514): 1youk3hj DP12 unset sentinel 0xFFFFFF08 -> keep value unknown
+
+    // WHY(P2796): pair-scoped drop_zero_dp before paint (parallel to _handleDP)
+    try {
+      if (FirmwareQuirks.shouldDropDp(this, dp, value)) {return;}
+    } catch (_eDrop) { /* soft */ }
     if (require('../../lib/tuya/UpstreamDpGuards').isUnsetFadingTime(this.getSetting?.('zb_manufacturer_name'), dp, value)) {return;}
 
     // v10.9.0: same ZY-M100 zero-filter as _handleDP (both entry points)
@@ -1754,6 +1884,37 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     return true;
   }
 
+  /** P2791: per-device opt-in "direct mode" setting (radar_direct_mode). */
+  _radarDirectMode() {
+    try { return this.getSetting?.('radar_direct_mode') === true; } catch (_e) { return false; }
+  }
+
+  /**
+   * P2791 / GH#550: direct DP -> capability, no smoothing / inference / soft-clear.
+   * Presence: enum via the profile enumMap (0 none, 1 presence, 2 move) or truthy; invert_presence honoured.
+   * Measures: profile divisor only. Settings/internal DPs return false -> normal path (settings sync).
+   * Pure mapping helper is radarDirectValue() (unit-tested).
+   */
+  _handleDirectDP(dpId, value, mapping, config) {
+    const out = radarDirectValue(mapping, value, {
+      invert: this.getSetting?.('invert_presence') === true || config?.invertPresence === true,
+      scale: this.getSetting?.('radar_direct_distance_scale') || 'auto',
+    });
+    if (!out) {return false;}
+    const writes = out.cap === 'alarm_motion' ? ['alarm_motion', 'alarm_human'] : [out.cap];
+    for (const cap of writes) {
+      if (!this.hasCapability?.(cap)) {continue;}
+      this._radarDirectWrite = true;
+      try {
+        this.safeSetCapabilityValue(cap, out.value).catch(() => {});
+      } finally {
+        this._radarDirectWrite = false;
+      }
+    }
+    this.log(`[RADAR] direct DP${dpId}=${JSON.stringify(value)} -> ${writes.join('+')}=${out.value}`);
+    return true;
+  }
+
   /**
    * Handle DPs defined in the SENSOR_CONFIGS
    */
@@ -1763,6 +1924,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // https://github.com/Koenkk/zigbee-herdsman-converters/pull/9115
     // https://github.com/zigpy/zha-device-handlers/issues/3969
     try { value = FirmwareQuirks.transformDp(this, dpId, value); } catch (_e) { /* soft */ }
+    if (this._radarDirectMode() && this._handleDirectDP(dpId, value, mapping, config)) {return;}
     // A. Handle presence DPs
     if (mapping.cap === 'alarm_motion') {
       const inference = this._ensureInference();
@@ -1922,8 +2084,6 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       // WHY(P2640 / GH#550): never zero-clear until a meaningful distance was seen -
       // find_switch OFF paints DP9=0 forever and would wipe lux/DP1 presence.
       if (config.clearPresenceOnZeroDistance && Number(gatedDistance) <= 0.05) {
-        // WHY(P2640 restore, lost in ec5de218b6): find_switch OFF paints DP9=0 forever -
-        // only zero-clear once tracking has ranged (>0.3m), same as master.
         if (this._distanceSeenMeaningful === true) {
           this._commitPresenceAndFlows(false);
         }
@@ -2060,6 +2220,22 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         battery = value / (mapping.divisor || 1);
       }
       return this.safeSetCapabilityValue('measure_battery', Math.min(100, battery)).catch(() => {});
+    }
+
+    // D2. P3220: temperature / humidity DPs (e.g. ZG-204ZX DP111/DP101). zhc hobeian.ts:
+    // DP111 is reported in the unit chosen on DP109 (0 celsius, 1 fahrenheit) -> convert to °C.
+    if ((mapping.cap === 'measure_temperature' || mapping.cap === 'measure_humidity') && this.hasCapability?.(mapping.cap)) {
+      if (mapping.cap === 'measure_temperature' && config?.noTemperature) {return;}
+      let v;
+      if (mapping.smartDivisor === true) {
+        const { smartParse } = require('../../lib/managers/SmartDivisorManager');
+        v = smartParse(value, dpId, { capability: mapping.cap });
+      } else {
+        v = Number(value) / (mapping.divisor || 1);
+      }
+      if (!Number.isFinite(v)) {return;}
+      if (mapping.cap === 'measure_temperature') {v = radarTempToCelsius(v, this.getStoreValue?.('radar_temperature_unit'));}
+      return this.safeSetCapabilityValue(mapping.cap, Math.round(v * 10) / 10).catch(() => {});
     }
 
     // E. Setting/internal feedback DPs: store the decoded value for diagnostics.
@@ -3070,5 +3246,6 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 }
 
 module.exports = PresenceSensorRadarDevice;
+module.exports.radarTempToCelsius = radarTempToCelsius;
 return module.exports;
 });
