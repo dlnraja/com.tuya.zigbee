@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T20:05:01.906Z",
+ "generated": "2026-11-29T23:51:09.962Z",
  "drivers": 421,
  "snapshot": {
   "air_conditioner_aetz01": {
@@ -291,9 +291,9 @@
    "pidSha": "3427697d0c296c9d"
   },
   "climate_sensor": {
-   "mfr": 480,
+   "mfr": 477,
    "pid": 32,
-   "mfrSha": "0a1e9e920df41676",
+   "mfrSha": "11f67555d1784025",
    "pidSha": "4809a771f46a5606"
   },
   "climate_sensor_2": {
@@ -1257,9 +1257,9 @@
    "pidSha": "d68625ae238bbefa"
   },
   "pir_sensor_2": {
-   "mfr": 11,
+   "mfr": 12,
    "pid": 36,
-   "mfrSha": "f22190b878d12ae7",
+   "mfrSha": "661c1be6e3bd2e8c",
    "pidSha": "0426af92ffaf40cf"
   },
   "pirsensor": {
@@ -1305,16 +1305,16 @@
    "pidSha": "74df414b6b5ef7ae"
   },
   "power_meter": {
-   "mfr": 17,
+   "mfr": 21,
    "pid": 4,
-   "mfrSha": "4d520b0577e3bb15",
+   "mfrSha": "f6c6d1482236d819",
    "pidSha": "5e66f027ae0f9459"
   },
   "presence_radar_aoyan_ay204t": {
    "mfr": 1,
-   "pid": 1,
+   "pid": 4,
    "mfrSha": "e9bf38a244ce4fdf",
-   "pidSha": "0d155e907fd5f179"
+   "pidSha": "84bb6d1514c53be3"
   },
   "presence_sensor_ceiling": {
    "mfr": 5,
@@ -1323,9 +1323,9 @@
    "pidSha": "3041fd34f640ddcb"
   },
   "presence_sensor_radar": {
-   "mfr": 250,
+   "mfr": 255,
    "pid": 56,
-   "mfrSha": "ae1fe212b596ec11",
+   "mfrSha": "265b6d9bb5310958",
    "pidSha": "ac803567e8fc211a"
   },
   "radar_sensor": {
@@ -1929,9 +1929,9 @@
    "pidSha": "01d687d685c35f20"
   },
   "soil_sensor": {
-   "mfr": 89,
+   "mfr": 90,
    "pid": 8,
-   "mfrSha": "bca6e7106e41c66f",
+   "mfrSha": "50fa2037009b4ed2",
    "pidSha": "27f86b4ef90a4783"
   },
   "soil_sensor_ec": {

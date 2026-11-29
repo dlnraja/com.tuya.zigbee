@@ -1,4 +1,5 @@
 'use strict';
+// P3389 lazy device class (P3441: wraps the lazy wall_switch_1gang_1way class; see lib/utils/LazyDeviceClass.js)
 
 // Same runtime as wall_switch_1gang_1way (native ZCL OnOff first; optional Tuya 0xE000/0xE001 layers
 // are never required for pairing). Hardware identity, our summary of public reports:
