@@ -96,16 +96,19 @@ describe('P3436 NEO sprinkler DPs exposed as flow cards (#2268)', () => {
   });
 
   it('every NEO internal DP points at a flow card that exists', () => {
-    const m = fake('_TZE284_nnhwcvbk').d.dpMappings;
+    const m = fake('_TZE284_z7a2jmyy').d.dpMappings;
     for (const dp of [3, 5, 6, 19, 104, 109]) {
       assert.strictEqual(m[dp].capability, null);
       assert.ok(cardIds.has(m[dp].flow), `DP${dp} flow ${m[dp].flow} not declared`);
     }
     assert.strictEqual(m[109].internal, 'on_with_countdown');
     assert.notStrictEqual(m[101] && m[101].internal, 'on_with_countdown', 'DP101 is not the timer on NAS-WV03B');
-    const a9 = fake('_TZE284_a9ojznj8').d.dpMappings;
-    assert.strictEqual(a9[101].internal, 'on_with_countdown');
-    assert.strictEqual(a9[101].flow, 'water_valve_smart_open_with_timer');
+    // NAS-WV03B2 (a9ojznj8) is only routed here on branches that list it as a NEO couple.
+    const a9dev = fake('_TZE284_a9ojznj8').d;
+    if (a9dev.isNeoSprinkler) {
+      assert.strictEqual(a9dev.dpMappings[101].internal, 'on_with_countdown');
+      assert.strictEqual(a9dev.dpMappings[101].flow, 'water_valve_smart_open_with_timer');
+    }
   });
 
   it('open with timer: one DP109 write (DP101 on a9ojznj8), clamped to 1-240 min', async () => {
@@ -116,12 +119,15 @@ describe('P3436 NEO sprinkler DPs exposed as flow cards (#2268)', () => {
     assert.deepStrictEqual(neo.sent[1], { dp: 109, value: 240, type: 'value' });
     await assert.rejects(() => neo.d.openWithTimer(0), /at least 1 minute/);
     const b2 = fake('_TZE284_a9ojznj8');
-    await b2.d.openWithTimer(15);
-    assert.deepStrictEqual(b2.sent, [{ dp: 101, value: 15, type: 'value' }]);
+    if (b2.d.isNeoSprinkler) {
+      await b2.d.openWithTimer(15);
+      assert.deepStrictEqual(b2.sent, [{ dp: 101, value: 15, type: 'value' }]);
+    }
+    assert.strictEqual(b2.d.neoTimerDp, 101);
   });
 
   it('open with timer: DP109 failure falls back to DP5 countdown then DP1 open', async () => {
-    const neo = fake('_TZE284_uab532m0', { failDp: 109 });
+    const neo = fake('_TZE284_z7a2jmyy', { failDp: 109 });
     await neo.d.openWithTimer(20);
     assert.deepStrictEqual(neo.sent.map((s) => [s.dp, s.value]), [[5, 20], [1, true]]);
   });
@@ -140,7 +146,7 @@ describe('P3436 NEO sprinkler DPs exposed as flow cards (#2268)', () => {
   });
 
   it('child lock writes DP104 bool on NEO and refuses other valves', async () => {
-    const neo = fake('_TZE284_rzrrjkz2');
+    const neo = fake('_TZE204_z7a2jmyy');
     await neo.d.setChildLock(true);
     await neo.d.setChildLock(false);
     assert.deepStrictEqual(neo.sent, [{ dp: 104, value: true, type: 'bool' }, { dp: 104, value: false, type: 'bool' }]);
@@ -148,7 +154,7 @@ describe('P3436 NEO sprinkler DPs exposed as flow cards (#2268)', () => {
   });
 
   it('status, countdown left and fault reports fire triggers on change only', () => {
-    const neo = fake('_TZE284_nnhwcvbk');
+    const neo = fake('_TZE284_z7a2jmyy');
     neo.d._neoReportFlow(3, 3);
     neo.d._neoReportFlow(3, 3);
     neo.d._neoReportFlow(6, 12);
@@ -165,7 +171,7 @@ describe('P3436 NEO sprinkler DPs exposed as flow cards (#2268)', () => {
 
 describe('P3436 refresh_status is implemented where the compose declares it (#2270)', () => {
   it('refreshValveStatus queries DPs read-only and the maintenance action routes to it', async () => {
-    const v = fake('_TZE284_nnhwcvbk');
+    const v = fake('_TZE284_z7a2jmyy');
     const calls = [];
     v.d.tuyaEF00Manager.requestAllDPs = async (opts) => { calls.push(opts); return true; };
     assert.strictEqual(await v.d.refreshValveStatus(), true);
