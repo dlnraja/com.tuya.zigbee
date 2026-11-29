@@ -6,6 +6,8 @@ const { localMsg } = require('./lib/utils/LocalizedMessage');
 require('./lib/suppress-punycode');
 
 const Homey = require('homey');
+// P3439: Homey's real key is zb_product_id; alias empty zb_model_id reads to it (see module).
+try { require('./lib/utils/ZbIdentityAlias').install(Homey); } catch (_) { /* best-effort */ }
 
 // P2931: make Cluster.addCluster idempotent and merge-by-ID (drivers re-registering the legacy
 // 0xEF00 class used to replace the richer canonical one). See lib/zigbee/cluster/ClusterRegistry.

@@ -53,7 +53,7 @@ class WaterValveSmartDriver extends ZigBeeDriver {
     });
 
     // P3438 (forum 140352#2270, Arve FK_V02 diag 56949320): read-only status request. The
-    // `maintenanceActions` manifest key is not an SDK feature (stripped at publish, P3342), so the
+    // maintenance-actions manifest key is not an SDK feature (stripped at publish, P3342), so the
     // refresh_status entry was never reachable; a flow action is.
     safeRegister('water_valve_smart_refresh_status', async (args) => {
       if (!args.device || typeof args.device.refreshValveStatus !== 'function') {return false;}

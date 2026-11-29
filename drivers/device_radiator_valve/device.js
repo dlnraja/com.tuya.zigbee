@@ -114,7 +114,10 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
         3: { internal: true, type: 'running_state', transform: (v) => Number(v) === 1 ? 'heat' : 'idle' },
         4: { capability: 'target_temperature', divisor: 10 },
         5: { capability: 'measure_temperature', divisor: 10 },
-        6: { capability: 'measure_battery', divisor: 1 },
+        // WHY(P3439 / GH#632 rocosol 2026-11-29): fresh cells showed 0 % for 8 h with the valve fully
+        // working (setpoint + temperature live). A TRV602Z at 0 % cannot drive its motor or radio, so a
+        // DP6 of 0 is a not-yet-measured placeholder: skip it, keep the last real value (zhc raw %).
+        6: { capability: 'measure_battery', divisor: 1, transform: (v) => Number(v) > 0 ? Math.min(100, Number(v)) : null },
         7: { capability: 'child_lock', transform: (v) => v === true || v === 1 },
         9: { internal: true, type: 'max_temperature', divisor: 10 },
         10: { internal: true, type: 'min_temperature', divisor: 10 },

@@ -201,7 +201,10 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // WHY(P2391 / VicHY #2224): never freeze DEFAULT when mfr arrives late -
     // wrong cache can attach HOBEIAN battery DP121 -> Homey "low battery" on mains MTG.
     const mfr = MfrHelper.getManufacturerName(this);
+    // WHY(P3439): Homey keeps the product id in zb_product_id; without it ZG-204ZK fell back to
+    // HOBEIAN_ZG204ZM_FALLBACK (60 s poll, wrong DP map) on real devices.
     const modelId = this.getStoreValue?.('modelId')
+      || this.getSetting?.('zb_product_id')
       || this.getSetting?.('zb_model_id')
       || this.getStoreValue?.('productId')
       || this.getData?.()?.modelId

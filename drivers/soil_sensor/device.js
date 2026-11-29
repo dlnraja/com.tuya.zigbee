@@ -79,7 +79,8 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       || '',
     ).toLowerCase();
     const productId = String(
-      this.getData?.()?.productId
+      this.getSetting?.('zb_product_id') // P3439 real Homey key
+      || this.getData?.()?.productId
       || this.getSetting?.('zb_model_id')
       || '',
     ).toUpperCase();
@@ -105,7 +106,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
   get isZs300TfVariant() {
     const { isZs300Tf } = require('../../lib/profiles/ZsSoil300TfProfile');
     const manufacturer = this.getSetting?.('zb_manufacturer_name') || this.getData?.()?.manufacturerName || this.getStoreValue?.('zb_manufacturer_name') || '';
-    const productId = this.getData?.()?.productId || this.getSetting?.('zb_model_id') || this.getStoreValue?.('zb_model_id') || '';
+    const productId = this.getSetting?.('zb_product_id') || this.getData?.()?.productId || this.getSetting?.('zb_model_id') || this.getStoreValue?.('zb_model_id') || ''; // P3439 real Homey key first
     return isZs300Tf(manufacturer, productId);
   }
 
@@ -113,7 +114,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
   get isZsSf00Variant() {
     const { isZsSf00 } = require('../../lib/profiles/ZsSf00Profile');
     const manufacturer = this.getSetting?.('zb_manufacturer_name') || this.getStoreValue?.('zb_manufacturer_name') || '';
-    const productId = this.getData?.()?.productId || this.getSetting?.('zb_model_id') || this.getStoreValue?.('zb_model_id') || '';
+    const productId = this.getSetting?.('zb_product_id') || this.getData?.()?.productId || this.getSetting?.('zb_model_id') || this.getStoreValue?.('zb_model_id') || ''; // P3439 real Homey key first
     return isZsSf00(manufacturer, productId);
   }
 
