@@ -1,14 +1,20 @@
 {
   "_meta": {
     "id": "P2500-homey-capability-ux-ssot",
-    "updated": "2026-09-14",
+    "updated": "2026-11-29",
     "classify": "BOTH",
-    "why": "Lock Athom capabilityOptions + Device Capabilities (T43287) UX lessons so Homey UI/Insights/Flows stay coherent — Contre quoi Peter getable:false battery hide"
+    "why": "Lock Athom capabilityOptions + Device Capabilities (T43287) UX lessons so Homey UI/Insights/Flows stay coherent — Contre quoi Peter getable:false battery hide",
+    "p3431": "Synced official Homey SDK3 Alarms, Alerts, Zone Activity, uiState (>=13.5.0), no system cap shadowing (>=12.2.0) & IAS Zone auto-enroll (>=13.1.2)"
   },
   "sources": {
     "athom": [
       "https://apps.developer.homey.app/the-basics/devices/capabilities",
-      "https://apps.developer.homey.app/the-basics/devices"
+      "https://apps.developer.homey.app/the-basics/devices",
+      "https://apps.developer.homey.app/the-basics/devices/energy",
+      "https://apps.developer.homey.app/the-basics/devices/best-practices/battery-status",
+      "https://apps.developer.homey.app/upgrade-guides/device-capabilities",
+      "https://apps.developer.homey.app/wireless/zigbee",
+      "https://apps-sdk-v3.developer.homey.app/Device.html"
     ],
     "forumSilentReadOnly": [
       {
@@ -35,13 +41,17 @@
         "id": 146735,
         "title": "Johan Bendz Tuya Zigbee",
         "replyAllowed": false,
-        "takeaways": ["Cross-ref FP/capabilities; silent enrich only"]
+        "takeaways": [
+          "Cross-ref FP/capabilities; silent enrich only"
+        ]
       },
       {
         "id": 157859,
         "title": "RF coexistence education",
         "replyAllowed": false,
-        "takeaways": ["Channel numbering ≠ Wi-Fi — not capability UX but pairing reliability"]
+        "takeaways": [
+          "Channel numbering ≠ Wi-Fi — not capability UX but pairing reliability"
+        ]
       }
     ],
     "relatedInternal": [
@@ -52,11 +62,29 @@
     ]
   },
   "athomRules": {
-    "getableFalseAllowedFor": ["onoff_stateless_mute_pattern", "button_maintenance_tiles"],
-    "getableFalseForbiddenPrefixes": ["measure_", "meter_", "alarm_"],
-    "getableFalseForbiddenExact": ["measure_battery", "measure_temperature", "measure_humidity", "meter_power"],
+    "getableFalseAllowedFor": [
+      "onoff_stateless_mute_pattern",
+      "button_maintenance_tiles"
+    ],
+    "getableFalseForbiddenPrefixes": [
+      "measure_",
+      "meter_",
+      "alarm_"
+    ],
+    "getableFalseForbiddenExact": [
+      "measure_battery",
+      "measure_temperature",
+      "measure_humidity",
+      "meter_power"
+    ],
     "preventInsights": {
-      "forbiddenOn": ["measure_battery", "measure_temperature", "measure_humidity", "meter_power", "measure_power"],
+      "forbiddenOn": [
+        "measure_battery",
+        "measure_temperature",
+        "measure_humidity",
+        "meter_power",
+        "measure_power"
+      ],
       "note": "preventInsights hides History; only use for high-churn debug caps",
       "intelligentSilence": {
         "patch": "P2553",
@@ -114,6 +142,24 @@
   "gates": {
     "check": "npm run check:p2500",
     "family": "check:p249x",
-    "related": ["check:p2492", "check:p2499"]
+    "related": [
+      "check:p2492",
+      "check:p2499"
+    ]
+  },
+  "alarmAndAlertRules": {
+    "ssotRef": "config/architecture/homey-sdk3-energy-alarms-ssot.json",
+    "zoneActivityCapabilities": [
+      "alarm_motion",
+      "alarm_contact",
+      "alarm_vibration",
+      "alarm_occupancy",
+      "alarm_presence"
+    ],
+    "neverCombineMeasureAndAlarmBattery": true,
+    "neverShadowSystemCapabilitiesSince": "12.2.0",
+    "uiStateMinHomeyVersion": "13.5.0",
+    "setWarningPersistentMustPairWithUnsetWarning": true,
+    "iasZoneAutoEnrollmentSince": "13.1.2"
   }
 }

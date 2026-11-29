@@ -1,10 +1,11 @@
 {
   "_meta": {
-    "version": "1.1.0",
-    "updated": "2026-09-22",
+    "version": "1.2.0",
+    "updated": "2026-11-29",
     "why": "L99 — one energy compensation stack; Homey 64MB; no parallel invent",
     "track": "BOTH for runtime energy SSOT; CI reports MASTER_ONLY; see dual-app-tracks.json",
-    "p2672": "IntelligentEnergyAdapter is the fleet entry — dynamic mode per device before SmartEnergy audit"
+    "p2672": "IntelligentEnergyAdapter is the fleet entry — dynamic mode per device before SmartEnergy audit",
+    "p3431": "Synced with official apps.developer.homey.app/the-basics/devices/energy & homey-lib v2.52.0; see homey-sdk3-energy-alarms-ssot.json"
   },
   "priority": [
     "IntelligentEnergyAdapter_profile",
@@ -36,7 +37,10 @@
     "linear battery (V-2.5)/0.5",
     "new parallel energy manager",
     "eager mfs_db at boot for energy refine",
-    "estimate overwrite of telemetry_*_source=direct"
+    "estimate overwrite of telemetry_*_source=direct",
+    "measure_battery + alarm_battery on same driver",
+    "Device.setEnergy() in periodic polling loops",
+    "energy.mains non-schema key on new drivers"
   ],
   "gates": [
     "tools/ci/energy-compose-gate.js",
@@ -54,5 +58,39 @@
     "measure_voltage": 10,
     "measure_current": 1000,
     "measure_power": 10
+  },
+  "officialHomeySdk3Ref": "config/architecture/homey-sdk3-energy-alarms-ssot.json",
+  "homeySdk3Docs": [
+    "https://apps.developer.homey.app/the-basics/devices/energy",
+    "https://apps.developer.homey.app/the-basics/devices/best-practices/battery-status",
+    "https://apps-sdk-v3.developer.homey.app/Device.html"
+  ],
+  "sdk3EnergyRules": {
+    "approximatedOptionRequiredForEstimatedPower": true,
+    "setEnergyOverwritesAllAndDetachesCompose": true,
+    "validApproximationOneOf": [
+      [
+        "usageOn",
+        "usageOff"
+      ],
+      [
+        "usageConstant"
+      ]
+    ],
+    "monotonicCumulativeMetersOnly": [
+      "meter_power",
+      "meter_gas",
+      "meter_water"
+    ],
+    "supportedModernProps": [
+      "cumulativeImportedCapability",
+      "cumulativeExportedCapability",
+      "meterPowerImportedCapability",
+      "meterPowerExportedCapability",
+      "homeBattery",
+      "evCharger",
+      "electricCar",
+      "excludedByDefault"
+    ]
   }
 }
