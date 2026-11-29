@@ -935,7 +935,7 @@
       "couple": "_TZE284_sonkaxrd|TS0601",
       "driver": "climate_sensor",
       "pr": "P3425",
-      "verdict": "Nous E12 carbon monoxide alarm (Z2M nous.ts E12, zhc @ed29f80), not a climate sensor: moves to co_sensor with its own DP map (DP1 enum 0 = CO alarm, DP2 ppm)",
+      "verdict": "Nous E12 carbon monoxide alarm (Z2M nous.ts E12, zhc commit ed29f80), not a climate sensor: moves to co_sensor with its own DP map (DP1 enum 0 = CO alarm, DP2 ppm)",
       "sources": {
         "z2m": "z2m:E12; zhc:E12",
         "zha": "not listed for TS0601",
@@ -953,7 +953,7 @@
       "couple": "_tze284_sonkaxrd|TS0601",
       "driver": "climate_sensor",
       "pr": "P3425",
-      "verdict": "Nous E12 carbon monoxide alarm (Z2M nous.ts E12, zhc @ed29f80), not a climate sensor: moves to co_sensor with its own DP map (DP1 enum 0 = CO alarm, DP2 ppm)",
+      "verdict": "Nous E12 carbon monoxide alarm (Z2M nous.ts E12, zhc commit ed29f80), not a climate sensor: moves to co_sensor with its own DP map (DP1 enum 0 = CO alarm, DP2 ppm)",
       "sources": {
         "z2m": "not listed for TS0601",
         "zha": "not listed for TS0601",
@@ -971,7 +971,7 @@
       "couple": "_TZE284_SONKAXRD|TS0601",
       "driver": "climate_sensor",
       "pr": "P3425",
-      "verdict": "Nous E12 carbon monoxide alarm (Z2M nous.ts E12, zhc @ed29f80), not a climate sensor: moves to co_sensor with its own DP map (DP1 enum 0 = CO alarm, DP2 ppm)",
+      "verdict": "Nous E12 carbon monoxide alarm (Z2M nous.ts E12, zhc commit ed29f80), not a climate sensor: moves to co_sensor with its own DP map (DP1 enum 0 = CO alarm, DP2 ppm)",
       "sources": {
         "z2m": "not listed for TS0601",
         "zha": "not listed for TS0601",
@@ -989,7 +989,7 @@
       "couple": "_tze284_SONKAXRD|TS0601",
       "driver": "climate_sensor",
       "pr": "P3425",
-      "verdict": "Nous E12 carbon monoxide alarm (Z2M nous.ts E12, zhc @ed29f80), not a climate sensor: moves to co_sensor with its own DP map (DP1 enum 0 = CO alarm, DP2 ppm)",
+      "verdict": "Nous E12 carbon monoxide alarm (Z2M nous.ts E12, zhc commit ed29f80), not a climate sensor: moves to co_sensor with its own DP map (DP1 enum 0 = CO alarm, DP2 ppm)",
       "sources": {
         "z2m": "not listed for TS0601",
         "zha": "not listed for TS0601",

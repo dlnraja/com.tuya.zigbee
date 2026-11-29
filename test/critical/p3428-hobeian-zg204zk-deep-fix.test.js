@@ -84,10 +84,13 @@ describe('P3428 HOBEIAN ZG-204ZK (#2281) deep pairing, publish-compact & runtime
       const psr = pub.drivers.find((d) => d.id === 'presence_sensor_radar');
       const mfrs = new Set(psr.zigbee.manufacturerName);
       const pids = new Set(psr.zigbee.productId);
-      for (const m of ['HOBEIAN', 'hobeian', 'AOYAN', '_TZE200_ka8l86iu', '_TZE200_zbfmvj13']) {
+      // P3432 guard adjustment: AOYAN dropped from radar compose (P3039d parasitic cross product,
+      // aoyan owned by soil_sensor; never published) - see p3429 gate for the full justification.
+      for (const m of ['HOBEIAN', 'hobeian', '_TZE200_ka8l86iu', '_TZE200_zbfmvj13']) {
         assert.ok(mfrs.has(m), `published presence_sensor_radar missing manufacturerName ${m}`);
       }
-      for (const p of ['ZG-204ZK', 'AY-204ZX', 'TS0601']) {
+      assert.ok(!mfrs.has('AOYAN') && !mfrs.has('HEOBIAN'), 'AOYAN/HEOBIAN stay read-time aliases only');
+      for (const p of ['ZG-204ZK', 'TS0601']) { // P3432: AY-204ZX only pairs with AOYAN (read-time alias)
         assert.ok(pids.has(p), `published presence_sensor_radar missing productId ${p}`);
       }
     } finally {

@@ -159,10 +159,20 @@ describe('P3429 ZG-204ZK upstream variants, quirks & siblings', () => {
       assert.strictEqual(res.overTotalLimit, false, `over total combo limit: ${res.afterTotal}`);
       const compacted = JSON.parse(fs.readFileSync(tmp, 'utf8'));
       const out = compacted.drivers.find((d) => d.id === 'presence_sensor_radar');
-      for (const mfr of ['HOBEIAN', 'AOYAN', '_TZE200_ka8l86iu', '_TZE200_zbfmvj13', '_TZD200_5ziwcyoe', '_TZD200_vfh3tuo1']) {
+      // P3432 guard adjustment (written justification): AOYAN left the radar compose. On Homey
+      // a compose mfr is crossed with EVERY radar pid, so AOYAN created ~108 parasitic couples
+      // (P3039d), and P3077/cross-source keep aoyan on soil_sensor. AOYAN|AY-204ZX was never in a
+      // published build (added 2026-11-29 01:59, no upload since 9.0.1643) and stays routed at
+      // read time by getSensorConfig(); no published couple is removed.
+      for (const mfr of ['HOBEIAN', '_TZE200_ka8l86iu', '_TZE200_zbfmvj13', '_TZD200_5ziwcyoe', '_TZD200_vfh3tuo1']) {
         assert.ok(out.zigbee.manufacturerName.includes(mfr), `compacted manifest missing mfr ${mfr}`);
       }
-      for (const pid of ['ZG-204ZK', 'ZG-204ZP', 'AY-204ZX', 'TS0601', 'TS0202']) {
+      for (const mfr of ['AOYAN', 'aoyan', 'HEOBIAN', 'heobian']) {
+        assert.ok(!out.zigbee.manufacturerName.includes(mfr), `radar compose must not carry ${mfr} (parasitic cross product)`);
+      }
+      // P3432: AY-204ZX is AOYAN's own modelID (Z2M whiteLabel) - with AOYAN gone it has no real
+      // couple on the shared radar, so compaction may drop it (read-time routing unchanged).
+      for (const pid of ['ZG-204ZK', 'ZG-204ZP', 'TS0601', 'TS0202']) {
         assert.ok(out.zigbee.productId.includes(pid), `compacted manifest missing pid ${pid}`);
       }
     } finally {

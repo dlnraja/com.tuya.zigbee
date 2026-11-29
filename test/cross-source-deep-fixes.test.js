@@ -288,7 +288,10 @@ describe('P92.80 — deleted tooling reimplemented + Z2M gap imports', () => {
     for (const d of aoyanOwners.filter((x) => DEDICATED[x])) {
       assert.deepStrictEqual(JSON.parse(read(`drivers/${d}/driver.compose.json`)).zigbee.productId, DEDICATED[d], d);
     }
-    assert.deepStrictEqual(aoyanOwners.filter((x) => !DEDICATED[x]).sort(), ['presence_sensor_radar', 'soil_sensor'], 'aoyan claimed by soil_sensor + presence_sensor_radar (Z2M hobeian.ts AY-204ZX/AY205Z/AY208Z) plus dedicated drivers only');
+    // P3432: restores the pre-P3430 guard. AOYAN on the shared radar compose is crossed with every
+    // radar pid (~108 parasitic couples, P3039d); an AOYAN radar model gets a P2958-style dedicated
+    // exact-model driver instead. AY-204ZX stays routed at read time (getSensorConfig).
+    assert.deepStrictEqual(aoyanOwners.filter((x) => !DEDICATED[x]), ['soil_sensor'], 'aoyan claimed by soil_sensor (plus exact-model dedicated drivers) only');
     const pr = JSON.parse(read('drivers/presence_sensor_radar/driver.compose.json'));
     assert.ok(pr.zigbee.manufacturerName.some((m) => /tze28c1000000/i.test(m)), 'ZF24 claimed');
   });
