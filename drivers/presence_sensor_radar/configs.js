@@ -700,6 +700,35 @@ const SENSOR_CONFIGS = {
     }
   },
 
+  // TYPE G5b: HOBEIAN ZG-204ZL luminance PIR (P3442, Z2M hobeian.ts ZG-204ZL/HS204ZL, exact TS0601 list)
+  // WHY: _TZE200_3towulqd fell to DEFAULT: DP1 read as presence_enum (Z2M trueFalse0: 0 = occupied,
+  // so motion was inverted), DP105 mapped to motion although Z2M has no DP105, and a 60 s dataQuery
+  // loop on a sleepy battery PIR. DP105 = illuminance interval on the _TZE200_ firmware (ZHA tuya_motion.py
+  // _TZE200_3towulqd quirk, dp 105 tuya_number; ZHA PR 5495 notes HOBEIAN units moved it to DP102).
+  'HOBEIAN_ZG204ZL': {
+    configName: 'HOBEIAN_ZG204ZL',
+    sensors: ['_TZE200_3towulqd', '_TZE200_1ibpyhdc', '_TZE200_bh3n6gk8', '_TZE200_ttcovulf', '_TZE200_gjldowol',
+      '_TZE200_s6hzw8g2', '_TZE200_jxyhl4eq', '_TZE200_qxyh4r7g', '_TZE200_na5qlzow', '_TZD200_gfng0whq'],
+    modelId: 'ZG-204ZL',
+    battery: true,
+    useTuyaDP: true,
+    hasRelay: false,
+    hasIlluminance: true,
+    noTemperature: true,
+    noHumidity: true,
+    needsPolling: false,
+    dpMap: {
+      1: { cap: 'alarm_motion', type: 'presence_enum', enumMap: { 0: true, 1: false } },
+      4: { cap: 'measure_battery', divisor: 1 },
+      9: { cap: null, internal: 'pir_sensitivity' },
+      10: { cap: null, internal: 'keep_time' },
+      12: { cap: 'measure_luminance', type: 'lux_direct' },
+      101: { cap: 'measure_luminance', type: 'lux_direct' },
+      102: { cap: null, internal: 'illuminance_interval' },
+      105: { cap: null, internal: 'illuminance_interval' },
+    }
+  },
+
   // TYPE G6: HOBEIAN ZG-204ZE (P2422 Z2M)
   'HOBEIAN_ZG204ZE': {
     configName: 'HOBEIAN_ZG204ZE',
@@ -822,6 +851,9 @@ function getSensorConfig(manufacturerName, modelId = null) {
   }
   if (model.includes('ZG-204ZK') || model.includes('AY-204ZX') || model.includes('ZG-204ZP') || model.includes('TZ-24G-MZ')) {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZK, configName: 'HOBEIAN_ZG204ZK' };
+  }
+  if (model.includes('ZG-204ZL') || model.includes('HS204ZL')) {
+    return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZL, configName: 'HOBEIAN_ZG204ZL' };
   }
   if (model.includes('ZG-204ZE') || containsCI(cleanMfr, 'ZG-204ZE')) {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZE, configName: 'HOBEIAN_ZG204ZE' };
