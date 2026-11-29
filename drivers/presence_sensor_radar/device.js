@@ -1642,8 +1642,11 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     } else if (requiredCaps.has('measure_battery') && typeof this.setEnergy === 'function') {
       // WHY(P2472a): compose no longer declares energy.batteries - battery HOBEIAN radars
       // must opt-in at runtime so Homey Energy UI stays correct without poisoning mains.
+      const cfgBatteries = Array.isArray(this._getRadarConfig?.()?.batteries) && this._getRadarConfig().batteries.length > 0
+        ? this._getRadarConfig().batteries
+        : ['CR2032', 'CR2450', 'AAA', 'AA', 'CR123A', 'INTERNAL'];
       await this.setEnergy({
-        batteries: ['CR2032', 'CR2450', 'AAA', 'AA', 'CR123A', 'INTERNAL'],
+        batteries: cfgBatteries,
       }).catch(() => {});
     }
   }
@@ -2111,6 +2114,12 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       this._nudgeSurvivalWatchdog('distance');
       // WHY(P2599 / VicHY #2252 OCR): keep units string on every paint
       this._ensureDistanceUnitsString('dp9').catch(() => {});
+      // WHY(P3429): dual cap+setting sync (e.g. HOBEIAN ZG-204ZK DP4 detection_distance)
+      if (mapping.setting && this.getSetting?.(mapping.setting) !== undefined) {
+        if (this.getSetting(mapping.setting) !== paintDistance) {
+          this.setSettings({ [mapping.setting]: paintDistance }).catch(() => {});
+        }
+      }
       return this.safeSetCapabilityValue('measure_luminance.distance', paintDistance).catch(() => {});
     }
 
