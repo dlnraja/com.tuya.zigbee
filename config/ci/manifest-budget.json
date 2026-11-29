@@ -2,9 +2,10 @@
  "max": {
   "appBytes": 4959924,
   "combos": 135438,
-  "parasites": 70355,
+  "parasites": 70374,
   "appDrivers": 445
  },
  "hypothesis": "athom-manifest-size-limit (P3243): any never-published driver -> AggregateError",
- "updated": "2026-11-03"
+ "updated": "2026-11-29",
+ "note_p3439": "P3438/P3439 port: TS020C pid on pir_sensor_2 (ZHA quirks #5709 sourced couples) adds mfr x pid parasites; budget lifted to the measured value only, no slack"
 }
