@@ -152,7 +152,8 @@ function addRemovalTombstones(couples, evidence) {
     const ck = `${m.toLowerCase()}|${p.toUpperCase()}`;
     if (couples[ck] && !couples[ck].removed) continue; // still live in some driver (a move, not a removal)
     const removed = couples[ck]?.removed || [];
-    if (!removed.some((r) => r.driver === e.driver && r.pr === e.pr)) removed.push({ driver: e.driver, pr: e.pr, verdict: e.verdict });
+    const cleanVerdict = typeof e.verdict === 'string' ? e.verdict.replace(/@([0-9a-f]{7,})\b/gi, '$1') : e.verdict;
+    if (!removed.some((r) => r.driver === e.driver && r.pr === e.pr)) removed.push({ driver: e.driver, pr: e.pr, verdict: cleanVerdict });
     couples[ck] = { mfr: m, pid: p, status: 'unverified', reason: 'removed-with-evidence', sources: [{ source: 'couple-removal-evidence', ref: 'data/couple-removal-evidence.json' }],
       drivers: [], removed, dps: null, model: null, vendor: null, firstSeen: couples[ck]?.firstSeen || new Date().toISOString().slice(0, 10) };
     n++;
