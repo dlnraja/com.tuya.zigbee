@@ -389,7 +389,10 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
   async _ensureRadarMagicHandshake(zclNode) {
     try {
       const mfr = (MfrHelper.getManufacturerName(this) || '').toLowerCase();
-      if (!(/gkfbdvyx|laokfqwu/.test(mfr) || MTG_RELAY_MFR_RE.test(mfr)) && this.mainsPowered !== true) {return;}
+      if (!(/gkfbdvyx|laokfqwu/.test(mfr) || MTG_RELAY_MFR_RE.test(mfr)) && this.mainsPowered !== true) {
+        this._sendSleepyHobeianMagicOnce(zclNode);
+        return;
+      }
       const { sendTuyaMagicPacket } = require('../../lib/zigbee/TuyaMagicPacket');
       const node = zclNode || this.zclNode;
       if (!node?.endpoints?.[1] && !node?.endpoints?.[2]) {return;}
@@ -410,6 +413,25 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
     } catch (err) {
       this.log(`[RADAR] magic handshake soft-fail: ${err?.message || err}`);
+    }
+  }
+
+  _sendSleepyHobeianMagicOnce(zclNode) {
+    try {
+      if (this._hobeianMagicTried) {return;}
+      const mfr = MfrHelper.getManufacturerName(this) || '';
+      const modelId = MfrHelper.getModelId?.(this) || this.getSetting?.('zb_model_id') || '';
+      const { isHobeianDpRadar } = require('../../lib/protocol/HobeianDpRadarModels');
+      if (!isHobeianDpRadar(mfr, modelId)) {return;}
+      const node = zclNode || this.zclNode;
+      if (!node?.endpoints?.[1]) {return;}
+      this._hobeianMagicTried = true;
+      const { sendTuyaMagicPacket } = require('../../lib/zigbee/TuyaMagicPacket');
+      Promise.resolve(sendTuyaMagicPacket(this, node, 1, {}))
+        .then(() => this.log('[RADAR] P3432 HOBEIAN DP radar magic read sent'))
+        .catch((err) => this.log(`[RADAR] P3432 magic read soft-fail (sleepy): ${err?.message || err}`));
+    } catch (err) {
+      this.log(`[RADAR] P3432 magic skip: ${err?.message || err}`);
     }
   }
 
@@ -966,10 +988,15 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       this._armRadarDynCapGuards();
       await this._healRadarPhantomCaps();
       const mfr = (MfrHelper.getManufacturerName(this) || '').toLowerCase();
+      const cfg = this._getRadarConfig?.() || {};
       if (this.mainsPowered || MAINS_POWERED_RADARS.has(mfr) || MTG_RELAY_MFR_RE.test(mfr)) {
         await this._applyRadarCapabilityProfile().catch(() => {});
         // WHY(P2589): MCU amnesia zeros sensitivity/delay after power blip - re-push Homey settings
         this._scheduleRadarSettingsRestore('announce');
+      } else if (cfg.battery === true && cfg.useTuyaDP === true) {
+        this._hobeianMagicTried = false;
+        this._sendSleepyHobeianMagicOnce(this.zclNode);
+        await this._requestDPRefresh(this.zclNode).catch(() => {});
       }
       // WHY(P2602 / GH#550): remesh/announce - re-arm find_switch + EF00 query (distance cold)
       try {
@@ -1005,6 +1032,10 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    */
   _scheduleRadarSettingsRestore(reason = 'boot') {
     try {
+      const cfg = this._getRadarConfig?.() || {};
+      if (cfg.battery === true && !this.mainsPowered && (reason === 'boot' || reason === 'node-announce')) {
+        return;
+      }
       const now = Date.now();
       if (this._lastSettingsRestoreAt && (now - this._lastSettingsRestoreAt) < 25_000) {
         return;
@@ -1600,6 +1631,10 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         value = minM;
       }
     } catch (_eClamp) { /* soft */ }
+    if (typeof value === 'number' && Number.isFinite(value)) {
+      if (typeof mapping.min === 'number' && value < mapping.min) {value = mapping.min;}
+      if (typeof mapping.max === 'number' && value > mapping.max) {value = mapping.max;}
+    }
     if (mapping.radarRangeScale) {
       // WHY(P2650): soft-require - missing module must not crash Homey on settings TX (stable crash mail)
       try {

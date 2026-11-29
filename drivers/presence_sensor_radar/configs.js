@@ -682,6 +682,8 @@ const SENSOR_CONFIGS = {
     noHumidity: true,
     // WHY(deCONZ#8573): IAS Zone 0x0500 sticks at 0x0001 after enroll; rely on Tuya DP1
     noIasMotion: true,
+    // WHY(P3432 / #2283): sleepy CR2450 radar reports DPs on its own - no 60 s poll loop
+    needsPolling: false,
     writableDPs: [2, 4, 102, 107, 122, 123],
     dpMap: {
       1: { cap: 'alarm_motion', type: 'presence_bool' },

@@ -59,6 +59,12 @@
       "note": "DP2 light enum; pid stays TS0601"
     },
     {
+      "mfr": "_TZE2841000000_nt4pquef",
+      "pid": "TS0601",
+      "source": "P3432 forum #2284 Mcbazel MT-020808 / Z2M SGS02Z",
+      "note": "1000000-padded TZE284 variant; DP2 light enum; pid stays TS0601"
+    },
+    {
       "mfr": "_TZE200_wqashyqo",
       "pid": "TS0601",
       "source": "Z2M soil / device.js zg303Mfrs",
