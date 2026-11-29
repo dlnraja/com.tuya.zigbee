@@ -1038,6 +1038,222 @@
         "git_history": "be829b691b fix(P2670c): restore OTA manufacturerName exact case for Homey validate | 71213fba6b v9.0.1164: 434 drivers, 4174 FPs [skip ci] | ecabb3512d feat(P2670): Bastien deep complementary enrich — max variants/caps/countdown",
         "sibling_pids": "none in kb"
       }
+    },
+    {
+      "couple": "_TZE200_AC0FHFIQ|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "03544ef392 feat(P92.61): caseless complet — variante canonique pairing (2515), mfs_db dedupe, cache LRU TuyaNormalizer, migration 12 hotspots [skip ci] | fdd7b376ad fix(P92.47): 4950 variantes de casse (anti unknown device) + compacteur par groupes de casse (0 purge) + version 9.0.373 | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "none in kb"
+      }
+    },
+    {
+      "couple": "_TZE200_ac0fhfiq|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "03544ef392 feat(P92.61): caseless complet — variante canonique pairing (2515), mfs_db dedupe, cache LRU TuyaNormalizer, migration 12 hotspots [skip ci] | fdd7b376ad fix(P92.47): 4950 variantes de casse (anti unknown device) + compacteur par groupes de casse (0 purge) + version 9.0.373 | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "none in kb"
+      }
+    },
+    {
+      "couple": "_TZE204_AC0FHFIQ|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "_TZE204_ac0fhfiq|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE204_ac0fhfiq|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "z2m:TS0601_bidirectional_energy meter; zhc:TS0601_bidirectional_energy meter",
+        "zha": "not listed for TS0601",
+        "deconz": "deconz:BiDirectional zigbee energy meter (TS0601)",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "_TZE204_ac0fhfiq|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE284_AC0FHFIQ|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "_TZE284_ac0fhfiq|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE284_ac0fhfiq|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "z2m:TS0601_bidirectional_energy meter; zhc:TS0601_bidirectional_energy meter",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "_TZE284_ac0fhfiq|TS0601"
+      }
+    },
+    {
+      "couple": "_tze200_AC0FHFIQ|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "03544ef392 feat(P92.61): caseless complet — variante canonique pairing (2515), mfs_db dedupe, cache LRU TuyaNormalizer, migration 12 hotspots [skip ci] | fdd7b376ad fix(P92.47): 4950 variantes de casse (anti unknown device) + compacteur par groupes de casse (0 purge) + version 9.0.373 | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "none in kb"
+      }
+    },
+    {
+      "couple": "_tze200_ac0fhfiq|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "03544ef392 feat(P92.61): caseless complet — variante canonique pairing (2515), mfs_db dedupe, cache LRU TuyaNormalizer, migration 12 hotspots [skip ci] | fdd7b376ad fix(P92.47): 4950 variantes de casse (anti unknown device) + compacteur par groupes de casse (0 purge) + version 9.0.373 | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "none in kb"
+      }
+    },
+    {
+      "couple": "_tze204_AC0FHFIQ|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "_TZE204_ac0fhfiq|TS0601"
+      }
+    },
+    {
+      "couple": "_tze204_ac0fhfiq|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "_TZE204_ac0fhfiq|TS0601"
+      }
+    },
+    {
+      "couple": "_tze284_AC0FHFIQ|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "_TZE284_ac0fhfiq|TS0601"
+      }
+    },
+    {
+      "couple": "_tze284_ac0fhfiq|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3440",
+      "verdict": "Z2M TS0601_bidirectional_energy meter (150 A clamp, DP1/DP2/DP6/DP102) is a power meter, not a climate sensor; couple moved to power_meter (additive there, not lost)",
+      "sources": {
+        "z2m": "not listed for TS0601",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0601",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
+        "sibling_pids": "_TZE284_ac0fhfiq|TS0601"
+      }
     }
   ]
 }
