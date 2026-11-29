@@ -288,7 +288,7 @@ describe('P92.80 — deleted tooling reimplemented + Z2M gap imports', () => {
     for (const d of aoyanOwners.filter((x) => DEDICATED[x])) {
       assert.deepStrictEqual(JSON.parse(read(`drivers/${d}/driver.compose.json`)).zigbee.productId, DEDICATED[d], d);
     }
-    assert.deepStrictEqual(aoyanOwners.filter((x) => !DEDICATED[x]), ['soil_sensor'], 'aoyan claimed by soil_sensor (plus exact-model dedicated drivers) only');
+    assert.deepStrictEqual(aoyanOwners.filter((x) => !DEDICATED[x]).sort(), ['presence_sensor_radar', 'soil_sensor'], 'aoyan claimed by soil_sensor + presence_sensor_radar (Z2M hobeian.ts AY-204ZX/AY205Z/AY208Z) plus dedicated drivers only');
     const pr = JSON.parse(read('drivers/presence_sensor_radar/driver.compose.json'));
     assert.ok(pr.zigbee.manufacturerName.some((m) => /tze28c1000000/i.test(m)), 'ZF24 claimed');
   });
