@@ -125,7 +125,9 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
     try {
       const energy = (typeof this.getEnergy === 'function' && this.getEnergy()) || {};
       if (energy.mains === true || !Array.isArray(energy.batteries) || !energy.batteries.length) {
-        const batteries = this.driver?.manifest?.energy?.batteries || ['AA'];
+        const batteries = this.isNeoSprinkler
+          ? ['AA', 'AA', 'AA', 'AA']
+          : this.driver?.manifest?.energy?.batteries || ['AA'];
         if (typeof this.setEnergy === 'function') {await this.setEnergy({ batteries }).catch(() => {});}
       }
     } catch (_e) { /* soft */ }
@@ -161,6 +163,7 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
           : { capability: null, internal: 'water_total_raw' },
         19: { capability: null, internal: 'faults' },
         104: { capability: null, internal: 'child_lock' },
+        109: { capability: null, internal: 'on_with_countdown' },
       };
     }
     // WHY(P2864): Zemismart 214C - DP map from Z2M TS0601_water_valve + Zemismart 214c.py (see above).
@@ -271,9 +274,9 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
       await super.onNodeInit({ zclNode });
       try {
         const mgr = this.tuyaEF00Manager || this._tuyaEF00Manager;
-        if (this.isFrankeverValve && mgr && zclNode && typeof mgr.initialize === 'function') {
+        if ((this.isFrankeverValve || this.isNeoSprinkler || this.isZemismart214c) && mgr && zclNode && typeof mgr.initialize === 'function') {
           await mgr.initialize(zclNode);
-          this.log('[WATER-VALVE] P2473 TuyaEF00Manager.initialize armed');
+          this.log('[WATER-VALVE] P3434b EF00-only TuyaEF00Manager.initialize armed');
         }
         if (this.isFrankeverFkV02) {
           if (!this.hasCapability('valve_position')) {
@@ -480,6 +483,16 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
           await sendEf00DpMaxFallback(this, 9, sec, 'value');
         }
       }
+    }
+  }
+
+  async onEndDeviceAnnounce() {
+    if (typeof super.onEndDeviceAnnounce === 'function') {
+      await super.onEndDeviceAnnounce().catch(() => {});
+    }
+    // P3434b (Z2M neo.ts queryOnDeviceAnnounce / forum #2268): query sleepy 4xAA NEO sprinkler on wake.
+    if (this.isNeoSprinkler) {
+      await this.refreshValveStatus().catch(() => {});
     }
   }
 

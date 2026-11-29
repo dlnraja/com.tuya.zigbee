@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="960" height="960" viewBox="0 0 960 960" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="200" y="200" width="560" height="560" rx="60" stroke="black" stroke-width="40" fill="none"/>
-  <circle cx="480" cy="480" r="100" stroke="black" stroke-width="40" fill="none"/>
+  <!-- Dedicated digital LCD temperature & humidity sensor icon (GH#674 / P3434c) -->
+  <!-- Outer housing bezel -->
+  <rect x="130" y="150" width="700" height="660" rx="76" stroke="black" stroke-width="44" fill="none"/>
+  <!-- Inner LCD display window -->
+  <rect x="205" y="225" width="550" height="390" rx="30" stroke="black" stroke-width="28" fill="none"/>
+  <!-- Upper LCD: stylized digital 7-segment "23" + degree symbol -->
+  <!-- Digit "2" -->
+  <path d="M275 295H375V360H275V425H375" stroke="black" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Digit "3" -->
+  <path d="M435 295H535V360H455M535 360V425H435" stroke="black" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Degree ring -->
+  <circle cx="595" cy="312" r="22" stroke="black" stroke-width="22" fill="none"/>
+  <!-- Small "C" arc -->
+  <path d="M685 305C672 292 645 292 634 310C623 328 623 358 634 376C645 394 672 394 685 381" stroke="black" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <!-- Horizontal LCD divider -->
+  <line x1="250" y1="478" x2="710" y2="478" stroke="black" stroke-width="18" stroke-linecap="round"/>
+  <!-- Lower LCD: humidity droplet + digital humidity bars -->
+  <path d="M310 510C310 510 278 548 278 566C278 584 292 596 310 596C328 596 342 584 342 566C342 548 310 510 310 510Z" fill="black"/>
+  <line x1="390" y1="556" x2="555" y2="556" stroke="black" stroke-width="28" stroke-linecap="round"/>
+  <!-- Percent glyph -->
+  <circle cx="610" cy="534" r="14" fill="black"/>
+  <circle cx="670" cy="578" r="14" fill="black"/>
+  <line x1="666" y1="528" x2="614" y2="584" stroke="black" stroke-width="20" stroke-linecap="round"/>
+  <!-- Bottom bezel sensor vent / status dots -->
+  <line x1="380" y1="712" x2="580" y2="712" stroke="black" stroke-width="28" stroke-linecap="round"/>
 </svg>

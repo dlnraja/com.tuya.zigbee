@@ -550,6 +550,15 @@
       }
     },
     {
+      "id": "refresh_status",
+      "title": {
+        "en": "Refresh valve status (read-only)",
+        "fr": "Actualiser l'état de la vanne (lecture seule)",
+        "nl": "Klepstatus vernieuwen (alleen-lezen)",
+        "de": "Ventilstatus aktualisieren (nur lesen)"
+      }
+    },
+    {
       "id": "zigbee_rebind",
       "title": {
         "en": "Re-bind & reconfigure reporting",
