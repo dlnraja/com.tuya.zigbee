@@ -284,7 +284,7 @@ describe('P92.80 — deleted tooling reimplemented + Z2M gap imports', () => {
       try { return JSON.parse(read(`drivers/${d}/driver.compose.json`)).zigbee.manufacturerName.some((m) => /aoyan/i.test(m)); } catch (_) { return false; }
     });
     // P2958: exact-model dedicated drivers (AY204T radar, AY222Z leak) may hold AOYAN, only with their own model id.
-    const DEDICATED = { presence_radar_aoyan_ay204t: ['AY204T'], water_leak_aoyan_ay222z: ['AY222Z'] };
+    const DEDICATED = { presence_radar_aoyan_ay204t: ['AY204T', 'AY-204ZX', 'AY205Z', 'AY208Z'], water_leak_aoyan_ay222z: ['AY222Z'] }; // P3432: Z2M hobeian.ts AOYAN radar models
     for (const d of aoyanOwners.filter((x) => DEDICATED[x])) {
       assert.deepStrictEqual(JSON.parse(read(`drivers/${d}/driver.compose.json`)).zigbee.productId, DEDICATED[d], d);
     }

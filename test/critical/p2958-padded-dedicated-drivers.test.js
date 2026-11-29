@@ -10,7 +10,10 @@ const app = require('../../app.json');
 const c = require('../../scripts/maintenance/compact-zigbee-identifiers.cjs');
 
 const SPECS = {
-  presence_radar_aoyan_ay204t: { mfr: ['AOYAN  '], pid: ['AY204T'], base: 'presence_sensor_radar' },
+  // P3432: the AOYAN radar models of Z2M hobeian.ts (AY-204ZX = ZG-204ZK, AY205Z = ZG-204ZM, AY208Z = ZG-204ZH
+  // whiteLabels, fingerprint manufacturerName "AOYAN") join their padded AY204T sibling here instead of
+  // crossing AOYAN with every pid of the shared radar compose (P3039d parasitic ratchet).
+  presence_radar_aoyan_ay204t: { mfr: ['AOYAN  ', 'AOYAN'], pid: ['AY204T', 'AY-204ZX', 'AY205Z', 'AY208Z'], base: 'presence_sensor_radar' },
   water_leak_aoyan_ay222z: { mfr: ['AOYAN', 'AOYAN  '], pid: ['AY222Z'], base: 'water_leak_sensor' },
   water_leak_blitzwolf_bw_is9: { mfr: ['_TZ3000_eit7p838 ', '_TZ3000_eit7p838', '_tz3000_eit7p838'], pid: ['TS0207'], base: 'water_leak_sensor' },
 };

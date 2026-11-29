@@ -70,10 +70,14 @@
   "subDevices": [],
   "zigbee": {
     "manufacturerName": [
-      "AOYAN  "
+      "AOYAN  ",
+      "AOYAN"
     ],
     "productId": [
-      "AY204T"
+      "AY204T",
+      "AY-204ZX",
+      "AY205Z",
+      "AY208Z"
     ],
     "endpoints": {
       "1": {

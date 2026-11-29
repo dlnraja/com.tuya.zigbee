@@ -1002,6 +1002,42 @@
         "git_history": "03544ef392 feat(P92.61): caseless complet — variante canonique pairing (2515), mfs_db dedupe, cache LRU TuyaNormalizer, migration 12 hotspots [skip ci] | fdd7b376ad fix(P92.47): 4950 variantes de casse (anti unknown device) + compacteur par groupes de casse (0 purge) + version 9.0.373 | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
         "sibling_pids": "_TZE284_sonkaxrd|TS0601"
       }
+    },
+    {
+      "couple": "AOYAN|AY-204ZX",
+      "driver": "presence_sensor_radar",
+      "pr": "P3432",
+      "verdict": "AOYAN on the shared radar compose is crossed with every radar pid (about 108 parasitic couples, P3039d ratchet), and aoyan belongs to soil_sensor (cross-source W4). Added 2026-11-29 01:59 (P3428), never in a published build (last upload 9.0.1643). The real AOYAN radar couples AY204T/AY-204ZX/AY205Z/AY208Z move to the exact-model dedicated driver presence_radar_aoyan_ay204t (P2958 pattern); getSensorConfig keeps the read-time routing.",
+      "sources": {
+        "z2m": "z2m:ZG-204ZE; zhc:ZG-204ZE",
+        "zha": "not listed for AY-204ZX",
+        "deconz": "not listed for AY-204ZX",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for AY-204ZX",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "0d61a5a3e7 feat(P2531): complementary coverage mega forum/Z2M/ZHA/OEM overlays tip 9.0.970 | a69a87400e feat(P2530e): expand recent-couple OEM/case variants + caps tip 9.0.969 | ad8487ecf8 feat(P92.80): z2m-gap-audit v2 réimplémenté + import 45 mfrs Z2M (TRV brands thaleos/hy368/TV02, aoyan, ZF24 préfixe corrompu) [skip ci]",
+        "sibling_pids": "AOYAN|AY-204Z, AOYAN|AY-204ZX, AOYAN|AY-223Z, AOYAN|AY02SZ, AOYAN|AY204T, AOYAN|AY205Z, AOYAN|AY208Z, AOYAN|AY222Z, AOYAN|AY301Z-2CH"
+      }
+    },
+    {
+      "couple": "HEOBIAN|ZG-204ZK",
+      "driver": "presence_sensor_radar",
+      "pr": "P3432",
+      "verdict": "HEOBIAN is a read-time alias only (P3077 batch 5), never a compose form; re-added 2026-11-29 by P3428, never in a published build (last upload 9.0.1643). getSensorConfig still routes HEOBIAN at read time.",
+      "sources": {
+        "z2m": "not listed for ZG-204ZK",
+        "zha": "not listed for ZG-204ZK",
+        "deconz": "not listed for ZG-204ZK",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for ZG-204ZK",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "be829b691b fix(P2670c): restore OTA manufacturerName exact case for Homey validate | 71213fba6b v9.0.1164: 434 drivers, 4174 FPs [skip ci] | ecabb3512d feat(P2670): Bastien deep complementary enrich — max variants/caps/countdown",
+        "sibling_pids": "none in kb"
+      }
     }
   ]
 }
