@@ -1521,12 +1521,12 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     } else if (requiredCaps.has('measure_battery') && typeof this.setEnergy === 'function') {
       // WHY(P2472a): compose no longer declares energy.batteries - battery HOBEIAN radars
       // must opt-in at runtime so Homey Energy UI stays correct without poisoning mains.
-      const cfgBatteries = Array.isArray(this._getRadarConfig?.()?.batteries) && this._getRadarConfig().batteries.length > 0
-        ? this._getRadarConfig().batteries
-        : ['CR2032', 'CR2450', 'AAA', 'AA', 'CR123A', 'INTERNAL'];
-      await this.setEnergy({
-        batteries: cfgBatteries,
-      }).catch(() => {});
+      const cfgBatteries = this._getRadarConfig?.()?.batteries;
+      await this.setEnergy(
+        Array.isArray(cfgBatteries) && cfgBatteries.length > 0
+          ? { batteries: cfgBatteries }
+          : { batteries: ['CR2032', 'CR2450', 'AAA', 'AA', 'CR123A', 'INTERNAL'] }
+      ).catch(() => {});
     }
   }
 
