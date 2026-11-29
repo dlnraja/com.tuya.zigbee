@@ -455,6 +455,23 @@
         "en": "Set child lock to [[state]]",
         "fr": "Régler le verrouillage enfant sur [[state]]"
       }
+    },
+    {
+      "id": "water_valve_smart_refresh_status",
+      "title": {
+        "en": "Refresh valve status (read-only)",
+        "fr": "Actualiser l'état de la vanne (lecture seule)",
+        "de": "Ventilstatus aktualisieren (nur lesen)",
+        "nl": "Klepstatus vernieuwen (alleen-lezen)"
+      },
+      "hint": {
+        "en": "Asks the valve to report its current state and position. Sends no open or close command."
+      },
+      "args": [],
+      "titleFormatted": {
+        "en": "Refresh valve status (read-only)",
+        "fr": "Actualiser l'état de la vanne (lecture seule)"
+      }
     }
   ]
 }

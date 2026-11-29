@@ -21,6 +21,8 @@ class pir_sensor_2 extends TuyaZigbeeDevice {
 		// left every capability dead). Works on existing pairings, no re-pair.
 		require('../../lib/zigbee/ZoneStatusRx').attachMotionRx(this, zclNode, {
 			onStatus: (motion, bits, source) => {
+				// P3438: a TS020C frame means the node is awake - complete the Tuya handshake once.
+				require('../../lib/zigbee/Ts020cRx').noteWake(this, zclNode, source || 'ias');
 				if (source === 'ias-notify') {
 					this.log('IASZoneStatusChangeNotification received:', bits && bits.value);
 				}

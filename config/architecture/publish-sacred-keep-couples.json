@@ -2965,6 +2965,18 @@
       "pid": "TS0202",
       "driverId": "presence_sensor_radar",
       "note": "P3429: Z2M hobeian.ts ZG-204ZV / HS204ZV Tuya fingerprint"
+    },
+    {
+      "mfr": "_TZ3250_int1a7ht",
+      "pid": "TS020C",
+      "driverId": "pir_sensor_2",
+      "note": "P3438: TS020C PIR (GreenBlue GB740), ZHA quirks #5709 + forum 162420; pin so compaction keeps the TS020C couple on pir_sensor_2"
+    },
+    {
+      "mfr": "_TZ3250_n8vj4qkh",
+      "pid": "TS020C",
+      "driverId": "pir_sensor_2",
+      "note": "P3438 forum 140352#2277 (TFD_Home) TS020C PIR; ZHA quirks #5709 comment 2026-11-21 (EnchantedDevice quirk confirmed working)"
     }
   ]
 }

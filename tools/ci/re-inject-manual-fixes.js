@@ -873,11 +873,15 @@ function stripVirtualIrRemoteZigbee() {
   const fp = path.join(ROOT, 'drivers', 'ir_remote', 'driver.compose.json');
   if (!fs.existsSync(fp)) return false;
   const j = JSON.parse(fs.readFileSync(fp, 'utf8'));
-  if (!j.zigbee && !j.connectivity) return false;
+  // WHY(P3438): keep `connectivity` as an array without "zigbee" instead of deleting it. Deleting it
+  // (version write-back of 9.0.1646) broke the P3415 gate "every driver declares connectivity".
+  const conn = Array.isArray(j.connectivity) ? j.connectivity.filter((c) => c !== 'zigbee') : [];
+  const connOk = Array.isArray(j.connectivity) && conn.length === j.connectivity.length;
+  if (!j.zigbee && connOk) return false;
   delete j.zigbee;
-  delete j.connectivity;
+  j.connectivity = conn;
   fs.writeFileSync(fp, `${JSON.stringify(j, null, 2)}\n`);
-  console.log('  ✅ p2487-ir-remote-virtual: stripped zigbee/connectivity from ir_remote');
+  console.log('  ✅ p2487-ir-remote-virtual: stripped zigbee block/connectivity from ir_remote (connectivity kept as array)');
   return true;
 }
 
