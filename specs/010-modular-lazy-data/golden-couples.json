@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T23:51:09.962Z",
+ "generated": "2026-11-30T14:02:14.766Z",
  "drivers": 421,
  "snapshot": {
   "air_conditioner_aetz01": {
@@ -117,9 +117,9 @@
    "pidSha": "455c46e8c8549693"
   },
   "bulb_dimmable": {
-   "mfr": 37,
+   "mfr": 38,
    "pid": 86,
-   "mfrSha": "0fa25870ce4142cb",
+   "mfrSha": "0adc114e52105d5f",
    "pidSha": "cbc5247d1f17c54e"
   },
   "bulb_dimmable_dimmer": {
@@ -297,9 +297,9 @@
    "pidSha": "4809a771f46a5606"
   },
   "climate_sensor_2": {
-   "mfr": 3,
+   "mfr": 4,
    "pid": 1,
-   "mfrSha": "8b50c60dcc0ca054",
+   "mfrSha": "5d9b80704daf7108",
    "pidSha": "455c46e8c8549693"
   },
   "climate_sensor_device": {
@@ -351,9 +351,9 @@
    "pidSha": "455c46e8c8549693"
   },
   "climate_sensor_zt08": {
-   "mfr": 3,
+   "mfr": 4,
    "pid": 1,
-   "mfrSha": "1801e8f2b469866c",
+   "mfrSha": "15e7f7e3d8406e2c",
    "pidSha": "455c46e8c8549693"
   },
   "co_sensor": {
@@ -429,9 +429,9 @@
    "pidSha": "00ba96ff94eb4bb5"
   },
   "curtain_motor_2": {
-   "mfr": 3,
+   "mfr": 4,
    "pid": 1,
-   "mfrSha": "5c8d2e71583abd0b",
+   "mfrSha": "e0f445f000bd1fc0",
    "pidSha": "455c46e8c8549693"
   },
   "curtain_motor_shutter": {
@@ -1323,9 +1323,9 @@
    "pidSha": "3041fd34f640ddcb"
   },
   "presence_sensor_radar": {
-   "mfr": 255,
+   "mfr": 256,
    "pid": 56,
-   "mfrSha": "265b6d9bb5310958",
+   "mfrSha": "bd699f1427d23a7b",
    "pidSha": "ac803567e8fc211a"
   },
   "radar_sensor": {
@@ -1983,9 +1983,9 @@
    "pidSha": "d885bcbf1a605531"
   },
   "switch_1gang": {
-   "mfr": 357,
+   "mfr": 359,
    "pid": 38,
-   "mfrSha": "81be6a14bd49937f",
+   "mfrSha": "08a64554588b1b00",
    "pidSha": "fd65b1d55ed8db6a"
   },
   "switch_2_gang": {
@@ -2001,9 +2001,9 @@
    "pidSha": "ffc6ba76002e2990"
   },
   "switch_2gang": {
-   "mfr": 103,
+   "mfr": 104,
    "pid": 15,
-   "mfrSha": "c10357cc2ea2c217",
+   "mfrSha": "880ada8bfe34dd84",
    "pidSha": "f01c166c2aa06e7b"
   },
   "switch_2gang_ts0002": {
@@ -2247,9 +2247,9 @@
    "pidSha": "455c46e8c8549693"
   },
   "universal_zigbee": {
-   "mfr": 50,
+   "mfr": 49,
    "pid": 66,
-   "mfrSha": "af8f2b94a0b59c86",
+   "mfrSha": "97bed13d883908e5",
    "pidSha": "93b18540f1bb98f9"
   },
   "usb_dongle_dual_repeater": {
@@ -2463,9 +2463,9 @@
    "pidSha": "455c46e8c8549693"
   },
   "wall_thermostat": {
-   "mfr": 50,
+   "mfr": 51,
    "pid": 2,
-   "mfrSha": "62f5f2c542596796",
+   "mfrSha": "ede21c4df680a34d",
    "pidSha": "a56800d53024720a"
   },
   "water_detector": {
@@ -2499,9 +2499,9 @@
    "pidSha": "641a6f2b551d37be"
   },
   "water_tank_monitor": {
-   "mfr": 9,
+   "mfr": 11,
    "pid": 3,
-   "mfrSha": "f767512628ce4250",
+   "mfrSha": "9a9b79212babb6ad",
    "pidSha": "4e3ef65e098cb0b3"
   },
   "water_valve_garden": {
