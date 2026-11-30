@@ -324,8 +324,8 @@
     "fr": "Corrigé : capteurs d'ambiance et appairage et reconnaissance des appareils. Et 1 autre changement dans le coeur de l'app."
   },
   "5.12.562": {
-    "en": "Changed: lazy unit tests stay lazy when Module._load is hooked; boot reporting gate and bounded per-device trackers; device classes load on first use, not at app start [skip ci].",
-    "fr": "Modifié : lazy unit tests stay lazy when Module._load is hooked; boot reporting gate and bounded per-device trackers; device classes load on first use, not at app start [skip ci]."
+    "en": "Changed: lazy unit tests stay lazy when Module._load is hooked; boot reporting gate and bounded per-device trackers; device classes load on first use, not at app start.",
+    "fr": "Modifié : lazy unit tests stay lazy when Module._load is hooked; boot reporting gate and bounded per-device trackers; device classes load on first use, not at app start."
   },
   "5.12.561": {
     "en": "Fixed: fans and air purifiers & Flow cards (TS0043). Plus 2 other changes in the app core.",

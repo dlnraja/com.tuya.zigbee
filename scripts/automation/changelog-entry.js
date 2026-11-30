@@ -84,6 +84,7 @@ function summarize(subjects) {
 const BUMP_SUBJECT = /^(?:chore|release|build)(?:\([^)]*\))?:\s*v?\d+\.\d+\.\d+\b|source manifests [\d.]+ -> \d+\.\d+\.\d+/i;
 
 /** Precise en/fr note from our commits (families, model ids), in our own words; summarize() if the backfill module is missing. */
+// WHY(P3443): bastien 1.0.269 note read "... standby anchor [skip ci] (P3421 ...)" - CI markers are not user text.
 function runtimeHeads(subjects) {
   const items = [];
   for (const s of subjects || []) {
@@ -92,7 +93,7 @@ function runtimeHeads(subjects) {
     const runtime = p.type === 'fix' || p.type === 'feat' || p.type === 'perf'
       || (p.type === 'chore' && /^(diag|drivers|lib|app)\b/i.test(p.scope));
     if (!runtime) continue;
-    const head = p.rest.replace(/\(credit[^)]*\)/gi, '').replace(/\s*[—(;].*$/, '').replace(/\b(P\d{3,5}[a-z]?|GH#\d+|#\d{2,5})\b:?/g, '').replace(/\s+/g, ' ').trim();
+    const head = p.rest.replace(/\[(?:skip ci|ci skip|skip release|no ci)\]/gi, '').replace(/\(credit[^)]*\)/gi, '').replace(/\s*[—(;].*$/, '').replace(/\b(P\d{3,5}[a-z]?|GH#\d+|#\d{2,5})\b:?/g, '').replace(/\s+/g, ' ').trim();
     if (head && !items.some((x) => x.toLowerCase() === head.toLowerCase())) items.push(head.length > 90 ? `${head.slice(0, 87)}...` : head);
   }
   return items.slice(0, 4);
@@ -122,7 +123,7 @@ function specific(subjects, base) {
     const p = parseSubject(s);
     if (p.type && !USER_TYPES.has(p.type)) continue;
     for (const r of `${p.scope} ${p.rest}`.match(/\bP\d{3,5}[a-z]?\b|GH#\d+|#\d{2,5}\b/g) || []) if (!refs.includes(r)) refs.push(r);
-    const head = p.rest.replace(/\(credit[^)]*\)/gi, '').replace(/\s*[—(;].*$/, '').replace(/\b(P\d{3,5}[a-z]?|GH#\d+|#\d{2,5})\b:?/g, '').replace(/\s+/g, ' ').trim();
+    const head = p.rest.replace(/\[(?:skip ci|ci skip|skip release|no ci)\]/gi, '').replace(/\(credit[^)]*\)/gi, '').replace(/\s*[—(;].*$/, '').replace(/\b(P\d{3,5}[a-z]?|GH#\d+|#\d{2,5})\b:?/g, '').replace(/\s+/g, ' ').trim();
     if (head && !items.some((x) => x.toLowerCase() === head.toLowerCase())) items.push(head.length > 90 ? `${head.slice(0, 87)}...` : head);
   }
   if (!items.length) return base;
