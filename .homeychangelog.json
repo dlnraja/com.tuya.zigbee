@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1648": {
+    "en": "New: device settings. Fixed: motion sensors & climate sensors (ZG-204ZL). Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : réglages des appareils. Corrigé : détecteurs de mouvement & capteurs d'ambiance (ZG-204ZL). Et 2 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1647": {
-    "en": "Fixed: general reliability (ZG-204ZK) and Flow cards. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : fiabilité générale (ZG-204ZK) et cartes Flow. En coulisses : tests et contrôles de publication."
+    "en": "Fixed: general reliability (ZG-204ZK) and Flow cards. Behind the scenes: tests and publishing checks."
   },
   "9.0.1646": {
     "en": "New: safety sensors & memory and timers and device support (ZG-204ZK, ZG-204ZP). Fixed: general reliability (ZG-204ZK) and Flow cards. Plus 5 other changes in the app core. Behind the scenes: tests and publishing checks."
@@ -978,9 +981,5 @@
   "9.0.1626": {
     "en": "Fixed: pairing and device recognition, general reliability (TS0601) and device settings. Faster: lights and dimmers. Behind the scenes: tests and publishing checks.",
     "fr": "Corrigé : appairage et reconnaissance des appareils, fiabilité générale (TS0601) et réglages des appareils. Plus rapide : éclairages et variateurs. En coulisses : tests et contrôles de publication."
-  },
-  "9.0.1624": {
-    "en": "Changed: keep the contract - a changed DP value still logs once more before the per-DP log throt.",
-    "fr": "Modifié : le contrat est conserve : une valeur DP changee est encore journalisée une fois avant le plafonnement par DP."
   }
 }
