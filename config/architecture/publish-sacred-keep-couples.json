@@ -2443,6 +2443,30 @@
       "pid": "TS0601",
       "driverId": "power_meter",
       "note": "P3440 (P3447 port): Z2M TS0601_bidirectional_energy meter (150 A clamp); moved from climate_sensor so produced energy shows"
+    },
+    {
+      "mfr": "_TZE2841000000_s4ihi63r",
+      "pid": "TS0601",
+      "driverId": "climate_sensor",
+      "note": "P3451 port of P3445 weekly upstream 2026-11-30: zhc nous.ts Nous E6 LCD temp/humidity (cf0c7ec, #13923), same definition as _TZE284_wtikaxzs/_TZE200_nnrfa68v"
+    },
+    {
+      "mfr": "_TZE28C1000000_fwondbzy",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3451 port of P3445 weekly upstream 2026-11-30: zhc tuya.ts TS0601_smart_human_presence_sensor_1 / Moes ZSS-QY-HP (535ff42, #13914), same definition as _TZE204/_TZE284_fwondbzy"
+    },
+    {
+      "mfr": "_TZE284_q9xty0ad",
+      "pid": "TS0601",
+      "driverId": "curtain_motor",
+      "note": "P3451 port of P3445 weekly upstream 2026-11-30: zhc tuya.ts Ayvolt blinds definition [_TZE204_q9xty0ad, _TZE284_q9xty0ad] (cd1d570, #13904)"
+    },
+    {
+      "mfr": "_TZE2841000000_zm8zpwas",
+      "pid": "TS0601",
+      "driverId": "water_valve_smart",
+      "note": "P3451 port of P3445 weekly upstream 2026-11-30: zhc tuya.ts Novato ZPV-01 valve (b86a9ba, Z2M #33817), same definition as _TZE284_sdvbnmj5"
     }
   ]
 }
