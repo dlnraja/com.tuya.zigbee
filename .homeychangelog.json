@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.269": {
+    "en": "Fixed: device settings: calibration keeps the floor under the standby anchor [skip ci] (P3421, P3067, P3412).",
+    "fr": "Corrigé : réglages des appareils : calibration keeps the floor under the standby anchor [skip ci] (P3421, P3067, P3412)."
+  },
   "1.0.268": {
     "en": "Fixed: motion sensors & climate sensors (ZG-204ZL).",
     "fr": "Corrigé : détecteurs de mouvement & capteurs d'ambiance (ZG-204ZL)."
