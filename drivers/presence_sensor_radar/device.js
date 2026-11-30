@@ -87,11 +87,16 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    * (sensitivity/range/delay DPs must show as driver-owned to DynCap).
    */
   get dpMappings() {
-    if (this._dynamicDpMappings && Object.keys(this._dynamicDpMappings).length) {
-      return this._dynamicDpMappings;
-    }
     const config = this._getRadarConfig() || {};
-    return config.dpMap || {};
+    const dyn = this._dynamicDpMappings && typeof this._dynamicDpMappings === 'object'
+      ? this._dynamicDpMappings
+      : {};
+    // WHY(P3462 / diag 831546c9): ManufacturerVariationManager may replace
+    // _dynamicDpMappings with a generic TS0601 map that drops DP124 (cap:null
+    // internal). config.dpMap must win so UnifiedSensorBase / DP-AUTO cannot
+    // guess measure_battery=10 from the constant radar self-test value.
+    const fromConfig = config.dpMap || {};
+    return { ...dyn, ...fromConfig };
   }
 
   get sensorCapabilities() {
@@ -1689,14 +1694,32 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    * goes back to "no reading". A later real report paints the value and
    * latches p3458_zg204zk_battery_trusted so a genuine 10 % is never cleared.
    */
+  _p3462MarketingOrModelId() {
+    // WHY(P3462): same order as P3439 _getRadarConfig - marketing id in
+    // zb_product_id must win over a generic Tuya Zigbee modelId (TS0601).
+    const generic = /^(ts0601|ts0202|ts0203|ts0207)$/i;
+    const product = String(
+      this.getSetting?.('zb_product_id')
+      || this.getStoreValue?.('productId')
+      || this.getData?.()?.productId
+      || ''
+    ).trim();
+    const model = String(MfrHelper.getModelId(this) || this.getSetting?.('zb_model_id') || '').trim();
+    if (product && !generic.test(product)) {return product;}
+    if (model && !generic.test(model)) {return model;}
+    return product || model || '';
+  }
+
   _isExactZg204ZkCouple() {
     try {
+      // WHY(P3462 / diag 831546c9 on 9.0.1653): if the radar config already
+      // resolved HOBEIAN_ZG204ZK, trust it. Also prefer zb_product_id when
+      // getModelId() is TS0601 so HOBEIAN + ZG-204ZK is not missed (HOBEIAN
+      // is the brand name, not a TZE id in the SSOT sensors list).
+      const cached = this._cachedRadarConfig;
+      if (cached && cached.configName === 'HOBEIAN_ZG204ZK') {return true;}
       const mfr = String(MfrHelper.getManufacturerName(this) || '').trim();
-      const pid = String(MfrHelper.getModelId(this)
-        || this.getSetting?.('zb_product_id')
-        || this.getStoreValue?.('productId')
-        || this.getData?.()?.productId
-        || '').trim();
+      const pid = String(this._p3462MarketingOrModelId() || '').trim();
       if (!mfr) {return false;}
       const mfrL = mfr.toLowerCase();
       const pidL = pid.toLowerCase();
