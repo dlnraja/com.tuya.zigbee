@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.587": {
+  "5.12.588": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.587": {
+    "en": "Fixed: pairing and device recognition, presence radars & battery reporting (ZG-204ZK) and sirens.",
+    "fr": "Corrigé : appairage et reconnaissance des appareils, radars de présence & niveau de batterie (ZG-204ZK) et sirènes."
   },
   "5.12.586": {
     "en": "Fixed: sirens and memory and timers: port device compat to stable - ac0fhfiq bidirectional clamp meter climate_sensor -> pow...; heap JSON gate honours trailing-slash .homeyignore dirs (P3447, P3440, #588, P3423, P3444, P3443).",
