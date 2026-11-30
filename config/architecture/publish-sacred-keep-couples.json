@@ -2425,6 +2425,12 @@
       "pid": "TS020C",
       "driverId": "pir_sensor_2",
       "note": "P3438 forum 140352#2277 (TFD_Home) TS020C PIR; ZHA quirks #5709 comment 2026-11-21 (EnchantedDevice quirk confirmed working)"
+    },
+    {
+      "mfr": "_TZE2841000000_hodyryli",
+      "pid": "TS0601",
+      "driverId": "climate_sensor_zt08",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts ZT08 weather station, long-id twin of the hodyryli couple already on this driver (ZT08 signed temperature fix b0a32b0/16cc40a)"
     }
   ]
 }

@@ -5,6 +5,7 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const UnifiedSensorBase = require('../../lib/devices/UnifiedSensorBase');
 const { ClimateInference, BatteryInference } = require('../../lib/IntelligentSensorInference');
 const { containsCI } = require('../../lib/utils/CaseInsensitiveMatcher');
+const { signed16Tenths } = require('../../lib/tuya/SignedTemperature');
 
 const BATTERY_STATE_ENUM = { 0: 10, 1: 50, 2: 100 };
 
@@ -124,11 +125,13 @@ class ClimateSensorDevice extends UnifiedSensorBase {
     // TZ-ZT01_GA4 / _TZE284_8se38w3c and its long-name twin _TZE2841000000_8se38w3c
     // (forum 140352#2265, okidoki; DP layout per Z2M tuya.ts TZ-ZT01_GA4): same DP3 battery_state enum.
     if (containsCI(mfr, 'hodyryli') || containsCI(mfr, '8se38w3c')) {
+      // P3445: ZT08 temperature DPs are signed 16-bit tenths (zhc b0a32b0/16cc40a); TZ-ZT01_GA4 stays divideBy10 upstream
+      const zt08 = containsCI(mfr, 'hodyryli');
       return {
-        1: { capability: 'measure_temperature', smartDivisor: true, useInference: true },
+        1: zt08 ? { capability: 'measure_temperature', transform: signed16Tenths, useInference: true } : { capability: 'measure_temperature', smartDivisor: true, useInference: true },
         2: { capability: 'measure_humidity', smartDivisor: true, useInference: true },
         3: { capability: 'measure_battery', transform: (v) => BATTERY_STATE_ENUM[Number(v)] ?? v },
-        38: { capability: 'measure_temperature.probe', smartDivisor: true, dynamicAdd: true }
+        38: zt08 ? { capability: 'measure_temperature.probe', transform: signed16Tenths, dynamicAdd: true } : { capability: 'measure_temperature.probe', smartDivisor: true, dynamicAdd: true }
       };
     }
 

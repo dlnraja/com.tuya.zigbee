@@ -7,6 +7,7 @@ const GlobalTimeSyncEngine = require('../../lib/tuya/GlobalTimeSyncEngine');
 const UnifiedBatteryHandler = require('../../lib/battery/UnifiedBatteryHandler');
 const { ClimateInference, BatteryInference } = require('../../lib/IntelligentSensorInference');
 const { safeSetTimeout, safeClearTimeout } = require('../../lib/utils/safe-timers');
+const { signed16Tenths } = require('../../lib/tuya/SignedTemperature');
 
 /**
  * P133 / GH #513 - Dedicated thin driver for ZT08 LCD climate
@@ -27,13 +28,14 @@ class ClimateSensorZt08Device extends UnifiedSensorBase {
   get dpMappings() {
     return {
       // Z2M ZT08: DP1 temp/10, DP2 humidity raw 0-100, DP3 battery enum, DP38 probe/10
-      1: { capability: 'measure_temperature', smartDivisor: true, useInference: true },
+      // P3445: DP1/DP38 are signed 16-bit tenths, high word may be garbage (zhc b0a32b0/16cc40a, Z2M #33850)
+      1: { capability: 'measure_temperature', transform: signed16Tenths, useInference: true },
       2: { capability: 'measure_humidity', smartDivisor: true, useInference: true },
       3: {
         capability: 'measure_battery',
         transform: (v) => UnifiedBatteryHandler.calculateFromTuyaDP(v, 'enum3'),
       },
-      38: { capability: 'measure_temperature.probe', smartDivisor: true, dynamicAdd: true },
+      38: { capability: 'measure_temperature.probe', transform: signed16Tenths, dynamicAdd: true },
     };
   }
 
