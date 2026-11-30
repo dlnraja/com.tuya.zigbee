@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.592": {
+  "5.12.593": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.592": {
+    "en": "Fixed: presence radars & device settings (ZG-204ZK).",
+    "fr": "Corrigé : radars de présence & réglages des appareils (ZG-204ZK)."
   },
   "5.12.591": {
     "en": "Fixed: battery reporting (ZG-204ZK, TS0601).",
