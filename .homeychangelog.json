@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.589": {
+  "5.12.590": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.589": {
+    "en": "Changed: changelog subjects walk past a late skip-ci version writeback so store notes are not a ....",
+    "fr": "Modifié : changelog subjects walk past a late skip-ci version writeback so store notes are not a ...."
   },
   "5.12.588": {
     "en": "Fixed: pairing and device recognition for weekly upstream couples (Nous E6, Moes ZSS-QY-HP, Ayvolt curtain, Novato ZPV-01, ZT08 signed temperature) and Tuya zero-padded manufacturer ids (_TZE2841000000_*, _TZE28C1000000_*).",
