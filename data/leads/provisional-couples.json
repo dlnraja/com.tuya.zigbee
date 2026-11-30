@@ -19,17 +19,21 @@
    "mfr": "_TZ3210_cmnwaylf",
    "pid": "TS0501B",
    "host": "universal_zigbee",
-   "status": "provisional",
+   "status": "promoted",
    "confidence": 0.6,
    "item": "dlnraja-issue:588",
    "evidence": "mfr in evidence + unique productId in references",
    "refs": [
     "https://www.zigbee2mqtt.io/devices/TS0202_3.html",
     "https://github.com/Koenkk/zigbee-herdsman-converters/blob/7462b541b367c301057aee995e6e6756e5f7e985/src/devices/tuya.ts#L5329",
-    "https://www.zigbee2mqtt.io/devices/ECD-ZB-REPEATER.html"
+    "https://www.zigbee2mqtt.io/devices/ECD-ZB-REPEATER.html",
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L5890"
    ],
    "why": "no sibling manufacturerName of the reference is on a specific driver with this productId",
-   "since": "2026-11-01"
+   "since": "2026-11-01",
+   "driver": "bulb_dimmable",
+   "at": "2026-11-30",
+   "reason": "P3457: zhc tuya.ts ECD-ZB-REPEATER (tuyaLight ZCL onOff/level), sibling TS0501B whitelabels dxroobu3/dbilpfqk already on bulb_dimmable"
   },
   {
    "mfr": "_TZE204_zajeikkt",

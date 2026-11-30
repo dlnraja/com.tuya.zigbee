@@ -3061,6 +3061,12 @@
       "pid": "TS0601",
       "driverId": "water_valve_smart",
       "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts Novato ZPV-01 valve (b86a9ba, Z2M #33817), same definition as _TZE284_sdvbnmj5"
+    },
+    {
+      "mfr": "_TZ3210_cmnwaylf",
+      "pid": "TS0501B",
+      "driverId": "bulb_dimmable",
+      "note": "P3457 2026-11-30: zhc tuya.ts ECD-ZB-REPEATER (ECODO, tuyaLight on/off + level ZCL): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L5890 ; same TS0501B whitelabel family as _TZ3210_dxroobu3/_TZ3210_dbilpfqk already on bulb_dimmable"
     }
   ]
 }
