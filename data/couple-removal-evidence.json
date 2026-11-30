@@ -1254,6 +1254,24 @@
         "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
         "sibling_pids": "_TZE284_ac0fhfiq|TS0601"
       }
+    },
+    {
+      "couple": "_TZ3210_cmnwaylf|TS0501B",
+      "driver": "universal_zigbee",
+      "pr": "P3457",
+      "verdict": "moved to bulb_dimmable; zhc tuya.ts ECD-ZB-REPEATER L5890 (tuyaLight)",
+      "sources": {
+        "z2m": "z2m:TS0202_3; zhc:TS0202_3",
+        "zha": "not listed for TS0501B",
+        "deconz": "not listed for TS0501B",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS0501B",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "28528117f4 fix(P3457): promote ECODO ECD-ZB-REPEATER _TZ3210_cmnwaylf|TS0501B universal_zigbee -> bulb_dimmable (zhc tuya.ts tuyaLight, siblings dxroobu3/dbilpfqk); Vareo HYT001ZB + Appartme APRM-04-005 stay provisional (need per-couple DP profile) | 3285e03418 fix(P3432): HOBEIAN ZG-204ZK dead after pair (#2283) - keep Tuya DP primary for HOBEIAN DP radars (native modelId + IAS/0x0406 interview), passive EF00 RX when 0xEF00 hidden, one sleepy magic read, no 60 s poll; master CI green (AOYAN/HEOBIAN/odd-case forms off the shared radar compose, never published); add _TZE2841000000_nt4pquef to soil_sensor (#2284)",
+        "sibling_pids": "_TZ3210_cmnwaylf|TS0501B"
+      }
     }
   ]
 }
