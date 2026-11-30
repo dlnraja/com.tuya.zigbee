@@ -45,8 +45,11 @@ function isIgnored(rel, ignoreSet) {
         `^${pat.replace(/\./g, '\\.').replace(/\*\*/g, '.*').replace(/\*/g, '[^/]*')}$`,
       );
       if (re.test(n)) return true;
-    } else if (n === pat || n.startsWith(`${pat}/`)) {
-      return true;
+    } else {
+      // WHY(P3444): Homey .homeyignore takes directory patterns with a trailing slash ("data/leads/");
+      // the old test looked for "data/leads//x" and failed master Syntax Check on a 2 MB ignored lead file.
+      const dir = pat.replace(/\/+$/, '');
+      if (n === dir || n.startsWith(`${dir}/`)) return true;
     }
   }
   return false;
