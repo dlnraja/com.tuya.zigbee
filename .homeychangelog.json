@@ -236,8 +236,8 @@
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
   },
   "5.12.588": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Fixed: pairing and device recognition for weekly upstream couples (Nous E6, Moes ZSS-QY-HP, Ayvolt curtain, Novato ZPV-01, ZT08 signed temperature) and Tuya zero-padded manufacturer ids (_TZE2841000000_*, _TZE28C1000000_*).",
+    "fr": "Corrigé : appairage et reconnaissance des appareils pour les couples hebdomadaires (Nous E6, Moes ZSS-QY-HP, rideau Ayvolt, Novato ZPV-01, température signée ZT08) et identifiants fabricant Tuya zero-padded (_TZE2841000000_*, _TZE28C1000000_*)."
   },
   "5.12.587": {
     "en": "Fixed: pairing and device recognition, presence radars & battery reporting (ZG-204ZK) and sirens.",
