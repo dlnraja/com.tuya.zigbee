@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1652": {
+    "en": "Fixed: pairing and device recognition (TS0501B). Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : appairage et reconnaissance des appareils (TS0501B). Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1651": {
-    "en": "Fixed: battery reporting and presence radars (ZG-204ZK). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : niveau de batterie et radars de présence (ZG-204ZK). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: battery reporting and presence radars (ZG-204ZK). Behind the scenes: tests and publishing checks."
   },
   "9.0.1650": {
     "en": "Changed: weekly upstream 2026-11-30 - place 10 exact couples from zhc f368dcd.0d29896 next to t."
@@ -974,9 +977,5 @@
   "9.0.1630": {
     "en": "Changed: lossless upload-archive trim and a ratchet on archive size and file count; count the publish retry chain per error class.",
     "fr": "Modifié : réduction sans perte de l'archive d'envoi et un garde-fou sur sa taille et son nombre de fichiers; les nouvelles tentatives de publication sont comptées par type d'erreur."
-  },
-  "9.0.1629": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
   }
 }
