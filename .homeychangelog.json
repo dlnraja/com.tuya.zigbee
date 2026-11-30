@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.270": {
+    "en": "Fixed: general reliability (ZG-204ZK): sleepy no-poll radars (P3443).",
+    "fr": "Corrigé : fiabilité générale (ZG-204ZK) : sleepy no-poll radars (P3443)."
+  },
   "1.0.269": {
     "en": "Fixed: device settings: calibration keeps the floor under the standby anchor (P3421, P3067, P3412).",
     "fr": "Corrigé : réglages des appareils : calibration keeps the floor under the standby anchor (P3421, P3067, P3412)."
