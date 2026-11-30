@@ -3,6 +3,7 @@
 // (same TITAN raw-set rule as master/stable; Syntax Check on those branches
 // already requires it, and master 151 uses safeSetCapabilityValue).
 const assert = require('assert');
+const { describe, it } = require('../_support/dual-runner');
 const fs = require('fs');
 const path = require('path');
 
