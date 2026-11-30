@@ -41,6 +41,7 @@ Full texts (SSOT):
 - [Grok-off readiness (P3111, 01/11/2026 Paris)](https://github.com/dlnraja/com.tuya.zigbee/blob/master/docs/rules/GROK_OFF_READINESS.md)
 - [_TZE284_hodyryli: one couple, one driver (P3070)](https://github.com/dlnraja/com.tuya.zigbee/blob/master/docs/rules/HODYRYLI_ZT08_ONE_DRIVER.md)
 - [Tile state, HomeKit and capability coverage rules (t699u, t719u-t722u)](https://github.com/dlnraja/com.tuya.zigbee/blob/master/docs/rules/HOMEKIT_CAPABILITY_RULES.md)
+- [Homey SDK v3 — Energy, Alarms, Alerts & Capabilities Rules (P3431)](https://github.com/dlnraja/com.tuya.zigbee/blob/master/docs/rules/HOMEY_SDK3_ENERGY_ALARMS.md)
 - [Held drivers hosted in dormant published drivers (P3331)](https://github.com/dlnraja/com.tuya.zigbee/blob/master/docs/rules/HOSTED_HELD_DRIVERS.md)
 - [Intake triage protocol (P3362)](https://github.com/dlnraja/com.tuya.zigbee/blob/master/docs/rules/INTAKE_TRIAGE.md)
 - [Ambiguous IAS identities: one mfr/model, several physical products (JohanBendz #1113 deep read)](https://github.com/dlnraja/com.tuya.zigbee/blob/master/docs/rules/JOHAN_1113_AMBIGUOUS_IAS_IDENTITY.md)
