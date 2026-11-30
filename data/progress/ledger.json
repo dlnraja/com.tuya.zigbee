@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-30T17:58:45.464Z",
+ "updated": "2026-11-30T19:42:54.063Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -275,12 +275,12 @@
    }
   },
   "autopilot-issue:632": {
-   "status": "pending",
-   "date": "2026-11-28",
-   "hash": "95a324b6108dc8e3",
-   "note": "fix-in-code: supported, symptom(s): unknown-device, battery; owner replies (draft in autopilot report), never auto-closed",
+   "status": "deferred",
+   "date": "2026-11-30",
+   "hash": "4b04cae0133ff4fa",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
-   "kind": "fix-in-code",
+   "kind": "already-supported",
    "author": "rocosol",
    "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/632",
    "mfrs": [
@@ -293,18 +293,18 @@
     "device_radiator_valve"
    ],
    "counts": {
-    "dps": 0,
+    "dps": 1,
     "diag": 1,
-    "fixCommits": 0
+    "fixCommits": 2
    }
   },
   "autopilot-issue:674": {
    "status": "deferred",
-   "date": "2026-11-29",
-   "hash": "3c52f9b20aba775d",
-   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "date": "2026-11-30",
+   "hash": "1ca265b69a997530",
+   "note": "already-supported: referenced by fix commit(s); no couple in the text; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
-   "kind": "needs-info",
+   "kind": "already-supported",
    "author": "ericnobel",
    "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/674",
    "mfrs": [],
@@ -313,7 +313,7 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 0
+    "fixCommits": 1
    }
   },
   "autopilot-pr:579": {
@@ -50969,19 +50969,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-11-28",
-   "hash": "f17b1e847c2366eb",
+   "date": "2026-11-30",
+   "hash": "f3baaadd87decae5",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
-    "branchesDeleted": 0,
-    "issues": 7,
+    "branchesDeleted": 1,
+    "issues": 8,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "46161604869"
+   "lastChangeRun": "46497476516"
   }
  }
 }
