@@ -667,6 +667,9 @@ const SENSOR_CONFIGS = {
       121: { cap: 'measure_battery', divisor: 1 },
       122: { cap: null, setting: 'anti_interference', type: 'bool', enumMap: { 0: false, 1: true } },
       123: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 10 },
+      // WHY(P3452 / diags 0955e51a + f98aae6e, fw 0107102026): DP124 (constant 10) is not in Z2M hobeian.ts;
+      // left unmapped, DP-AUTO read it as measure_battery=10 and then blocked the real DP121 80 % as a jump.
+      124: { cap: null, internal: 'unknown_dp124' },
     }
   },
 
@@ -701,6 +704,9 @@ const SENSOR_CONFIGS = {
       121: { cap: 'measure_battery', divisor: 1 },
       122: { cap: null, setting: 'anti_interference', type: 'bool', enumMap: { 0: false, 1: true } }, // P3155 Z2M ZG-204ZK onOff
       123: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 10 },
+      // WHY(P3452 / diags 0955e51a + f98aae6e, fw 0107102026): DP124 (constant 10) is not in Z2M hobeian.ts;
+      // left unmapped, DP-AUTO read it as measure_battery=10 and then blocked the real DP121 80 % as a jump.
+      124: { cap: null, internal: 'unknown_dp124' },
     }
   },
 
