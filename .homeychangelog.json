@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.584": {
+  "5.12.585": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.584": {
+    "en": "Fixed: motion sensors & climate sensors (ZG-204ZL).",
+    "fr": "Corrigé : détecteurs de mouvement & capteurs d'ambiance (ZG-204ZL)."
   },
   "5.12.583": {
     "en": "Fixed: general reliability (ZG-204ZK) and Flow cards. Behind the scenes: tests and publishing checks.",
