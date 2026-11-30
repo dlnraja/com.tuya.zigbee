@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1647] - 2026-11-30
+## [9.0.1648] - 2026-11-30
+
+New: device settings. Fixed: motion sensors & climate sensors (ZG-204ZL). Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1647] - 2026-11-30
 
 Fixed: general reliability (ZG-204ZK) and Flow cards. Behind the scenes: tests and publishing checks.
 ---
