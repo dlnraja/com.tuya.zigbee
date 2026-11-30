@@ -1418,15 +1418,32 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
     const config = this._getRadarConfig() || {};
     if (config.dpMap) {
-      for (const key of changedKeys || []) {
+      const keys = changedKeys || [];
+      const canonicalChanged = new Set(
+        keys.filter((k) => Object.values(config.dpMap).some((m) => m && m.setting === k))
+      );
+      for (const key of keys) {
         if (key === 'clear_presence_now') {continue;}
-        const dpId = Object.keys(config.dpMap).find((id) => config.dpMap[id].setting === key);
+        let settingKey = key;
+        let dpId = Object.keys(config.dpMap).find((id) => config.dpMap[id].setting === key);
+        // WHY(P3463 / forum 140352 #2295): ZG-204ZK users change lookalike settings from other
+        // models (detection_range, departure_delay, radar_sensitivity, entry_sensitivity). Those
+        // have no DP on this couple, so DP4/DP102/DP123 never moved. Map them onto the Z2M
+        // settings unless the canonical setting was also changed in the same save.
+        if (!dpId && this._isExactZg204ZkCouple()) {
+          const aliased = this._zg204zkSettingAlias(key);
+          if (aliased && !canonicalChanged.has(aliased)) {
+            dpId = Object.keys(config.dpMap).find((id) => config.dpMap[id].setting === aliased);
+            settingKey = aliased;
+          }
+        }
         if (!dpId) {continue;}
         let value = newSettings[key];
         const dpConfig = config.dpMap[dpId];
         value = this._toRadarDPValue(value, dpConfig);
         const dpType = this._getRadarDPType(dpConfig);
-        this.log(`[RADAR] Syncing ${key} -> DP${dpId} value=${value}`);
+        const aliasNote = settingKey !== key ? ` (as ${settingKey})` : '';
+        this.log(`[RADAR] Syncing ${key}${aliasNote} -> DP${dpId} value=${value}`);
         const sent = await this._sendRadarDP(parseInt(dpId, 10), value, dpType);
         if (!sent) {
           this.error(`[RADAR] Failed syncing ${key} to DP${dpId}`);
@@ -1720,6 +1737,30 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     if (product && !generic.test(product)) {return product;}
     if (model && !generic.test(model)) {return model;}
     return product || model || '';
+  }
+
+  /**
+   * P3463: lookalike settings from the shared radar compose that users actually
+   * change (forum 140352 #2295) onto the ZG-204ZK Z2M setting names.
+   * Locked to the exact couple so ZG-204ZM/ZH/ZV/ZL keep their own DPs.
+   */
+  _zg204zkSettingAlias(key) {
+    const map = {
+      departure_delay: 'fading_time',
+      detection_range: 'static_detection_distance',
+      max_range: 'static_detection_distance',
+      far_distance: 'static_detection_distance',
+      large_motion_distance: 'static_detection_distance',
+      small_detection_distance: 'static_detection_distance',
+      radar_sensitivity: 'static_detection_sensitivity',
+      sensitivity: 'static_detection_sensitivity',
+      static_sensitivity: 'static_detection_sensitivity',
+      small_detection_sensitivity: 'static_detection_sensitivity',
+      motion_sensitivity: 'motion_detection_sensitivity',
+      entry_sensitivity: 'motion_detection_sensitivity',
+      large_motion_sensitivity: 'motion_detection_sensitivity',
+    };
+    return map[key] || null;
   }
 
   _isExactZg204ZkCouple() {
