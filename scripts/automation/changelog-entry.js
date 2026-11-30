@@ -136,16 +136,37 @@ function specific(subjects, base) {
   };
 }
 
+/** Parse `git log --format=%s` text into subjects since the previous real publish bump. */
+function subjectsFromLog(log, opts = {}) {
+  const maxLeadingBumps = opts.maxLeadingBumps != null ? opts.maxLeadingBumps : 2;
+  const out = [];
+  let skippedLeadingBumps = 0;
+  for (const line of String(log || '').split('\n')) {
+    const s = line.trim();
+    if (!s) continue;
+    if (/^v\d+\.\d+\.\d+: \d+ drivers/.test(s) || BUMP_SUBJECT.test(s)) {
+      // WHY(P3459): a skip-ci version writeback can land on top of later device
+      // fixes after a publish that used an earlier SHA of the same version
+      // (P3036 skipped the upload but still wrote the version back). Stopping
+      // at that bump yields an empty subject list and a false "maintenance only"
+      // store note (stable 5.12.588 carried P3451+P3454). Skip leading writebacks
+      // until a user-facing subject has been collected, then stop at the next bump.
+      if (out.length === 0 && skippedLeadingBumps < maxLeadingBumps) {
+        skippedLeadingBumps += 1;
+        continue;
+      }
+      break;
+    }
+    out.push(s);
+  }
+  return out;
+}
+
 /** Our commit subjects since the previous publish metadata commit (bounded). */
 function subjectsSinceLastPublish(cwd = process.cwd(), max = 400) {
   let log = '';
   try { log = execFileSync('git', ['log', '--no-merges', '--format=%s', '-n', String(max)], { cwd, encoding: 'utf8' }); } catch (_) { return []; }
-  const out = [];
-  for (const s of log.split('\n')) {
-    if (/^v\d+\.\d+\.\d+: \d+ drivers/.test(s) || BUMP_SUBJECT.test(s)) break;
-    if (s.trim()) out.push(s.trim());
-  }
-  return out;
+  return subjectsFromLog(log);
 }
 
 /** Two maintenance builds in a row must not carry the very same note (P3075 counts it as a duplicate). */
@@ -212,7 +233,7 @@ function updateChangelog(obj, version, subjects) {
 }
 
 module.exports = {
-  specific, isPlaceholder, orderChangelog, summarize, precise, subjectsSinceLastPublish,
+  specific, isPlaceholder, orderChangelog, summarize, precise, subjectsFromLog, subjectsSinceLastPublish,
   updateChangelog, cmpVer, BUMP_SUBJECT, driverIdsInSubject, scopeSubjectsToPackage,
   noteForPublish, distinctFromPrevious,
 };
