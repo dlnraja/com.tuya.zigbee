@@ -17,7 +17,9 @@ function fakeTrv(mfr, caps) {
   d.log = () => {};
   d.hasCapability = (c) => Object.prototype.hasOwnProperty.call(values, c);
   d.getCapabilityValue = (c) => values[c];
-  d.setCapabilityValue = async (c, v) => { values[c] = v; };
+  // P3453: heal goes through the safe path (TITAN raw-set gate)
+  d.safeSetCapabilityValue = async (c, v) => { values[c] = v; return true; };
+  d.setCapabilityValue = async () => { throw new Error('raw setCapabilityValue must not be used'); };
   return { d, values };
 }
 

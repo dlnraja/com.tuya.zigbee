@@ -381,9 +381,10 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
       if (this.dpProfile !== 'trv602z') {return false;}
       if (!this.hasCapability?.('measure_battery')) {return false;}
       if (this.getCapabilityValue?.('measure_battery') !== 0) {return false;}
-      await this.setCapabilityValue('measure_battery', null);
+      // P3453: safe path (TITAN gate); skipThrottle so the null clear is never deduped away
+      await this.safeSetCapabilityValue('measure_battery', null, { skipThrottle: true });
       if (this.hasCapability?.('tuya_battery_low') && this.getCapabilityValue?.('tuya_battery_low') === true) {
-        await this.setCapabilityValue('tuya_battery_low', false);
+        await this.safeSetCapabilityValue('tuya_battery_low', false, { skipThrottle: true });
       }
       this.log('[TRV] P3448 TRV602Z placeholder battery 0 cleared (waits for a real DP6 %)');
       return true;
