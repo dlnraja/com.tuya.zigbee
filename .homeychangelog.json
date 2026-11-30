@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.274": {
+    "en": "Fixed: general reliability (ZG-204ZK): changelog subjects walk past a late skip-ci version writeback so store notes are not a ...; ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report (P3459, P3458).",
+    "fr": "Corrigé : fiabilité générale (ZG-204ZK) : changelog subjects walk past a late skip-ci version writeback so store notes are not a ...; ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report (P3459, P3458)."
+  },
   "1.0.273": {
     "en": "Fixed: pairing and device recognition, sirens and presence radars & battery reporting (ZG-204ZK). Plus 1 other change in the app core.",
     "fr": "Corrigé : appairage et reconnaissance des appareils, sirènes et radars de présence & niveau de batterie (ZG-204ZK). Et 1 autre changement dans le cœur de l'app."
