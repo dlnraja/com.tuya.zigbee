@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1649] - 2026-11-30
+## [9.0.1650] - 2026-11-30
+
+Changed: weekly upstream 2026-11-30 - place 10 exact couples from zhc f368dcd..0d29896 next to t....
+---
+
+ [9.0.1649] - 2026-11-30
 
 Fixed: memory and timers and general reliability (ZG-204ZK). Behind the scenes: tests and publishing checks.
 ---

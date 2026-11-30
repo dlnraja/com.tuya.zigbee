@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1651": {
+    "en": "Fixed: battery reporting and presence radars (ZG-204ZK). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : niveau de batterie et radars de présence (ZG-204ZK). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1650": {
-    "en": "Changed: weekly upstream 2026-11-30 - place 10 exact couples from zhc f368dcd..0d29896 next to t....",
-    "fr": "Modifié : weekly upstream 2026-11-30 - place 10 exact couples from zhc f368dcd..0d29896 next to t...."
+    "en": "Changed: weekly upstream 2026-11-30 - place 10 exact couples from zhc f368dcd.0d29896 next to t."
   },
   "9.0.1649": {
     "en": "Fixed: memory and timers and general reliability (ZG-204ZK). Behind the scenes: tests and publishing checks."
@@ -975,9 +978,5 @@
   "9.0.1629": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
     "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
-  },
-  "9.0.1628": {
-    "en": "Fixed: lights and dimmers. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : éclairages et variateurs. Et 2 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   }
 }
