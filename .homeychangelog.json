@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.590": {
+  "5.12.591": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.590": {
+    "en": "Fixed: general reliability (ZG-204ZK): ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report (P3458).",
+    "fr": "Corrigé : fiabilité générale (ZG-204ZK) : ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report (P3458)."
   },
   "5.12.589": {
     "en": "Changed: changelog subjects walk past a late skip-ci version writeback so store notes are not a ....",
