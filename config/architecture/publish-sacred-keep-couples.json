@@ -1915,6 +1915,18 @@
       "pid": "TS020C",
       "driverId": "pir_sensor_2",
       "note": "P3438 forum 140352#2277 (TFD_Home) TS020C PIR; ZHA quirks #5709 comment 2026-11-21 (EnchantedDevice quirk confirmed working)"
+    },
+    {
+      "mfr": "_TZE204_ac0fhfiq",
+      "pid": "TS0601",
+      "driverId": "power_meter",
+      "note": "P3440 (P3447 port): Z2M TS0601_bidirectional_energy meter (150 A clamp); moved from climate_sensor so produced energy shows"
+    },
+    {
+      "mfr": "_TZE284_ac0fhfiq",
+      "pid": "TS0601",
+      "driverId": "power_meter",
+      "note": "P3440 (P3447 port): Z2M TS0601_bidirectional_energy meter (150 A clamp); moved from climate_sensor so produced energy shows"
     }
   ]
 }

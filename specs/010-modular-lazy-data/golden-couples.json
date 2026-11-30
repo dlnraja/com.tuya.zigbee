@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T21:11:20.481Z",
+ "generated": "2026-11-30T08:14:53.741Z",
  "drivers": 392,
  "snapshot": {
   "air_purifier": {
@@ -279,9 +279,9 @@
    "pidSha": "3427697d0c296c9d"
   },
   "climate_sensor": {
-   "mfr": 505,
+   "mfr": 502,
    "pid": 32,
-   "mfrSha": "7069ae1c3cbb2ece",
+   "mfrSha": "9f2cbaecd932926b",
    "pidSha": "4809a771f46a5606"
   },
   "climate_sensor_device": {
@@ -1029,9 +1029,9 @@
    "pidSha": "a42dded92aa1c0bd"
   },
   "led_controller_rgb": {
-   "mfr": 3,
+   "mfr": 4,
    "pid": 3,
-   "mfrSha": "2867bcae38fa6a27",
+   "mfrSha": "7fd1b5fdf5e89bcb",
    "pidSha": "595ceeb0a007d0a4"
   },
   "led_controller_spi_tuya": {
@@ -1185,9 +1185,9 @@
    "pidSha": "d68625ae238bbefa"
   },
   "pir_sensor_2": {
-   "mfr": 11,
+   "mfr": 12,
    "pid": 36,
-   "mfrSha": "f22190b878d12ae7",
+   "mfrSha": "661c1be6e3bd2e8c",
    "pidSha": "0426af92ffaf40cf"
   },
   "pirsensor": {
@@ -1233,9 +1233,9 @@
    "pidSha": "74df414b6b5ef7ae"
   },
   "power_meter": {
-   "mfr": 14,
+   "mfr": 17,
    "pid": 5,
-   "mfrSha": "64483f9acefaa130",
+   "mfrSha": "fc32f3220876cb31",
    "pidSha": "d565aee9e57c0f78"
   },
   "presence_sensor_ceiling": {
@@ -1245,9 +1245,9 @@
    "pidSha": "3041fd34f640ddcb"
   },
   "presence_sensor_radar": {
-   "mfr": 251,
+   "mfr": 257,
    "pid": 56,
-   "mfrSha": "aafa025816bd1f8e",
+   "mfrSha": "06b990952168c29c",
    "pidSha": "ac803567e8fc211a"
   },
   "radar_sensor": {
@@ -1611,9 +1611,9 @@
    "pidSha": "a9c4fb702866c494"
   },
   "siren": {
-   "mfr": 35,
+   "mfr": 36,
    "pid": 4,
-   "mfrSha": "baf5caa28f3507a8",
+   "mfrSha": "c63b0738bd30f863",
    "pidSha": "a15c35a354663559"
   },
   "siren_sirentemphumidsensor": {
@@ -1827,9 +1827,9 @@
    "pidSha": "01d687d685c35f20"
   },
   "soil_sensor": {
-   "mfr": 83,
+   "mfr": 84,
    "pid": 8,
-   "mfrSha": "2c7c8608d05ef5ca",
+   "mfrSha": "de6713a0aa4934fc",
    "pidSha": "27f86b4ef90a4783"
   },
   "soil_sensor_ec": {
