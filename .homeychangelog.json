@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1650": {
+    "en": "Changed: weekly upstream 2026-11-30 - place 10 exact couples from zhc f368dcd..0d29896 next to t....",
+    "fr": "Modifié : weekly upstream 2026-11-30 - place 10 exact couples from zhc f368dcd..0d29896 next to t...."
+  },
   "9.0.1649": {
-    "en": "Fixed: memory and timers and general reliability (ZG-204ZK). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : mémoire et minuteries et fiabilité générale (ZG-204ZK). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: memory and timers and general reliability (ZG-204ZK). Behind the scenes: tests and publishing checks."
   },
   "9.0.1648": {
     "en": "New: device settings. Fixed: motion sensors & climate sensors (ZG-204ZL). Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks."
@@ -976,9 +979,5 @@
   "9.0.1628": {
     "en": "Fixed: lights and dimmers. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "Corrigé : éclairages et variateurs. Et 2 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
-  },
-  "9.0.1627": {
-    "en": "New: lights and dimmers and energy meters. Fixed: pairing and device recognition and safety sensors & climate sensors. Plus 8 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : éclairages et variateurs et compteurs d'énergie. Corrigé : appairage et reconnaissance des appareils et capteurs de sécurité & capteurs climatiques. Et 8 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   }
 }
