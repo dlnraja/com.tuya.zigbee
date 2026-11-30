@@ -367,6 +367,32 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     return super._handleDP(dpId, raw);
   }
 
+  /**
+   * WHY(P3448 / GH#632 rocosol comment 7262253726, Developer Tools PDF 2026-11-29): a TRV602Z paired
+   * before P3439 kept measure_battery = 0 and tuya_battery_low = true (both "8 hours ago", same
+   * moment) on fresh cells while setpoint and temperature were live. P3439 only skips NEW DP6 = 0
+   * reports (zhc tuya.ts TRV602Z [6, "battery", raw] / ZHA tuya_trv.py tuya_battery(dp_id=6) are
+   * plain %), so the stale 0 painted by an older build stayed. Clear that placeholder once on init
+   * (exact trv602z couples only); the next real DP6 % repaints the value and the low flag.
+   * Never invents a %: the capability goes back to "no reading", nothing else.
+   */
+  async _healTrv602zPlaceholderBattery() {
+    try {
+      if (this.dpProfile !== 'trv602z') {return false;}
+      if (!this.hasCapability?.('measure_battery')) {return false;}
+      if (this.getCapabilityValue?.('measure_battery') !== 0) {return false;}
+      await this.setCapabilityValue('measure_battery', null);
+      if (this.hasCapability?.('tuya_battery_low') && this.getCapabilityValue?.('tuya_battery_low') === true) {
+        await this.setCapabilityValue('tuya_battery_low', false);
+      }
+      this.log('[TRV] P3448 TRV602Z placeholder battery 0 cleared (waits for a real DP6 %)');
+      return true;
+    } catch (e) {
+      this.log('[TRV] P3448 battery heal skipped:', e?.message || e);
+      return false;
+    }
+  }
+
   async onNodeInit({ zclNode }) {
     // WHY(P2569/P2573 / Michaelp #2244): ogx8u5z6 interview is EF00-only
     // ([0,4,5,61184] ± 0xED00) - force pure Tuya DP BEFORE Hybrid base init.
@@ -496,6 +522,7 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     } catch (_e) { /* soft */ }
     await this._stripPhantomHumidity();
     await this._alignTrv06();
+    await this._healTrv602zPlaceholderBattery();
 
     // Store manufacturerName for profile detection
     try {
