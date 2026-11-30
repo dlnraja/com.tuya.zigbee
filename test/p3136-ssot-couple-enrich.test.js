@@ -8,7 +8,21 @@ describe('P3136 SSOT couple-sources ledger', () => {
   const doc = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'ssot', 'couple-sources.json'), 'utf8'));
   it('has meta counts and exact-couple keys only', () => {
     assert.ok(doc._meta.counts.total > 0);
-    for (const k of Object.keys(doc.couples)) assert.match(k, /^_t[a-z0-9]{2,5}_[a-z0-9]{4,16}\|[A-Za-z0-9_. +/\-]{2,40}$/);
+    // WHY: Tuya also ships zero-padded mfr ids (_TZE2841000000_*, _TZE28C1000000_*),
+    // which are real exact couples (P3451). The previous {2,5} chip group stopped
+    // before the 1000000 pad, so those keys were rejected even though they are valid.
+    const COUPLE_KEY = /^_t[a-z0-9]{2,5}(?:1000000)?_[a-z0-9]{4,16}\|[A-Za-z0-9_. +/\-]{2,40}$/;
+    for (const k of Object.keys(doc.couples)) assert.match(k, COUPLE_KEY);
+    // Strengthening: the four P3451 padded keys must stay in the ledger and match.
+    for (const k of [
+      '_tze2841000000_s4ihi63r|TS0601',
+      '_tze28c1000000_fwondbzy|TS0601',
+      '_tze2841000000_zm8zpwas|TS0601',
+      '_tze2841000000_hodyryli|TS0601',
+    ]) {
+      assert.match(k, COUPLE_KEY);
+      assert.ok(doc.couples[k], k);
+    }
   });
   it('verified entries always carry an external source', () => {
     for (const c of Object.values(doc.couples)) {
