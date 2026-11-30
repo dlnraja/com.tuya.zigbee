@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T14:10:23.134Z",
+  "generated": "2026-11-30T16:50:48.857Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,42 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 22
+    "issues": 16
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 2293,
+      "reason": "not found"
+    },
+    {
+      "issue": 2275,
+      "reason": "not found"
+    },
+    {
+      "issue": 2277,
+      "reason": "not found"
+    },
+    {
+      "issue": 2270,
+      "reason": "not found"
+    },
+    {
+      "issue": 2268,
+      "reason": "not found"
+    },
+    {
+      "issue": 2278,
+      "reason": "not found"
+    },
+    {
+      "issue": 2283,
+      "reason": "not found"
+    },
+    {
+      "issue": 2284,
+      "reason": "not found"
+    },
     {
       "issue": 2281,
       "reason": "not found"
@@ -55,14 +87,6 @@
       "reason": "not found"
     },
     {
-      "issue": 2277,
-      "reason": "not found"
-    },
-    {
-      "issue": 2278,
-      "reason": "not found"
-    },
-    {
       "issue": 559,
       "about": "non classé",
       "author": "Lalla80111",
@@ -74,55 +98,7 @@
       "reason": "CI pending"
     },
     {
-      "issue": 2275,
-      "reason": "not found"
-    },
-    {
       "issue": 3717,
-      "reason": "not found"
-    },
-    {
-      "issue": 296,
-      "reason": "closed"
-    },
-    {
-      "issue": 300,
-      "reason": "closed"
-    },
-    {
-      "issue": 291,
-      "reason": "closed"
-    },
-    {
-      "issue": 2782,
-      "reason": "not found"
-    },
-    {
-      "issue": 2763,
-      "reason": "not found"
-    },
-    {
-      "issue": 499,
-      "reason": "pull request"
-    },
-    {
-      "issue": 504,
-      "reason": "pull request"
-    },
-    {
-      "issue": 509,
-      "reason": "pull request"
-    },
-    {
-      "issue": 5709,
-      "reason": "not found"
-    },
-    {
-      "issue": 2270,
-      "reason": "not found"
-    },
-    {
-      "issue": 864,
       "reason": "not found"
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-29T14:10:09.635Z",
-  "checked": 69,
+  "at": "2026-11-30T16:50:38.456Z",
+  "checked": 70,
   "findings": [
     {
       "kind": "repeated-failure",
@@ -61,6 +61,12 @@
       "sig": "ci-e5b3caf7e01a",
       "wf": ".github/workflows/ci-self-check.yml",
       "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on stable-v5 (self-check / Report ratchet (about headers, no pasted third-party text, report shape â€” may only shrink): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-943a14060e21",
+      "wf": ".github/workflows/autonomous-review.yml",
+      "detail": "3 failures in 72 h: Autonomous review failed on master (semantic review / Exact couples, weakened tests, identity: unknown)"
     }
   ]
 }

@@ -1249,6 +1249,94 @@
    "ref": "v26.138.0",
    "title": "v26.138.0",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.138.0"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "deconz",
+   "kind": "commit",
+   "ref": "3216698f40",
+   "title": "Update _TZE200_TS0601_trv.json (#8684)",
+   "url": "https://github.com/dresden-elektronik/deconz-rest-plugin/commit/3216698f40d190a7b6d6cb765cef0621e89a2367"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "deconz",
+   "kind": "commit",
+   "ref": "04f2abe892",
+   "title": "Add Tuya soil sensors (#8665)",
+   "url": "https://github.com/dresden-elektronik/deconz-rest-plugin/commit/04f2abe89280c69b0cf36af4cdc6ee9f029d506b"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "deconz",
+   "kind": "commit",
+   "ref": "de9e4465da",
+   "title": "Add _TZ3000_ruldv5dt TS0002 to shared two-output relay DDF (#8675)",
+   "url": "https://github.com/dresden-elektronik/deconz-rest-plugin/commit/de9e4465daf44bd9dc1a0a40bbb8f5e972494529"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "deconz",
+   "kind": "commit",
+   "ref": "0c25677826",
+   "title": "Fix DDF for Zbeacon DS01 (Model Z3-P4-L Shenzhen New Green Energy Technologies) (#8708)",
+   "url": "https://github.com/dresden-elektronik/deconz-rest-plugin/commit/0c25677826394b59c8dab8d41f6010d1c9e49523"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "deconz",
+   "kind": "commit",
+   "ref": "cc3d2343f3",
+   "title": "add the manufacturer/model pair to the existing DDF for Tuya TS011F smart plug (_TZ3210_fgwhjm9j) (#",
+   "url": "https://github.com/dresden-elektronik/deconz-rest-plugin/commit/cc3d2343f3c9f51083ae6f2acbacdf4d6b4e96d5"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "deconz",
+   "kind": "commit",
+   "ref": "be6d1fb510",
+   "title": "Update _TZE200_TS0601_trv.json (#8702)",
+   "url": "https://github.com/dresden-elektronik/deconz-rest-plugin/commit/be6d1fb5101213118840fcfe01f7ca68d630fec4"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "johan-forks",
+   "kind": "fork-push",
+   "ref": "mathieuChamois/com.tuya.zigbee",
+   "title": "mathieuChamois/com.tuya.zigbee",
+   "url": "https://github.com/mathieuChamois/com.tuya.zigbee"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "48e594e143",
+   "title": "feat(zedar_k1200_litterbox): provide dp 104 as an event",
+   "url": "https://github.com/make-all/tuya-local/commit/48e594e1439f32d47b500abb6710903c661579a8"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "ed69da44ee",
+   "title": "dependencies: bump tinytuya to 1.21.2, tuya-device-sharing-sdk to 0.2.15",
+   "url": "https://github.com/make-all/tuya-local/commit/ed69da44ee1cb57a3d5e3620e05ad1f8578c4670"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "tinytuya",
+   "kind": "release",
+   "ref": "v1.21.2",
+   "title": "v1.21.2 - Bulb Type Fix",
+   "url": "https://github.com/jasonacox/tinytuya/releases/tag/v1.21.2"
+  },
+  {
+   "at": "2026-11-30T16:49:15.075Z",
+   "source": "ha-core-rel",
+   "kind": "release",
+   "ref": "2026.12.0b3",
+   "title": "2026.12.0b3",
+   "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0b3"
   }
  ]
 }
