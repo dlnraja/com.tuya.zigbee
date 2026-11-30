@@ -2995,6 +2995,72 @@
       "pid": "TS0601",
       "driverId": "power_meter",
       "note": "P3440: Z2M TS0601_bidirectional_energy meter (150 A clamp); moved from climate_sensor so produced energy shows"
+    },
+    {
+      "mfr": "_TZE284_q9xty0ad",
+      "pid": "TS0601",
+      "driverId": "curtain_motor_2",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts _TZE204_q9xty0ad blinds definition (Ayvolt, cd1d570, #13904); curtain_motor full -> first non-full of the chain"
+    },
+    {
+      "mfr": "_TZ3000_9il3ag1z",
+      "pid": "TS0001",
+      "driverId": "switch_1gang",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts TS0001_switch_module (AVATTO ZWSM16-DC-1, #13855), same definition as _TZ3000_n6fqajob"
+    },
+    {
+      "mfr": "_TZ3000_hk5bqzvk",
+      "pid": "TS0001",
+      "driverId": "switch_1gang",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts TS0001_switch_module_1 (Nova Digital ZTS-1B whitelabel), same definition as _TZ3000_myaaknbq"
+    },
+    {
+      "mfr": "_TZ3000_sjb7pafq",
+      "pid": "TS0002",
+      "driverId": "switch_2gang",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts TS0002_limited (AVATTO ZWSM16-2, #13855), same definition as _TZ3000_mtnpt6ws"
+    },
+    {
+      "mfr": "_TZE2841000000_s4ihi63r",
+      "pid": "TS0601",
+      "driverId": "climate_sensor_2",
+      "note": "P3445 weekly upstream 2026-11-30: zhc nous.ts Nous E6 LCD temp/humidity (cf0c7ec, #13923), same definition as _TZE284_wtikaxzs/_TZE200_nnrfa68v"
+    },
+    {
+      "mfr": "_TZE28C1000000_fwondbzy",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts TS0601_smart_human_presence_sensor_1 / Moes ZSS-QY-HP (535ff42, #13914), same definition as _TZE204/_TZE284_fwondbzy"
+    },
+    {
+      "mfr": "_TZE2841000000_kyyu8rbj",
+      "pid": "TS0601",
+      "driverId": "water_tank_monitor",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts ME201WZ water level sensor, same definition as _TZE284_mxujdmxo"
+    },
+    {
+      "mfr": "_TZE2841000000_7uqwvoua",
+      "pid": "TS0601",
+      "driverId": "water_tank_monitor",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts ME201WZ water level sensor, same definition as _TZE284_mxujdmxo"
+    },
+    {
+      "mfr": "_TZE28C1000000_cvub6xbb",
+      "pid": "TS0601",
+      "driverId": "wall_thermostat",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts TGM50-ZB (Beok), same definition as _TZE204/_TZE284_cvub6xbb; time sync 1970 like its siblings"
+    },
+    {
+      "mfr": "_TZE2841000000_hodyryli",
+      "pid": "TS0601",
+      "driverId": "climate_sensor_zt08",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts ZT08 weather station, long-id twin of the hodyryli couple already on this driver (ZT08 signed temperature fix b0a32b0/16cc40a)"
+    },
+    {
+      "mfr": "_TZE2841000000_zm8zpwas",
+      "pid": "TS0601",
+      "driverId": "water_valve_smart",
+      "note": "P3445 weekly upstream 2026-11-30: zhc tuya.ts Novato ZPV-01 valve (b86a9ba, Z2M #33817), same definition as _TZE284_sdvbnmj5"
     }
   ]
 }

@@ -128,6 +128,174 @@
    "refs": [],
    "why": "kept on ir_blaster (additive, never removed); not status provisional so the universal_zigbee promote/demote loop leaves it alone; promote once an interview, diag or upstream definition confirms it",
    "since": "2026-11-28"
+  },
+  {
+   "mfr": "_TZ3000_6ycqll7a",
+   "pid": "TS011F",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc tuya.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/tuya.ts"
+   ],
+   "why": "EyZEE TS011F-GPO double outlet; no other id in that definition, gang/energy layout to check | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZ3218_sfjr4fnz",
+   "pid": "TS0002",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc engo.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/engo.ts"
+   ],
+   "why": "ENGO EREL-16ZB relay; own definition, no sibling on our drivers | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZD200_sjq0qok6",
+   "pid": "TS0225",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc hobeian.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/hobeian.ts"
+   ],
+   "why": "HOBEIAN ZG-205Z/A (same definition as _TZE200_crq3r3la/_TZE200_2aaelwxk on presence_sensor_radar) but our profile code treats 2aaelwxk as ZG-204ZM; profile wiring to check before placing | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZD200_1a9lu9iy",
+   "pid": "TS0225",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc hobeian.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/hobeian.ts"
+   ],
+   "why": "HOBEIAN ZG-205Z/A, same as _TZD200_sjq0qok6 | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE200_kafooqvr",
+   "pid": "TS0601",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc knockautx.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/knockautx.ts"
+   ],
+   "why": "KnockautX WTFHA025 thermostat, new vendor file; DP map to compare with wall_thermostat | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE200_mua6ucdj",
+   "pid": "TS0601",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc tuya.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/tuya.ts"
+   ],
+   "why": "T3E 3-relay panel with scenes; reads DP24-26 but writes gangs on DP1-3 in wall_switch_3gang_1way, scenes not handled | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE200_urvgsb2x",
+   "pid": "TS0601",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc homycloud.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/homycloud.ts"
+   ],
+   "why": "HomyCloud EPT-A30Z/GY-PL, new vendor file; class/DP map to check | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE204_jrtvxwvy",
+   "pid": "TS0601",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc tuya.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/tuya.ts"
+   ],
+   "why": "floor thermostat with own definition; DP1/16/24 like floor_heating_thermostat but DP2 preset differs | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE204_lnsk1ead",
+   "pid": "TS0601",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc movesmart.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/movesmart.ts"
+   ],
+   "why": "MoveSmart MS-JT-63 DIN meter, new vendor file; needs the jt63 frame (DP1 kWh/100, DP6 phase, DP16 relay) | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE284_hva0ao7p",
+   "pid": "TS0601",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc sygonix.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/sygonix.ts"
+   ],
+   "why": "Sygonix SY-6872860 tubular motor, new vendor file; cover DP map to check | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE20C1000000_9segdjw4",
+   "pid": "TS0601",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc nova_digital.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/nova_digital.ts"
+   ],
+   "why": "Nova Digital MS-TRI-ZB 3-channel bidirectional meter; needs a relay-less per-channel profile | not hosted: not a valid manufacturerName",
+   "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE28C1000000_1co7rppm",
+   "pid": "TS0601",
+   "host": null,
+   "status": "unconfirmed",
+   "confidence": 0.5,
+   "item": "weekly-upstream-2026-11-30",
+   "evidence": "zhc tuya.ts @0d29896 (window f368dcd..0d29896)",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/tuya.ts"
+   ],
+   "why": "Nova Digital SWDZ-1-B 1-gang touch dimmer; own definition, DP map to check | not hosted: not a valid manufacturerName",
+   "since": "2026-11-30"
   }
  ]
 }
