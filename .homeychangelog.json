@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.588": {
+  "5.12.589": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.588": {
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
+    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
   },
   "5.12.587": {
     "en": "Fixed: pairing and device recognition, presence radars & battery reporting (ZG-204ZK) and sirens.",
