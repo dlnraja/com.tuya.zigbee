@@ -229,6 +229,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         this._armRadarDynCapGuards();
         this._healRadarPhantomCaps().catch(() => {});
         this._applyRadarCapabilityProfile().catch(() => {});
+        this._healZg204zkStaleBattery10().catch(() => {});
       } catch (_e) { /* soft */ }
     }
     return this._cachedRadarConfig;
@@ -604,6 +605,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
     // WHY(P2591): also hook raw Zigbee announce (complementary to onEndDeviceAnnounce)
     this._hookRadarNodeAnnounce(zclNode);
+    this._armZg204zkPowerCfgTrust(zclNode);
 
     // WHY(P2559 / GH#547 gkfbdvyx): MCU may leave network / silent RX without Tuya magic
     await this._ensureRadarMagicHandshake(zclNode).catch(() => {});
@@ -622,6 +624,13 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     } catch (_eTune) { /* soft */ }
 
     await this._applyRadarCapabilityProfile();
+    await this._healZg204zkStaleBattery10().catch(() => {});
+    try {
+      const { safeSetTimeout } = require('../../lib/utils/safe-timers');
+      safeSetTimeout(this, () => {
+        this._healZg204zkStaleBattery10().catch(() => {});
+      }, 15_000);
+    } catch (_eP3458) { /* soft */ }
     this._registerRadarCapabilityListeners();
     // WHY(P2597): Homey may keep compose onoff until strip - soft listener stops
     // "Missing capability Listener: onoff" on no-relay ceiling tiles (GH#550).
@@ -1802,8 +1811,100 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     return 'value';
   }
 
+
+  /**
+   * WHY(P3458 / forum #2293 Robert + diags 625ef5ce + c69cd2d7 on 9.0.1651,
+   * morning 0955e51a + f98aae6e): P3452 stopped NEW writes of DP124/settings as
+   * measure_battery, but a stale 10 % (the constant DP124 value) stays on the
+   * tile until a real DP121 or PowerCfg 0x0001 report arrives. Unlike P3448
+   * (stale 0 is never a real %), 10 can be a genuine battery level, so this
+   * heal only runs while the device is not yet battery-trusted, and only on
+   * exact HOBEIAN ZG-204ZK couples (SSOT sensors + HOBEIAN/HEOBIAN + ZG-204ZK,
+   * and the P3428 AOYAN AY-204ZX variant). Never invents a %: the capability
+   * goes back to "no reading". A later real report paints the value and
+   * latches p3458_zg204zk_battery_trusted so a genuine 10 % is never cleared.
+   */
+  _isExactZg204ZkCouple() {
+    try {
+      const mfr = String(MfrHelper.getManufacturerName(this) || '').trim();
+      const pid = String(MfrHelper.getModelId(this)
+        || this.getSetting?.('zb_product_id')
+        || this.getStoreValue?.('productId')
+        || this.getData?.()?.productId
+        || '').trim();
+      if (!mfr) {return false;}
+      const mfrL = mfr.toLowerCase();
+      const pidL = pid.toLowerCase();
+      if ((mfrL === 'hobeian' || mfrL === 'heobian') && pidL === 'zg-204zk') {return true;}
+      if (mfrL === 'aoyan' && pidL === 'ay-204zx') {return true;}
+      let sensors = [];
+      try {
+        // require('./configs') works on master (lazy at file top is only a boot defer)
+        // and on stable/bastien, which import getSensorConfig directly (no _configs).
+        const cfgMod = require('./configs');
+        const S = cfgMod.SENSOR_CONFIGS || cfgMod;
+        sensors = (S.HOBEIAN_ZG204ZK && S.HOBEIAN_ZG204ZK.sensors) || [];
+      } catch (_eCfg) { sensors = []; }
+      const inSsot = sensors.some((s) => String(s).toLowerCase() === mfrL);
+      if (!inSsot) {return false;}
+      return !pidL || pidL === 'zg-204zk' || pidL === 'ts0601';
+    } catch (_e) { return false; }
+  }
+
+  _markZg204zkBatteryTrusted(source) {
+    try {
+      if (!this._isExactZg204ZkCouple()) {return false;}
+      if (this.getStoreValue?.('p3458_zg204zk_battery_trusted') === true) {return true;}
+      const p = this.setStoreValue?.('p3458_zg204zk_battery_trusted', true);
+      if (p && typeof p.catch === 'function') {p.catch(() => {});}
+      this.log(`[RADAR] P3458 battery trusted (${source || 'report'})`);
+      return true;
+    } catch (_e) { return false; }
+  }
+
+  _noteZg204zkBatteryReport(raw, source) {
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < 0 || n > 200) {return false;}
+    return this._markZg204zkBatteryTrusted(source);
+  }
+
+  async _healZg204zkStaleBattery10() {
+    try {
+      if (!this._isExactZg204ZkCouple()) {return false;}
+      if (this.getStoreValue?.('p3458_zg204zk_battery_trusted') === true) {return false;}
+      if (!this.hasCapability?.('measure_battery')) {return false;}
+      if (this.getCapabilityValue?.('measure_battery') !== 10) {return false;}
+      await this.safeSetCapabilityValue('measure_battery', null, { skipThrottle: true });
+      this.log('[RADAR] P3458 ZG-204ZK stale battery 10 cleared (waits for a real DP121 / 0x0001 %)');
+      return true;
+    } catch (e) {
+      this.log('[RADAR] P3458 battery heal skipped:', e?.message || e);
+      return false;
+    }
+  }
+
+  _armZg204zkPowerCfgTrust(zclNode) {
+    if (!this._isExactZg204ZkCouple()) {return;}
+    try {
+      const eps = zclNode && zclNode.endpoints;
+      const ep = (eps && (eps[1] || Object.values(eps)[0])) || null;
+      const cluster = ep && ep.clusters && (
+        ep.clusters.genPowerCfg
+        || ep.clusters.powerConfiguration
+        || ep.clusters[0x0001]
+      );
+      if (!cluster || typeof cluster.on !== 'function') {return;}
+      cluster.on('attr.batteryPercentageRemaining', (raw) => {
+        try { this._noteZg204zkBatteryReport(raw, 'zcl-0x0001'); } catch (_e) { /* soft */ }
+      });
+    } catch (_e) { /* soft */ }
+  }
+
   _handleDP(dpId, rawValue) {
     const dp = parseInt(dpId, 10);
+    if (dp === 121) {
+      try { this._noteZg204zkBatteryReport(rawValue, 'dp121'); } catch (_eP3458) { /* soft */ }
+    }
     const config = this._getRadarConfig();
     const mapping = config.dpMap?.[dp];
 
@@ -1854,6 +1955,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
   onTuyaDP(dpId, value, dpType) {
     const config = this._getRadarConfig();
     const dp = parseInt(dpId, 10);
+    if (dp === 121) {
+      try { this._noteZg204zkBatteryReport(value, 'dp121'); } catch (_eP3458) { /* soft */ }
+    }
     const mapping = config.dpMap?.[dp];
 
     // WHY(P2796): pair-scoped drop_zero_dp before paint (parallel to _handleDP)
