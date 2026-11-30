@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-28T17:12:40.239Z",
+  "updated": "2026-11-30T09:06:28.459Z",
   "checkpoints": {
     "journal": "docs/progress/JOURNAL.md"
   },
@@ -43,6 +43,14 @@
       "attempts": 1,
       "branch": "stable-v5",
       "note": "P3413b: about header mojibake (55bfee5d27) regenerated; _tz3290_8xzb2ghn TS0002/TS0601 dual baselined+reviewed as master 306f0665c1 (IR blaster added to ir_blaster by P3404 9743b59c6d); app.json key order (P3414) re-synced to compose; stale P2803 climate_sensor autowire entries dropped (P3402 registers them); FeatureFlowCards x mojibake; p3020/p3387 tests aligned (master cd61d5ba53 / 10 s window); golden climate_sensor 508->506 for PR #634 TRV602Z move + evidence from master",
+      "by": "homey-ci-prs"
+    },
+    "ci-attempt:stable-v5/autonomous-review/semantic-review-invented-couple-url-zajeikkt-ycab9txf": {
+      "status": "done",
+      "date": "2026-11-30",
+      "attempts": 1,
+      "branch": "stable-v5",
+      "note": "P3450: P3447 port (aa5b8ddd41) placed _TZE204_zajeikkt -> led_controller_rgb and _TZE20C_ycab9txf -> siren; couple-sources rows lacked an upstream URL and still allowed only universal_zigbee. Added Z2M tuya.ts URL (SP107E-Zigbee / Novato ZAS-01P, verified) + allowed drivers, test p3450. critical-tests failure in the same run (per-step timeout converts a hang into failover) passes locally: timing flake.",
       "by": "homey-ci-prs"
     }
   }
