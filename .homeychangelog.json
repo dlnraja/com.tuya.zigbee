@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1658": {
+    "en": "Fixed: pairing and device recognition: intake triage report file names artifact-safe (P3469).",
+    "fr": "Corrigé : appairage et reconnaissance des appareils : intake triage report file names artifact-safe (P3469)."
+  },
   "9.0.1657": {
-    "en": "Fixed: motion sensors & climate sensors.",
-    "fr": "Corrigé : détecteurs de mouvement & capteurs d'ambiance."
+    "en": "Fixed: motion sensors & climate sensors."
   },
   "9.0.1656": {
     "en": "New: presence radars (ZG-204ZK). Fixed: pairing and device recognition & device settings (ZG-204ZL, TS0505B). Behind the scenes: tests and publishing checks."
@@ -968,9 +971,5 @@
   "9.0.1637": {
     "en": "New: Flow cards. Fixed: memory and timers, pairing and device recognition and buttons and remotes & climate sensors (ZG-204ZM). Plus 21 other changes in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "Nouveau : cartes Flow. Corrigé : mémoire et minuteries, appairage et reconnaissance des appareils et boutons et télécommandes & capteurs climatiques (ZG-204ZM). Et 21 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
-  },
-  "9.0.1636": {
-    "en": "The Test build now includes previously held drivers in the payload. Packaged images were deduplicated without quality loss.",
-    "fr": "The Test build now includes previously held drivers in the payload. Packaged images were deduplicated without quality loss."
   }
 }
