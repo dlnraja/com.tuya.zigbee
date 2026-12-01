@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-11-30T16:49:15.030Z",
+ "updatedAt": "2026-12-01T23:44:39.119Z",
  "cap": 300,
  "seenKeys": [
   "ci-fail:40227923450:1",
@@ -574,7 +574,14 @@
   "ci-fail:46379527880:1",
   "ci-fail:46374407371:1",
   "ci-fail:46364313149:1",
-  "ci-fail:46286163853:2"
+  "ci-fail:46286163853:2",
+  "ci-fail:46752289970:1",
+  "ci-fail:46752289746:1",
+  "ci-fail:46752289860:1",
+  "ci-fail:46741964850:1",
+  "ci-fail:46732397043:1",
+  "ci-fail:46730533341:1",
+  "ci-fail:46701151182:1"
  ],
  "signatures": {
   "c567adb8a6e1": {
@@ -1294,8 +1301,8 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-10-26T11:01:05.103Z",
-   "lastSeen": "2026-11-30T16:49:01.645Z",
-   "fails": 5,
+   "lastSeen": "2026-12-01T23:44:37.461Z",
+   "fails": 7,
    "transient": 4,
    "recovered": 0,
    "branches": [
@@ -1339,6 +1346,14 @@
     [
      "2026-11-30T16:49:01.645Z",
      "t"
+    ],
+    [
+     "2026-12-01T23:44:35.953Z",
+     "f"
+    ],
+    [
+     "2026-12-01T23:44:37.461Z",
+     "f"
     ]
    ]
   },
@@ -1455,8 +1470,8 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-10-27T10:30:16.422Z",
-   "lastSeen": "2026-11-23T15:52:58.608Z",
-   "fails": 19,
+   "lastSeen": "2026-12-01T23:44:29.918Z",
+   "fails": 20,
    "transient": 0,
    "recovered": 0,
    "branches": [
@@ -1538,6 +1553,10 @@
     ],
     [
      "2026-11-23T15:52:58.608Z",
+     "f"
+    ],
+    [
+     "2026-12-01T23:44:29.918Z",
      "f"
     ]
    ]
@@ -1651,8 +1670,8 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-10-27T10:30:35.272Z",
-   "lastSeen": "2026-11-29T14:08:39.939Z",
-   "fails": 20,
+   "lastSeen": "2026-12-01T23:44:34.335Z",
+   "fails": 21,
    "transient": 0,
    "recovered": 0,
    "branches": [
@@ -1663,10 +1682,6 @@
    ],
    "sample": "node:test strict (P<n>-<n>)",
    "events": [
-    [
-     "2026-10-27T10:30:35.272Z",
-     "f"
-    ],
     [
      "2026-10-27T10:30:38.691Z",
      "f"
@@ -1741,6 +1756,10 @@
     ],
     [
      "2026-11-29T14:08:39.939Z",
+     "f"
+    ],
+    [
+     "2026-12-01T23:44:34.335Z",
      "f"
     ]
    ]
@@ -3384,17 +3403,22 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-11-14T12:05:21.982Z",
-   "lastSeen": "2026-11-14T12:05:21.982Z",
-   "fails": 1,
+   "lastSeen": "2026-12-01T23:44:31.407Z",
+   "fails": 2,
    "transient": 0,
    "recovered": 0,
    "branches": [
-    "bastien-home"
+    "bastien-home",
+    "master"
    ],
    "sample": "\u001b[<n>;<n>mif [ \"$JOB_STATUS\" = \"success\" ]; then s=\"Every CI file gate passed on this commit. Nothing to fix.\"; else s=\"At least one CI file gate failed; the fa",
    "events": [
     [
      "2026-11-14T12:05:21.982Z",
+     "f"
+    ],
+    [
+     "2026-12-01T23:44:31.407Z",
      "f"
     ]
    ]
@@ -4601,6 +4625,48 @@
    "events": [
     [
      "2026-11-30T16:49:13.064Z",
+     "f"
+    ]
+   ]
+  },
+  "eb74eaa2c2ea": {
+   "category": "other",
+   "workflow": "🔍 Syntax Check & SDK3 Validation",
+   "unit": "syntax-check / Validate app.json size",
+   "test": "",
+   "firstSeen": "2026-12-01T23:44:32.805Z",
+   "lastSeen": "2026-12-01T23:44:32.805Z",
+   "fails": 1,
+   "transient": 0,
+   "recovered": 0,
+   "branches": [
+    "master"
+   ],
+   "sample": "Process completed with exit code <n>.",
+   "events": [
+    [
+     "2026-12-01T23:44:32.805Z",
+     "f"
+    ]
+   ]
+  },
+  "f85c3b79df4c": {
+   "category": "other",
+   "workflow": "Intake triage",
+   "unit": "Intake triage / Upload evidence artifacts",
+   "test": "",
+   "firstSeen": "2026-12-01T23:44:39.071Z",
+   "lastSeen": "2026-12-01T23:44:39.071Z",
+   "fails": 1,
+   "transient": 0,
+   "recovered": 0,
+   "branches": [
+    "master"
+   ],
+   "sample": "The path for one of the files in artifact is not valid: <p>|TS<n>F.json. Contains the following character: Vertical bar |",
+   "events": [
+    [
+     "2026-12-01T23:44:39.071Z",
      "f"
     ]
    ]

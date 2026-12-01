@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T16:50:48.857Z",
+  "generated": "2026-12-01T23:46:15.354Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,12 +26,84 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 16
+    "issues": 31
   },
   "candidates": [],
   "skipped": [
     {
+      "issue": 2294,
+      "reason": "not found"
+    },
+    {
+      "issue": 2297,
+      "reason": "not found"
+    },
+    {
+      "issue": 3735,
+      "reason": "not found"
+    },
+    {
+      "issue": 2298,
+      "reason": "not found"
+    },
+    {
       "issue": 2293,
+      "reason": "not found"
+    },
+    {
+      "issue": 3734,
+      "reason": "not found"
+    },
+    {
+      "issue": 467,
+      "reason": "pull request"
+    },
+    {
+      "issue": 468,
+      "reason": "pull request"
+    },
+    {
+      "issue": 284,
+      "reason": "pull request"
+    },
+    {
+      "issue": 285,
+      "reason": "closed"
+    },
+    {
+      "issue": 3733,
+      "reason": "not found"
+    },
+    {
+      "issue": 665,
+      "reason": "closed"
+    },
+    {
+      "issue": 2295,
+      "reason": "not found"
+    },
+    {
+      "issue": 466,
+      "reason": "pull request"
+    },
+    {
+      "issue": 283,
+      "reason": "pull request"
+    },
+    {
+      "issue": 3730,
+      "reason": "not found"
+    },
+    {
+      "issue": 461,
+      "reason": "pull request"
+    },
+    {
+      "issue": 280,
+      "reason": "closed"
+    },
+    {
+      "issue": 3719,
       "reason": "not found"
     },
     {
@@ -71,10 +143,6 @@
       "reason": "closed"
     },
     {
-      "issue": 3719,
-      "reason": "not found"
-    },
-    {
       "issue": 94305,
       "reason": "not found"
     },
@@ -84,21 +152,6 @@
     },
     {
       "issue": 3718,
-      "reason": "not found"
-    },
-    {
-      "issue": 559,
-      "about": "non classé",
-      "author": "Lalla80111",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/559",
-      "commit": "26dfb9362d",
-      "commitAt": "2026-11-23T08:34:23Z",
-      "ci": "pending",
-      "lastAuthor": "dlnraja",
-      "reason": "CI pending"
-    },
-    {
-      "issue": 3717,
       "reason": "not found"
     }
   ]

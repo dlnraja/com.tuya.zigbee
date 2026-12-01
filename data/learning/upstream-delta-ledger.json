@@ -1337,6 +1337,22 @@
    "ref": "2026.12.0b3",
    "title": "2026.12.0b3",
    "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0b3"
+  },
+  {
+   "at": "2026-12-01T23:44:39.177Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "c2780db84f",
+   "title": "Expose the gangs of Tuya TS0601 multi-gang switches and dimmers as child devices (#5843)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/c2780db84ff44e6414b952ec52b6302dc185e9ba"
+  },
+  {
+   "at": "2026-12-01T23:44:39.177Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "415dd87e8b",
+   "title": "Expose the gangs of the Tuya TS0726 2-gang switch as child devices (#5849)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/415dd87e8bba31ccdf56763e838c531807dbc6d6"
   }
  ]
 }

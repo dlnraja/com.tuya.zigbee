@@ -1,60 +1,90 @@
 {
-  "at": "2026-11-30T16:50:38.456Z",
+  "at": "2026-12-01T23:45:57.472Z",
   "checked": 70,
   "findings": [
+    {
+      "kind": "stale",
+      "sig": "fdc18acb5c2b",
+      "wf": "auto-enrich-closed-loop.yml",
+      "detail": "no scheduled run for 22 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "7e68e8c7f40c",
+      "wf": "auto-fix-and-publish.yml",
+      "detail": "no scheduled run for 22 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "cf8d8a652784",
+      "wf": "diag-autoreply-bastien.yml",
+      "detail": "no scheduled run for 29 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "e4c2dd0a072f",
+      "wf": "fetch-diags.yml",
+      "detail": "no scheduled run for 21 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "56448ceef503",
+      "wf": "forum-poll.yml",
+      "detail": "no scheduled run for 19 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "e01d2118f052",
+      "wf": "intake-triage.yml",
+      "detail": "no scheduled run for 19 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "7356bb049710",
+      "wf": "publish-self-heal.yml",
+      "detail": "no scheduled run for 17 h (expected <= 14 h)"
+    },
     {
       "kind": "repeated-failure",
       "sig": "ci-2a1553568063",
       "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "7 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: code-or-test)"
+      "detail": "3 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: code-or-test)"
     },
     {
       "kind": "repeated-failure",
-      "sig": "ci-351d901e2c87",
+      "sig": "ci-b8b4d0a704a7",
       "wf": ".github/workflows/node22-tests.yml",
-      "detail": "17 failures in 72 h: Node 22 runtime tests failed on master (test / Full suite on Node 22: no-log)"
+      "detail": "3 failures in 72 h: Node 22 runtime tests failed on stable-v5 (test / node:test strict (P3057-3): code-or-test)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-4343ee8f200b",
       "wf": ".github/workflows/syntax-check.yml",
-      "detail": "11 failures in 72 h: 🔍 Syntax Check & SDK3 Validation failed on stable-v5 (syntax-check / P2138 BSEED dimmer + Poll Control tests: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-d1ec9f0993a2",
-      "wf": ".github/workflows/code-quality.yml",
-      "detail": "8 failures in 72 h: code-quality failed on stable-v5 (Quality Checks / Anti-bot + P2138 sacred-couple matrix + P244x flow/knob: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-6da7f9ded5b7",
-      "wf": ".github/workflows/unified-ci.yml",
-      "detail": "4 failures in 72 h: 🛡️ Unified CI/CD Orchestrator failed on master (🔍 Universal Validation (SDK 3 Strict) / 🔍 Fingerprint Collision Check: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-29c30aad5645",
-      "wf": ".github/workflows/syntax-check.yml",
-      "detail": "3 failures in 72 h: 🔍 Syntax Check & SDK3 Validation failed on master (syntax-check / Check TITAN v5 lifecycle patterns: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-57f650364735",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "5 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
+      "detail": "4 failures in 72 h: 🔍 Syntax Check & SDK3 Validation failed on stable-v5 (syntax-check / P2138 BSEED dimmer + Poll Control tests: no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-6b7f6cfbf7a6",
       "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "14 failures in 72 h: Autonomous review failed on bastien-home (critical tests / Full critical suite: no-log)"
+      "detail": "10 failures in 72 h: Autonomous review failed on bastien-home (critical tests / Full critical suite: no-log)"
     },
     {
       "kind": "repeated-failure",
-      "sig": "ci-7c75a5a143eb",
+      "sig": "ci-351d901e2c87",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "11 failures in 72 h: Node 22 runtime tests failed on master (test / Full suite on Node 22: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-d1ec9f0993a2",
       "wf": ".github/workflows/code-quality.yml",
-      "detail": "4 failures in 72 h: code-quality failed on master (Quality Checks / P244x flow/knob + family gates: no-log)"
+      "detail": "3 failures in 72 h: code-quality failed on stable-v5 (Quality Checks / Anti-bot + P2138 sacred-couple matrix + P244x flow/knob: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-4b363edeecc7",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "3 failures in 72 h: Node 22 runtime tests failed on bastien-home (test / node:test strict (P3057-3): no-log)"
     },
     {
       "kind": "repeated-failure",
