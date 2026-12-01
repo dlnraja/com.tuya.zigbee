@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1659] - 2026-12-01
+## [9.0.1660] - 2026-12-01
+
+Fixed: pairing and device recognition & device settings (ZG-204ZK).
+---
+
+ [9.0.1659] - 2026-12-01
 
 Fixed: battery reporting: TRV602Z _TZE204_ltwbm23f battery heal and EF00 RX no longer wait for the startup time sync (P3467, GH#632).
 ---
