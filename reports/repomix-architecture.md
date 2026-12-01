@@ -135720,7 +135720,7 @@ const { CLUSTER } = require('zigbee-clusters');
  * - SRHMP-I1: Smart Siren Indoor
  * - HS2EB/SOS-EF: Emergency/SOS Buttons
  *
- * @author Dylan Rajasekaram
+ * @author dlnraja
  * @version 5.3.38
  */
 class HeimanIasDevice extends ZigBeeDevice {
@@ -148510,7 +148510,7 @@ module.exports = DynamicCapabilityManager;
  * - Overload protection
  *
  * @version 2.0.0
- * @author Dylan Rajasekaram
+ * @author dlnraja
  */
 
 class EnergyManager {
@@ -157454,7 +157454,7 @@ module.exports = ZigbeeHealthMixin;
  * - New Philips Hue, IKEA, Aqara devices
  *
  * @version 5.0.7
- * @author Dylan Rajasekaram
+ * @author dlnraja
  */
 
 /**
@@ -166862,7 +166862,7 @@ module.exports = SmartSwitchDriver;
  * - 0x0702 (seMetering) - Energy Metering
  * - 0x0B04 (haElectricalMeasurement) - Electrical Measurement
  *
- * @author Dylan Rajasekaram
+ * @author dlnraja
  * @version 5.3.37
  */
 
@@ -175435,7 +175435,7 @@ module.exports = {
  *
  * Version: 2.0.0
  * Date: 2025-10-28
- * Auteur: Dylan Rajasekaram
+ * Auteur: dlnraja
  */
 
 'use strict';
@@ -176069,7 +176069,7 @@ const SOURCES = {
     priority: 4
   },
   'dlnraja': {
-    name: 'Dylan Rajasekaram Fork',
+    name: 'dlnraja Fork',
     url: 'https://github.com/dlnraja/com.tuya.zigbee',
     methodology: 'Extensions + fixes communautaires',
     priority: 5
@@ -192048,7 +192048,7 @@ module.exports = UniversalDataHandler;
  * - Contact sensors (IAS Zone Type 0x0015)
  * - Sirens/Strobes (IAS WD 0x0502)
  *
- * @author Dylan Rajasekaram
+ * @author dlnraja
  * @version 1.0.0
  */
 
@@ -195730,7 +195730,7 @@ module.exports = {
  * Prevents duplicate capability errors by checking existence before creation.
  * Implements defensive programming patterns for Homey SDK3.
  * 
- * @author Dylan Rajasekaram
+ * @author dlnraja
  * @version 4.9.164
  */
 
@@ -206634,7 +206634,7 @@ module.exports = { ExoticQuirkEngine, QUIRKS };
  * Note: This is a custom implementation as zigbee-clusters doesn't include GP natively
  *
  * @version 5.0.7
- * @author Dylan Rajasekaram
+ * @author dlnraja
  */
 
 const { Cluster, ZCLDataTypes } = require('zigbee-clusters');
@@ -206976,7 +206976,7 @@ module.exports.GREEN_POWER_CLUSTER_ID = GREEN_POWER_CLUSTER_ID;
  * @see ZGP Specification v1.1.2
  *
  * @version 5.0.7
- * @author Dylan Rajasekaram
+ * @author dlnraja
  */
 
 const EventEmitter = require('events');
@@ -212565,7 +212565,7 @@ module.exports = ZigpyIntegration;
  * - Tuya Private (0xEF00) - Tuya DP protocol
  * - Standard clusters (OnOff, LevelCtrl, ColorControl, etc.)
  *
- * @author Dylan Rajasekaram
+ * @author dlnraja
  * @version 1.0.0
  */
 

@@ -6,8 +6,8 @@ OK: **42** / 55 · Tuya/Zigbee-related filter: **16**
 ## Tuya / Zigbee / SmartLife / related (ok)
 - `cloud.shelly` **Shelly (Legacy)** live=`3.65.1` test=`-` author=Allterco Robotics · src=https://github.com/Drenso/cloud.shelly
 - `com.Meian.zigbee` **Meian** live=`0.1.4` test=`-` author=Wim Van der Velden · src=https://github.com/WJGvdVelden/MeianSiren
-- `com.dlnraja.tuya.zigbee` **Universal Tuya** live=`-` test=`9.0.1158` author=Dylan Rajasekaram · src=https://github.com/dlnraja/com.tuya.zigbee
-- `com.dlnraja.tuya.zigbee.stable` **Tuya Unified (Stable)** live=`-` test=`5.12.294` author=Dylan Rajasekaram · src=https://github.com/dlnraja/com.tuya.zigbee
+- `com.dlnraja.tuya.zigbee` **Universal Tuya** live=`-` test=`9.0.1158` author=dlnraja · src=https://github.com/dlnraja/com.tuya.zigbee
+- `com.dlnraja.tuya.zigbee.stable` **Tuya Unified (Stable)** live=`-` test=`5.12.294` author=dlnraja · src=https://github.com/dlnraja/com.tuya.zigbee
 - `com.heszi.ledvance-wifi` **SMART+ Wifi** live=`1.1.1` test=`-` author=Andras Heszegi · src=https://github.com/heszegi/com.heszi.ledvance-wifi
 - `com.hyundaiht.cloud` **HT Cloud** live=`1.0.5` test=`-` author=hyundai HT
 - `com.lidl` **Lidl Smart Home** live=`0.2.5` test=`-` author=Bortbytt Software · src=https://github.com/JohanBendz/com.lidl

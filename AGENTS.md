@@ -8,7 +8,7 @@
 |------|-------|
 | **Project** | Universal Tuya Zigbee Device App for Homey Pro |
 | **App ID** | `com.dlnraja.tuya.zigbee` |
-| **Author** | Dylan Rajasekaram (dlnraja) |
+| **Author** | dlnraja |
 | **License** | GPL-3.0 (was MIT-licensed JohanBendz fork) |
 | **Branches** | `master` (preview/dev) + `stable-v5` (production) + `bastien-home` (private house) |
 | **Current Version** | Universal git tip **9.0.1195** (P2687/P2689) · Bastien **1.0.66** · Stable LTS **5.12.308** (`com.dlnraja.tuya.zigbee.stable`) |

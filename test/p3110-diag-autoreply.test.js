@@ -43,7 +43,7 @@ describe('P3110 Bastien diag auto-reply', () => {
     assert.ok(d.subject.startsWith('Re: '));
     assert.strictEqual(d.lang, 'fr');
     assert.match(d.body, /^Bonjour,/);
-    assert.match(d.body, /Cordialement,\r\n\r\nDylan Rajasekaram/);
+    assert.match(d.body, /Cordialement,\r\n\r\ndlnraja/);
     assert.ok(!/https?:|www\./.test(d.body));
     const mime = ar.buildMime(d);
     assert.match(mime, new RegExp('In-Reply-To: <a' + AT + 'homey.app>'));

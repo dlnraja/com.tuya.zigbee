@@ -337,7 +337,7 @@ Avant de publier:
 ---
 
 **Dernière mise à jour:** 2025-10-11  
-**Mainteneur:** Dylan Rajasekaram  
+**Mainteneur:** dlnraja  
 **Support:** [GitHub Issues](https://github.com/dlnraja/com.tuya.zigbee/issues)
 #  Guide Officiel - Workflows GitHub Actions Homey
 
@@ -678,5 +678,5 @@ Avant de publier:
 ---
 
 **Dernière mise à jour:** 2025-10-11  
-**Mainteneur:** Dylan Rajasekaram  
+**Mainteneur:** dlnraja  
 **Support:** [GitHub Issues](https://github.com/dlnraja/com.tuya.zigbee/issues)

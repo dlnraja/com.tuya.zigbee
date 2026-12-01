@@ -102,7 +102,7 @@ function compose(lang, sig, diag) {
       `La version ${diag.appVersion} installée est antérieure au correctif, livré dans la version ${sig.fixedVersion}.`, '',
       `Pour résoudre le problème, merci d'installer la dernière version de l'application (${sig.fixedVersion} ou plus récente). Il n'est pas nécessaire de réappairer vos appareils.`, '',
       "Si le problème persiste après la mise à jour, n'hésitez pas à m'envoyer un nouveau rapport de diagnostic pour que je puisse approfondir l'analyse.", '',
-      'Cordialement,', '', 'Dylan Rajasekaram', '',
+      'Cordialement,', '', 'dlnraja', '',
     ].join('\r\n');
   }
   return [
@@ -111,7 +111,7 @@ function compose(lang, sig, diag) {
     `The installed version ${diag.appVersion} predates the fix, which ships in version ${sig.fixedVersion}.`, '',
     `To solve it, please install the latest version of the app (${sig.fixedVersion} or newer). There is no need to re-pair your devices.`, '',
     'If the problem persists after the update, feel free to send me a new diagnostics report so I can dig deeper.', '',
-    'Best regards,', '', 'Dylan Rajasekaram', '',
+    'Best regards,', '', 'dlnraja', '',
   ].join('\r\n');
 }
 
@@ -155,7 +155,7 @@ function toPlainText(s) {
 function buildMime(d) {
   const enc = (s) => /^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?${Buffer.from(s).toString('base64')}?=`;
   const head = [
-    `From: ${enc('Dylan Rajasekaram')} <${d.from}>`, `To: <${d.to}>`, `Subject: ${enc(d.subject)}`,
+    `From: ${enc('dlnraja')} <${d.from}>`, `To: <${d.to}>`, `Subject: ${enc(d.subject)}`,
     d.inReplyTo ? `In-Reply-To: ${d.inReplyTo}` : null, d.references ? `References: ${d.references}` : null,
     `Date: ${new Date().toUTCString()}`, `Message-ID: <p3110.${d.logId}.${Date.now()}@${d.from.split('@')[1]}>`,
     'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', 'Auto-Submitted: auto-replied',

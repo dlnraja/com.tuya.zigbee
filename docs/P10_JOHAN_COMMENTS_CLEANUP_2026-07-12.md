@@ -190,7 +190,7 @@ L'audit regarde ces auteurs (case-insensitive) :
 
 | Auteur | Pattern |
 | --- | --- |
-| dlnraja | (Dylan Rajasekaram, le user) |
+| dlnraja | (dlnraja, le user) |
 | Mavis | (ton agent IA) |
 | mavis | (variante lowercase) |
 | github-actions[bot] | (bot GH standard) |
