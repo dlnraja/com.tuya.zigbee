@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1657": {
+    "en": "Fixed: motion sensors & climate sensors.",
+    "fr": "Corrigé : détecteurs de mouvement & capteurs d'ambiance."
+  },
   "9.0.1656": {
-    "en": "New: presence radars (ZG-204ZK). Fixed: pairing and device recognition & device settings (ZG-204ZL, TS0505B). Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : radars de présence (ZG-204ZK). Corrigé : appairage et reconnaissance des appareils & réglages des appareils (ZG-204ZL, TS0505B). En coulisses : tests et contrôles de publication."
+    "en": "New: presence radars (ZG-204ZK). Fixed: pairing and device recognition & device settings (ZG-204ZL, TS0505B). Behind the scenes: tests and publishing checks."
   },
   "9.0.1655": {
     "en": "Fixed: presence radars & device settings (ZG-204ZK). Behind the scenes: tests and publishing checks."
@@ -969,9 +972,5 @@
   "9.0.1636": {
     "en": "The Test build now includes previously held drivers in the payload. Packaged images were deduplicated without quality loss.",
     "fr": "The Test build now includes previously held drivers in the payload. Packaged images were deduplicated without quality loss."
-  },
-  "9.0.1635": {
-    "en": "Fixed: lights and dimmers and device settings. Plus 7 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : éclairages et variateurs et réglages des appareils. Et 7 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   }
 }
