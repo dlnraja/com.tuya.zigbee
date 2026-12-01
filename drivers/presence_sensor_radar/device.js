@@ -1555,6 +1555,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         const dpType = this._getRadarDPType(dpConfig);
         const aliasNote = settingKey !== key ? ` (as ${settingKey})` : '';
         this.log(`[RADAR] Syncing ${key}${aliasNote} -> DP${dpId} value=${value}`);
+        // WHY(P3470 / forum 140352 #2294 #2297): the ZG-204ZK sleeps, so a save while it is asleep
+        // can be lost. Remember the user's value per DP until the sensor echoes it back.
+        this._p3470RememberPending(dpId, value, dpType, settingKey);
         const sent = await this._sendRadarDP(parseInt(dpId, 10), value, dpType);
         if (!sent) {
           this.error(`[RADAR] Failed syncing ${key} to DP${dpId}`);
@@ -1907,6 +1910,107 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     } catch (_e) { return false; }
   }
 
+  /**
+   * P3470 (forum 140352 #2294 #2297, ZHA PR #5123 test note "battery powered and sleeps, values
+   * may need to be set once"): pending settings for the exact HOBEIAN ZG-204ZK couple only.
+   * Stored per DP as the raw Tuya value that was sent; cleared when the sensor reports the same
+   * value, re-sent at most once per minute per DP while the sensor is awake (it just reported),
+   * dropped after 6 tries or 7 days so the device value wins again.
+   */
+  _p3470Pending() {
+    try {
+      const v = this.getStoreValue?.('p3470_zg204zk_pending_dp');
+      return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    } catch (_e) { return {}; }
+  }
+
+  _p3470SavePending(p) {
+    try {
+      const r = this.setStoreValue?.('p3470_zg204zk_pending_dp', p);
+      if (r && typeof r.catch === 'function') {r.catch(() => {});}
+    } catch (_e) { /* soft */ }
+  }
+
+  _p3470Norm(v) {
+    if (v === true) {return 1;}
+    if (v === false) {return 0;}
+    const n = Number(v);
+    return Number.isFinite(n) ? n : String(v);
+  }
+
+  _p3470RememberPending(dpId, tx, dpType, settingKey) {
+    try {
+      if (!this._isExactZg204ZkCouple()) {return false;}
+      const p = { ...this._p3470Pending() };
+      p[String(parseInt(dpId, 10))] = { tx, type: dpType, setting: settingKey || null, at: Date.now(), tries: 0 };
+      this._p3470SavePending(p);
+      if (!this._p3470LastTx) {this._p3470LastTx = {};}
+      this._p3470LastTx[String(parseInt(dpId, 10))] = Date.now();
+      return true;
+    } catch (_e) { return false; }
+  }
+
+  _p3470ResendIfDue(key, entry, p, reason) {
+    const now = Date.now();
+    if (!this._p3470LastTx) {this._p3470LastTx = {};}
+    if (now - (this._p3470LastTx[key] || 0) < 60 * 1000) {return false;}
+    this._p3470LastTx[key] = now;
+    entry.tries = (Number(entry.tries) || 0) + 1;
+    p[key] = entry;
+    this._p3470SavePending(p);
+    this.log(`[RADAR] P3470 ZG-204ZK re-send pending DP${key}=${entry.tx} (${reason}, try ${entry.tries})`);
+    Promise.resolve()
+      .then(() => this._sendRadarDP(parseInt(key, 10), entry.tx, entry.type || 'value'))
+      .catch(() => {});
+    return true;
+  }
+
+  _p3470Expired(entry) {
+    return !entry || (Date.now() - (Number(entry.at) || 0)) > 7 * 24 * 3600 * 1000 || (Number(entry.tries) || 0) >= 6;
+  }
+
+  /** RX of a settings DP: true when the Homey setting must keep the user's pending value. */
+  _p3470ReconcilePending(dpId, rawValue) {
+    try {
+      const key = String(parseInt(dpId, 10));
+      const p = { ...this._p3470Pending() };
+      const entry = p[key];
+      if (!entry) {return false;}
+      if (this._p3470Norm(rawValue) === this._p3470Norm(entry.tx)) {
+        delete p[key];
+        this._p3470SavePending(p);
+        this.log(`[RADAR] P3470 ZG-204ZK DP${key}=${rawValue} confirmed by the sensor`);
+        return false;
+      }
+      if (this._p3470Expired(entry)) {
+        delete p[key];
+        this._p3470SavePending(p);
+        this.log(`[RADAR] P3470 ZG-204ZK DP${key} pending ${entry.tx} dropped, sensor keeps ${rawValue}`);
+        return false;
+      }
+      this._p3470ResendIfDue(key, { ...entry }, p, `stale echo ${rawValue}`);
+      return true;
+    } catch (_e) { return false; }
+  }
+
+  /** Any DP from the sleepy sensor means its radio is awake: flush pending settings once. */
+  _p3470FlushPendingOnWake(rxDp) {
+    try {
+      const pend = this._p3470Pending();
+      const keys = Object.keys(pend);
+      if (!keys.length) {return 0;}
+      const p = { ...pend };
+      let n = 0;
+      for (const key of keys) {
+        if (String(rxDp) === key) {continue;}
+        const entry = p[key];
+        if (this._p3470Expired(entry)) { delete p[key]; this._p3470SavePending(p); continue; }
+        if (this._p3470ResendIfDue(key, { ...entry }, p, `wake DP${rxDp}`)) {n++;}
+      }
+      return n;
+    } catch (_e) { return 0; }
+  }
+
   _isExactZg204ZkCouple() {
     try {
       // WHY(P3462 / diag 831546c9 on 9.0.1653): if the radar config already
@@ -1987,6 +2091,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
   _handleDP(dpId, rawValue) {
     const dp = parseInt(dpId, 10);
+    this._p3470FlushPendingOnWake(dp);
     if (dp === 121) {
       try { this._noteZg204zkBatteryReport(rawValue, 'dp121'); } catch (_eP3458) { /* soft */ }
     }
@@ -2040,6 +2145,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
   onTuyaDP(dpId, value, dpType) {
     const config = this._getRadarConfig();
     const dp = parseInt(dpId, 10);
+    this._p3470FlushPendingOnWake(dp);
     if (dp === 121) {
       try { this._noteZg204zkBatteryReport(value, 'dp121'); } catch (_eP3458) { /* soft */ }
     }
@@ -2352,7 +2458,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       // WHY(P2599 / VicHY #2252 OCR): keep units string on every paint
       this._ensureDistanceUnitsString('dp9').catch(() => {});
       // WHY(P3429): dual cap+setting sync (e.g. HOBEIAN ZG-204ZK DP4 detection_distance)
-      if (mapping.setting && this.getSetting?.(mapping.setting) !== undefined) {
+      // WHY(P3470): same stale-echo guard for DP4 static_detection_distance.
+      const p3470KeepDist = mapping.setting ? this._p3470ReconcilePending(dpId, value) : false;
+      if (!p3470KeepDist && mapping.setting && this.getSetting?.(mapping.setting) !== undefined) {
         if (this.getSetting(mapping.setting) !== paintDistance) {
           this.setSettings({ [mapping.setting]: paintDistance }).catch(() => {});
         }
@@ -2501,7 +2609,10 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
           }
         }
       }
-      if (mapping.setting && this.getSetting?.(mapping.setting) !== undefined) {
+      // WHY(P3470): a stale echo (e.g. DP102=60 while the user just saved 180) must not
+      // overwrite the pending user value; the sensor is awake now, so the value is re-sent.
+      const p3470KeepUser = this._p3470ReconcilePending(dpId, value);
+      if (!p3470KeepUser && mapping.setting && this.getSetting?.(mapping.setting) !== undefined) {
         this.setSettings({ [mapping.setting]: converted }).catch(() => {});
       }
     }
