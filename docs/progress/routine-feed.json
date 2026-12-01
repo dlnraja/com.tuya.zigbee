@@ -3,37 +3,18 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "617a717abd",
-    "by": "dlnraja",
-    "at": "2026-11-30T21:40:12.000Z",
-    "subject": "docs(P3461): add Test outcomes 9.0.1654 #3733, 5.12.591 #466, 1.0.275 #283 [skip ci]"
+    "sha": "039445e576",
+    "by": "github-actions[bot]",
+    "at": "2026-12-01T03:02:25.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
    },
-   "workflows_seen": 53,
+   "workflows_seen": 58,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 3,
-    "non_automation": [
-     {
-      "sha": "617a717abd",
-      "by": "dlnraja",
-      "at": "2026-11-30T21:40:12.000Z",
-      "subject": "docs(P3461): add Test outcomes 9.0.1654 #3733, 5.12.591 #466, 1.0.275 #283 [skip ci]"
-     },
-     {
-      "sha": "3c612e4e01",
-      "by": "dlnraja",
-      "at": "2026-11-30T21:40:12.000Z",
-      "subject": "docs(P3461): athom-publish-outcomes - add Test outcomes from 2026-11-30 Athom mails (master #3730-#3732 v9.0.~"
-     },
-     {
-      "sha": "8079a33ffb",
-      "by": "github-actions[bot]",
-      "at": "2026-11-30T18:15:04.000Z",
-      "subject": "v9.0.1654: 477 drivers, 4403 FPs [skip ci]"
-     }
-    ],
+    "noise_automation_commits": 4,
+    "non_automation": [],
     "fresh_2h": false
    }
   },
@@ -56,12 +37,6 @@
       "by": "github-actions[bot]",
       "at": "2026-11-30T22:04:38.000Z",
       "subject": "chore(stable): v5.12.592 [skip ci]"
-     },
-     {
-      "sha": "31929d923a",
-      "by": "dlnraja",
-      "at": "2026-11-30T21:39:17.000Z",
-      "subject": "fix(P3463): ZG-204ZK map lookalike radar settings onto DP4/DP102/DP2/DP123"
      }
     ],
     "fresh_2h": false
@@ -79,15 +54,8 @@
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 2,
-    "non_automation": [
-     {
-      "sha": "885079049d",
-      "by": "dlnraja",
-      "at": "2026-11-30T21:39:24.000Z",
-      "subject": "fix(P3463): ZG-204ZK map lookalike radar settings onto DP4/DP102/DP2/DP123"
-     }
-    ],
+    "noise_automation_commits": 1,
+    "non_automation": [],
     "fresh_2h": false
    }
   }
@@ -95,6 +63,16 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 46552481888,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T01:19:59.000Z"
+   },
    {
     "run_id": 46522088986,
     "workflow": "Publish Zigbee Bastien",
@@ -324,21 +302,11 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-11-30T10:24:15.000Z"
-   },
-   {
-    "run_id": 46398367023,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T10:15:59.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 10,
-   "auto_publish_success_24h": 10,
+   "auto_publish_runs_24h": 9,
+   "auto_publish_success_24h": 9,
    "other_master_publish_runs_24h": 10,
    "in_progress": 0,
    "test_writebacks_24h": 0,
@@ -348,54 +316,71 @@
   }
  },
  "github": {
-  "since": "2026-11-30T17:14:33.676Z",
+  "since": "2026-12-01T00:14:31.864Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 677,
+    "number": 679,
     "pr": false,
     "new": true,
     "state": "open",
     "by": "github-actions[bot]",
-    "title": "Autonomy weekly digest",
+    "title": "[crash] a8994dc2f3 (review)",
     "comments": 0
+   },
+   {
+    "number": 678,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] ea29b912e5 (review)",
+    "comments": 0
+   },
+   {
+    "number": 676,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "github-actions[bot]",
+    "title": "[crash] a8994dc2f3 (review)",
+    "comments": 1
+   },
+   {
+    "number": 677,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "github-actions[bot]",
+    "title": "Autonomy weekly digest",
+    "comments": 1
    }
   ],
-  "new_comments": []
+  "new_comments": [
+   {
+    "number": 676,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-01T01:24:27.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 677,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-01T01:24:25.000Z",
+    "mfrs": [],
+    "pids": []
+   }
+  ]
  },
  "forum": {
   "topic": 140352,
   "highest_post": 2298,
   "last_posted_at": "2026-11-30T21:06:43.784Z",
-  "prev_highest": 2296,
-  "new_since_prev": [
-   {
-    "n": 2297,
-    "by": "Robert_Kujda",
-    "at": "2026-11-30T17:14:59.583Z",
-    "reply_to": 2294,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2298,
-    "by": "TFD_Home",
-    "at": "2026-11-30T21:06:43.784Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
+  "prev_highest": 2298,
+  "new_since_prev": [],
   "recent": [
    {
     "n": 2291,
@@ -502,7 +487,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-01T00:14:31.864Z"
+  "checked_before": "2026-12-01T04:01:27.859Z"
  },
  "athom": {
   "available": true,
@@ -591,13 +576,13 @@
    "stable-v5": "success"
   }
  },
- "generated_at": "2026-12-01T00:14:31.864Z",
+ "generated_at": "2026-12-01T04:01:27.859Z",
  "source": {
-  "run_id": "46543328775",
+  "run_id": "46572478584",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "617a717abd",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/46543328775",
+  "workflow_sha": "039445e576",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/46572478584",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -605,5 +590,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "450fce8ef990"
+ "content_hash": "9a5e9b664a56"
 }
