@@ -342,6 +342,7 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
   }
 
   _handleDP(dpId, raw) {
+    this._healTrv602zOnFirstFrame();
     // P3101 (t656u): firmware-limit compensation - real battery DP disables the estimate; DP35 bit0 -> flagged store estimate
     try {
       if (this.__fwLimit) {
@@ -386,7 +387,19 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
       if (this.hasCapability?.('tuya_battery_low') && this.getCapabilityValue?.('tuya_battery_low') === true) {
         await this.safeSetCapabilityValue('tuya_battery_low', false, { skipThrottle: true });
       }
+      // WHY(P3467): the null clear armed the 5 min measure_battery throttle (TuyaZigbeeDevice
+      // _capUpdateTracker), so the real DP6 % answering the startup query was dropped. Disarm it.
+      try {
+        if (this._capUpdateTracker) {
+          delete this._capUpdateTracker.measure_battery;
+          delete this._capUpdateTracker.tuya_battery_low;
+        }
+      } catch (_e) { /* soft */ }
       this.log('[TRV] P3448 TRV602Z placeholder battery 0 cleared (waits for a real DP6 %)');
+      // WHY(P3467): say so in the diagnostic if the clear did not stick (no silent "cleared" log).
+      if (this.getCapabilityValue?.('measure_battery') === 0) {
+        this.log('[TRV] P3467 battery still 0 after the clear - please send a diagnostic');
+      }
       return true;
     } catch (e) {
       this.log('[TRV] P3448 battery heal skipped:', e?.message || e);
@@ -394,7 +407,32 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     }
   }
 
+  /**
+   * WHY(P3467 / GH#632 rocosol 2026-12-01, 9.0.1655 Developer Tools: measure_battery 0 and
+   * tuya_battery_low true still "2 days ago"): the P3448 heal ran only at the end of onNodeInit, after
+   * TuyaEF00Manager.initialize had AWAITED the startup time sync to this sleepy end device. While that
+   * TX stays queued the heal never runs and no EF00 listener exists, so every DP report is dropped and
+   * the valve looks silent. TRV602Z couples opt in to binding the EF00 RX listeners before the time
+   * sync (zhc tuya.ts TRV602Z is a plain EF00 device: DP5 temp, DP6 battery raw %, no heartbeat DP).
+   */
+  _wantsEf00RxBeforeTimeSync() {
+    try { return this.dpProfile === 'trv602z'; } catch (_e) { return false; }
+  }
+
+  /** P3467: the first live DP of a session proves the valve talks - heal a stale 0 then (once). */
+  _healTrv602zOnFirstFrame() {
+    try {
+      if (this._p3467FirstFrameHealDone) {return;}
+      this._p3467FirstFrameHealDone = true;
+      if (this.dpProfile !== 'trv602z') {return;}
+      Promise.resolve(this._healTrv602zPlaceholderBattery()).catch(() => {});
+    } catch (_e) { /* soft */ }
+  }
+
   async onNodeInit({ zclNode }) {
+    // WHY(P3467 / GH#632): local-only steps first - never behind a radio await on this sleepy valve.
+    this._ef00RxBeforeTimeSync = this._wantsEf00RxBeforeTimeSync();
+    await this._healTrv602zPlaceholderBattery();
     // WHY(P2569/P2573 / Michaelp #2244): ogx8u5z6 interview is EF00-only
     // ([0,4,5,61184] ± 0xED00) - force pure Tuya DP BEFORE Hybrid base init.
     try {
