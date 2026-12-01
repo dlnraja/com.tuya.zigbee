@@ -736,7 +736,7 @@ async function run(opts = {}) {
     const applied = [];
     for (const r of usable) {
       if (!r.skeleton) continue;
-      const safe = String(r.item.couple).replace(/[^A-Za-z0-9_|-]/g, '_');
+      const safe = reportSafeName(r.item.couple);
       fs.writeFileSync(path.join(REPORT_DIR, `skeleton-${safe}.test.js`), r.skeleton);
       writeJson(path.join(REPORT_DIR, `evidence-${safe}.json`), r.evidence);
       if (opts.apply && !opts.dry) {
@@ -748,6 +748,15 @@ async function run(opts = {}) {
     if (applied.length) writeJson(path.join(root, 'data/leads/intake-applied.json'), { items: applied });
   }
   return { dry, count: usable.length, skipped: results.length - usable.length, statuses: usable.map((r) => r.classification.status), results: usable };
+}
+
+// P3469: report file names must be portable. actions/upload-artifact rejects
+// " : < > | * ? CR LF (NTFS limits), so the mfr|pid couple separator becomes "__".
+function reportSafeName(couple) {
+  return String(couple == null ? '' : couple)
+    .replace(/\|/g, '__')
+    .replace(/[^A-Za-z0-9_-]/g, '_')
+    .slice(0, 120) || 'unknown';
 }
 
 if (require.main === module) {
@@ -771,4 +780,5 @@ module.exports = {
   classify, planAction, gitHistory, testSkeleton, triageItem, canAutoApply, applyPlan,
   addExactCouple, stripMfr, ssotComplement, run, SYMPTOMS, collectGithubEvent,
   flagUntrusted, isMalfunctionReport, deepChecks, INJECTION_PATTERNS, MALFUNCTION_RE,
+  reportSafeName,
 };
