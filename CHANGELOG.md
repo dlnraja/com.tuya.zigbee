@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1657] - 2026-12-01
+## [9.0.1658] - 2026-12-01
+
+Fixed: pairing and device recognition: intake triage report file names artifact-safe (P3469).
+---
+
+ [9.0.1657] - 2026-12-01
 
 Fixed: motion sensors & climate sensors.
 ---

@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1659": {
+    "en": "Fixed: battery reporting: TRV602Z _TZE204_ltwbm23f battery heal and EF00 RX no longer wait for the startup time sync (P3467, GH#632).",
+    "fr": "Corrigé : niveau de batterie : TRV602Z _TZE204_ltwbm23f battery heal and EF00 RX no longer wait for the startup time sync (P3467, GH#632)."
+  },
   "9.0.1658": {
-    "en": "Fixed: pairing and device recognition: intake triage report file names artifact-safe (P3469).",
-    "fr": "Corrigé : appairage et reconnaissance des appareils : intake triage report file names artifact-safe (P3469)."
+    "en": "Fixed: pairing and device recognition: intake triage report file names artifact-safe (P3469)."
   },
   "9.0.1657": {
     "en": "Fixed: motion sensors & climate sensors."
@@ -967,9 +970,5 @@
   "9.0.1638": {
     "en": "New: thermostats & climate sensors. Fixed: pairing and device recognition, lights and dimmers & Flow cards and device settings. Plus 15 other changes in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "Nouveau : thermostats & capteurs climatiques. Corrigé : appairage et reconnaissance des appareils, éclairages et variateurs & cartes Flow et réglages des appareils. Et 15 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
-  },
-  "9.0.1637": {
-    "en": "New: Flow cards. Fixed: memory and timers, pairing and device recognition and buttons and remotes & climate sensors (ZG-204ZM). Plus 21 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : cartes Flow. Corrigé : mémoire et minuteries, appairage et reconnaissance des appareils et boutons et télécommandes & capteurs climatiques (ZG-204ZM). Et 21 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   }
 }
