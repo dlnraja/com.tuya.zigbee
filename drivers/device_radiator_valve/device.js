@@ -56,6 +56,13 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
 
   get dpProfile() {
     const mfr = this._resolveMfr().toLowerCase();
+    // WHY(GH#632 / P3467 port from master): TRV602Z is one fingerprint in zhc, not Profile A and not
+    // the ME167 mode enum. https://www.zigbee2mqtt.io/devices/TRV602Z.html (zhc tuya.ts TRV602Z)
+    // Exact couples only: _TZE204_qyr2m29i, _TZE204_ltwbm23f, _TZE284_ltwbm23f + TS0601.
+    // DP2 system mode off=0 / auto=4 / heat=5, DP4 setpoint/10, DP5 local temp/10, DP6 battery, DP7 child lock.
+    if (mfr === '_tze204_qyr2m29i' || mfr === '_tze204_ltwbm23f' || mfr === '_tze284_ltwbm23f') {
+      return 'trv602z';
+    }
     const me167Tails = [
       'o3x45p96', 'p3dbf6qs',
       // WHY(#560 TRV06 _TZE200_rxq4iti9): Z2M tuya.ts lists these in the same ME167/TRV06 definition (DP4 setpoint, DP5 temp)
@@ -72,6 +79,43 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     const mfr = this._resolveMfr();
     // WHY P2278: ogx8u5z6 firmware stores cal in tenths (user-confirmed Z2M divideBy10)
     const calDivisor = /ogx8u5z6/i.test(mfr) ? 10 : 1;
+
+    if (this.dpProfile === 'trv602z') {
+      // WHY(GH#632 / zhc tuya.ts TRV602Z, P3467 port from master P3439): DP15 is window open (1),
+      // never a battery %. Presets 1 antifrost / 2 eco / 3 comfort share system mode auto (zhc fromMap).
+      const mode = (v) => {
+        const n = Number(v);
+        if (n === 0) { return 'off'; }
+        if (n === 5) { return 'heat'; }
+        if (n === 1 || n === 2 || n === 3 || n === 4) { return 'auto'; }
+        return 'heat';
+      };
+      return {
+        2: { capability: 'thermostat_mode', transform: mode },
+        3: { internal: true, type: 'running_state', transform: (v) => Number(v) === 1 ? 'heat' : 'idle' },
+        4: { capability: 'target_temperature', divisor: 10 },
+        5: { capability: 'measure_temperature', divisor: 10 },
+        // WHY(P3439 / GH#632): a TRV602Z at 0 % cannot drive its motor or radio, so a DP6 of 0 is a
+        // not-yet-measured placeholder: skip it, keep the last real value (zhc raw %).
+        6: { capability: 'measure_battery', divisor: 1, transform: (v) => Number(v) > 0 ? Math.min(100, Number(v)) : null },
+        7: { capability: 'child_lock', transform: (v) => v === true || v === 1 },
+        9: { internal: true, type: 'max_temperature', divisor: 10 },
+        10: { internal: true, type: 'min_temperature', divisor: 10 },
+        14: { internal: true, type: 'window_detection', transform: (v) => v === true || v === 1 },
+        15: { internal: true, type: 'window_open', transform: (v) => Number(v) === 1 },
+        47: { internal: true, type: 'temp_calibration', writable: true, divisor: 10, setting: 'temperature_calibration' },
+        122: { capability: 'frost_protection', transform: (v) => v === true || v === 1 },
+        110: { internal: true, type: 'motor_thrust', transform: (v) => ['strong', 'middle', 'weak'][Number(v)] ?? null },
+        111: { internal: true, type: 'display_brightness', transform: (v) => ['high', 'medium', 'low'][Number(v)] ?? null },
+        113: { internal: true, type: 'screen_orientation', transform: (v) => ['up', 'down'][Number(v)] ?? null },
+        114: { internal: true, type: 'valve_position', divisor: 10 },
+        118: { internal: true, type: 'boost_countdown' },
+        119: { internal: true, type: 'comfort_temp', divisor: 10 },
+        120: { internal: true, type: 'eco_temp', divisor: 10 },
+        121: { internal: true, type: 'holiday_temp', divisor: 10 },
+        127: { internal: true, type: 'hysteresis', transform: (v) => ['comfort', 'eco'][Number(v)] ?? null },
+      };
+    }
 
     if (this.dpProfile === 'me167') {
       // Profile B: AVATTO ME167/TRV06 / thermostat_3 DP mapping
@@ -258,6 +302,7 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
   }
 
   _handleDP(dpId, raw) {
+    this._healTrv602zOnFirstFrame();
     // P3067: metering DPs of exact couples (AETZ01_AC snfdqllf, TWC-R01 ilzkxrav), late capabilities, before TRV mapping
     if (ThermostatMeteringDps.handle(this, this._resolveMfr(), dpId, raw)) {return undefined;}
     if (Number(dpId) === 4 && this.dpProfile === 'me167') { this._trv06LearnSetpointEcho(raw); }
@@ -276,7 +321,63 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     return super._handleDP(dpId, raw);
   }
 
+  /**
+   * WHY(P3448 + P3467 port / GH#632 rocosol): a TRV602Z kept measure_battery = 0 and
+   * tuya_battery_low = true painted at pairing on fresh cells. A new DP6 = 0 is skipped (dpMappings);
+   * this clears the stale 0 once per init (exact trv602z couples only); the next real DP6 % repaints.
+   * Never invents a %: the capability goes back to "no reading", nothing else.
+   */
+  async _healTrv602zPlaceholderBattery() {
+    try {
+      if (this.dpProfile !== 'trv602z') {return false;}
+      if (!this.hasCapability?.('measure_battery')) {return false;}
+      if (this.getCapabilityValue?.('measure_battery') !== 0) {return false;}
+      await this.safeSetCapabilityValue('measure_battery', null, { skipThrottle: true });
+      if (this.hasCapability?.('tuya_battery_low') && this.getCapabilityValue?.('tuya_battery_low') === true) {
+        await this.safeSetCapabilityValue('tuya_battery_low', false, { skipThrottle: true });
+      }
+      // WHY(P3467): the null clear arms the 5 min measure_battery throttle (TuyaZigbeeDevice
+      // _capUpdateTracker), which would drop the real DP6 % answering the startup query. Disarm it.
+      try {
+        if (this._capUpdateTracker) {
+          delete this._capUpdateTracker.measure_battery;
+          delete this._capUpdateTracker.tuya_battery_low;
+        }
+      } catch (_e) { /* soft */ }
+      this.log('[TRV] P3448 TRV602Z placeholder battery 0 cleared (waits for a real DP6 %)');
+      if (this.getCapabilityValue?.('measure_battery') === 0) {
+        this.log('[TRV] P3467 battery still 0 after the clear - please send a diagnostic');
+      }
+      return true;
+    } catch (e) {
+      this.log('[TRV] P3448 battery heal skipped:', e?.message || e);
+      return false;
+    }
+  }
+
+  /**
+   * WHY(P3467 / GH#632): TuyaEF00Manager.initialize AWAITS the startup time sync to this sleepy end
+   * device before it binds the EF00 datapoint listeners; while that TX stays queued every DP report is
+   * dropped. TRV602Z couples opt in to binding the EF00 RX listeners before the time sync.
+   */
+  _wantsEf00RxBeforeTimeSync() {
+    try { return this.dpProfile === 'trv602z'; } catch (_e) { return false; }
+  }
+
+  /** P3467: the first live DP of a session proves the valve talks - heal a stale 0 then (once). */
+  _healTrv602zOnFirstFrame() {
+    try {
+      if (this._p3467FirstFrameHealDone) {return;}
+      this._p3467FirstFrameHealDone = true;
+      if (this.dpProfile !== 'trv602z') {return;}
+      Promise.resolve(this._healTrv602zPlaceholderBattery()).catch(() => {});
+    } catch (_e) { /* soft */ }
+  }
+
   async onNodeInit({ zclNode }) {
+    // WHY(P3467 / GH#632): local-only steps first - never behind a radio await on this sleepy valve.
+    this._ef00RxBeforeTimeSync = this._wantsEf00RxBeforeTimeSync();
+    await this._healTrv602zPlaceholderBattery();
     // WHY(P2569/P2573 / Michaelp #2244): ogx8u5z6 interview is EF00-only
     // ([0,4,5,61184] ± 0xED00) - force pure Tuya DP BEFORE Hybrid base init.
     try {
@@ -359,7 +460,10 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     this._appCommandPending = false;
     this._appCommandTimeout = null;
     const profile = this.dpProfile;
-    this.log(`[TRV] v5.6.0 - Profile: ${profile} | ${profile === 'me167' ? 'ME167 DPs: 2-5,7,35,36,39,47' : 'Standard DPs: 1-10,13-15,101-109'}`);
+    const profileLabel = profile === 'trv602z'
+      ? 'TRV602Z DPs: 2 mode, 4 setpoint/10, 5 temp/10, 6 battery, 7 lock'
+      : profile === 'me167' ? 'ME167 DPs: 2-5,7,35,36,39,47' : 'Standard DPs: 1-10,13-15,101-109';
+    this.log(`[TRV] v5.6.0 - Profile: ${profile} | ${profileLabel}`);
 
     // WHY(P2326 / salvagr #533 diag c137a5d7): empty zb_manufacturer_name left TRV on
     // Generic profile while Moes ZTS-EUR-C curtain was mis-paired as radiator.
@@ -385,14 +489,17 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     // WHY(P2594): after mfr settings filled, lock me167 maps + re-arm EF00 RX
     // (super thermostat init may have run with empty mfr -> wrong/empty dynamic maps)
     try {
-      if (this.dpProfile === 'me167') {
+      if (this.dpProfile === 'me167' || this.dpProfile === 'trv602z') {
         this._dynamicDpMappings = { ...this._dynamicDpMappings || {}, ...this.dpMappings };
-        this.log('[TRV] P2594 me167 DP maps re-locked after identity');
+        this.log(this.dpProfile === 'me167'
+          ? '[TRV] P2594 me167 DP maps re-locked after identity'
+          : '[TRV] P2594 trv602z DP maps re-locked after identity');
       }
       await this._setupTuyaDPMode?.();
     } catch (_e) { /* soft */ }
     await this._stripPhantomHumidity();
     await this._alignTrv06();
+    await this._healTrv602zPlaceholderBattery();
 
     // Store manufacturerName for profile detection
     try {
@@ -466,9 +573,11 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
       this._deviceInitTime = this._deviceInitTime || this._trvInitAt;
       safeSetTimeout(this, () => {
         if (this._destroyed) {return;}
-        const dps = this.dpProfile === 'me167'
-          ? [2, 3, 4, 5, 7, 13, 15, 35]
-          : [1, 2, 3, 4, 13, 15];
+        const dps = this.dpProfile === 'trv602z'
+          ? [2, 3, 4, 5, 6, 7]
+          : this.dpProfile === 'me167'
+            ? [2, 3, 4, 5, 7, 13, 15, 35]
+            : [1, 2, 3, 4, 13, 15];
         this.log(`[TRV] P2596 refresh DPs ${dps.join(',')}`);
         try {
           const { tuyaDataQuery } = require('../../lib/tuya/TuyaDataQuery');
@@ -537,7 +646,10 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     // Mode - different mapping per profile
     if (this.hasCapability('thermostat_mode')) {
       this.registerCapabilityListener('thermostat_mode', async (v) => {
-        if (this.dpProfile === 'me167') {
+        if (this.dpProfile === 'trv602z') {
+          // WHY(GH#632 / zhc TRV602Z): system_mode off=0, auto=4, heat=5. Not the ME167 enum.
+          await this._sendTuyaDP(2, { off: 0, auto: 4, heat: 5 }[v] ?? 5, 'enum');
+        } else if (this.dpProfile === 'me167') {
           // ME167: 0=auto, 1=heat, 2=off
           await this._sendTuyaDP(2, { 'auto': 0, 'heat': 1, 'off': 2 }[v] ?? 1, 'enum');
         } else {
@@ -550,7 +662,7 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     // Target temperature - different DP per profile
     if (this.hasCapability('target_temperature')) {
       this.registerCapabilityListener('target_temperature', async (v) => {
-        const dp = this.dpProfile === 'me167' ? 4 : 3;
+        const dp = this.dpProfile === 'me167' || this.dpProfile === 'trv602z' ? 4 : 3;
         // WHY(P3244 / #560): TRV06 keeps tenths/half degrees (Z2M step 0.5) unless the device echo proved whole °C.
         const target = this._trv06SetpointTx(v);
         // WHY(P2593 / Michaelp #2253): tenths °C as Tuya value DP (4-byte)
