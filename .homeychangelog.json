@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1660": {
+    "en": "Fixed: pairing and device recognition & device settings (ZG-204ZK).",
+    "fr": "Corrigé : appairage et reconnaissance des appareils & réglages des appareils (ZG-204ZK)."
+  },
   "9.0.1659": {
-    "en": "Fixed: battery reporting: TRV602Z _TZE204_ltwbm23f battery heal and EF00 RX no longer wait for the startup time sync (P3467, GH#632).",
-    "fr": "Corrigé : niveau de batterie : TRV602Z _TZE204_ltwbm23f battery heal and EF00 RX no longer wait for the startup time sync (P3467, GH#632)."
+    "en": "Fixed: battery reporting: TRV602Z _TZE204_ltwbm23f battery heal and EF00 RX no longer wait for the startup time sync (P3467, GH#632)."
   },
   "9.0.1658": {
     "en": "Fixed: pairing and device recognition: intake triage report file names artifact-safe (P3469)."
@@ -966,9 +969,5 @@
   },
   "9.0.1639": {
     "en": "Fixed: presence radars & motion sensors, Flow cards and climate sensors. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1638": {
-    "en": "New: thermostats & climate sensors. Fixed: pairing and device recognition, lights and dimmers & Flow cards and device settings. Plus 15 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : thermostats & capteurs climatiques. Corrigé : appairage et reconnaissance des appareils, éclairages et variateurs & cartes Flow et réglages des appareils. Et 15 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   }
 }
