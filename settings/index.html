@@ -573,6 +573,20 @@
   </div>
 
   <div class="card">
+    <h3>Calculated values</h3>
+    <div class="tr">
+      <div>
+        <b>Calculated values from real readings</b><br>
+        <span style="font-size:11px;color:#666">Adds a dew point tile to sensors that really measure both temperature and humidity, and a presence duration tile to the HOBEIAN ZG-204ZK radar. These tiles are marked "calculated"; nothing is invented when a real reading is missing. / Valeurs calculées à partir des vraies mesures (point de rosée, durée de présence), marquées "calculé".</span>
+      </div>
+      <label class="sw">
+        <input type="checkbox" id="dre" checked onchange="setToggle('derived_estimates',this.checked)">
+        <span class="sl"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
     <h3>Developer Settings</h3>
     <div class="tr">
       <div>
@@ -1065,6 +1079,7 @@
         Homey.get('smartthings_client_secret', function(e, v) { updateSTSecretStatus(!!v); });
         Homey.get('adaptive_lighting_global', function(e, v) { if (el('alg')) el('alg').checked = v !== false; });
         Homey.get('developer_debug_mode', function(e, v) { if (el('dbg')) el('dbg').checked = !!v; });
+        Homey.get('derived_estimates', function(e, v) { if (el('dre')) el('dre').checked = v !== false; });
         Homey.get('issue_report_endpoint', function(e, v) { if (v && el('ire')) el('ire').value = v; });
         Homey.get('availability_trigger_grace_s', function(e, v) { if (v !== undefined && v !== null && v !== '' && el('avg')) el('avg').value = v; });
         Homey.get('experimental_smart_adapt', function(e, v) { if (el('sa')) el('sa').checked = !!v; });
