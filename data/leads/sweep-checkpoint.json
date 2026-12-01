@@ -21035,7 +21035,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -21052,7 +21052,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "johan-issue:598",
@@ -21594,7 +21596,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4961",
@@ -21655,11 +21660,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -21672,7 +21680,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4975",
@@ -21689,7 +21700,7 @@
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -21702,7 +21713,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5001",
@@ -21737,7 +21751,7 @@
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -21751,11 +21765,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -21768,11 +21785,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -21785,11 +21805,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -21802,7 +21825,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5018",
@@ -21947,7 +21973,7 @@
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -21961,11 +21987,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -21979,7 +22008,10 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#637",
@@ -22053,7 +22085,7 @@
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -22066,7 +22098,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#663",
@@ -22080,7 +22115,7 @@
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -22093,7 +22128,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#666",
@@ -22187,7 +22225,7 @@
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -22200,7 +22238,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "johan-issue:601",
@@ -23076,7 +23117,7 @@
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -23090,11 +23131,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -23107,7 +23151,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5050",
@@ -23147,7 +23194,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5057",
@@ -23175,7 +23225,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5064",
@@ -23226,7 +23279,7 @@
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -23239,7 +23292,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5073",
@@ -23286,7 +23342,7 @@
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -23301,7 +23357,10 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5088",
@@ -23439,7 +23498,7 @@
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -23452,7 +23511,10 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#696",
@@ -23476,7 +23538,7 @@
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -23492,7 +23554,10 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#703",
@@ -23516,7 +23581,7 @@
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -23529,7 +23594,10 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#713",
@@ -23563,7 +23631,7 @@
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -23577,7 +23645,10 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#733",
@@ -23591,7 +23662,7 @@
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -23604,7 +23675,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#745",
@@ -23628,7 +23702,7 @@
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -23641,11 +23715,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -23658,7 +23735,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#765",
@@ -23672,7 +23752,7 @@
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -23686,7 +23766,10 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#767",
@@ -24001,8 +24084,8 @@
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -24016,7 +24099,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:4",
@@ -24825,7 +24910,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -24838,7 +24923,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -32309,8 +32397,8 @@
     },
     {
       "id": "johan-issue:665",
-      "status": "deferred",
-      "note": "Exact couple _TZ3210_ejctepku|TS0505B from the Homey interview (GU10 RGBCW bulb, colour cluster 0x0300). The mfr only sits on wall_dimmer_tuya via the legacy TS0601_dim1 list (mfs_db hint, confidence 0.08), so adding it to light_bulb_rgb_rgbw makes one new collision on the TS0601 phantom. Needs a reviewed wrong-class move or dual-legacy entry on master after the P3034 bisect, then soak and ports.",
+      "status": "fixed",
+      "note": "2026-12-01 P3465: _TZ3210_ejctepku|TS0505B (GU10 RGBCW, interview in the issue) placed on light_rgbcct_ts0505b on master and bastien-home (stable-v5 had it since P3420) and pinned; it was only on wall_dimmer_tuya, which has no TS0505B.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/665"
       ],
@@ -32334,8 +32422,8 @@
         ],
         "from": "pending"
       },
-      "triagedAt": "2026-10-25T07:55:52.522Z",
-      "triagedVia": "resume-sweep-2026-10-25"
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "johan-issue:666",
@@ -46563,7 +46651,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -46580,7 +46668,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#604",
@@ -46857,7 +46947,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4973",
@@ -46875,11 +46968,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -46892,11 +46988,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -46909,11 +47008,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -46927,11 +47029,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -46944,11 +47049,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -46961,11 +47069,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -46978,11 +47089,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -46996,11 +47110,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -47014,11 +47131,14 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -47031,11 +47151,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -47048,11 +47171,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -47065,7 +47191,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#688",
@@ -47295,7 +47424,7 @@
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -47309,11 +47438,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -47326,7 +47458,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5053",
@@ -47343,7 +47478,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5058",
@@ -47360,11 +47498,14 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -47377,11 +47518,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -47396,11 +47540,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -47413,11 +47560,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -47433,11 +47583,14 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -47450,11 +47603,14 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -47468,11 +47624,14 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -47485,11 +47644,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -47502,11 +47664,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -47519,11 +47684,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -47537,12 +47705,15 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -47556,7 +47727,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#769",
@@ -47955,7 +48128,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -47968,7 +48141,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -57057,7 +57233,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -57074,7 +57250,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4957",
@@ -57091,7 +57269,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4973",
@@ -57109,11 +57290,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -57126,11 +57310,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -57143,11 +57330,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -57161,11 +57351,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -57178,11 +57371,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -57195,11 +57391,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -57212,11 +57411,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -57230,11 +57432,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -57248,11 +57453,14 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -57265,11 +57473,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -57282,11 +57493,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -57299,11 +57513,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -57317,11 +57534,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -57334,7 +57554,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5053",
@@ -57351,7 +57574,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5058",
@@ -57368,11 +57594,14 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -57385,11 +57614,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -57404,11 +57636,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -57421,11 +57656,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -57441,11 +57679,14 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -57458,11 +57699,14 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -57476,11 +57720,14 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -57493,11 +57740,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -57510,11 +57760,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -57527,11 +57780,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -57545,12 +57801,15 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -57564,7 +57823,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#778",
@@ -57806,7 +58067,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -57819,7 +58080,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -59354,7 +59618,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -59371,7 +59635,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4957",
@@ -59388,7 +59654,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4973",
@@ -59406,11 +59675,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -59423,11 +59695,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -59440,11 +59715,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -59458,11 +59736,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -59475,11 +59756,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -59492,11 +59776,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -59509,11 +59796,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -59527,11 +59817,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -59545,11 +59838,14 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -59562,11 +59858,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -59579,11 +59878,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -59596,11 +59898,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -59614,11 +59919,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -59631,7 +59939,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5053",
@@ -59648,7 +59959,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5058",
@@ -59665,11 +59979,14 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -59682,11 +59999,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -59701,11 +60021,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -59718,11 +60041,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -59738,11 +60064,14 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -59755,11 +60084,14 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -59773,11 +60105,14 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -59790,11 +60125,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -59807,11 +60145,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -59824,11 +60165,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -59842,12 +60186,15 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -59861,7 +60208,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#778",
@@ -60103,7 +60452,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -60116,7 +60465,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -61673,7 +62025,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -61690,7 +62042,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4957",
@@ -61707,7 +62061,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4973",
@@ -61725,11 +62082,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -61742,11 +62102,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -61759,11 +62122,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -61777,11 +62143,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -61794,11 +62163,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -61811,11 +62183,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -61828,11 +62203,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -61846,11 +62224,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -61864,11 +62245,14 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -61881,11 +62265,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -61898,11 +62285,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -61915,11 +62305,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -61933,11 +62326,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -61950,7 +62346,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5053",
@@ -61967,7 +62366,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5058",
@@ -61984,11 +62386,14 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -62001,11 +62406,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -62020,11 +62428,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -62037,11 +62448,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -62057,11 +62471,14 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -62074,11 +62491,14 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -62092,11 +62512,14 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -62109,11 +62532,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -62126,11 +62552,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -62143,11 +62572,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -62161,12 +62593,15 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -62180,7 +62615,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#778",
@@ -62422,7 +62859,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -62435,7 +62872,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -63970,7 +64410,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -63987,7 +64427,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4957",
@@ -64004,7 +64446,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4973",
@@ -64022,11 +64467,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -64039,11 +64487,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -64056,11 +64507,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -64074,11 +64528,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -64091,11 +64548,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -64108,11 +64568,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -64125,11 +64588,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -64143,11 +64609,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -64161,11 +64630,14 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -64178,11 +64650,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -64195,11 +64670,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -64212,11 +64690,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -64230,11 +64711,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -64247,7 +64731,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5053",
@@ -64264,7 +64751,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5058",
@@ -64281,11 +64771,14 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -64298,11 +64791,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -64317,11 +64813,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -64334,11 +64833,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -64354,11 +64856,14 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -64371,11 +64876,14 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -64389,11 +64897,14 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -64406,11 +64917,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -64423,11 +64937,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -64440,11 +64957,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -64458,12 +64978,15 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -64477,7 +65000,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#778",
@@ -64719,7 +65244,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -64732,7 +65257,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -66267,7 +66795,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -66284,7 +66812,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4957",
@@ -66301,7 +66831,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4973",
@@ -66319,11 +66852,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -66336,11 +66872,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -66353,11 +66892,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -66371,11 +66913,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -66388,11 +66933,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -66405,11 +66953,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -66422,11 +66973,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -66440,11 +66994,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -66458,11 +67015,14 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -66475,11 +67035,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -66492,11 +67055,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -66509,11 +67075,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -66527,11 +67096,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -66544,7 +67116,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5053",
@@ -66561,7 +67136,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5058",
@@ -66578,11 +67156,14 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -66595,11 +67176,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -66614,11 +67198,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -66631,11 +67218,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -66651,11 +67241,14 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -66668,11 +67261,14 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -66686,11 +67282,14 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -66703,11 +67302,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -66720,11 +67322,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -66737,11 +67342,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -66755,12 +67363,15 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -66774,7 +67385,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#778",
@@ -67016,7 +67629,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -67029,7 +67642,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -68564,7 +69180,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -68581,7 +69197,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4957",
@@ -68598,7 +69216,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4973",
@@ -68616,11 +69237,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -68633,11 +69257,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -68650,11 +69277,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -68668,11 +69298,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -68685,11 +69318,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -68702,11 +69338,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -68719,11 +69358,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -68737,11 +69379,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -68755,11 +69400,14 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -68772,11 +69420,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -68789,11 +69440,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -68806,11 +69460,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -68824,11 +69481,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -68841,7 +69501,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5053",
@@ -68858,7 +69521,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5058",
@@ -68875,11 +69541,14 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -68892,11 +69561,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -68911,11 +69583,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -68928,11 +69603,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -68948,11 +69626,14 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -68965,11 +69646,14 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -68983,11 +69667,14 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -69000,11 +69687,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -69017,11 +69707,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -69034,11 +69727,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -69052,12 +69748,15 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -69071,7 +69770,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#778",
@@ -69313,7 +70014,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -69326,7 +70027,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -75977,7 +76681,7 @@
     {
       "id": "johan-issue:597",
       "status": "needs-info",
-      "note": "closed issue; pid-only; research or diag needed",
+      "note": "Re-read 2026-12-01: pairing ended as unknown device because another installed app claimed it; identity only in screenshots (no OCR hit), no mfr/pid in text.",
       "sources": [
         "https://github.com/JohanBendz/com.tuya.zigbee/issues/597"
       ],
@@ -75994,7 +76698,9 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4957",
@@ -76011,7 +76717,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: 3-gang wall switch pairs as unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4973",
@@ -76029,11 +76738,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: battery 4-button light switch (PDF link only) paired as a 4-gang remote with double triggers and no long press; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4974",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/26439/4974",
       "mfrs": [],
@@ -76046,11 +76758,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to interview the device; no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#4992",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Patrick_Van_Deursen",
       "link": "https://community.homey.app/t/26439/4992",
       "mfrs": [],
@@ -76063,11 +76778,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: all devices offline on the upstream app, diag id for that app only; no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5009",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5009",
       "mfrs": [],
@@ -76081,11 +76799,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: how-to answer (interview copy button).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5010",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "sschot",
       "link": "https://community.homey.app/t/26439/5010",
       "mfrs": [],
@@ -76098,11 +76819,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: interview question, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5011",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5011",
       "mfrs": [],
@@ -76115,11 +76839,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice to keep battery units awake during the interview.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5016",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Alex069",
       "link": "https://community.homey.app/t/26439/5016",
       "mfrs": [],
@@ -76132,11 +76859,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: follow-up without device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#628",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/628",
       "mfrs": [],
@@ -76150,11 +76880,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#630",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/630",
       "mfrs": [],
@@ -76168,11 +76901,14 @@
         "couples": [],
         "candidates": [],
         "sources": 36
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#659",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/659",
       "mfrs": [],
@@ -76185,11 +76921,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#665",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/665",
       "mfrs": [],
@@ -76202,11 +76941,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#691",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Ewen_Le_guennec",
       "link": "https://community.homey.app/t/21313/691",
       "mfrs": [],
@@ -76219,11 +76961,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5046",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "UA84",
       "link": "https://community.homey.app/t/26439/5046",
       "mfrs": [],
@@ -76237,11 +76982,14 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: whole Zigbee network unreachable (Homey-side), no device identity.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5048",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "johan_bendz",
       "link": "https://community.homey.app/t/26439/5048",
       "mfrs": [],
@@ -76254,7 +77002,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: advice (restart Homey / power adapter).",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5053",
@@ -76271,7 +77022,10 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: 2-gang wall switch re-pair falls to unknown Zigbee device; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5058",
@@ -76288,11 +77042,14 @@
         "couples": [],
         "candidates": [],
         "sources": 10
-      }
+      },
+      "note": "Re-read 2026-12-01: same 2-gang wall switch, still unknown on new pair; no mfr/pid given.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5070",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jiri_Pech",
       "link": "https://community.homey.app/t/26439/5070",
       "mfrs": [],
@@ -76305,11 +77062,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: tool mention, no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:26439#5085",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5085",
       "mfrs": [],
@@ -76324,11 +77084,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: plain repeater works with Homey generic Zigbee, no app driver needed.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#695",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Matrean",
       "link": "https://community.homey.app/t/21313/695",
       "mfrs": [],
@@ -76341,11 +77104,14 @@
         "couples": [],
         "candidates": [],
         "sources": 35
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#702",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "B3rt",
       "link": "https://community.homey.app/t/21313/702",
       "mfrs": [],
@@ -76361,11 +77127,14 @@
           "https://zigbee.blakadder.com/Aqara_JY-GZ-01AQ.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#712",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Jurgen_Heine",
       "link": "https://community.homey.app/t/21313/712",
       "mfrs": [],
@@ -76378,11 +77147,14 @@
         "couples": [],
         "candidates": [],
         "sources": 34
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#725",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Osmund_Taraldlien",
       "link": "https://community.homey.app/t/21313/725",
       "mfrs": [],
@@ -76396,11 +77168,14 @@
         "couples": [],
         "candidates": [],
         "sources": 11
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#734",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/21313/734",
       "mfrs": [],
@@ -76413,11 +77188,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#755",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/755",
       "mfrs": [],
@@ -76430,11 +77208,14 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#760",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "friethoe",
       "link": "https://community.homey.app/t/21313/760",
       "mfrs": [],
@@ -76447,11 +77228,14 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:21313#766",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rik_van_der_Brugge",
       "link": "https://community.homey.app/t/21313/766",
       "mfrs": [],
@@ -76465,12 +77249,15 @@
         "couples": [],
         "candidates": [],
         "sources": 8
-      }
+      },
+      "note": "Re-read 2026-12-01: Tuya Cloud app thread (cloud API setup, PIR timer, garage opener, cloud logs); not a Zigbee couple for this app.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "dlnraja-issue:3",
-      "status": "needs-info",
-      "note": "closed issue; request-no-identity; research or diag needed",
+      "status": "no-action",
+      "note": "Re-read 2026-12-01: internal sync task (3-gang buttons / 4-gang light code), no device identity.",
       "sources": [
         "https://github.com/dlnraja/com.tuya.zigbee/issues/3"
       ],
@@ -76484,7 +77271,9 @@
         "couples": [],
         "candidates": [],
         "sources": 12
-      }
+      },
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#778",
@@ -76726,7 +77515,7 @@
     },
     {
       "id": "forum:140352#881",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/140352/881",
       "mfrs": [],
@@ -76739,7 +77528,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "Re-read 2026-12-01: interview advice (keep battery device awake); no device data.",
+      "triagedAt": "2026-12-01T08:45:00.000Z",
+      "triagedVia": "dailyResume20261201"
     },
     {
       "id": "forum:140352#882",
@@ -78679,11 +79471,11 @@
   },
   "stats": {
     "already-fixed": 1776,
-    "no-action": 1273,
-    "needs-info": 1756,
-    "fixed": 11,
+    "no-action": 1498,
+    "needs-info": 1531,
+    "fixed": 12,
     "covered": 1,
-    "deferred": 6,
+    "deferred": 5,
     "pending": 16
   },
   "progressed": true,
@@ -79801,5 +80593,136 @@
       "pending": 8
     },
     "leads": "data/leads/daily-resume-2026-11-03.json"
+  },
+  "dailyResume20261201": {
+    "at": "2026-12-01T08:45:00.000Z",
+    "advanced": 31,
+    "note": "31 unique ids (stored items repeat some ids up to 9 times; every copy updated).",
+    "items": [
+      {
+        "id": "johan-issue:597",
+        "status": "needs-info"
+      },
+      {
+        "id": "forum:26439#4957",
+        "status": "needs-info"
+      },
+      {
+        "id": "forum:26439#4973",
+        "status": "needs-info"
+      },
+      {
+        "id": "forum:26439#4974",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#4992",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#5009",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#5010",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#5011",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#5016",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#5046",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#5048",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#5053",
+        "status": "needs-info"
+      },
+      {
+        "id": "forum:26439#5058",
+        "status": "needs-info"
+      },
+      {
+        "id": "forum:26439#5070",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:26439#5085",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:140352#881",
+        "status": "no-action"
+      },
+      {
+        "id": "dlnraja-issue:3",
+        "status": "no-action"
+      },
+      {
+        "id": "johan-issue:665",
+        "status": "fixed"
+      },
+      {
+        "id": "forum:21313#628",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#630",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#659",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#665",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#691",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#695",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#702",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#712",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#725",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#734",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#755",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#760",
+        "status": "no-action"
+      },
+      {
+        "id": "forum:21313#766",
+        "status": "no-action"
+      }
+    ]
   }
 }

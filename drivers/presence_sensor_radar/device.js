@@ -1562,6 +1562,17 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
     }
 
+    // WHY(P3465 / lead L1, forum 140352 #761 #828): the ZG-204ZL lux only refreshed on motion. On the
+    // _TZE200_3towulqd|TS0601 firmware the lux report interval is DP105 (minutes, 1-720; ZHA tuya_motion.py
+    // TuyaZG-204ZL, Apache-2.0). DP105 stays internal on RX; only a user change of the existing
+    // illuminance_interval setting is written, only on this exact couple, never on boot/restore.
+    if ((changedKeys || []).includes('illuminance_interval') && this._isExactZg204Zl3towulqd(config)) {
+      const minutes = Math.max(1, Math.min(720, Math.round(Number(newSettings.illuminance_interval) || 1)));
+      this.log(`[RADAR] P3465 illuminance_interval -> DP105 value=${minutes} min`);
+      const okLux = await this._sendRadarDP(105, minutes, 'value').catch(() => false);
+      if (!okLux) {this.log('[RADAR] P3465 DP105 not sent (device asleep or offline); it applies on the next save');}
+    }
+
     // WHY(P2589): maintenance checkbox - clear stuck presence without unplug
     if ((changedKeys || []).includes('clear_presence_now') && newSettings.clear_presence_now === true) {
       await this.clearStuckPresence({ source: 'settings' }).catch(() => {});
@@ -1884,6 +1895,16 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       large_motion_sensitivity: 'motion_detection_sensitivity',
     };
     return map[key] || null;
+  }
+
+  _isExactZg204Zl3towulqd(config) {
+    try {
+      if (!config || config.configName !== 'HOBEIAN_ZG204ZL') {return false;}
+      const mfr = String(MfrHelper.getManufacturerName(this) || '').trim().toLowerCase();
+      if (mfr !== '_tze200_3towulqd') {return false;}
+      const pid = String(this._p3462MarketingOrModelId() || '').trim().toLowerCase();
+      return !pid || pid === 'ts0601' || pid === 'zg-204zl';
+    } catch (_e) { return false; }
   }
 
   _isExactZg204ZkCouple() {

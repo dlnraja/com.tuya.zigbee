@@ -3067,6 +3067,12 @@
       "pid": "TS0501B",
       "driverId": "bulb_dimmable",
       "note": "P3457 2026-11-30: zhc tuya.ts ECD-ZB-REPEATER (ECODO, tuyaLight on/off + level ZCL): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L5890 ; same TS0501B whitelabel family as _TZ3210_dxroobu3/_TZ3210_dbilpfqk already on bulb_dimmable"
+    },
+    {
+      "mfr": "_TZ3210_ejctepku",
+      "pid": "TS0505B",
+      "driverId": "light_rgbcct_ts0505b",
+      "note": "P3465 2026-12-01: GU10 5 W RGBCW lamp, interview in JohanBendz/com.tuya.zigbee#665 (EP1 clusters 0,3,4,5,6,8,0x0300 colour, router). Mfr was only on wall_dimmer_tuya, which has no TS0505B, so the couple had no driver."
     }
   ]
 }
