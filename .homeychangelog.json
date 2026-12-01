@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1655": {
+    "en": "Fixed: presence radars & device settings (ZG-204ZK). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : radars de présence & réglages des appareils (ZG-204ZK). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1654": {
-    "en": "Fixed: battery reporting (ZG-204ZK, TS0601). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : niveau de batterie (ZG-204ZK, TS0601). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: battery reporting (ZG-204ZK, TS0601). Behind the scenes: tests and publishing checks."
   },
   "9.0.1653": {
     "en": "Fixed: general reliability (ZG-204ZK): changelog subjects walk past a late skip-ci version writeback so store notes are not a .; ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report (P3459, P3458)."
@@ -971,9 +974,5 @@
   "9.0.1634": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
     "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
-  },
-  "9.0.1633": {
-    "en": "Changed: homeyignore CI screenshots so the gate stops blocking the version write-back; cap a publish chain at 3 uploads.",
-    "fr": "Modifié : les captures CI sont ignorées pour que le contrôle ne bloque plus l'enregistrement de version; une chaîne de publication est plafonnée à 3 envois."
   }
 }
