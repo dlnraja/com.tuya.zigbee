@@ -9,8 +9,8 @@
     "fr": "Corrigé : détecteurs de mouvement & capteurs d'ambiance et appairage et reconnaissance des appareils & réglages des appareils (ZG-204ZL, TS0505B). En coulisses : tests et contrôles de publication."
   },
   "1.0.277": {
-    "en": "New: presence radars (ZG-204ZK): calculated dew point and ZG-204ZK presence duration from real readings only (P3464).",
-    "fr": "Nouveau : radars de présence (ZG-204ZK) : calculated dew point and ZG-204ZK presence duration from real readings only (P3464)."
+    "en": "New: presence radars (ZG-204ZK): calculated dew point and ZG-204ZK presence duration from real readings only.",
+    "fr": "Nouveau : presence radars (ZG-204ZK): calculated dew point et ZG-204ZK presence duration de real readings only."
   },
   "1.0.276": {
     "en": "Fixed: presence radars & device settings (ZG-204ZK).",
@@ -21,28 +21,28 @@
     "fr": "Corrigé : niveau de batterie (ZG-204ZK, TS0601)."
   },
   "1.0.274": {
-    "en": "Fixed: general reliability (ZG-204ZK): changelog subjects walk past a late skip-ci version writeback so store notes are not a ...; ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report (P3459, P3458).",
-    "fr": "Corrigé : fiabilité générale (ZG-204ZK) : changelog subjects walk past a late skip-ci version writeback so store notes are not a ...; ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report (P3459, P3458)."
+    "en": "Fixed: general reliability (ZG-204ZK): changelog subjects walk past a late skip-ci version writeback so store notes are not a...; ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report.",
+    "fr": "Corrigé : fiabilité générale (ZG-204ZK) : changelog subjects walk past a late skip-ci version writeback so store notes are not a...; ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report."
   },
   "1.0.273": {
     "en": "Fixed: pairing and device recognition, sirens and presence radars & battery reporting (ZG-204ZK). Plus 1 other change in the app core.",
-    "fr": "Corrigé : appairage et reconnaissance des appareils, sirènes et radars de présence & niveau de batterie (ZG-204ZK). Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : appairage et reconnaissance des appareils, sirènes et radars de présence & niveau de batterie (ZG-204ZK). Et 1 autre changement dans le coeur de l'app."
   },
   "1.0.272": {
-    "en": "Changed: port device compat to bastien-home - ac0fhfiq bidirectional clamp meter climate_sensor ....",
-    "fr": "Modifié : port device compat to bastien-home - ac0fhfiq bidirectional clamp meter climate_sensor ...."
+    "en": "Changed: port device compat to bastien-home - ac0fhfiq bidirectional clamp meter climate_sensor....",
+    "fr": "Modifié : port device compat to bastien-home - ac0fhfiq bidirectional clamp meter climate_sensor...."
   },
   "1.0.271": {
     "en": "Fixed: memory and timers. Plus 1 other change in the app core.",
-    "fr": "Corrigé : mémoire et minuteries. Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : mémoire et minuteries. Et 1 autre changement dans le coeur de l'app."
   },
   "1.0.270": {
-    "en": "Fixed: general reliability (ZG-204ZK): sleepy no-poll radars (P3443).",
-    "fr": "Corrigé : fiabilité générale (ZG-204ZK) : sleepy no-poll radars (P3443)."
+    "en": "Fixed: general reliability (ZG-204ZK): sleepy no-poll radars.",
+    "fr": "Corrigé : fiabilité générale (ZG-204ZK) : sleepy no-poll radars."
   },
   "1.0.269": {
-    "en": "Fixed: device settings: calibration keeps the floor under the standby anchor (P3421, P3067, P3412).",
-    "fr": "Corrigé : réglages des appareils : calibration keeps the floor under the standby anchor (P3421, P3067, P3412)."
+    "en": "Fixed: device settings: calibration keeps the floor under the standby anchor.",
+    "fr": "Corrigé : réglages des appareils: calibration keeps the floor under the standby anchor."
   },
   "1.0.268": {
     "en": "Fixed: motion sensors & climate sensors (ZG-204ZL).",
@@ -53,8 +53,8 @@
     "fr": "Corrigé : fiabilité générale (ZG-204ZK) et cartes Flow. En coulisses : tests et contrôles de publication."
   },
   "1.0.266": {
-    "en": "Fixed: Flow cards and climate sensors: bastien green after - NEO sprinkler DPs as flow cards + implement refresh_status; port CI push hang fix, water_valve_smart refresh_status (P3436, P3434, #2270, #2268, GH#674, #2278).",
-    "fr": "Corrigé : cartes Flow et capteurs d'ambiance : bastien green after - NEO sprinkler DPs as flow cards + implement refresh_status; port CI push hang fix, water_valve_smart refresh_status (P3436, P3434, #2270, #2268, GH#674, #2278)."
+    "en": "Fixed: Flow cards and climate sensors: bastien green after - NEO sprinkler DPs as flow cards + implement refresh_status; port CI push hang fix, water_valve_smart refresh_status.",
+    "fr": "Corrigé : cartes Flow et capteurs d'ambiance : bastien green after - NEO sprinkler DPs as flow cards + implement refresh_status; port CI push hang fix, water_valve_smart refresh_status."
   },
   "1.0.265": {
     "en": "New: device support (ZG-204ZK, ZG-204ZP). Fixed: general reliability (ZG-204ZK) and presence radars & buttons and remotes (ZG-204ZK). Behind the scenes: tests and publishing checks.",
@@ -62,15 +62,15 @@
   },
   "1.0.264": {
     "en": "Fixed: safety sensors & sirens and pairing and device recognition. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : détecteurs de sécurité & sirènes et appairage et reconnaissance des appareils. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Corrigé : détecteurs de sécurité & sirènes et appairage et reconnaissance des appareils. Et 1 autre changement dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.263": {
     "en": "New: device support (TS0505B, TS1201, TS004F), energy meters & lights and dimmers, IR remotes and climate sensors. Plus 11 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : prise en charge des appareils (TS0505B, TS1201, TS004F), compteurs d'énergie & éclairages et variateurs, télécommandes IR et capteurs d'ambiance. Et 11 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Nouveau : prise en charge des appareils (TS0505B, TS1201, TS004F), compteurs d'énergie & éclairages et variateurs, télécommandes IR et capteurs d'ambiance. Et 11 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.262": {
     "en": "Fixed: buttons and remotes (TS0043): block ZCL Global frames and TSN=0xFD from firing phantom TS0043 button toggles.",
-    "fr": "Corrigé : boutons et télécommandes (TS0043) : block ZCL Global frames and TSN=0xFD from firing phantom TS0043 button toggles."
+    "fr": "Corrigé : boutons et télécommandes (TS0043): block ZCL Global frames et TSN=0xFD de firing phantom TS0043 button toggles."
   },
   "1.0.261": {
     "en": "Fixed: crash fixes, Flow cards, wall switches & battery reporting (TS0043) and energy meters (TS011F). Behind the scenes: tests and publishing checks.",
