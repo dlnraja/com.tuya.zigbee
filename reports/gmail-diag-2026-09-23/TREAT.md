@@ -7,7 +7,7 @@ Generated: 2026-09-23 · Live tips after this treat:
 - **Stable** `5.12.311` Test (P2691/P2692 BOTH)
 - **Bastien** `1.0.68` Test (P2691 pile + P2692 publish heal)
 
-## Gmail diagnostics harvest (senetmarne)
+## Gmail diagnostics harvest ([redacted-mailbox])
 
 | Log ID | App | User signal | Verdict | Action |
 |--------|-----|-------------|---------|--------|

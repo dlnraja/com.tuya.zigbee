@@ -14,7 +14,7 @@ Silent only (T157628). No forum POST. No invent pid.
 
 - UUID `ed627371` @ **v1.0.93** — remotes paired / nothing works (IAS enroll storm + tip-lag).
 - Code tip ≥**1.0.103** has P2729 skip IAS + P2733–P2736 bi-dir/snappy.
-- Owner must **Install Test** on house my.homey (store senetmarne may lack Pro ID).
+- Owner must **Install Test** on house my.homey (store [redacted-mailbox] may lack Pro ID).
 
 ## Root cause (publish)
 

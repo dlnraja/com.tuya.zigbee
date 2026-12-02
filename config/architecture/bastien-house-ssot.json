@@ -21,7 +21,7 @@
     "publishWorkflow": ".github/workflows/bastien-publish.yml",
     "tipLagLesson2026_09_25": {
       "symptom": "Athom tip 1.0.98/1.0.99 testing but Homey Pro stays on 1.0.93 with no Mettre à jour",
-      "why": "senetmarne Athom store install targets list Self-Hosted (offline) + other Homey (incompatible) — not this Pro ID",
+      "why": "[redacted-mailbox] Athom store install targets list Self-Hosted (offline) + other Homey (incompatible) — not this Pro ID",
       "do": "On Bastien Homey owner session: Apps → Zigbee Bastien → Afficher App Store → Installer Test tip → Redémarrer → press remotes",
       "contreQuoi": "P2724–P2727 already on Athom; remotes stay dead until house installs tip"
     },

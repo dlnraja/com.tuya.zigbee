@@ -31,7 +31,7 @@ Je prends les diffs zoneStatus. git apply --check sur master + stable, commit mo
 
 ### Prompt 4
 
-URGENT: Dylan dit nouveaux diags / crash / log-set arrivés. Ingest TOUT (Gmail senetmarne + dumps locaux). Ne pas répondre aux mails. Ne pas poster forum. Rapporte UUID/version/stack/FP à homey. Patch zoneStatus déjà commité (master rebase 8e46a953f à pusher, stable 6613d1584 pushé).
+URGENT: Dylan dit nouveaux diags / crash / log-set arrivés. Ingest TOUT (Gmail [redacted-mailbox] + dumps locaux). Ne pas répondre aux mails. Ne pas poster forum. Rapporte UUID/version/stack/FP à homey. Patch zoneStatus déjà commité (master rebase 8e46a953f à pusher, stable 6613d1584 pushé).
 
 ### Prompt 5
 
