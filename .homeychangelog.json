@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1662": {
+    "en": "v9.0.1662: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
+    "fr": "v9.0.1662 : Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+  },
   "9.0.1661": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1660": {
     "en": "Fixed: pairing and device recognition & device settings (ZG-204ZK)."
@@ -966,8 +969,5 @@
   "9.0.1641": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
     "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
-  },
-  "9.0.1640": {
-    "en": "Fixed: lights and dimmers & wall switches (TS0043). Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks."
   }
 }
