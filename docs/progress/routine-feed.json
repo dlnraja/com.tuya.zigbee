@@ -3,40 +3,107 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "039445e576",
+    "sha": "c87d85f969",
     "by": "github-actions[bot]",
-    "at": "2026-12-01T03:02:25.000Z",
-    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
+    "at": "2026-12-02T00:03:39.000Z",
+    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
    },
-   "workflows_seen": 58,
-   "in_progress": 1,
+   "workflows_seen": 37,
+   "in_progress": 4,
    "red": [],
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 4,
-    "non_automation": [],
-    "fresh_2h": false
+    "non_automation": [
+     {
+      "sha": "c87d85f969",
+      "by": "github-actions[bot]",
+      "at": "2026-12-02T00:03:39.000Z",
+      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+     },
+     {
+      "sha": "036f9a3c17",
+      "by": "github-actions[bot]",
+      "at": "2026-12-01T22:23:43.000Z",
+      "subject": "v9.0.1661: 477 drivers, 4403 FPs [skip ci]"
+     },
+     {
+      "sha": "902db65682",
+      "by": "dlnraja",
+      "at": "2026-12-01T21:45:18.000Z",
+      "subject": "chore: restore compacted app.json (untouched Homey author fields; revert accidental prettify from validate)"
+     },
+     {
+      "sha": "4db357f777",
+      "by": "dlnraja",
+      "at": "2026-12-01T21:44:50.000Z",
+      "subject": "docs: anonymize author name"
+     },
+     {
+      "sha": "a25dd938a7",
+      "by": "github-actions[bot]",
+      "at": "2026-12-01T20:55:49.000Z",
+      "subject": "v9.0.1660: 477 drivers, 4403 FPs [skip ci]"
+     },
+     {
+      "sha": "81616de4a5",
+      "by": "dlnraja",
+      "at": "2026-12-01T20:09:55.000Z",
+      "subject": "fix(P3470): HOBEIAN ZG-204ZK keep settings saved while the sensor sleeps - stale DP102/DP2/DP4/DP123 echoes n~"
+     },
+     {
+      "sha": "9c8edf5ac7",
+      "by": "github-actions[bot]",
+      "at": "2026-12-01T20:04:33.000Z",
+      "subject": "v9.0.1659: 477 drivers, 4403 FPs [skip ci]"
+     },
+     {
+      "sha": "18a62b8044",
+      "by": "github-actions[bot]",
+      "at": "2026-12-01T19:56:03.000Z",
+      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
+     }
+    ],
+    "fresh_2h": true
    }
   },
   "stable-v5": {
    "tip": {
-    "sha": "7e046cd990",
+    "sha": "1e150c520a",
     "by": "github-actions[bot]",
-    "at": "2026-11-30T22:04:38.000Z",
-    "subject": "chore(stable): v5.12.592 [skip ci]"
+    "at": "2026-12-01T23:47:56.000Z",
+    "subject": "chore(P3363): changelog and store-text coherence [auto:store-text-coherence] [skip ci]"
    },
    "workflows_seen": 12,
    "in_progress": 0,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 0,
+    "noise_automation_commits": 1,
     "non_automation": [
      {
-      "sha": "7e046cd990",
+      "sha": "78a963172c",
       "by": "github-actions[bot]",
-      "at": "2026-11-30T22:04:38.000Z",
-      "subject": "chore(stable): v5.12.592 [skip ci]"
+      "at": "2026-12-01T20:56:25.000Z",
+      "subject": "chore(stable): v5.12.595 [skip ci]"
+     },
+     {
+      "sha": "290a5d497e",
+      "by": "dlnraja",
+      "at": "2026-12-01T20:31:48.000Z",
+      "subject": "fix(P3470): HOBEIAN ZG-204ZK keep settings saved while the sensor sleeps - stale DP102/DP2/DP4/DP123 echoes n~"
+     },
+     {
+      "sha": "6d110e8bb3",
+      "by": "dlnraja",
+      "at": "2026-12-01T20:08:01.000Z",
+      "subject": "fix(P3467): source-scan tests accept TRV602Z sharing setpoint DP4 with me167 (same contract as master P3283)"
+     },
+     {
+      "sha": "33ac5d5b93",
+      "by": "dlnraja",
+      "at": "2026-12-01T19:40:21.000Z",
+      "subject": "fix(P3467): GH#632 port TRV602Z profile to this branch ([longsecret]) + stale 0 % battery heal that never wai~"
      }
     ],
     "fresh_2h": false
@@ -44,18 +111,37 @@
   },
   "bastien-home": {
    "tip": {
-    "sha": "b8d25e4775",
+    "sha": "4f0547d7a6",
     "by": "github-actions[bot]",
-    "at": "2026-11-30T22:15:25.000Z",
-    "subject": "chore(version): v1.0.276 written back after Test [skip ci]"
+    "at": "2026-12-01T23:48:35.000Z",
+    "subject": "chore(P3363): changelog and store-text coherence [auto:store-text-coherence] [skip ci]"
    },
    "workflows_seen": 9,
    "in_progress": 0,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
-    "non_automation": [],
+    "noise_automation_commits": 2,
+    "non_automation": [
+     {
+      "sha": "af6b559428",
+      "by": "dlnraja",
+      "at": "2026-12-01T20:49:50.000Z",
+      "subject": "fix(P3467): source-scan tests accept TRV602Z sharing setpoint DP4 with me167 (same contract as master P3283)"
+     },
+     {
+      "sha": "0a8d2f80fc",
+      "by": "dlnraja",
+      "at": "2026-12-01T20:10:02.000Z",
+      "subject": "fix(P3470): HOBEIAN ZG-204ZK keep settings saved while the sensor sleeps - stale DP102/DP2/DP4/DP123 echoes n~"
+     },
+     {
+      "sha": "fa811eabc5",
+      "by": "dlnraja",
+      "at": "2026-12-01T19:48:39.000Z",
+      "subject": "fix(P3467): GH#632 port TRV602Z profile to this branch ([longsecret]) + stale 0 % battery heal that never wai~"
+     }
+    ],
     "fresh_2h": false
    }
   }
@@ -64,250 +150,250 @@
  "publishes": {
   "runs_48h": [
    {
-    "run_id": 46552481888,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-01T01:19:59.000Z"
-   },
-   {
-    "run_id": 46522088986,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T21:57:20.000Z"
-   },
-   {
-    "run_id": 46520512291,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T21:48:05.000Z"
-   },
-   {
-    "run_id": 46520512507,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T21:48:05.000Z"
-   },
-   {
-    "run_id": 46479905524,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T18:02:25.000Z"
-   },
-   {
-    "run_id": 46478248557,
+    "run_id": 46752382962,
     "workflow": "Auto-Publish on Push",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T17:53:14.000Z"
+    "at": "2026-12-01T21:45:28.000Z"
    },
    {
-    "run_id": 46478248819,
+    "run_id": 46752383140,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T17:53:14.000Z"
+    "at": "2026-12-01T21:45:28.000Z"
    },
    {
-    "run_id": 46475764658,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T17:39:36.000Z"
-   },
-   {
-    "run_id": 46475764492,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T17:39:36.000Z"
-   },
-   {
-    "run_id": 46453400153,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T15:42:24.000Z"
-   },
-   {
-    "run_id": 46451555903,
+    "run_id": 46752289777,
     "workflow": "Auto-Publish on Push",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T15:32:49.000Z"
+    "at": "2026-12-01T21:44:59.000Z"
    },
    {
-    "run_id": 46451556126,
+    "run_id": 46752289964,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T15:32:49.000Z"
+    "at": "2026-12-01T21:44:59.000Z"
    },
    {
-    "run_id": 46448656288,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T15:17:46.000Z"
-   },
-   {
-    "run_id": 46448656277,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T15:17:46.000Z"
-   },
-   {
-    "run_id": 46438976611,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T14:26:31.000Z"
-   },
-   {
-    "run_id": 46438976347,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T14:26:31.000Z"
-   },
-   {
-    "run_id": 46437079958,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T14:16:14.000Z"
-   },
-   {
-    "run_id": 46437079600,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T14:16:14.000Z"
-   },
-   {
-    "run_id": 46408190473,
+    "run_id": 46746539846,
     "workflow": "Publish Zigbee Bastien",
     "branch": "bastien-home",
     "event": "workflow_dispatch",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T11:19:07.000Z"
+    "at": "2026-12-01T21:13:57.000Z"
    },
    {
-    "run_id": 46405938982,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "workflow_dispatch",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-11-30T11:04:57.000Z"
-   },
-   {
-    "run_id": 46403409369,
+    "run_id": 46741964844,
     "workflow": "Publish Zigbee Bastien",
     "branch": "bastien-home",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T10:48:21.000Z"
+    "at": "2026-12-01T20:49:14.000Z"
    },
    {
-    "run_id": 46401252271,
+    "run_id": 46740242092,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T10:34:23.000Z"
+    "at": "2026-12-01T20:39:58.000Z"
    },
    {
-    "run_id": 46401252428,
+    "run_id": 46740242152,
     "workflow": "?? Publish Stable to Test",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T10:34:23.000Z"
+    "at": "2026-12-01T20:39:58.000Z"
    },
    {
-    "run_id": 46399657805,
+    "run_id": 46738728836,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T20:31:47.000Z"
+   },
+   {
+    "run_id": 46738729161,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T20:31:47.000Z"
+   },
+   {
+    "run_id": 46736054229,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T20:17:38.000Z"
+   },
+   {
+    "run_id": 46732397107,
     "workflow": "Publish Zigbee Bastien",
     "branch": "bastien-home",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-11-30T10:24:15.000Z"
+    "at": "2026-12-01T19:58:31.000Z"
+   },
+   {
+    "run_id": 46730533807,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T19:48:38.000Z"
+   },
+   {
+    "run_id": 46730533366,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T19:48:37.000Z"
+   },
+   {
+    "run_id": 46728959814,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T19:40:22.000Z"
+   },
+   {
+    "run_id": 46728959562,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T19:40:21.000Z"
+   },
+   {
+    "run_id": 46709326282,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T17:58:27.000Z"
+   },
+   {
+    "run_id": 46709326201,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T17:58:26.000Z"
+   },
+   {
+    "run_id": 46704086922,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T17:31:13.000Z"
+   },
+   {
+    "run_id": 46702245153,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T17:21:47.000Z"
+   },
+   {
+    "run_id": 46702245515,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T17:21:47.000Z"
+   },
+   {
+    "run_id": 46696230604,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T16:51:28.000Z"
+   },
+   {
+    "run_id": 46696230480,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T16:51:28.000Z"
+   },
+   {
+    "run_id": 46638901127,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-01T11:41:40.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 9,
-   "auto_publish_success_24h": 9,
-   "other_master_publish_runs_24h": 10,
+   "auto_publish_runs_24h": 8,
+   "auto_publish_success_24h": 8,
+   "other_master_publish_runs_24h": 9,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -316,60 +402,61 @@
   }
  },
  "github": {
-  "since": "2026-12-01T00:14:31.864Z",
+  "since": "2026-12-01T04:01:27.859Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 679,
+    "number": 683,
     "pr": false,
     "new": true,
     "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
+    "by": "ericnobel",
+    "title": "TS0601 _TZE200_rhgsbacq 4-in-1 sensor pairs as unknown Zigbee device in 9.0.1658",
     "comments": 0
    },
    {
-    "number": 678,
+    "number": 682,
     "pr": false,
     "new": true,
     "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] ea29b912e5 (review)",
+    "by": "john1v",
+    "title": "Bug: duplicate entries in manufacturer_name",
     "comments": 0
    },
    {
-    "number": 676,
+    "number": 681,
     "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
-    "comments": 1
+    "new": true,
+    "state": "open",
+    "by": "john1v",
+    "title": "[button_wireless_2] Bug: CK-BL702-SWP-01(7020) is not a battery-powered button, but a Pow~",
+    "comments": 0
    },
    {
-    "number": 677,
+    "number": 680,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "john1v",
+    "title": "[usb_dongle_triple] Bug: SM-PW732E Smart Plug is not a triple plug",
+    "comments": 0
+   },
+   {
+    "number": 632,
     "pr": false,
     "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "Autonomy weekly digest",
-    "comments": 1
+    "state": "open",
+    "by": "rocosol",
+    "title": "TRV not recognized: TS0601 / _TZE204_ltwbm23f (TRV601Z) added as unknown",
+    "comments": 6
    }
   ],
   "new_comments": [
    {
-    "number": 676,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-01T01:24:27.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 677,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-01T01:24:25.000Z",
+    "number": 632,
+    "by": "rocosol",
+    "own": false,
+    "at": "2026-12-01T16:03:58.000Z",
     "mfrs": [],
     "pids": []
    }
@@ -487,7 +574,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-01T04:01:27.859Z"
+  "checked_before": "2026-12-02T00:07:16.957Z"
  },
  "athom": {
   "available": true,
@@ -495,11 +582,11 @@
   "apps": {
    "com.dlnraja.tuya.zigbee.bastien": {
     "latest": {
-     "id": 284,
-     "version": "1.0.276",
+     "id": 287,
+     "version": "1.0.279",
      "state": "test",
      "channel": null,
-     "at": "2026-11-30T22:13:27.628Z"
+     "at": "2026-12-01T21:17:21.152Z"
     },
     "failed": 0,
     "listed": 8,
@@ -507,11 +594,11 @@
    },
    "com.dlnraja.tuya.zigbee": {
     "latest": {
-     "id": 3733,
-     "version": "9.0.1654",
+     "id": 3740,
+     "version": "9.0.1661",
      "state": "test",
      "channel": null,
-     "at": "2026-11-30T18:14:44.509Z"
+     "at": "2026-12-01T22:23:08.505Z"
     },
     "failed": 0,
     "listed": 8,
@@ -519,11 +606,11 @@
    },
    "com.dlnraja.tuya.zigbee.stable": {
     "latest": {
-     "id": 467,
-     "version": "5.12.592",
+     "id": 470,
+     "version": "5.12.595",
      "state": "test",
      "channel": null,
-     "at": "2026-11-30T22:15:06.323Z"
+     "at": "2026-12-01T21:08:07.257Z"
     },
     "failed": 0,
     "listed": 8,
@@ -532,57 +619,57 @@
   }
  },
  "watchdog": {
-  "at": "2026-11-30T16:50:38.456Z",
-  "count": 11,
+  "at": "2026-12-01T23:45:57.472Z",
+  "count": 16,
   "top": [
    {
-    "kind": "repeated-failure",
-    "wf": "autonomous-review.yml",
-    "detail": "7 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: code-or-test)"
+    "kind": "stale",
+    "wf": "auto-enrich-closed-loop.yml",
+    "detail": "no scheduled run for 22 h (expected <= 18 h)"
    },
    {
-    "kind": "repeated-failure",
-    "wf": "node22-tests.yml",
-    "detail": "17 failures in 72 h: Node 22 runtime tests failed on master (test / Full suite on Node 22: no-log)"
+    "kind": "stale",
+    "wf": "auto-fix-and-publish.yml",
+    "detail": "no scheduled run for 22 h (expected <= 18 h)"
    },
    {
-    "kind": "repeated-failure",
-    "wf": "syntax-check.yml",
-    "detail": "11 failures in 72 h: ?? Syntax Check & SDK3 Validation failed on stable-v5 (syntax-check / P2138 BSEED dimmer + Poll Co~"
+    "kind": "stale",
+    "wf": "diag-autoreply-bastien.yml",
+    "detail": "no scheduled run for 29 h (expected <= 18 h)"
    },
    {
-    "kind": "repeated-failure",
-    "wf": "code-quality.yml",
-    "detail": "8 failures in 72 h: code-quality failed on stable-v5 (Quality Checks / Anti-bot + P2138 sacred-couple matrix + P244x fl~"
+    "kind": "stale",
+    "wf": "fetch-diags.yml",
+    "detail": "no scheduled run for 21 h (expected <= 18 h)"
    },
    {
-    "kind": "repeated-failure",
-    "wf": "unified-ci.yml",
-    "detail": "4 failures in 72 h: ??? Unified CI/CD Orchestrator failed on master (?? Universal Validation (SDK 3 Strict) / ?? Finger~"
+    "kind": "stale",
+    "wf": "forum-poll.yml",
+    "detail": "no scheduled run for 19 h (expected <= 18 h)"
    },
    {
-    "kind": "repeated-failure",
-    "wf": "syntax-check.yml",
-    "detail": "3 failures in 72 h: ?? Syntax Check & SDK3 Validation failed on master (syntax-check / Check TITAN v5 lifecycle pattern~"
+    "kind": "stale",
+    "wf": "intake-triage.yml",
+    "detail": "no scheduled run for 19 h (expected <= 18 h)"
    }
   ]
  },
  "personal_data_guard": {
-  "run_id": 46473297155,
-  "at": "2026-11-30T17:26:12.000Z",
+  "run_id": 46772634189,
+  "at": "2026-12-01T23:44:38.000Z",
   "jobs": {
    "bastien-home": "success",
-   "master": "success",
-   "stable-v5": "success"
+   "stable-v5": "success",
+   "master": "success"
   }
  },
- "generated_at": "2026-12-01T04:01:27.859Z",
+ "generated_at": "2026-12-02T00:07:16.957Z",
  "source": {
-  "run_id": "46572478584",
+  "run_id": "46775763311",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "039445e576",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/46572478584",
+  "workflow_sha": "c87d85f969",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/46775763311",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -590,5 +677,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "9a5e9b664a56"
+ "content_hash": "5cb5d9b7e2ed"
 }
