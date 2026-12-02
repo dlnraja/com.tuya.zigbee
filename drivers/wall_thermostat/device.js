@@ -11,7 +11,7 @@ const { getDataValue } = require('./helpers');
 const { Cluster } = require('zigbee-clusters');
 const { equalsCI } = require('../../lib/utils/CaseInsensitiveMatcher');
 const TuyaDeviceHelper = require('../../lib/utils/TuyaDeviceHelper');
-const { isZhtS01Couple, DATA_POINTS: ZHT_S01_DATA_POINTS } = require('../../lib/thermostats/ZhtS01Map');
+const { isCoreMapCouple, dataPointsFor: zhtDataPointsFor, DATA_POINTS: ZHT_S01_DATA_POINTS } = require('../../lib/thermostats/ZhtS01Map');
 
 Cluster.addCluster(TuyaOnOffCluster);
 Cluster.addCluster(TuyaSpecificCluster);
@@ -167,7 +167,14 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
 
   _isZhtS01Couple() {
     const { mfr, pid } = this._resolveMfrPid();
-    return isZhtS01Couple(mfr, pid);
+    // P3471: also true for Tervix 119710 (_TZE284_xr5yfele) - same path, own DP numbers.
+    return isCoreMapCouple(mfr, pid);
+  }
+
+  /** P3471: per exact couple core DP map (ZHT-S01 DP117/111, Tervix 119710 DP16/50). */
+  _zhtDps() {
+    const { mfr, pid } = this._resolveMfrPid();
+    return zhtDataPointsFor(mfr, pid) || ZHT_S01_DATA_POINTS;
   }
 
   _isFcuCouple() {
@@ -186,7 +193,7 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
 
   /** Prevent TuyaEF00Manager generic DP1->measure_temperature for this driver. */
   _installDpMappings() {
-    const map = this._zhtS01 ? ZHT_S01_DATA_POINTS : this._fcu ? FCU_DATA_POINTS : BHT_DATA_POINTS;
+    const map = this._zhtS01 ? this._zhtDps() : this._fcu ? FCU_DATA_POINTS : BHT_DATA_POINTS;
     const bac002 = !!this._bac002;
     this.dpMappings = {
       [map.onOff]: { capability: 'onoff', type: 'bool' },
@@ -446,7 +453,7 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
       }
       // WHY(P2324): setpoint DP16 first; optional DP101 only when RX-confirmed.
       // P3384: ZHT-S01 setpoint is DP 111 /10 (Z2M moes.ts).
-      const setpointDp = this._zhtS01 ? ZHT_S01_DATA_POINTS.targetTemperature : BHT_DATA_POINTS.targetTemperature;
+      const setpointDp = this._zhtS01 ? this._zhtDps().targetTemperature : BHT_DATA_POINTS.targetTemperature;
       if (this._zhtS01) {rawValue = Math.round(Number(targetTemperature) * 10);}
       await this._txValue(setpointDp, rawValue);
       await this._ensureFcuManualForTx().catch((e) => {
@@ -456,7 +463,7 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
     });
 
     this.registerCapabilityListener('child_lock', async (childlock) => {
-      await this._txBool(this._zhtS01 ? ZHT_S01_DATA_POINTS.childlock : BHT_DATA_POINTS.childlock, !!childlock);
+      await this._txBool(this._zhtS01 ? this._zhtDps().childlock : BHT_DATA_POINTS.childlock, !!childlock);
       this.log('[WALL-THERMO] child_lock TX', childlock);
     });
   }
@@ -604,17 +611,18 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
   }
 
   async _processZhtS01Response(dp, parsedValue) {
+    const dps = this._zhtDps();
     switch (dp) {
-      case ZHT_S01_DATA_POINTS.onOff:
+      case dps.onOff:
         await this.safeSetCapabilityValue('onoff', !!parsedValue).catch(() => {});
         break;
-      case ZHT_S01_DATA_POINTS.currentTemperature:
+      case dps.currentTemperature:
         await this.safeSetCapabilityValue('measure_temperature', Number(parsedValue) / 10).catch(() => {});
         break;
-      case ZHT_S01_DATA_POINTS.targetTemperature:
+      case dps.targetTemperature:
         await this.safeSetCapabilityValue('target_temperature', Number(parsedValue) / 10).catch(() => {});
         break;
-      case ZHT_S01_DATA_POINTS.childlock:
+      case dps.childlock:
         await this.safeSetCapabilityValue('child_lock', !!parsedValue).catch(() => {});
         break;
       default:
