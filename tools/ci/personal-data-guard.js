@@ -3,7 +3,7 @@
 // P3074: keep the maintainer's personal profile data (CV / LinkedIn exports, personal
 // mailbox, phone) out of the repository. Fails on a tracked path or file content that
 // matches the patterns below. Personal address and phone are compared by SHA-256 so
-// this file does not carry them in plaintext.
+// this file does not carry them in plaintext. Mailbox local-parts are hashed the same way and matched as tokens.
 const { execFileSync } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -19,6 +19,8 @@ const HASHED = new Set([
   '83d41ed4fe9de6ca44d4295fc71fd5f0450bc457dc425433e697a8ed8098d19f',
   'fb96c5d5fb2337e86c2d353b4e1e9d4c50dba97e023d0bbaca3ce9bfdae4f77c',
   'dab391ff711549dfccb1335a62f3a59af2487b40d443108bb8d4c9d38c53b8b4',
+  '6fce958a91a2bebe57ac6a1eeecf4e474e113b52b26e70c88b32cf61c2bfffd1',
+  '24978c4b50491cc63cfd15f490c9503dfaceff76d7fbe872fa8c288ca77cf864',
 ]);
 // P3075 (t609u): job-search / application material never belongs here either. Words and short
 // phrases (employer names, application vocabulary) are compared as SHA-256 of the normalised
@@ -73,11 +75,19 @@ function scanText(text) {
   if (hasJobTerm(text)) out.push('job-application-term');
   for (const m of text.match(EMAIL_RE) || []) if (HASHED.has(sha(m.toLowerCase()))) { out.push('personal-email'); break; }
   for (const m of text.match(PHONE_RE) || []) if (HASHED.has(sha(normPhone(m)))) { out.push('personal-phone'); break; }
+  if (hasHashedToken(text)) out.push('personal-token');
   return out;
+}
+/** True when a 6-32 char token (e.g. a mailbox local-part) hashes to a listed digest. */
+function hasHashedToken(text) {
+  const words = String(text).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 6 && w.length <= 32);
+  for (const w of words) if (HASHED.has(sha(w))) return true;
+  return false;
 }
 function scanPath(p) {
   const out = PATTERNS.concat(JOB_PATHS).filter((re) => re.test(p)).map(String);
   if (hasJobTerm(p)) out.push('job-application-term');
+  if (hasHashedToken(p)) out.push('personal-token');
   return out;
 }
 
@@ -99,7 +109,7 @@ function run(root) {
   return findings;
 }
 
-module.exports = { scanText, scanPath, run, normPhone, hasJobTerm };
+module.exports = { scanText, scanPath, run, normPhone, hasJobTerm, hasHashedToken };
 
 if (require.main === module) {
   const res = run(process.cwd());

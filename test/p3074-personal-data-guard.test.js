@@ -42,3 +42,9 @@ test('.gitignore keeps application folders out of the index', () => {
   const gi = require('fs').readFileSync(path.join(__dirname, '..', '.gitignore'), 'utf8').split(/\r?\n/);
   for (const e of [j('candi', 'datures/'), j('jo', 'bs/'), j('reports/removed-', 'personal-dir/')]) assert.ok(gi.includes(e), e);
 });
+
+test('hashed mailbox tokens are flagged without being stored in plaintext', () => {
+  assert.strictEqual(typeof G.hasHashedToken, 'function');
+  assert.strictEqual(G.hasHashedToken('ordinary zigbee driver notes'), false);
+  assert.ok(!G.scanText('ordinary zigbee driver notes').includes('personal-token'));
+});
