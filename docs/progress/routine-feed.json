@@ -3,13 +3,13 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "9e9b6c4253",
+    "sha": "88b039b52c",
     "by": "github-actions[bot]",
-    "at": "2026-12-02T09:16:40.000Z",
-    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
+    "at": "2026-12-02T09:55:13.000Z",
+    "subject": "chore(ledger): diagnostics findings [auto:gmail-diag-ledger] [skip ci]"
    },
-   "workflows_seen": 57,
-   "in_progress": 2,
+   "workflows_seen": 62,
+   "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
@@ -26,12 +26,6 @@
       "by": "dlnraja",
       "at": "2026-12-02T06:16:39.000Z",
       "subject": "fix(P3074): redact personal mailbox traces and extend the hash guard"
-     },
-     {
-      "sha": "fd2d1264e5",
-      "by": "github-actions[bot]",
-      "at": "2026-12-02T05:31:45.000Z",
-      "subject": "v9.0.1662: 477 drivers, 4403 FPs [skip ci]"
      }
     ],
     "fresh_2h": false
@@ -337,9 +331,9 @@
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 9,
-   "auto_publish_success_24h": 9,
-   "other_master_publish_runs_24h": 9,
+   "auto_publish_runs_24h": 8,
+   "auto_publish_success_24h": 8,
+   "other_master_publish_runs_24h": 8,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -348,64 +342,20 @@
   }
  },
  "github": {
-  "since": "2026-12-02T00:07:16.957Z",
+  "since": "2026-12-02T09:18:52.302Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 685,
+    "number": 686,
     "pr": false,
     "new": true,
     "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
+    "by": "JohnHomey",
+    "title": "TS0042 / _TZ3000_kt7obmnn falls back to generic Zigbee device with button_wireless_2",
     "comments": 0
-   },
-   {
-    "number": 684,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] ea29b912e5 (review)",
-    "comments": 0
-   },
-   {
-    "number": 678,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] ea29b912e5 (review)",
-    "comments": 1
-   },
-   {
-    "number": 679,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
-    "comments": 1
    }
   ],
-  "new_comments": [
-   {
-    "number": 678,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-02T01:33:21.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 679,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-02T01:33:19.000Z",
-    "mfrs": [],
-    "pids": []
-   }
-  ]
+  "new_comments": []
  },
  "forum": {
   "topic": 140352,
@@ -519,7 +469,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-02T09:18:52.302Z"
+  "checked_before": "2026-12-02T11:55:14.202Z"
  },
  "athom": {
   "available": true,
@@ -608,13 +558,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-02T09:18:52.302Z",
+ "generated_at": "2026-12-02T11:55:14.202Z",
  "source": {
-  "run_id": "46849409454",
+  "run_id": "46875667556",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "9e9b6c4253",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/46849409454",
+  "workflow_sha": "88b039b52c",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/46875667556",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -622,5 +572,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "c44bd111384f"
+ "content_hash": "8ad73c6bb2fc"
 }
