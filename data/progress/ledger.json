@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-01T21:56:47.450Z",
+ "updated": "2026-12-02T03:24:17.838Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -276,8 +276,8 @@
   },
   "autopilot-issue:632": {
    "status": "deferred",
-   "date": "2026-11-30",
-   "hash": "4b04cae0133ff4fa",
+   "date": "2026-12-02",
+   "hash": "85b223d2d1709d14",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -294,8 +294,8 @@
    ],
    "counts": {
     "dps": 1,
-    "diag": 1,
-    "fixCommits": 2
+    "diag": 3,
+    "fixCommits": 3
    }
   },
   "autopilot-issue:674": {
@@ -314,6 +314,90 @@
     "dps": 0,
     "diag": 0,
     "fixCommits": 1
+   }
+  },
+  "autopilot-issue:680": {
+   "status": "deferred",
+   "date": "2026-12-02",
+   "hash": "7374e9689ec970b0",
+   "note": "already-supported: every couple is on its driver; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "already-supported",
+   "author": "john1v",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/680",
+   "mfrs": [
+    "_TZ3000_cicwjqth"
+   ],
+   "pids": [
+    "TS011F"
+   ],
+   "drivers": [
+    "usb_dongle_triple"
+   ],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 0
+   }
+  },
+  "autopilot-issue:681": {
+   "status": "deferred",
+   "date": "2026-12-02",
+   "hash": "34342b8cae04fc94",
+   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "needs-info",
+   "author": "john1v",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/681",
+   "mfrs": [],
+   "pids": [],
+   "drivers": [],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 0
+   }
+  },
+  "autopilot-issue:682": {
+   "status": "deferred",
+   "date": "2026-12-02",
+   "hash": "7b845d9a4c19d3d8",
+   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "needs-info",
+   "author": "john1v",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/682",
+   "mfrs": [],
+   "pids": [],
+   "drivers": [],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 0
+   }
+  },
+  "autopilot-issue:683": {
+   "status": "pending",
+   "date": "2026-12-02",
+   "hash": "ec6aef98b42175ae",
+   "note": "fix-in-code: supported, symptom(s): unknown-device, battery; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "fix-in-code",
+   "author": "ericnobel",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/683",
+   "mfrs": [
+    "_TZE200_rhgsbacq"
+   ],
+   "pids": [
+    "TS0601"
+   ],
+   "drivers": [
+    "presence_sensor_radar"
+   ],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 0
    }
   },
   "autopilot-pr:579": {
@@ -51297,19 +51381,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-11-30",
-   "hash": "f3baaadd87decae5",
+   "date": "2026-12-02",
+   "hash": "e093508fac192c8f",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
-    "branchesDeleted": 1,
-    "issues": 8,
+    "branchesDeleted": 0,
+    "issues": 11,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "46497476516"
+   "lastChangeRun": "46801943884"
   }
  }
 }
