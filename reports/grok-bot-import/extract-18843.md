@@ -6,7 +6,7 @@ Size: 18843
 
 Premier run. Ingest diags Athom/Gmail. JAMAIS poster/publish/cloud agent.
 
-Gmail connecté senetmarne@gmail.com. Thread diag du jour: 1a023f6ac3857a87 — deux reports 2026-08-21 ~10:56Z et ~19:11Z, sujet [com.dlnraja.tuya.zigbee] Your app has received a Diagnostics Report, from noreply@homey.app.
+Gmail connecté [redacted-email]. Thread diag du jour: 1a023f6ac3857a87 — deux reports 2026-08-21 ~10:56Z et ~19:11Z, sujet [com.dlnraja.tuya.zigbee] Your app has received a Diagnostics Report, from noreply@homey.app.
 
 À faire:
 1. Lire ce thread (PLAIN_TEXT), extraire UUID, version app, message user, stack, devices.
@@ -31,7 +31,7 @@ Je prends les diffs zoneStatus. git apply --check sur master + stable, commit mo
 
 ### Prompt 4
 
-URGENT: Dylan dit nouveaux diags / crash / log-set arrivés. Ingest TOUT (Gmail senetmarne + dumps locaux). Ne pas répondre aux mails. Ne pas poster forum. Rapporte UUID/version/stack/FP à homey. Patch zoneStatus déjà commité (master rebase 8e46a953f à pusher, stable 6613d1584 pushé).
+URGENT: Dylan dit nouveaux diags / crash / log-set arrivés. Ingest TOUT (Gmail [redacted-mailbox] + dumps locaux). Ne pas répondre aux mails. Ne pas poster forum. Rapporte UUID/version/stack/FP à homey. Patch zoneStatus déjà commité (master rebase 8e46a953f à pusher, stable 6613d1584 pushé).
 
 ### Prompt 5
 
