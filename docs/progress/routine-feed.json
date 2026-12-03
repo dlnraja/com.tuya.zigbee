@@ -3,40 +3,46 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "b1da8d4b9c",
+    "sha": "abc550edcd",
     "by": "github-actions[bot]",
-    "at": "2026-12-03T05:20:13.000Z",
-    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+    "at": "2026-12-03T10:22:39.000Z",
+    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
    },
    "workflows_seen": 67,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 5,
+    "noise_automation_commits": 4,
     "non_automation": [
      {
-      "sha": "b1da8d4b9c",
+      "sha": "cbde1b896d",
       "by": "github-actions[bot]",
-      "at": "2026-12-03T05:20:13.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+      "at": "2026-12-03T09:00:18.000Z",
+      "subject": "v9.0.1664: 477 drivers, 4403 FPs [skip ci]"
      },
      {
-      "sha": "b2218eef46",
-      "by": "github-actions[bot]",
-      "at": "2026-12-03T01:05:52.000Z",
-      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
+      "sha": "fb9128030b",
+      "by": "dlnraja",
+      "at": "2026-12-03T08:11:32.000Z",
+      "subject": "fix(P3471): Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat reads DP16 as room temperature and DP50 ~"
+     },
+     {
+      "sha": "341e898297",
+      "by": "dlnraja",
+      "at": "2026-12-03T08:11:17.000Z",
+      "subject": "docs(P3471b): KB notes for 30 undocumented lib modules (remotes, guards, flow remap, Wi-Fi local quirks) + in~"
      }
     ],
-    "fresh_2h": true
+    "fresh_2h": false
    }
   },
   "stable-v5": {
    "tip": {
-    "sha": "5974b83fe7",
-    "by": "github-actions[bot]",
-    "at": "2026-12-02T15:46:43.000Z",
-    "subject": "chore(P2607): Bastien BOTH reliability ? stable [skip ci]"
+    "sha": "f5aa5ded51",
+    "by": "dlnraja",
+    "at": "2026-12-03T08:46:10.000Z",
+    "subject": "fix(P3472): drop the second sacred-keep pin _TZE284_hodyryli|TS0601 -> climate_sensor that the Bast~"
    },
    "workflows_seen": 12,
    "in_progress": 0,
@@ -44,16 +50,29 @@
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 0,
-    "non_automation": [],
+    "non_automation": [
+     {
+      "sha": "f5aa5ded51",
+      "by": "dlnraja",
+      "at": "2026-12-03T08:46:10.000Z",
+      "subject": "fix(P3472): drop the second sacred-keep pin _TZE284_hodyryli|TS0601 -> climate_sensor that the Bastien promot~"
+     },
+     {
+      "sha": "0d0324a80f",
+      "by": "dlnraja",
+      "at": "2026-12-03T08:36:39.000Z",
+      "subject": "fix(P3471): Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat (port of P3423/P3471: exact couple, DP16~"
+     }
+    ],
     "fresh_2h": false
    }
   },
   "bastien-home": {
    "tip": {
-    "sha": "30ff0c8ee6",
-    "by": "github-actions[bot]",
-    "at": "2026-12-02T07:07:30.000Z",
-    "subject": "chore(version): v1.0.280 written back after Test [skip ci]"
+    "sha": "178a9112bf",
+    "by": "dlnraja",
+    "at": "2026-12-02T09:04:17.000Z",
+    "subject": "fix(P3471): Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat reads DP16 as room temperature~"
    },
    "workflows_seen": 9,
    "in_progress": 0,
@@ -69,6 +88,36 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 47067838171,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-03T08:35:10.000Z"
+   },
+   {
+    "run_id": 47067838237,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-03T08:35:10.000Z"
+   },
+   {
+    "run_id": 47050456773,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-03T06:29:50.000Z"
+   },
    {
     "run_id": 46827355719,
     "workflow": "Publish Zigbee Bastien",
@@ -278,42 +327,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-01T19:48:37.000Z"
-   },
-   {
-    "run_id": 46728959814,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-01T19:40:22.000Z"
-   },
-   {
-    "run_id": 46728959562,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-01T19:40:21.000Z"
-   },
-   {
-    "run_id": 46709326282,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-01T17:58:27.000Z"
    }
   ],
   "master": {
    "auto_publish_runs_24h": 1,
    "auto_publish_success_24h": 1,
-   "other_master_publish_runs_24h": 1,
+   "other_master_publish_runs_24h": 2,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -322,10 +341,55 @@
   }
  },
  "github": {
-  "since": "2026-12-02T11:55:14.202Z",
+  "since": "2026-12-03T05:24:35.892Z",
   "open_prs": [],
-  "changed_issues": [],
-  "new_comments": []
+  "changed_issues": [
+   {
+    "number": 687,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] a8994dc2f3 (review)",
+    "comments": 0
+   },
+   {
+    "number": 684,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "github-actions[bot]",
+    "title": "[crash] ea29b912e5 (review)",
+    "comments": 1
+   },
+   {
+    "number": 685,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "github-actions[bot]",
+    "title": "[crash] a8994dc2f3 (review)",
+    "comments": 1
+   }
+  ],
+  "new_comments": [
+   {
+    "number": 684,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-03T06:33:05.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 685,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-03T06:33:03.000Z",
+    "mfrs": [],
+    "pids": []
+   }
+  ]
  },
  "forum": {
   "topic": 140352,
@@ -439,7 +503,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-03T05:24:35.892Z"
+  "checked_before": "2026-12-03T13:42:39.652Z"
  },
  "athom": {
   "available": true,
@@ -459,11 +523,11 @@
    },
    "com.dlnraja.tuya.zigbee": {
     "latest": {
-     "id": 3742,
-     "version": "9.0.1663",
+     "id": 3743,
+     "version": "9.0.1664",
      "state": "test",
      "channel": null,
-     "at": "2026-12-02T06:51:56.692Z"
+     "at": "2026-12-03T08:59:46.225Z"
     },
     "failed": 0,
     "listed": 8,
@@ -528,13 +592,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-03T05:24:35.892Z",
+ "generated_at": "2026-12-03T13:42:39.652Z",
  "source": {
-  "run_id": "47042149998",
+  "run_id": "47118238680",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "b1da8d4b9c",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47042149998",
+  "workflow_sha": "abc550edcd",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47118238680",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -542,5 +606,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "b61e77737d11"
+ "content_hash": "d5d277df0e94"
 }
