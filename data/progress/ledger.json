@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-02T12:03:44.243Z",
+ "updated": "2026-12-03T03:06:11.501Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -21032,67 +21032,103 @@
    "by": "advance-sweep"
   },
   "dlnraja-issue:391": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-06-07T08:15:44Z"
+   "upstreamUpdatedAt": "2026-06-07T08:15:44Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-06-07T08:15:44Z",
+   "note": "closed issue; identities covered (_TZ3210_ncw88jfq,TUYATEC-53o41joc,TUYATEC-b5g40alm)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:392": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-06-07T08:14:38Z"
+   "upstreamUpdatedAt": "2026-06-07T08:14:38Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-06-07T08:14:38Z",
+   "note": "closed issue; identities covered (TUYATEC-53o41joc,TUYATEC-b5g40alm,_TZ3000_rco1yzb1)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:393": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-06-07T08:14:10Z"
+   "upstreamUpdatedAt": "2026-06-07T08:14:10Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-06-07T08:14:10Z",
+   "note": "closed issue; identities covered (TUYATEC-53o41joc,TUYATEC-b5g40alm,_TZ3000_rco1yzb1)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:394": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 13,
-   "upstreamUpdatedAt": "2026-06-21T08:36:32Z"
+   "upstreamUpdatedAt": "2026-06-21T08:36:32Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-06-21T08:36:32Z",
+   "note": "closed issue; identities covered (_TZE200_u6x1zyv2,_TZE284_oitavov2,_TZE200_9xfjixap)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:395": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 14,
-   "upstreamUpdatedAt": "2026-06-15T06:05:48Z"
+   "upstreamUpdatedAt": "2026-06-15T06:05:48Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-06-15T06:05:48Z",
+   "note": "closed issue; identities covered (_TZE200_9xfjixap,_TZE284_oitavov2,_TZE200_u6x1zyv2)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:396": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-07-12T09:08:29Z"
+   "upstreamUpdatedAt": "2026-07-12T09:08:29Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-12T09:08:29Z",
+   "note": "closed issue; identities covered (TUYATEC-53o41joc,TUYATEC-b5g40alm,_TZ3000_rco1yzb1)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:397": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-07-12T09:10:00Z"
+   "upstreamUpdatedAt": "2026-07-12T09:10:00Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-12T09:10:00Z",
+   "note": "closed issue; identities covered (TUYATEC-53o41joc,TUYATEC-b5g40alm,_TZ3000_rco1yzb1)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:398": {
-   "status": "pending",
+   "status": "deferred",
    "kind": "issue",
    "state": "closed",
    "comments": 7,
-   "upstreamUpdatedAt": "2026-07-12T09:17:07Z"
+   "upstreamUpdatedAt": "2026-07-12T09:17:07Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-12T09:17:07Z",
+   "note": "closed issue; missing couple(s) _TZE284_oitavov2|TS0207,_TZE200_9xfjixap|TS0207; needs code check",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:399": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 30,
-   "upstreamUpdatedAt": "2026-07-12T09:17:02Z"
+   "upstreamUpdatedAt": "2026-07-12T09:17:02Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-12T09:17:02Z",
+   "note": "closed issue; identities covered (_TZE200_ka8l86iu,_TZE284_oitavov2,_TZE200_zbfmvj13)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:4": {
    "status": "pending",
@@ -21109,46 +21145,70 @@
    "upstreamUpdatedAt": "2026-03-22T07:20:23Z"
   },
   "dlnraja-issue:400": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-07-12T09:09:22Z"
+   "upstreamUpdatedAt": "2026-07-12T09:09:22Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-12T09:09:22Z",
+   "note": "closed issue; identities covered (_TYZB01_qezuin6k,_TYZB01_v8gtiaed,TUYATEC-53o41joc)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:401": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-07-12T09:11:32Z"
+   "upstreamUpdatedAt": "2026-07-12T09:11:32Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-12T09:11:32Z",
+   "note": "closed issue; identities covered (_TYZB01_qezuin6k,_TYZB01_v8gtiaed,TUYATEC-53o41joc)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:402": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-07-12T09:12:13Z"
+   "upstreamUpdatedAt": "2026-07-12T09:12:13Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-12T09:12:13Z",
+   "note": "closed issue; identities covered (_TZ3000_vd43bbfq,_TZ3000_1dd0d5yi,_TZ3000_ke7pzj5d)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:403": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 2,
-   "upstreamUpdatedAt": "2026-07-05T08:09:00Z"
+   "upstreamUpdatedAt": "2026-07-05T08:09:00Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-05T08:09:00Z",
+   "note": "closed issue; identities covered (_TZ3000_vd43bbfq,_TZ3000_1dd0d5yi,_TZ3000_ke7pzj5d)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:404": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 2,
-   "upstreamUpdatedAt": "2026-07-12T09:17:10Z"
+   "upstreamUpdatedAt": "2026-07-12T09:17:10Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-07-12T09:17:10Z",
+   "note": "closed issue; identities covered (_TZ3000_owgcnkrh)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:405": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-06-21T08:36:50Z"
+   "upstreamUpdatedAt": "2026-06-21T08:36:50Z",
+   "date": "2026-12-03",
+   "updatedAt": "2026-06-21T08:36:50Z",
+   "note": "closed issue; identities covered (_TZ3000_owgcnkrh)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:406": {
    "status": "pending",
@@ -34160,14 +34220,17 @@
    "by": "advance-sweep"
   },
   "johan-issue:1006": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2024-12-25T13:31:34Z"
+   "upstreamUpdatedAt": "2024-12-25T13:31:34Z",
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZ3000_wzmuk9ai)",
+   "by": "advance-sweep"
   },
   "johan-issue:1007": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 2,
@@ -34176,7 +34239,10 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZE200_iq4ygaai)",
+   "by": "advance-sweep"
   },
   "johan-issue:1008": {
    "status": "done",
@@ -34184,7 +34250,7 @@
    "state": "closed",
    "comments": 3,
    "upstreamUpdatedAt": "2026-09-30T20:52:56Z",
-   "date": "2026-10-04",
+   "date": "2026-12-03",
    "note": "consolidated into #1113",
    "commit": "88b3584cf6",
    "updatedAt": "2026-09-30T20:52:56Z",
@@ -34192,10 +34258,11 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "by": "advance-sweep"
   },
   "johan-issue:1009": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 8,
@@ -34204,7 +34271,10 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZE284_aao3yzhs)",
+   "by": "advance-sweep"
   },
   "johan-issue:101": {
    "status": "done",
@@ -34217,21 +34287,27 @@
    "by": "advance-sweep"
   },
   "johan-issue:1010": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2026-07-12T21:37:22Z"
+   "upstreamUpdatedAt": "2026-07-12T21:37:22Z",
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZE200_3towulqd)",
+   "by": "advance-sweep"
   },
   "johan-issue:1011": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 2,
-   "upstreamUpdatedAt": "2024-12-18T21:00:09Z"
+   "upstreamUpdatedAt": "2024-12-18T21:00:09Z",
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZ3000_ja5osu5g)",
+   "by": "advance-sweep"
   },
   "johan-issue:1012": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 5,
@@ -34240,10 +34316,13 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZ3000_mrpevh8p)",
+   "by": "advance-sweep"
   },
   "johan-issue:1013": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "open",
    "comments": 5,
@@ -34252,10 +34331,13 @@
    "mailEvents": [
     "comment",
     "merge"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "open issue; identities covered (_TZ3000_x8q36xwf,_TZE200_n8dljorx)",
+   "by": "advance-sweep"
   },
   "johan-issue:1014": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
@@ -34264,10 +34346,13 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZ3000_f09j9qjb)",
+   "by": "advance-sweep"
   },
   "johan-issue:1015": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "open",
    "comments": 3,
@@ -34275,10 +34360,13 @@
    "mailDate": "2026-09-28",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "open issue; identities covered (_TZ3000_bjawzodf)",
+   "by": "advance-sweep"
   },
   "johan-issue:1016": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "open",
    "comments": 1,
@@ -34286,10 +34374,13 @@
    "mailDate": "2026-10-02",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "open issue; identities covered (_TZ3000_m8f3z8ju,_TZ3000_lugaswf8,_TZ3218_7fiyo3kv)",
+   "by": "advance-sweep"
   },
   "johan-issue:1017": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 5,
@@ -34298,10 +34389,13 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "closed PR; identities covered (historical)",
+   "by": "advance-sweep"
   },
   "johan-issue:1018": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "open",
    "comments": 1,
@@ -34309,14 +34403,20 @@
    "mailDate": "2026-09-29",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "open issue; identities covered (_TZE204_t1blo2bj)",
+   "by": "advance-sweep"
   },
   "johan-issue:1019": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
-   "upstreamUpdatedAt": "2024-12-25T13:31:43Z"
+   "upstreamUpdatedAt": "2024-12-25T13:31:43Z",
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZ3000_5ct6e7ye,_TZ3000_b28wrpvx,_TZ3000_4ux0ondb)",
+   "by": "advance-sweep"
   },
   "johan-issue:102": {
    "status": "done",
@@ -34329,7 +34429,7 @@
    "by": "advance-sweep"
   },
   "johan-issue:1020": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 2,
@@ -34338,7 +34438,10 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-03",
+   "note": "closed issue; identities covered (_TZ3000_fllyghyj)",
+   "by": "advance-sweep"
   },
   "johan-issue:1021": {
    "status": "pending",
