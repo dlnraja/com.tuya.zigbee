@@ -1959,12 +1959,6 @@
       "note": "P3451 port of P3445 weekly upstream 2026-11-30: zhc tuya.ts Novato ZPV-01 valve (b86a9ba, Z2M #33817), same definition as _TZE284_sdvbnmj5"
     },
     {
-      "mfr": "_TZE284_hodyryli",
-      "pid": "TS0601",
-      "driverId": "climate_sensor",
-      "note": "Issue #513 ZT08 climate sensor sacred keep"
-    },
-    {
       "mfr": "_TZE200_3ymoslep",
       "pid": "TS0601",
       "driverId": "radiator_valve",
