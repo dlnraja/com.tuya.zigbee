@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-03T03:06:11.501Z",
+ "updated": "2026-12-03T08:05:50.961Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -393,6 +393,30 @@
    ],
    "drivers": [
     "presence_sensor_radar"
+   ],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 0
+   }
+  },
+  "autopilot-issue:686": {
+   "status": "pending",
+   "date": "2026-12-03",
+   "hash": "b9a68a17b08bcb00",
+   "note": "fix-in-code: supported, symptom(s): unknown-device, battery, flow; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "fix-in-code",
+   "author": "JohnHomey",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/686",
+   "mfrs": [
+    "_TZ3000_kt7obmnn"
+   ],
+   "pids": [
+    "TS0042"
+   ],
+   "drivers": [
+    "button_wireless_2"
    ],
    "counts": {
     "dps": 0,
@@ -51592,19 +51616,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-02",
-   "hash": "e093508fac192c8f",
+   "date": "2026-12-03",
+   "hash": "e7abc473cb74028d",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
     "branchesDeleted": 0,
-    "issues": 11,
+    "issues": 13,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "46801943884"
+   "lastChangeRun": "47063025255"
   }
  }
 }
