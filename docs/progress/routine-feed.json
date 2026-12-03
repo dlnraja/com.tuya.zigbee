@@ -3,37 +3,18 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "abc550edcd",
+    "sha": "9bc09477e8",
     "by": "github-actions[bot]",
-    "at": "2026-12-03T10:22:39.000Z",
-    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
+    "at": "2026-12-03T14:37:56.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-gmail-diagnostics] [skip ci]"
    },
    "workflows_seen": 67,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 4,
-    "non_automation": [
-     {
-      "sha": "cbde1b896d",
-      "by": "github-actions[bot]",
-      "at": "2026-12-03T09:00:18.000Z",
-      "subject": "v9.0.1664: 477 drivers, 4403 FPs [skip ci]"
-     },
-     {
-      "sha": "fb9128030b",
-      "by": "dlnraja",
-      "at": "2026-12-03T08:11:32.000Z",
-      "subject": "fix(P3471): Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat reads DP16 as room temperature and DP50 ~"
-     },
-     {
-      "sha": "341e898297",
-      "by": "dlnraja",
-      "at": "2026-12-03T08:11:17.000Z",
-      "subject": "docs(P3471b): KB notes for 30 undocumented lib modules (remotes, guards, flow remap, Wi-Fi local quirks) + in~"
-     }
-    ],
+    "noise_automation_commits": 5,
+    "non_automation": [],
     "fresh_2h": false
    }
   },
@@ -50,20 +31,7 @@
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 0,
-    "non_automation": [
-     {
-      "sha": "f5aa5ded51",
-      "by": "dlnraja",
-      "at": "2026-12-03T08:46:10.000Z",
-      "subject": "fix(P3472): drop the second sacred-keep pin _TZE284_hodyryli|TS0601 -> climate_sensor that the Bastien promot~"
-     },
-     {
-      "sha": "0d0324a80f",
-      "by": "dlnraja",
-      "at": "2026-12-03T08:36:39.000Z",
-      "subject": "fix(P3471): Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat (port of P3423/P3471: exact couple, DP16~"
-     }
-    ],
+    "non_automation": [],
     "fresh_2h": false
    }
   },
@@ -341,53 +309,31 @@
   }
  },
  "github": {
-  "since": "2026-12-03T05:24:35.892Z",
+  "since": "2026-12-03T13:42:39.652Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 687,
+    "number": 683,
     "pr": false,
-    "new": true,
+    "new": false,
     "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
-    "comments": 0
-   },
-   {
-    "number": 684,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] ea29b912e5 (review)",
-    "comments": 1
-   },
-   {
-    "number": 685,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
+    "by": "ericnobel",
+    "title": "TS0601 _TZE200_rhgsbacq 4-in-1 sensor pairs as unknown Zigbee device in 9.0.1658",
     "comments": 1
    }
   ],
   "new_comments": [
    {
-    "number": 684,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-03T06:33:05.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 685,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-03T06:33:03.000Z",
-    "mfrs": [],
-    "pids": []
+    "number": 683,
+    "by": "ericnobel",
+    "own": false,
+    "at": "2026-12-03T15:51:40.000Z",
+    "mfrs": [
+     "_TZE200_rhgsbacq"
+    ],
+    "pids": [
+     "TS0601"
+    ]
    }
   ]
  },
@@ -503,7 +449,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-03T13:42:39.652Z"
+  "checked_before": "2026-12-03T16:00:15.271Z"
  },
  "athom": {
   "available": true,
@@ -592,13 +538,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-03T13:42:39.652Z",
+ "generated_at": "2026-12-03T16:00:15.271Z",
  "source": {
-  "run_id": "47118238680",
+  "run_id": "47144971442",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "abc550edcd",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47118238680",
+  "workflow_sha": "9bc09477e8",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47144971442",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -606,5 +552,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "d5d277df0e94"
+ "content_hash": "832ded89760b"
 }
