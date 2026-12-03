@@ -1,17 +1,14 @@
-# Routine feed (generated 2026-12-02T11:55:14.202Z, run 46875667556, hash 8ad73c6bb2fc)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/46875667556
+# Routine feed (generated 2026-12-03T05:24:35.892Z, run 47042149998, hash b61e77737d11)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47042149998
 
 ## CI (latest run per workflow; red only)
-- master: tip 88b039b52c by github-actions[bot] at 2026-12-02T09:55:13.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
-  - commit 9965cb12d3 github-actions[bot] 2026-12-02T06:52:31.000Z: v9.0.1663: 477 drivers, 4403 FPs [skip ci]
-  - commit 459a24a35d dlnraja 2026-12-02T06:16:39.000Z: fix(P3074): redact personal mailbox traces and extend the hash guard
-- stable-v5: tip eb3eec6683 by github-actions[bot] at 2026-12-02T06:54:29.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
-  - commit eb3eec6683 github-actions[bot] 2026-12-02T06:54:29.000Z: chore(stable): v5.12.596 [skip ci]
-  - commit 93afbc7482 dlnraja 2026-12-02T06:16:49.000Z: fix(P3074): redact personal mailbox traces and extend the hash guard
+- master: tip b1da8d4b9c by github-actions[bot] at 2026-12-03T05:20:13.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
+  - commit b1da8d4b9c github-actions[bot] 2026-12-03T05:20:13.000Z: chore(resilience): inventory + critical-first audit [skip ci]
+  - commit b2218eef46 github-actions[bot] 2026-12-03T01:05:52.000Z: chore(sources): registry ingestion cursors + proposals [skip ci]
+- stable-v5: tip 5974b83fe7 by github-actions[bot] at 2026-12-02T15:46:43.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 - bastien-home: tip 30ff0c8ee6 by github-actions[bot] at 2026-12-02T07:07:30.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
-  - commit 751632a471 dlnraja 2026-12-02T06:16:57.000Z: fix(P3074): redact personal mailbox traces and extend the hash guard
 
-## Publish: master Auto-Publish runs 24h 8 (success 8, other publish runs 8), Test write-backs 24h 0, in progress 0, slot free
+## Publish: master Auto-Publish runs 24h 1 (success 1, other publish runs 1), Test write-backs 24h 0, in progress 0, slot free
 - 2026-12-02T06:47:04.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 46827355719)
 - 2026-12-02T06:38:27.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 46826224985)
 - 2026-12-02T06:38:27.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 46826224953)
@@ -23,9 +20,8 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - 2026-12-01T21:45:28.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 46752383140)
 - 2026-12-01T21:44:59.000Z Auto-Publish on Push master push by dlnraja: success (run 46752289777)
 
-## GitHub (since 2026-12-02T09:18:52.302Z)
+## GitHub (since 2026-12-02T11:55:14.202Z)
 - open PRs 0: none
-- issue #686 NEW open by JohnHomey: TS0042 / _TZ3000_kt7obmnn falls back to generic Zigbee device with button_wireless_2
 
 ## Forum 140352: highest #2298, previous feed #2298, new 0; last 8 below (NEW = past the previous feed)
 - #2291 Robert_Kujda 2026-11-30T09:29:58.272Z answered
@@ -43,11 +39,11 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - com.dlnraja.tuya.zigbee.stable: latest 5.12.596 test ; failed in list 0
 
 ## Automation watchdog
-- file written 2026-12-01T23:45:57.472Z; findings 16
-- stale auto-enrich-closed-loop.yml: no scheduled run for 22 h (expected <= 18 h)
-- stale auto-fix-and-publish.yml: no scheduled run for 22 h (expected <= 18 h)
-- stale diag-autoreply-bastien.yml: no scheduled run for 29 h (expected <= 18 h)
-- stale fetch-diags.yml: no scheduled run for 21 h (expected <= 18 h)
-- stale forum-poll.yml: no scheduled run for 19 h (expected <= 18 h)
-- stale intake-triage.yml: no scheduled run for 19 h (expected <= 18 h)
-- personal-data guard (autonomy-watchdog run 46772634189 at 2026-12-01T23:44:38.000Z): bastien-home=success, stable-v5=success, master=success
+- file written 2026-12-03T04:52:42.929Z; findings 11
+- stale auto-enrich-closed-loop.yml: no scheduled run for 27 h (expected <= 18 h)
+- stale auto-fix-and-publish.yml: no scheduled run for 27 h (expected <= 18 h)
+- stale diag-autoreply-bastien.yml: no scheduled run for 26 h (expected <= 18 h)
+- stale fetch-diags.yml: no scheduled run for 26 h (expected <= 18 h)
+- stale forum-poll.yml: no scheduled run for 23 h (expected <= 18 h)
+- stale gmail-diagnostics.yml: no scheduled run for 19 h (expected <= 18 h)
+- personal-data guard (autonomy-watchdog run 47038441436 at 2026-12-03T04:52:35.000Z): stable-v5=success, bastien-home=success, master=success

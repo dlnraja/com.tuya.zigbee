@@ -3,40 +3,40 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "88b039b52c",
+    "sha": "b1da8d4b9c",
     "by": "github-actions[bot]",
-    "at": "2026-12-02T09:55:13.000Z",
-    "subject": "chore(ledger): diagnostics findings [auto:gmail-diag-ledger] [skip ci]"
+    "at": "2026-12-03T05:20:13.000Z",
+    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
    },
-   "workflows_seen": 62,
+   "workflows_seen": 67,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 6,
+    "noise_automation_commits": 5,
     "non_automation": [
      {
-      "sha": "9965cb12d3",
+      "sha": "b1da8d4b9c",
       "by": "github-actions[bot]",
-      "at": "2026-12-02T06:52:31.000Z",
-      "subject": "v9.0.1663: 477 drivers, 4403 FPs [skip ci]"
+      "at": "2026-12-03T05:20:13.000Z",
+      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
      },
      {
-      "sha": "459a24a35d",
-      "by": "dlnraja",
-      "at": "2026-12-02T06:16:39.000Z",
-      "subject": "fix(P3074): redact personal mailbox traces and extend the hash guard"
+      "sha": "b2218eef46",
+      "by": "github-actions[bot]",
+      "at": "2026-12-03T01:05:52.000Z",
+      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
      }
     ],
-    "fresh_2h": false
+    "fresh_2h": true
    }
   },
   "stable-v5": {
    "tip": {
-    "sha": "eb3eec6683",
+    "sha": "5974b83fe7",
     "by": "github-actions[bot]",
-    "at": "2026-12-02T06:54:29.000Z",
-    "subject": "chore(stable): v5.12.596 [skip ci]"
+    "at": "2026-12-02T15:46:43.000Z",
+    "subject": "chore(P2607): Bastien BOTH reliability ? stable [skip ci]"
    },
    "workflows_seen": 12,
    "in_progress": 0,
@@ -44,20 +44,7 @@
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 0,
-    "non_automation": [
-     {
-      "sha": "eb3eec6683",
-      "by": "github-actions[bot]",
-      "at": "2026-12-02T06:54:29.000Z",
-      "subject": "chore(stable): v5.12.596 [skip ci]"
-     },
-     {
-      "sha": "93afbc7482",
-      "by": "dlnraja",
-      "at": "2026-12-02T06:16:49.000Z",
-      "subject": "fix(P3074): redact personal mailbox traces and extend the hash guard"
-     }
-    ],
+    "non_automation": [],
     "fresh_2h": false
    }
   },
@@ -73,15 +60,8 @@
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
-    "non_automation": [
-     {
-      "sha": "751632a471",
-      "by": "dlnraja",
-      "at": "2026-12-02T06:16:57.000Z",
-      "subject": "fix(P3074): redact personal mailbox traces and extend the hash guard"
-     }
-    ],
+    "noise_automation_commits": 0,
+    "non_automation": [],
     "fresh_2h": false
    }
   }
@@ -331,9 +311,9 @@
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 8,
-   "auto_publish_success_24h": 8,
-   "other_master_publish_runs_24h": 8,
+   "auto_publish_runs_24h": 1,
+   "auto_publish_success_24h": 1,
+   "other_master_publish_runs_24h": 1,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -342,19 +322,9 @@
   }
  },
  "github": {
-  "since": "2026-12-02T09:18:52.302Z",
+  "since": "2026-12-02T11:55:14.202Z",
   "open_prs": [],
-  "changed_issues": [
-   {
-    "number": 686,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "JohnHomey",
-    "title": "TS0042 / _TZ3000_kt7obmnn falls back to generic Zigbee device with button_wireless_2",
-    "comments": 0
-   }
-  ],
+  "changed_issues": [],
   "new_comments": []
  },
  "forum": {
@@ -469,7 +439,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-02T11:55:14.202Z"
+  "checked_before": "2026-12-03T05:24:35.892Z"
  },
  "athom": {
   "available": true,
@@ -514,57 +484,57 @@
   }
  },
  "watchdog": {
-  "at": "2026-12-01T23:45:57.472Z",
-  "count": 16,
+  "at": "2026-12-03T04:52:42.929Z",
+  "count": 11,
   "top": [
    {
     "kind": "stale",
     "wf": "auto-enrich-closed-loop.yml",
-    "detail": "no scheduled run for 22 h (expected <= 18 h)"
+    "detail": "no scheduled run for 27 h (expected <= 18 h)"
    },
    {
     "kind": "stale",
     "wf": "auto-fix-and-publish.yml",
-    "detail": "no scheduled run for 22 h (expected <= 18 h)"
+    "detail": "no scheduled run for 27 h (expected <= 18 h)"
    },
    {
     "kind": "stale",
     "wf": "diag-autoreply-bastien.yml",
-    "detail": "no scheduled run for 29 h (expected <= 18 h)"
+    "detail": "no scheduled run for 26 h (expected <= 18 h)"
    },
    {
     "kind": "stale",
     "wf": "fetch-diags.yml",
-    "detail": "no scheduled run for 21 h (expected <= 18 h)"
+    "detail": "no scheduled run for 26 h (expected <= 18 h)"
    },
    {
     "kind": "stale",
     "wf": "forum-poll.yml",
-    "detail": "no scheduled run for 19 h (expected <= 18 h)"
+    "detail": "no scheduled run for 23 h (expected <= 18 h)"
    },
    {
     "kind": "stale",
-    "wf": "intake-triage.yml",
+    "wf": "gmail-diagnostics.yml",
     "detail": "no scheduled run for 19 h (expected <= 18 h)"
    }
   ]
  },
  "personal_data_guard": {
-  "run_id": 46772634189,
-  "at": "2026-12-01T23:44:38.000Z",
+  "run_id": 47038441436,
+  "at": "2026-12-03T04:52:35.000Z",
   "jobs": {
-   "bastien-home": "success",
    "stable-v5": "success",
+   "bastien-home": "success",
    "master": "success"
   }
  },
- "generated_at": "2026-12-02T11:55:14.202Z",
+ "generated_at": "2026-12-03T05:24:35.892Z",
  "source": {
-  "run_id": "46875667556",
+  "run_id": "47042149998",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "88b039b52c",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/46875667556",
+  "workflow_sha": "b1da8d4b9c",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47042149998",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -572,5 +542,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "8ad73c6bb2fc"
+ "content_hash": "b61e77737d11"
 }
