@@ -2,7 +2,7 @@
 /**
  * P3447 - port of P3423 (issue #588) device compat to this branch: the Z2M/ZHC couples
  * _TZE204_zajeikkt|TS0601 (SP107E LED music controller) and _TZE20C_ycab9txf|TS0601 (Novato ZAS-01P siren)
- * live on their exact drivers, once each. _TZE284_xr5yfele (wall_thermostat) waits for a later port.
+ * live on their exact drivers, once each. _TZE284_xr5yfele (wall_thermostat) followed in P3471 with its DP16/DP50 core map.
  */
 const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');

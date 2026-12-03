@@ -2491,6 +2491,12 @@
       "pid": "TS0505B",
       "driverId": "light_rgbcct_ts0505b",
       "note": "P3465 2026-12-01: GU10 5 W RGBCW lamp, interview in JohanBendz/com.tuya.zigbee#665 (EP1 clusters 0,3,4,5,6,8,0x0300 colour, router). Same driver as stable-v5 (P3420); wall_dimmer_tuya has no TS0505B."
+    },
+    {
+      "mfr": "_TZE284_xr5yfele",
+      "pid": "TS0601",
+      "driverId": "wall_thermostat",
+      "note": "P3471 port of P3423: zhc tuya.ts Tervix 119710 room thermostat (DP16 room temp /10, DP50 setpoint /10 on its own core map)"
     }
   ]
 }
