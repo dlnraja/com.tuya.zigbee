@@ -3,36 +3,36 @@
  "note": "P3073 upstream cursors: last thing seen per source (read-only watch).",
  "sources": {
   "zhc": {
-   "last": "0d298966f58bc0701657e3b369582c948f9ea6f3",
-   "checkedAt": "2026-12-01T23:44:39.177Z",
+   "last": "cba7c0d9c5afd3eb68a21fe718629ddafa3c6c66",
+   "checkedAt": "2026-12-03T04:51:27.186Z",
    "kind": "commits",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-11-29T14:08:57.736Z"
+   "changedAt": "2026-12-03T04:51:27.186Z"
   },
   "zhc-rel": {
    "last": "v26.139.0",
-   "checkedAt": "2026-12-01T23:44:39.177Z",
+   "checkedAt": "2026-12-03T04:51:27.186Z",
    "kind": "releases",
    "what": "Koenkk/zigbee-herdsman-converters",
    "changedAt": "2026-11-29T14:08:57.736Z"
   },
   "zha-quirks": {
-   "last": "c2780db84ff44e6414b952ec52b6302dc185e9ba",
-   "checkedAt": "2026-12-01T23:44:39.177Z",
+   "last": "1c6d1dc2af35d63e39a44d9f53d0e7c553b4d035",
+   "checkedAt": "2026-12-03T04:51:27.186Z",
    "kind": "commits",
    "what": "zigpy/zha-device-handlers",
-   "changedAt": "2026-12-01T23:44:39.177Z"
+   "changedAt": "2026-12-03T04:51:27.186Z"
   },
   "deconz": {
-   "last": "64d03514be892fd5ad1b0bb77ee1df72d5fc5fab",
-   "checkedAt": "2026-11-30T16:49:15.075Z",
+   "last": "497fe7876f3e0891529b0a7a670611f75bd5115d",
+   "checkedAt": "2026-12-03T04:51:27.186Z",
    "kind": "commits",
    "what": "dresden-elektronik/deconz-rest-plugin",
-   "changedAt": "2026-11-30T16:49:15.075Z"
+   "changedAt": "2026-12-03T04:51:27.186Z"
   },
   "johan": {
    "last": "61577d8ec2572bf8c7c4c2ff210284575acd295b",
-   "checkedAt": "2026-12-01T23:44:39.177Z",
+   "checkedAt": "2026-12-03T04:51:27.186Z",
    "kind": "commits",
    "what": "JohanBendz/com.tuya.zigbee"
   },
@@ -62,11 +62,11 @@
    "what": "athombv/homey-apps-sdk-issues"
   },
   "tuya-local": {
-   "last": "9f3493f0a76384c6d2b1297bab41ac5c8cb550b8",
-   "checkedAt": "2026-11-30T16:49:15.075Z",
+   "last": "36eccf8263adfbd5c0b83ea55a41a0ce8bebf5f8",
+   "checkedAt": "2026-12-03T04:51:27.186Z",
    "kind": "commits",
    "what": "make-all/tuya-local",
-   "changedAt": "2026-11-30T16:49:15.075Z"
+   "changedAt": "2026-12-03T04:51:27.186Z"
   },
   "localtuya": {
    "last": "59c95cd06c2696afc98f6bc52d5fa060f3c517da",
@@ -216,5 +216,5 @@
    }
   }
  },
- "updatedAt": "2026-12-01T23:44:39.177Z"
+ "updatedAt": "2026-12-03T04:51:27.186Z"
 }

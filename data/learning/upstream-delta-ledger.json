@@ -1353,6 +1353,78 @@
    "ref": "415dd87e8b",
    "title": "Expose the gangs of the Tuya TS0726 2-gang switch as child devices (#5849)",
    "url": "https://github.com/zigpy/zha-device-handlers/commit/415dd87e8bba31ccdf56763e838c531807dbc6d6"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "cba7c0d9c5",
+   "title": "feat(add): SP-P05E https://github.com/Koenkk/zigbee2mqtt/issues/33865",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/cba7c0d9c5afd3eb68a21fe718629ddafa3c6c66"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "1c6d1dc2af",
+   "title": "Fix cover, thermostat and RCBO commands sent with keyword arguments (#5883)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/1c6d1dc2af35d63e39a44d9f53d0e7c553b4d035"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "d336b6b24f",
+   "title": "Fix stop and step commands on Tuya TS110E dimmers (#5881)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/d336b6b24f4bfd23b2050ae1f005b919cdeead5b"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "c92d3b350f",
+   "title": "Add `QuirkBuilder.button_event_numbered()` for numbered button event entities (#5880)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/c92d3b350fe0ca9ffbb1b5e2f7a2319bb4771286"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "55d20566b6",
+   "title": "Add NOUS E12 CO detector (_TZE284_sonkaxrd) (#5758)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/55d20566b60c05f026292d9c918202ca3067924a"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "4bd838beae",
+   "title": "Add quirk for Namron 4512772/4512773 8-button remote (#5319)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/4bd838beae5f5bcc0648a35f6ea6d4b20d73103e"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "c320d00c13",
+   "title": "Add the Shelly RPC and WiFi setup clusters to all Shelly Gen4 Zigbee devices (#5748)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/c320d00c13f0cd86e635d0f134e8f93e1328aa79"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "14388fa907",
+   "title": "Add Tuya TS110E 2 gang dimmer (_TZ3210_pagajpog) (#5077)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/14388fa9075607869447cb6d96b262ad95a5ccc6"
+  },
+  {
+   "at": "2026-12-03T04:51:27.186Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "37cc88f039",
+   "title": "Add quirks for Samotech SM323, SM309-S and SM309-S-2CH dimmers (#5039)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/37cc88f0395e6aaf50443c768606eea3687b906e"
   }
  ]
 }

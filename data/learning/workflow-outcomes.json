@@ -1,16 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-01T23:44:39.071Z",
+ "watermark": "2026-12-03T04:51:24.805Z",
  "seen": [
-  "ci-fail:40382489342:1",
-  "ci-fail:40381408822:1",
-  "ci-fail:40380397677:1",
-  "ci-fail:40377945714:1",
-  "ci-fail:40371018410:1",
-  "ci-fail:40360174256:1",
-  "ci-fail:40358138533:1",
-  "ci-fail:40358112411:1",
-  "ci-fail:40354425052:1",
   "ci-fail:40354424955:1",
   "ci-fail:40349012562:1",
   "ci-fail:40339710338:1",
@@ -601,15 +592,24 @@
   "ci-fail:46741964850:1",
   "ci-fail:46732397043:1",
   "ci-fail:46730533341:1",
-  "ci-fail:46701151182:1"
+  "ci-fail:46701151182:1",
+  "watch:fdc18acb5c2b",
+  "watch:7e68e8c7f40c",
+  "watch:e4c2dd0a072f",
+  "watch:56448ceef503",
+  "watch:e01d2118f052",
+  "watch:ci-351d901e2c87",
+  "watchdog-run:2026-12-01",
+  "automation-loop:2026-12-01",
+  "self-maintain:2026-12-03"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 37,
+   "ok": 38,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 37,
+   "okStreak": 38,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-01T23:44:25.312Z",
+   "lastAt": "2026-12-03T04:51:24.805Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -674,22 +674,22 @@
    "ok": 0,
    "fail": 187,
    "transient": 15,
-   "warn": 7,
+   "warn": 8,
    "okStreak": 0,
    "failStreak": 187,
    "last": [
     "fail",
     "fail",
-    "fail",
     "transient",
     "transient",
     "transient",
     "fail",
     "fail",
     "fail",
-    "fail"
+    "fail",
+    "warn"
    ],
-   "lastAt": "2026-12-01T23:44:37.461Z",
+   "lastAt": "2026-12-01T23:45:57.444Z",
    "hint": "backoff"
   },
   "syntax-check.yml": {
@@ -754,11 +754,10 @@
    "ok": 0,
    "fail": 33,
    "transient": 1,
-   "warn": 0,
+   "warn": 1,
    "okStreak": 0,
    "failStreak": 33,
    "last": [
-    "fail",
     "fail",
     "fail",
     "fail",
@@ -767,9 +766,10 @@
     "fail",
     "fail",
     "fail",
-    "fail"
+    "fail",
+    "warn"
    ],
-   "lastAt": "2026-11-29T14:08:54.984Z",
+   "lastAt": "2026-12-01T23:45:57.387Z",
    "hint": "backoff"
   },
   "code-quality.yml": {
@@ -820,7 +820,7 @@
    "ok": 8,
    "fail": 0,
    "transient": 0,
-   "warn": 28,
+   "warn": 29,
    "okStreak": 8,
    "failStreak": 0,
    "last": [
@@ -829,21 +829,21 @@
     "warn",
     "warn",
     "warn",
-    "warn",
     "ok",
+    "warn",
     "warn",
     "warn",
     "warn"
    ],
-   "lastAt": "2026-11-30T16:50:38.454Z",
+   "lastAt": "2026-12-01T23:45:57.469Z",
    "hint": "normal"
   },
   "automation-loop": {
-   "ok": 36,
+   "ok": 37,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 36,
+   "okStreak": 37,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-11-30T16:50:50.131Z",
+   "lastAt": "2026-12-01T23:46:16.602Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
@@ -957,13 +957,14 @@
    "ok": 0,
    "fail": 0,
    "transient": 1,
-   "warn": 0,
+   "warn": 1,
    "okStreak": 0,
    "failStreak": 0,
    "last": [
-    "transient"
+    "transient",
+    "warn"
    ],
-   "lastAt": "2026-11-02T13:27:02.843Z",
+   "lastAt": "2026-12-01T23:45:57.399Z",
    "hint": "normal"
   },
   "homey-app-validate.yml": {
@@ -1120,14 +1121,15 @@
    "ok": 0,
    "fail": 2,
    "transient": 0,
-   "warn": 0,
+   "warn": 1,
    "okStreak": 0,
    "failStreak": 2,
    "last": [
     "fail",
-    "fail"
+    "fail",
+    "warn"
    ],
-   "lastAt": "2026-12-01T23:44:39.071Z",
+   "lastAt": "2026-12-01T23:45:57.411Z",
    "hint": "normal"
   },
   "bastien-publish.yml": {
@@ -1175,6 +1177,32 @@
     "warn"
    ],
    "lastAt": "2026-11-22T13:17:18.284Z",
+   "hint": "normal"
+  },
+  "auto-enrich-closed-loop.yml": {
+   "ok": 0,
+   "fail": 0,
+   "transient": 0,
+   "warn": 1,
+   "okStreak": 0,
+   "failStreak": 0,
+   "last": [
+    "warn"
+   ],
+   "lastAt": "2026-12-01T23:45:57.379Z",
+   "hint": "normal"
+  },
+  "forum-poll.yml": {
+   "ok": 0,
+   "fail": 0,
+   "transient": 0,
+   "warn": 1,
+   "okStreak": 0,
+   "failStreak": 0,
+   "last": [
+    "warn"
+   ],
+   "lastAt": "2026-12-01T23:45:57.405Z",
    "hint": "normal"
   }
  }

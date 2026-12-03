@@ -1,96 +1,66 @@
 {
-  "at": "2026-12-01T23:45:57.472Z",
+  "at": "2026-12-03T04:52:42.929Z",
   "checked": 70,
   "findings": [
     {
       "kind": "stale",
       "sig": "fdc18acb5c2b",
       "wf": "auto-enrich-closed-loop.yml",
-      "detail": "no scheduled run for 22 h (expected <= 18 h)"
+      "detail": "no scheduled run for 27 h (expected <= 18 h)"
     },
     {
       "kind": "stale",
       "sig": "7e68e8c7f40c",
       "wf": "auto-fix-and-publish.yml",
-      "detail": "no scheduled run for 22 h (expected <= 18 h)"
+      "detail": "no scheduled run for 27 h (expected <= 18 h)"
     },
     {
       "kind": "stale",
       "sig": "cf8d8a652784",
       "wf": "diag-autoreply-bastien.yml",
-      "detail": "no scheduled run for 29 h (expected <= 18 h)"
+      "detail": "no scheduled run for 26 h (expected <= 18 h)"
     },
     {
       "kind": "stale",
       "sig": "e4c2dd0a072f",
       "wf": "fetch-diags.yml",
-      "detail": "no scheduled run for 21 h (expected <= 18 h)"
+      "detail": "no scheduled run for 26 h (expected <= 18 h)"
     },
     {
       "kind": "stale",
       "sig": "56448ceef503",
       "wf": "forum-poll.yml",
+      "detail": "no scheduled run for 23 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "27e216d430b7",
+      "wf": "gmail-diagnostics.yml",
       "detail": "no scheduled run for 19 h (expected <= 18 h)"
     },
     {
       "kind": "stale",
       "sig": "e01d2118f052",
       "wf": "intake-triage.yml",
-      "detail": "no scheduled run for 19 h (expected <= 18 h)"
+      "detail": "no scheduled run for 23 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "51b1a88060ce",
+      "wf": "promote-live.yml",
+      "detail": "no scheduled run for 11 h (expected <= 8 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "7d65ac8624e8",
+      "wf": "publish-hold-bisect.yml",
+      "detail": "no scheduled run for 11 h (expected <= 8 h)"
     },
     {
       "kind": "stale",
       "sig": "7356bb049710",
       "wf": "publish-self-heal.yml",
-      "detail": "no scheduled run for 17 h (expected <= 14 h)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-2a1553568063",
-      "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "3 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: code-or-test)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-b8b4d0a704a7",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "3 failures in 72 h: Node 22 runtime tests failed on stable-v5 (test / node:test strict (P3057-3): code-or-test)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-4343ee8f200b",
-      "wf": ".github/workflows/syntax-check.yml",
-      "detail": "4 failures in 72 h: 🔍 Syntax Check & SDK3 Validation failed on stable-v5 (syntax-check / P2138 BSEED dimmer + Poll Control tests: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-6b7f6cfbf7a6",
-      "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "10 failures in 72 h: Autonomous review failed on bastien-home (critical tests / Full critical suite: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-351d901e2c87",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "11 failures in 72 h: Node 22 runtime tests failed on master (test / Full suite on Node 22: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-d1ec9f0993a2",
-      "wf": ".github/workflows/code-quality.yml",
-      "detail": "3 failures in 72 h: code-quality failed on stable-v5 (Quality Checks / Anti-bot + P2138 sacred-couple matrix + P244x flow/knob: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-4b363edeecc7",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "3 failures in 72 h: Node 22 runtime tests failed on bastien-home (test / node:test strict (P3057-3): no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-e5b3caf7e01a",
-      "wf": ".github/workflows/ci-self-check.yml",
-      "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on stable-v5 (self-check / Report ratchet (about headers, no pasted third-party text, report shape â€” may only shrink): no-log)"
+      "detail": "no scheduled run for 24 h (expected <= 14 h)"
     },
     {
       "kind": "repeated-failure",
