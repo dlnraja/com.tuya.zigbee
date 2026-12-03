@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1662] - 2026-12-02
+## [9.0.1663] - 2026-12-03
+
+Changed: redact personal mailbox traces and extend the hash guard.
+---
+
+ [9.0.1662] - 2026-12-02
 
 v9.0.1662: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
 ---
