@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-04T15:18:19.318Z",
+ "updated": "2026-12-04T20:11:30.567Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -12207,6 +12207,21 @@
    "by": "tuya-deep-diag",
    "kind": "general",
    "mailDate": "2026-10-19T08:44:23.000Z"
+  },
+  "diag:841e2e8d45778622": {
+   "status": "pending",
+   "date": "2026-12-04",
+   "hash": "0de4497b191a4056",
+   "note": "device_issue mail; 1 couple(s); 1 in several drivers",
+   "by": "gmail-diagnostics",
+   "kind": "device_issue",
+   "mailDate": "2026-12-04T09:52:18.000Z",
+   "couples": [
+    "HOBEIAN|ZG-204Z"
+   ],
+   "conflicts": [
+    "HOBEIAN"
+   ]
   },
   "diag:8461e6417f545719": {
    "status": "done",
