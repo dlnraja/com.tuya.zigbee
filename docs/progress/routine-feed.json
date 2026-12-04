@@ -3,17 +3,17 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "f59d56313a",
+    "sha": "b50b8ffd7e",
     "by": "github-actions[bot]",
-    "at": "2026-12-04T15:18:24.000Z",
-    "subject": "chore(ledger): repo autopilot (PRs, bot branches, issue triage) [auto:repo-autopilot] [skip ci]"
+    "at": "2026-12-04T21:04:17.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
    },
    "workflows_seen": 57,
-   "in_progress": 2,
+   "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
+    "noise_automation_commits": 4,
     "non_automation": [],
     "fresh_2h": false
    }
@@ -56,6 +56,16 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 47418659322,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-04T20:26:48.000Z"
+   },
    {
     "run_id": 47290442815,
     "workflow": "?? Auto-Fix + Publish Pipeline",
@@ -100,7 +110,7 @@
   "master": {
    "auto_publish_runs_24h": 0,
    "auto_publish_success_24h": 0,
-   "other_master_publish_runs_24h": 1,
+   "other_master_publish_runs_24h": 2,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -109,11 +119,11 @@
   }
  },
  "github": {
-  "since": "2026-12-04T06:14:09.278Z",
+  "since": "2026-12-04T19:51:09.727Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 688,
+    "number": 689,
     "pr": false,
     "new": true,
     "state": "open",
@@ -122,7 +132,7 @@
     "comments": 0
    },
    {
-    "number": 687,
+    "number": 688,
     "pr": false,
     "new": false,
     "state": "closed",
@@ -133,10 +143,10 @@
   ],
   "new_comments": [
    {
-    "number": 687,
+    "number": 688,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-04T07:41:41.000Z",
+    "at": "2026-12-04T20:31:51.000Z",
     "mfrs": [],
     "pids": []
    }
@@ -146,24 +156,8 @@
   "topic": 140352,
   "highest_post": 2299,
   "last_posted_at": "2026-12-04T09:42:16.265Z",
-  "prev_highest": 2298,
-  "new_since_prev": [
-   {
-    "n": 2299,
-    "by": "DomLAJO",
-    "at": "2026-12-04T09:42:16.265Z",
-    "reply_to": 2298,
-    "mfrs": [],
-    "pids": [],
-    "models": [
-     "ZG-204Z"
-    ],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
+  "prev_highest": 2299,
+  "new_since_prev": [],
   "recent": [
    {
     "n": 2292,
@@ -272,7 +266,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-04T19:51:09.727Z"
+  "checked_before": "2026-12-04T21:32:43.013Z"
  },
  "athom": {
   "available": true,
@@ -361,13 +355,13 @@
    "bastien-home": "success"
   }
  },
- "generated_at": "2026-12-04T19:51:09.727Z",
+ "generated_at": "2026-12-04T21:32:43.013Z",
  "source": {
-  "run_id": "47412208491",
+  "run_id": "47429384327",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "f59d56313a",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47412208491",
+  "workflow_sha": "b50b8ffd7e",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47429384327",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -375,5 +369,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "736784e35225"
+ "content_hash": "567e1abe3750"
 }
