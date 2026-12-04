@@ -1,11 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-03T04:51:24.805Z",
+ "watermark": "2026-12-04T05:52:08.115Z",
  "seen": [
-  "ci-fail:40354424955:1",
-  "ci-fail:40349012562:1",
-  "ci-fail:40339710338:1",
-  "watch:ci-7c75a5a143eb",
   "watch:ci-d2c3bf9ae874",
   "watch:ci-6e84c480a105",
   "watch:ci-5be26e541885",
@@ -601,15 +597,19 @@
   "watch:ci-351d901e2c87",
   "watchdog-run:2026-12-01",
   "automation-loop:2026-12-01",
-  "self-maintain:2026-12-03"
+  "self-maintain:2026-12-03",
+  "watch:27e216d430b7",
+  "watchdog-run:2026-12-03",
+  "automation-loop:2026-12-03",
+  "self-maintain:2026-12-04"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 38,
+   "ok": 39,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 38,
+   "okStreak": 39,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-03T04:51:24.805Z",
+   "lastAt": "2026-12-04T05:52:08.115Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -820,11 +820,10 @@
    "ok": 8,
    "fail": 0,
    "transient": 0,
-   "warn": 29,
+   "warn": 30,
    "okStreak": 8,
    "failStreak": 0,
    "last": [
-    "warn",
     "warn",
     "warn",
     "warn",
@@ -833,17 +832,18 @@
     "warn",
     "warn",
     "warn",
+    "warn",
     "warn"
    ],
-   "lastAt": "2026-12-01T23:45:57.469Z",
+   "lastAt": "2026-12-03T04:52:42.927Z",
    "hint": "normal"
   },
   "automation-loop": {
-   "ok": 37,
+   "ok": 38,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 37,
+   "okStreak": 38,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-01T23:46:16.602Z",
+   "lastAt": "2026-12-03T04:53:02.525Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
@@ -1203,6 +1203,19 @@
     "warn"
    ],
    "lastAt": "2026-12-01T23:45:57.405Z",
+   "hint": "normal"
+  },
+  "gmail-diagnostics.yml": {
+   "ok": 0,
+   "fail": 0,
+   "transient": 0,
+   "warn": 1,
+   "okStreak": 0,
+   "failStreak": 0,
+   "last": [
+    "warn"
+   ],
+   "lastAt": "2026-12-03T04:52:42.898Z",
    "hint": "normal"
   }
  }

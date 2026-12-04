@@ -1425,6 +1425,126 @@
    "ref": "37cc88f039",
    "title": "Add quirks for Samotech SM323, SM309-S and SM309-S-2CH dimmers (#5039)",
    "url": "https://github.com/zigpy/zha-device-handlers/commit/37cc88f0395e6aaf50443c768606eea3687b906e"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "2e7200ea1c",
+   "title": "fix: Third Reality 3RVS01031Z: fix configure failing https://github.com/Koenkk/zigbee2mqtt/issues/33",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/2e7200ea1c94d7509440947458fa4fd4473a3fcd"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "bb1ce18da0",
+   "title": "feat: SONOFF TRV-ZBL and TP-WGZBA: expose holiday scheduling and new thermostat controls (#13956)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/bb1ce18da04c8c42d761c70fade04267f213eb7d"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "2d5b27c184",
+   "title": "feat(add): Stark Zigbee (#13990)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/2d5b27c1842ec828ec12c50d18b98ca5a98cef15"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "ab14d89c7e",
+   "title": "fix(detect): Detect `_TZE284_o82bxgpq` as Tuya TS0601_switch_4_gang_1 (#14003)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/ab14d89c7e76d5c8976181440eef5db729e5dc34"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "fb522a7c99",
+   "title": "fix(detect): Detect `_TZ3000_bd5rxyna` as BSEED _TZ3000_o1jzcxou https://github.com/Koenkk/zigbee2mq",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/fb522a7c994a4625457294254b3a654825151585"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "1ab79d53d9",
+   "title": "fix(detect): Detect `_TZE608_pnthwqsg` as Tuya TS0603 (#14006)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/1ab79d53d9576f9189392a2d7edcfa02b3b0d26f"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "johan",
+   "kind": "commit",
+   "ref": "67c25a6d3f",
+   "title": "Promote Homey Live 0.4.1",
+   "url": "https://github.com/JohanBendz/com.tuya.zigbee/commit/67c25a6d3ff14fa33bad951218ecc909333724da"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "johan",
+   "kind": "commit",
+   "ref": "8e74b09b93",
+   "title": "fix(lcdtemphumidsensor_3): resolve humidity divisor when a sleeping TS0601 skips Basic",
+   "url": "https://github.com/JohanBendz/com.tuya.zigbee/commit/8e74b09b93e4c76ab22b7d1c0fc11c43b66762d4"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "johan",
+   "kind": "commit",
+   "ref": "17a127e7a2",
+   "title": "feat: add isolated BEOK TGM50 floor thermostat for #1447",
+   "url": "https://github.com/JohanBendz/com.tuya.zigbee/commit/17a127e7a231293b560d3a036017f4614e58c1e4"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "johan-forks",
+   "kind": "fork-push",
+   "ref": "PRo25/com.tuya.zigbee",
+   "title": "To add support to additional device manufacturers of switch modules and presence sensors",
+   "url": "https://github.com/PRo25/com.tuya.zigbee"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "ha-core-rel",
+   "kind": "release",
+   "ref": "2026.12.0",
+   "title": "2026.12.0",
+   "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "ha-core-rel",
+   "kind": "release",
+   "ref": "2026.12.0b7",
+   "title": "2026.12.0b7",
+   "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0b7"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "ha-core-rel",
+   "kind": "release",
+   "ref": "2026.12.0b6",
+   "title": "2026.12.0b6",
+   "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0b6"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "ha-core-rel",
+   "kind": "release",
+   "ref": "2026.12.0b5",
+   "title": "2026.12.0b5",
+   "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0b5"
+  },
+  {
+   "at": "2026-12-04T05:52:10.100Z",
+   "source": "ha-core-rel",
+   "kind": "release",
+   "ref": "2026.12.0b4",
+   "title": "2026.12.0b4",
+   "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0b4"
   }
  ]
 }
