@@ -1,6 +1,6 @@
 {
   "$comment": "Change-driven proposals from data/sources/registry.json. Identifiers + our own one-line summaries; review before landing (W4 couples, research first).",
-  "updated": "2026-12-03T01:05:51.833Z",
+  "updated": "2026-12-04T03:35:50.570Z",
   "proposals": [
     {
       "source": "z2m-issues",
@@ -41667,6 +41667,476 @@
       "quirk": false,
       "credit": "Homey Community Forum app authors (tag: app)",
       "seenAt": "2026-12-03T01:05:51.826Z"
+    },
+    {
+      "source": "z2m-converters",
+      "kind": "converters",
+      "ref": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/1ad0067b4f547825d412b12e1a7b6ab126603f88/src/devices/tuya.ts",
+      "summary": "modified src/devices/tuya.ts (+213/-9) between 66d9eb6..1ad0067",
+      "mfrs": [
+        "_TZE284_fzo2pocs",
+        "_TZE200_fzo2pocs",
+        "_TZE204_wo2axd51",
+        "_TZE284_o82bxgpq",
+        "_TZ3210_3fokyaq6",
+        "_TZ3000_bd5rxyna",
+        "_TZ3000_o1jzcxou",
+        "_TZE608_c75zqghm",
+        "_TZE608_fmemczv1",
+        "_TZE608_xkr8gep3",
+        "_TZE608_lapuuoke",
+        "_TZE608_pnthwqsg"
+      ],
+      "pids": [
+        "TS0601",
+        "TS0502B",
+        "TS0603"
+      ],
+      "dps": [
+        3,
+        15,
+        110,
+        111,
+        113,
+        115,
+        124,
+        127,
+        125,
+        126,
+        112
+      ],
+      "bug": true,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee-herdsman-converters contributors (MIT)",
+      "seenAt": "2026-12-04T03:35:39.517Z"
+    },
+    {
+      "source": "z2m-converters",
+      "kind": "converters",
+      "ref": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/1ad0067b4f547825d412b12e1a7b6ab126603f88/src/lib/tuya.ts",
+      "summary": "modified src/lib/tuya.ts (+316/-3) between 66d9eb6..1ad0067",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        6
+      ],
+      "bug": false,
+      "quirk": true,
+      "credit": "Koen Kanters and zigbee-herdsman-converters contributors (MIT)",
+      "seenAt": "2026-12-04T03:35:39.517Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/28694",
+      "summary": "issue #28694 (closed) by thekoma, about: request",
+      "mfrs": [],
+      "pids": [
+        "TS0505B"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-04T03:35:40.591Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/31964",
+      "summary": "issue #31964 (closed) by hanneskh1002, about: safety sensor, battery",
+      "mfrs": [
+        "_TZ3000_upgcbody"
+      ],
+      "pids": [
+        "TS0207"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-04T03:35:40.591Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/33906",
+      "summary": "issue #33906 (open) by wald44, about: `_TZ3000_gwkzibhs` `TS004F`",
+      "mfrs": [
+        "_TZ3000_gwkzibhs"
+      ],
+      "pids": [
+        "TS004F"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-04T03:35:40.591Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/33911",
+      "summary": "issue #33911 (open) by soki2001, about: error — `_TZ3210_ol1uhvza` `TS130F`",
+      "mfrs": [
+        "_TZ3210_ol1uhvza"
+      ],
+      "pids": [
+        "TS130F"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-04T03:35:40.591Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/33919",
+      "summary": "issue #33919 (open) by FiberExplorer, about: presence — `TS0601`",
+      "mfrs": [
+        "_TZE200_gkfbdvyx",
+        "_TZE204_gkfbdvyx"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-04T03:35:40.592Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/33921",
+      "summary": "issue #33921 (open) by fschonrath, about: request",
+      "mfrs": [],
+      "pids": [
+        "TS011F"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-04T03:35:40.592Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/33923",
+      "summary": "issue #33923 (open) by ammcbarbosa, about: request — `TS0601`",
+      "mfrs": [
+        "_TZE204_cjbofhxw"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-04T03:35:40.592Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/33917",
+      "summary": "issue #33917 (open) by DerDirk-BoA, about: `_TZ3210_ol1uhvza` `TS130F`",
+      "mfrs": [
+        "_TZ3210_ol1uhvza"
+      ],
+      "pids": [
+        "TS130F"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-04T03:35:40.592Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5885",
+      "summary": "PR #5885 (open) by DASH7771124, about: safety sensor, request — `_TZE284_lik4ifxp`",
+      "mfrs": [
+        "_TZE284_lik4ifxp"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.488Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/3891",
+      "summary": "PR #3891 (open) by prairiesnpr, about: unclassified",
+      "mfrs": [
+        "_TZE608_c75zqghm",
+        "_TZE608_fmemczv1"
+      ],
+      "pids": [
+        "TS0603"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/3808",
+      "summary": "PR #3808 (open) by szogun1987, about: request — `_TZ3000_bjawzodf`",
+      "mfrs": [
+        "_TZ3000_bjawzodf"
+      ],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/5888",
+      "summary": "issue #5888 (closed) by sistemistaitaliano, about: request",
+      "mfrs": [
+        "_TZ3000_85czd6fy",
+        "_TZ3000_kstbkt6a"
+      ],
+      "pids": [
+        "TS0207"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5086",
+      "summary": "PR #5086 (open) by FerrumLogic, about: request — `TS004F` `TS0202`",
+      "mfrs": [
+        "_TZ3000_egvb1p2g",
+        "_TZ3000_kmh5qpmb",
+        "_TZ3000_lf56vpxj"
+      ],
+      "pids": [
+        "TS004F",
+        "TS0202"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/3114",
+      "summary": "PR #3114 (open) by matt-sullivan, about: cover, request — `_TZE200_eevqq1uv`",
+      "mfrs": [
+        "_TZE200_eevqq1uv"
+      ],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5890",
+      "summary": "PR #5890 (open) by paulstimpson, about: cover, request",
+      "mfrs": [
+        "_TZE204_5toc8efa"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [
+        1,
+        16,
+        24,
+        36,
+        20,
+        2,
+        43,
+        40,
+        27,
+        103,
+        104,
+        110,
+        101,
+        18,
+        3,
+        102
+      ],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/2873",
+      "summary": "PR #2873 (open) by Teka101, about: thermostat, request — `_TZE204_pcdmj88b` `_TZE204_g2ki0ejr`",
+      "mfrs": [
+        "_TZE204_pcdmj88b",
+        "_TZE204_g2ki0ejr"
+      ],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/4280",
+      "summary": "issue #4280 (open) by theseddd, about: safety sensor, request — `_TZE284_vuwtqx0t` `TS0601`",
+      "mfrs": [
+        "_TZE284_vuwtqx0t"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5895",
+      "summary": "PR #5895 (closed) by Liionboy, about: thermostat, request — `_TZE204_zxkwaztm`",
+      "mfrs": [
+        "_TZE204_zxkwaztm"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [
+        67
+      ],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-04T03:35:41.489Z"
+    },
+    {
+      "source": "johan",
+      "kind": "converters",
+      "ref": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1590",
+      "summary": "issue #1590 (open) by fofo73, about: cover, light — `_TZB210_rkgngb5o` `TS0501B`",
+      "mfrs": [
+        "_TZB210_rkgngb5o"
+      ],
+      "pids": [
+        "TS0501B",
+        "TS0502B"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Johan Bendz and com.tuya.zigbee contributors",
+      "seenAt": "2026-12-04T03:35:42.445Z"
+    },
+    {
+      "source": "johan",
+      "kind": "converters",
+      "ref": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1588",
+      "summary": "issue #1588 (open) by thebossbe, about: plug, energy, request — `_TZ3000_nfnmi125` `TS011F`",
+      "mfrs": [
+        "_TZ3000_nfnmi125"
+      ],
+      "pids": [
+        "TS011F"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Johan Bendz and com.tuya.zigbee contributors",
+      "seenAt": "2026-12-04T03:35:42.445Z"
+    },
+    {
+      "source": "johan",
+      "kind": "converters",
+      "ref": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1591",
+      "summary": "issue #1591 (open) by JohanBendz, about: unclassified",
+      "mfrs": [],
+      "pids": [
+        "TS011F"
+      ],
+      "dps": [
+        16
+      ],
+      "bug": true,
+      "quirk": false,
+      "credit": "Johan Bendz and com.tuya.zigbee contributors",
+      "seenAt": "2026-12-04T03:35:42.446Z"
+    },
+    {
+      "source": "homey-forum",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/26439/5546",
+      "summary": "post #5546 by johan_bendz",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members",
+      "seenAt": "2026-12-04T03:35:43.091Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/8828/185",
+      "summary": "post #185 by TedTolboom",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-04T03:35:43.874Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/157676/9",
+      "summary": "post #9 by Adriaan_Gijsberts",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-04T03:35:44.452Z"
     }
   ]
 }
