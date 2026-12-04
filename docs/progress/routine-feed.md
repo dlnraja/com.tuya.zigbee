@@ -1,8 +1,10 @@
-# Routine feed (generated 2026-12-03T16:00:15.271Z, run 47144971442, hash 832ded89760b)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47144971442
+# Routine feed (generated 2026-12-04T06:14:09.278Z, run 47279522032, hash d3cef1164ec7)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47279522032
 
 ## CI (latest run per workflow; red only)
-- master: tip 9bc09477e8 by github-actions[bot] at 2026-12-03T14:37:56.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
+- master: tip 32009ec252 by github-actions[bot] at 2026-12-04T06:11:46.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
+  - commit 32009ec252 github-actions[bot] 2026-12-04T06:11:46.000Z: chore(resilience): inventory + critical-first audit [skip ci]
+  - commit b78494c22c github-actions[bot] 2026-12-04T03:35:51.000Z: chore(sources): registry ingestion cursors + proposals [skip ci]
 - stable-v5: tip f5aa5ded51 by dlnraja at 2026-12-03T08:46:10.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 - bastien-home: tip 178a9112bf by dlnraja at 2026-12-02T09:04:17.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 
@@ -15,13 +17,11 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - 2026-12-02T06:38:27.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 46826224953)
 - 2026-12-02T06:29:52.000Z Auto-Publish on Push master push by dlnraja: success (run 46825081722)
 - 2026-12-02T06:29:52.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 46825081715)
-- 2026-12-02T05:22:00.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 46816577402)
-- 2026-12-02T01:30:15.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 46787726290)
 
-## GitHub (since 2026-12-03T13:42:39.652Z)
+## GitHub (since 2026-12-03T16:00:15.271Z)
 - open PRs 0: none
-- issue #683 upd open by ericnobel: TS0601 _TZE200_rhgsbacq 4-in-1 sensor pairs as unknown Zigbee device in 9.0.1658
-- comment on #683 by ericnobel 2026-12-03T15:51:40.000Z ids _TZE200_rhgsbacq TS0601
+- issue #674 upd open by ericnobel: Feature request: LCD temperature and humidity sensor icon
+- comment on #674 by ericnobel 2026-12-03T22:30:37.000Z
 
 ## Forum 140352: highest #2298, previous feed #2298, new 0; last 8 below (NEW = past the previous feed)
 - #2291 Robert_Kujda 2026-11-30T09:29:58.272Z answered
@@ -39,11 +39,11 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - com.dlnraja.tuya.zigbee.stable: latest 5.12.596 test ; failed in list 0
 
 ## Automation watchdog
-- file written 2026-12-03T04:52:42.929Z; findings 11
-- stale auto-enrich-closed-loop.yml: no scheduled run for 27 h (expected <= 18 h)
-- stale auto-fix-and-publish.yml: no scheduled run for 27 h (expected <= 18 h)
-- stale diag-autoreply-bastien.yml: no scheduled run for 26 h (expected <= 18 h)
-- stale fetch-diags.yml: no scheduled run for 26 h (expected <= 18 h)
-- stale forum-poll.yml: no scheduled run for 23 h (expected <= 18 h)
-- stale gmail-diagnostics.yml: no scheduled run for 19 h (expected <= 18 h)
-- personal-data guard (autonomy-watchdog run 47038441436 at 2026-12-03T04:52:35.000Z): stable-v5=success, bastien-home=success, master=success
+- file written 2026-12-04T05:53:25.399Z; findings 9
+- stale auto-enrich-closed-loop.yml: no scheduled run for 23 h (expected <= 18 h)
+- stale auto-fix-and-publish.yml: no scheduled run for 23 h (expected <= 18 h)
+- stale diag-autoreply-bastien.yml: no scheduled run for 23 h (expected <= 18 h)
+- stale fetch-diags.yml: no scheduled run for 22 h (expected <= 18 h)
+- stale forum-poll.yml: no scheduled run for 20 h (expected <= 18 h)
+- stale intake-triage.yml: no scheduled run for 19 h (expected <= 18 h)
+- personal-data guard (autonomy-watchdog run 47277093314 at 2026-12-04T05:52:48.000Z): master=success, stable-v5=success, bastien-home=success
