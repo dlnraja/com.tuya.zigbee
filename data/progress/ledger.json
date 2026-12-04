@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-04T04:47:58.109Z",
+ "updated": "2026-12-04T08:06:30.197Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -8967,6 +8967,15 @@
     "_tze200_vzekyi4c"
    ]
   },
+  "diag:35d5965aa5abfa65": {
+   "status": "done",
+   "date": "2026-12-04",
+   "hash": "bd30f3ea4414c03b",
+   "note": "github mail; nothing new to act on",
+   "by": "fetch-diags",
+   "kind": "github",
+   "mailDate": "2026-12-03T22:30:58.000Z"
+  },
   "diag:360c0d908c10e769": {
    "status": "done",
    "date": "2026-11-16",
@@ -12622,6 +12631,15 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-11-17T05:12:50.000Z"
+  },
+  "diag:8bd11c7b588d839f": {
+   "status": "done",
+   "date": "2026-12-04",
+   "hash": "71fec98fc265a02a",
+   "note": "changelog mail; nothing new to act on",
+   "by": "fetch-diags",
+   "kind": "changelog",
+   "mailDate": "2026-12-03T16:25:50.000Z"
   },
   "diag:8c028f35c540d22d": {
    "status": "done",
