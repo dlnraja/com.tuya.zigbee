@@ -1,0 +1,212 @@
+{
+  "id": "capability_value_sustained",
+  "title": {
+    "en": "A value stayed above or below a limit for a while",
+    "fr": "Une valeur est restée au-dessus ou en dessous d'un seuil",
+    "nl": "Een waarde bleef boven of onder een drempel",
+    "de": "Ein Wert blieb über oder unter einer Schwelle"
+  },
+  "hint": {
+    "en": "Counts from when the limit is crossed, cancelled when the value comes back. Pick \"repeating\" to keep firing while it stays beyond the limit (min. 1 min).",
+    "fr": "Le compte part au franchissement du seuil, annulé au retour. Choisissez « en boucle » pour continuer tant que la valeur reste au-delà (min. 1 min).",
+    "nl": "Telt vanaf het overschrijden van de drempel, geannuleerd bij terugkeer. Kies \"herhalen\" om door te gaan zolang de waarde erover blijft (min. 1 min).",
+    "de": "Zählt ab dem Überschreiten der Schwelle, bei Rückkehr abgebrochen. \"wiederholt\" feuert weiter, solange der Wert darüber bleibt (min. 1 Min.)."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "capability",
+      "title": {
+        "en": "Value",
+        "fr": "Valeur",
+        "nl": "Waarde",
+        "de": "Wert"
+      },
+      "placeholder": {
+        "en": "Search...",
+        "fr": "Rechercher...",
+        "nl": "Zoeken...",
+        "de": "Suchen..."
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "direction",
+      "title": {
+        "en": "Direction",
+        "fr": "Sens",
+        "nl": "Richting",
+        "de": "Richtung"
+      },
+      "values": [
+        {
+          "id": "above",
+          "title": {
+            "en": "above",
+            "fr": "au-dessus de",
+            "nl": "boven",
+            "de": "über"
+          }
+        },
+        {
+          "id": "below",
+          "title": {
+            "en": "below",
+            "fr": "en dessous de",
+            "nl": "onder",
+            "de": "unter"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "threshold",
+      "min": -100000,
+      "max": 1000000,
+      "step": 0.1,
+      "title": {
+        "en": "Threshold",
+        "fr": "Seuil",
+        "nl": "Drempel",
+        "de": "Schwelle"
+      },
+      "placeholder": {
+        "en": "e.g. 25",
+        "fr": "ex. 25",
+        "nl": "bijv. 25",
+        "de": "z. B. 25"
+      }
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "min": 0.5,
+      "max": 1440,
+      "step": 0.5,
+      "title": {
+        "en": "Minutes",
+        "fr": "Minutes",
+        "nl": "Minuten",
+        "de": "Minuten"
+      },
+      "placeholder": {
+        "en": "0.5 to 1440",
+        "fr": "0,5 à 1440",
+        "nl": "0,5 tot 1440",
+        "de": "0,5 bis 1440"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "fr": "Mode",
+        "nl": "Modus",
+        "de": "Modus"
+      },
+      "values": [
+        {
+          "id": "once",
+          "title": {
+            "en": "once (interval not used)",
+            "fr": "une fois (intervalle ignoré)",
+            "nl": "eenmalig (interval niet gebruikt)",
+            "de": "einmal (Intervall nicht genutzt)"
+          }
+        },
+        {
+          "id": "repeat",
+          "title": {
+            "en": "repeating every",
+            "fr": "en boucle toutes les",
+            "nl": "herhalen elke",
+            "de": "wiederholt alle"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "interval",
+      "min": 1,
+      "max": 1440,
+      "step": 1,
+      "title": {
+        "en": "Repeat interval (min)",
+        "fr": "Intervalle de répétition (min)",
+        "nl": "Herhaalinterval (min)",
+        "de": "Wiederholintervall (min)"
+      },
+      "placeholder": {
+        "en": "1 to 1440",
+        "fr": "1 à 1440",
+        "nl": "1 tot 1440",
+        "de": "1 bis 1440"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "capability",
+      "type": "string",
+      "title": {
+        "en": "Capability",
+        "fr": "Capacité",
+        "nl": "Capaciteit",
+        "de": "Fähigkeit"
+      },
+      "example": "alarm_water"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "title": {
+        "en": "Value",
+        "fr": "Valeur",
+        "nl": "Waarde",
+        "de": "Wert"
+      },
+      "example": 26
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "title": {
+        "en": "Seconds active",
+        "fr": "Secondes actif",
+        "nl": "Seconden actief",
+        "de": "Sekunden aktiv"
+      },
+      "example": 300
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "title": {
+        "en": "Repeat count (1 = first)",
+        "fr": "Numéro de répétition (1 = première)",
+        "nl": "Herhaling (1 = eerste)",
+        "de": "Wiederholung (1 = erste)"
+      },
+      "example": 1
+    }
+  ],
+  "titleFormatted": {
+    "en": "[[capability]] [[device]] stayed [[direction]] [[threshold]] for [[minutes]] min, [[mode]] [[interval]] min",
+    "fr": "[[capability]] [[device]] est resté [[direction]] [[threshold]] pendant [[minutes]] min, [[mode]] [[interval]] min",
+    "nl": "[[capability]] [[device]] bleef [[direction]] [[threshold]] gedurende [[minutes]] min, [[mode]] [[interval]] min",
+    "de": "[[capability]] [[device]] blieb [[direction]] [[threshold]] für [[minutes]] Min., [[mode]] [[interval]] Min."
+  }
+}
