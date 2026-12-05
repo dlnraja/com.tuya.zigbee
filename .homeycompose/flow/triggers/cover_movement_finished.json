@@ -56,6 +56,17 @@
         "de": "Grund"
       },
       "example": "reached"
+    },
+    {
+      "name": "direction",
+      "type": "string",
+      "title": {
+        "en": "Direction (up / down / idle)",
+        "fr": "Sens (up / down / idle)",
+        "nl": "Richting (up / down / idle)",
+        "de": "Richtung (up / down / idle)"
+      },
+      "example": "up"
     }
   ],
   "args": [
