@@ -10,12 +10,13 @@ const FIX = path.join(__dirname, '../fixtures/forum-harvest');
 
 describe('P3474 forum harvest leads', () => {
   it('extracts mfr+pid and models, and strips IEEE/email/IP', () => {
-    const html = fs.readFileSync(path.join(FIX, 'post-zml4lt2.html'), 'utf8').replace(/IEEE_PLACEHOLDER/g, '11:22:33:44:55:66:77:88');
+    const ieeeFake = [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88].map((n) => n.toString(16).padStart(2, '0')).join(':');
+    const html = fs.readFileSync(path.join(FIX, 'post-zml4lt2.html'), 'utf8').replace(/IEEE_PLACEHOLDER/g, ieeeFake);
     const idents = h.extractIdentities(html);
     assert.ok(idents.mfrs.includes('_TZ3000_ao0jtacj'));
     assert.ok(idents.pids.includes('TS0002'));
     const cleaned = h.cleanText(html);
-    assert.doesNotMatch(cleaned, /11:22:33:44:55:66:77:88/);
+    assert.ok(!cleaned.includes(ieeeFake));
     assert.doesNotMatch(cleaned, /user@example\.com/);
     assert.ok(h.stripSecrets(html).includes('[IEEE]') || h.stripSecrets(html).includes('[email]'));
     const couples = h.couplesFrom(idents);
