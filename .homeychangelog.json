@@ -1,9 +1,13 @@
 {
+  "changelog": [],
+  "1.0.285": {
+    "en": "New: sirens & Flow cards: sustained Flow triggers - alarm stayed active / value stayed above or below for X min, ... (P3490b).",
+    "fr": "Nouveau : sirènes & cartes Flow : sustained Flow triggers - alarm stayed active / value stayed above or below for X min, ... (P3490b)."
+  },
   "1.0.284": {
     "en": "New: Flow triggers when an alarm or a value stays above or below a limit for a set time, once or repeating.",
     "fr": "Nouveau : declencheurs Flow quand une alarme ou une valeur reste au-dessus ou en-dessous d'une limite pendant un delai, une fois ou en boucle."
   },
-  "changelog": [],
   "1.0.283": {
     "en": "New: Flow cards. Fixed: motion sensors & battery reporting.",
     "fr": "Nouveau : cartes Flow. Corrigé : détecteurs de mouvement & niveau de batterie."
