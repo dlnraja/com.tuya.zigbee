@@ -8,6 +8,7 @@ const TuyaZigbeeDevice = require('../../lib/tuya/TuyaZigbeeDevice');
 const { Cluster, debug, CLUSTER } = require("zigbee-clusters");
 const TuyaWindowCoveringCluster = require("../../lib/TuyaWindowCoveringCluster");
 const { mapValueRange } = require('../../lib/util');
+const { trackCover } = require('../../lib/covers/CoverIdleSettle');
 
 Cluster.addCluster(TuyaWindowCoveringCluster);
 
@@ -88,6 +89,7 @@ class curtain_module extends TuyaZigbeeDevice {
                     const parsedValue = mapValueRange(
                       0, 100, 0, 1, this.invertPercentageLiftValue ? 100 - value : value,
                     );
+                    trackCover(this, 'position', parsedValue); // P3490: idle once the position settles
 
                     // Refresh timer if needed
                     if (this._reportPercentageDebounce) {
@@ -196,11 +198,16 @@ class curtain_module extends TuyaZigbeeDevice {
             this.registerCapability(key, CLUSTER.WINDOW_COVERING, {
                 report: "windowCoverStatus",
                 reportParser: (val) => {
-                    return {
+                    // P3490: an unknown enum value used to return undefined -> capability write of
+                    // undefined/null. null makes homey-zigbeedriver skip the write (state keeps its value).
+                    const st = {
                         Open: "up",
                         Stop: "idle",
                         Close: "down",
                     }[val];
+                    if (!st) {return null;}
+                    trackCover(this, 'state', st);
+                    return st;
                 },
                 reportOpts: {
                     configureAttributeReporting: {

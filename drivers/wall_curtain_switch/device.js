@@ -5,6 +5,7 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const TuyaZigbeeDevice = require('../../lib/tuya/TuyaZigbeeDevice');
 const PhysicalButtonMixin = require('../../lib/mixins/PhysicalButtonMixin');
 const VirtualButtonMixin = require('../../lib/mixins/VirtualButtonMixin');
+const { trackCover } = require('../../lib/covers/CoverIdleSettle');
 
 /**
  * WallCurtainSwitchDevice - v5.13.6 Hardened Architecture
@@ -26,6 +27,7 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
     if (this.hasCapability('windowcoverings_set')) {
       this.registerCapabilityListener('windowcoverings_set', async (value) => {
         this.log(`[WallCurtain] Setting position: ${value}`);
+        trackCover(this, 'command', value); // P3490
         const endpoint = this.zclNode.endpoints[1];
         if (endpoint?.clusters?.windowCovering) {
           return endpoint.clusters.windowCovering.goToLiftPercentage({
@@ -40,6 +42,7 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
         this.log(`[WallCurtain] Setting state: ${value}`);
         const endpoint = this.zclNode.endpoints[1];
         if (!endpoint?.clusters?.windowCovering) {return;}
+        trackCover(this, 'command', value); // P3490: idle again after the travel budget
 
         switch (value) {
           case 'up': return endpoint.clusters.windowCovering.upOpen();
