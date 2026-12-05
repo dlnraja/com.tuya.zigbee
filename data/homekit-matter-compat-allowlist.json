@@ -1,0 +1,171 @@
+{
+ "$comment": "Current exceptions for test/critical/p3510-homekit-matter-compat.test.js. A driver may only LOSE entries here (fix it); a new driver or a new category fails the guard. Regenerate with tools/ci/homekit-matter-compat-report.js --write-allowlist only after a review.",
+ "drivers": {
+  "air_purifier_siren": [
+   "CLASS_OTHER"
+  ],
+  "blaster_remote": [
+   "BATTERY"
+  ],
+  "bulb_rgb": [
+   "BATTERY"
+  ],
+  "bulb_rgbw_universal": [
+   "CLASS_OTHER"
+  ],
+  "climate_sensor_gas": [
+   "BATTERY"
+  ],
+  "climate_sensor_smart": [
+   "BATTERY"
+  ],
+  "device_air_purifier_quality": [
+   "BATTERY"
+  ],
+  "device_air_purifier_siren": [
+   "CLASS_OTHER"
+  ],
+  "device_generic_diy_universal": [
+   "CLASS_OTHER"
+  ],
+  "device_generic_tuya": [
+   "CLASS_OTHER"
+  ],
+  "device_generic_tuya_universal": [
+   "CLASS_OTHER"
+  ],
+  "dimmer_0_10v": [
+   "BATTERY"
+  ],
+  "dimmer_4ch": [
+   "BATTERY"
+  ],
+  "dimmer_dual_channel": [
+   "BATTERY"
+  ],
+  "diy_custom_zigbee": [
+   "CLASS_OTHER"
+  ],
+  "gateway_zigbee_bridge": [
+   "CLASS_OTHER"
+  ],
+  "generic_diy": [
+   "CLASS_OTHER"
+  ],
+  "generic_tuya": [
+   "CLASS_OTHER"
+  ],
+  "heiman_keyfob": [
+   "CLASS_OTHER"
+  ],
+  "heiman_siren": [
+   "CLASS_OTHER"
+  ],
+  "ir_remote": [
+   "CLASS_OTHER"
+  ],
+  "led_controller_cct": [
+   "BATTERY"
+  ],
+  "led_controller_rgb": [
+   "BATTERY"
+  ],
+  "led_strip": [
+   "BATTERY"
+  ],
+  "led_strip_advanced": [
+   "BATTERY"
+  ],
+  "led_strip_rgbw": [
+   "BATTERY"
+  ],
+  "light_bulb_rgb_rgbw": [
+   "BATTERY"
+  ],
+  "module_mini_switch": [
+   "BATTERY"
+  ],
+  "pet_feeder": [
+   "CLASS_OTHER"
+  ],
+  "pet_feeder_zigbee": [
+   "CLASS_OTHER"
+  ],
+  "plug_smart": [
+   "BATTERY"
+  ],
+  "sensor_climate_smart": [
+   "BATTERY"
+  ],
+  "siren": [
+   "CLASS_OTHER"
+  ],
+  "siren_sirentemphumidsensor": [
+   "CLASS_OTHER"
+  ],
+  "sirentemphumidsensor": [
+   "CLASS_OTHER"
+  ],
+  "smart_garden_irrigation_control": [
+   "CLASS_OTHER"
+  ],
+  "smart_rcbo": [
+   "CLASS_OTHER"
+  ],
+  "smart_scene_panel": [
+   "MULTIGANG"
+  ],
+  "sr_zs_switch": [
+   "CUSTOM_CORE",
+   "MULTIGANG"
+  ],
+  "switch": [
+   "BATTERY"
+  ],
+  "switch_dimmer_1gang": [
+   "BATTERY"
+  ],
+  "switch_usb_dongle": [
+   "BATTERY"
+  ],
+  "universal_fallback": [
+   "CLASS_OTHER"
+  ],
+  "universal_zigbee": [
+   "CLASS_OTHER"
+  ],
+  "usb_outlet_advanced": [
+   "BATTERY"
+  ],
+  "valve_dual_irrigation": [
+   "CLASS_OTHER"
+  ],
+  "valve_irrigation": [
+   "BATTERY"
+  ],
+  "valve_single": [
+   "CLASS_OTHER"
+  ],
+  "valvecontroller": [
+   "CLASS_OTHER"
+  ],
+  "water_valve_garden": [
+   "CLASS_OTHER"
+  ],
+  "water_valve_smart": [
+   "CLASS_OTHER"
+  ],
+  "wifi_generic": [
+   "CLASS_OTHER"
+  ],
+  "wifi_pet_feeder": [
+   "CLASS_OTHER"
+  ],
+  "wifi_water_valve": [
+   "CLASS_OTHER"
+  ],
+  "zigbee_repeater": [
+   "CLASS_OTHER"
+  ]
+ }
+}
