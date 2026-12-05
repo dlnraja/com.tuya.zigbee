@@ -119,4 +119,19 @@ describe('P3474 forum harvest leads', () => {
     if (prevK === undefined) { delete process.env.DISCOURSE_USER_API_KEY; } else { process.env.DISCOURSE_USER_API_KEY = prevK; }
     if (prevC === undefined) { delete process.env.DISCOURSE_USER_API_CLIENT_ID; } else { process.env.DISCOURSE_USER_API_CLIENT_ID = prevC; }
   });
+
+  it('harvest job commits only under FORUM_HARVEST_COMMIT, never SCRAPE_COMMIT', () => {
+    const yml = fs.readFileSync(path.join(__dirname, '../../.github/workflows/forum-poll.yml'), 'utf8');
+    const harvestJob = yml.split('forum-harvest-leads:')[1];
+    assert.ok(harvestJob, 'forum-harvest-leads job missing');
+    const otherJobs = yml.split('forum-harvest-leads:')[0];
+    assert.ok(otherJobs.includes("vars.SCRAPE_COMMIT == '1'"), 'other Forum Poll jobs still use SCRAPE_COMMIT');
+    assert.ok(harvestJob.includes("vars.FORUM_HARVEST_COMMIT == '1'"));
+    assert.ok(!/if:\s*vars\.SCRAPE_COMMIT\s*==\s*'1'\s*&&\s*steps\.harvest/.test(harvestJob));
+    const commitStep = harvestJob.split('Commit harvest state and leads')[1] || '';
+    assert.ok(commitStep.includes("docs/knowledge/forum-harvest-state.json"));
+    assert.ok(commitStep.includes("docs/knowledge/forum-leads.jsonl"));
+    assert.ok(commitStep.includes('--max-per-day=1'));
+  });
+
 });

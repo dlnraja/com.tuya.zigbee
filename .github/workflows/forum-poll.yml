@@ -601,7 +601,8 @@ jobs:
           node tools/ci/personal-data-guard.js
 
       - name: Commit harvest state and leads (max one per day)
-        if: vars.SCRAPE_COMMIT == '1' && steps.harvest.outcome == 'success'
+        # Dedicated var: do not reuse vars.SCRAPE_COMMIT (shared by many other workflows).
+        if: vars.FORUM_HARVEST_COMMIT == '1' && steps.harvest.outcome == 'success'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
