@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1668": {
+    "en": "Changed: gate harvest auto-commit on FORUM_HARVEST_COMMIT, not SCRAPE_COMMIT.",
+    "fr": "Modifié : gate harvest auto-commit on FORUM_HARVEST_COMMIT, not SCRAPE_COMMIT."
+  },
   "9.0.1667": {
-    "en": "New: battery reporting & pairing and device recognition. Fixed: presence radars & motion sensors (ZG-204Z, ZG-204). Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : niveau de batterie & appairage et reconnaissance des appareils. Corrigé : radars de présence & détecteurs de mouvement (ZG-204Z, ZG-204). En coulisses : tests et contrôles de publication."
+    "en": "New: battery reporting & pairing and device recognition. Fixed: presence radars & motion sensors (ZG-204Z, ZG-204). Behind the scenes: tests and publishing checks."
   },
   "9.0.1666": {
     "en": "Fixed: curtains and blinds & battery reporting.",
@@ -965,11 +968,5 @@
   },
   "9.0.1649": {
     "en": "Fixed: memory and timers and general reliability (ZG-204ZK). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1648": {
-    "en": "New: device settings. Fixed: motion sensors & climate sensors (ZG-204ZL). Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1647": {
-    "en": "Fixed: general reliability (ZG-204ZK) and Flow cards. Behind the scenes: tests and publishing checks."
   }
 }

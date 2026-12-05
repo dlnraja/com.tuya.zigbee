@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1665] - 2026-12-05
+## [9.0.1667] - 2026-12-05
+
+New: battery reporting & pairing and device recognition. Fixed: presence radars & motion sensors (ZG-204Z, ZG-204). Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1665] - 2026-12-05
 
 Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
 ---
