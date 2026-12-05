@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-04T04:47:58.792Z",
+  "generated": "2026-12-05T12:35:45.635Z",
   "source": "data/leads/johan-canonical-index.json",
   "repo": "JohanBendz/com.tuya.zigbee",
   "note": "Acceptance view, structured fields only. missing-couple = identity cited upstream with no home driver here (verify real hardware before adding, W4). behaviour = needs physical test, not a pairing gap.",
   "summary": {
-    "threads": 587,
-    "covered": 475,
-    "behaviour": 102,
+    "threads": 606,
+    "covered": 489,
+    "behaviour": 107,
     "dual-couple": 7,
     "missing-couple": 3,
     "missingCouples": 3
@@ -1150,6 +1150,25 @@
       "acceptance": "covered"
     },
     {
+      "n": 365,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/365",
+      "state": "closed",
+      "closedAt": "2024-09-02T20:49:45Z",
+      "reason": "completed",
+      "regression": true,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZ3000_u3nv1jwk",
+          "pid": "TS0044",
+          "drivers": [
+            "button_wireless_4"
+          ]
+        }
+      ],
+      "acceptance": "behaviour"
+    },
+    {
       "n": 366,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/366",
       "state": "closed",
@@ -2066,6 +2085,27 @@
       "coverage": [
         {
           "mfr": "_TZ3290_yyax9ajf",
+          "pid": "TS1201",
+          "drivers": [
+            "ir_blaster"
+          ]
+        },
+        {
+          "mfr": "_TZ3210_jic09i9a",
+          "pid": "TS1201",
+          "drivers": [
+            "ir_blaster"
+          ]
+        },
+        {
+          "mfr": "_TZ3210_ogx8u9it",
+          "pid": "TS1201",
+          "drivers": [
+            "ir_blaster"
+          ]
+        },
+        {
+          "mfr": "_TZ3290_u9xac5rv",
           "pid": "TS1201",
           "drivers": [
             "ir_blaster"
@@ -5351,6 +5391,24 @@
       "acceptance": "covered"
     },
     {
+      "n": 1026,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1026",
+      "state": "open",
+      "reason": "reopened",
+      "regression": true,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZ3000_ja5osu5g",
+          "pid": "TS004F",
+          "drivers": [
+            "smart_knob"
+          ]
+        }
+      ],
+      "acceptance": "behaviour"
+    },
+    {
       "n": 1028,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1028",
       "state": "closed",
@@ -6752,6 +6810,13 @@
           "drivers": [
             "presence_sensor_radar"
           ]
+        },
+        {
+          "mfr": "_TZE200_clrdrnya",
+          "pid": "TS0601",
+          "drivers": [
+            "presence_sensor_radar"
+          ]
         }
       ],
       "acceptance": "covered"
@@ -7990,7 +8055,7 @@
         "62",
         "97"
       ],
-      "regression": false,
+      "regression": true,
       "objectives": [
         "row"
       ],
@@ -8046,6 +8111,13 @@
         },
         {
           "mfr": "_TZE200_npj9bug3",
+          "pid": "TS0601",
+          "drivers": [
+            "soil_sensor"
+          ]
+        },
+        {
+          "mfr": "_TZE284_aao3yzhs",
           "pid": "TS0601",
           "drivers": [
             "soil_sensor"
@@ -8228,6 +8300,23 @@
         }
       ],
       "acceptance": "behaviour"
+    },
+    {
+      "n": 1235,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1235",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZ3000_1o6x1bl0",
+          "pid": "TS0201",
+          "drivers": [
+            "climate_sensor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
     },
     {
       "n": 1236,
@@ -8567,6 +8656,7 @@
       "n": 1272,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1272",
       "state": "open",
+      "canonical": 1562,
       "batches": [
         "64"
       ],
@@ -9249,6 +9339,20 @@
           "drivers": [
             "presence_sensor_radar"
           ]
+        },
+        {
+          "mfr": "_TZE200_grgol3xp",
+          "pid": "TS0601",
+          "drivers": [
+            "presence_sensor_radar"
+          ]
+        },
+        {
+          "mfr": "_TZD200_vfh3tuo1",
+          "pid": "TS0202",
+          "drivers": [
+            "presence_sensor_radar"
+          ]
         }
       ],
       "acceptance": "behaviour"
@@ -9826,6 +9930,20 @@
           "pid": "TS0726",
           "drivers": [
             "wall_switch_4gang_1way"
+          ]
+        },
+        {
+          "mfr": "_TZ3000_cauq1okq",
+          "pid": "TS0002",
+          "drivers": [
+            "switch_2gang"
+          ]
+        },
+        {
+          "mfr": "_TZ3002_jn2x20tg",
+          "pid": "TS0726",
+          "drivers": [
+            "switch_1gang"
           ]
         }
       ],
@@ -14317,10 +14435,27 @@
       "acceptance": "dual-couple"
     },
     {
+      "n": 1585,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1585",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZB210_tmi0rihb",
+          "pid": "TS0505B",
+          "drivers": [
+            "led_strip_rgbw"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
       "n": 1586,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1586",
       "state": "open",
-      "regression": false,
+      "regression": true,
       "objectives": [],
       "coverage": [
         {
@@ -14338,7 +14473,7 @@
           ]
         }
       ],
-      "acceptance": "covered"
+      "acceptance": "behaviour"
     },
     {
       "n": 1588,
@@ -14356,6 +14491,283 @@
         }
       ],
       "acceptance": "covered"
+    },
+    {
+      "n": 1590,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1590",
+      "state": "open",
+      "regression": true,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZB210_rkgngb5o",
+          "pid": "TS0501B",
+          "drivers": [
+            "led_controller_dimmable"
+          ]
+        }
+      ],
+      "acceptance": "behaviour"
+    },
+    {
+      "n": 1592,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1592",
+      "state": "closed",
+      "closedAt": "2026-12-04T22:16:15Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_gkfbdvyx",
+          "pid": "TS0601",
+          "drivers": [
+            "presence_sensor_radar"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1593,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1593",
+      "state": "closed",
+      "closedAt": "2026-12-04T22:30:52Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZ3210_a04acm9s",
+          "pid": "TS0001",
+          "drivers": [
+            "fingerbot"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1594,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1594",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE284_o3x45p96",
+          "pid": "TS0601",
+          "drivers": [
+            "device_radiator_valve"
+          ]
+        },
+        {
+          "mfr": "_TZE200_hvaxb2tc",
+          "pid": "TS0601",
+          "drivers": [
+            "device_radiator_valve_smart"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1598,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1598",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZ3000_22ugzkme",
+          "pid": "TS0041",
+          "drivers": [
+            "button_wireless_1"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1600,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1600",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE284_m1cvyneb",
+          "pid": "TS0601",
+          "drivers": [
+            "wall_dimmer_tuya"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1601,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1601",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE284_wjk6rurm",
+          "pid": "TS0601",
+          "drivers": [
+            "power_meter"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1602,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1602",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE284_1oft6qso",
+          "pid": "TS0601",
+          "drivers": [
+            "ufh_controller_ch8z"
+          ]
+        },
+        {
+          "mfr": "_TZE284_rfpyqax9",
+          "pid": "TS0601",
+          "drivers": [
+            "ufh_controller_pro_line_x10"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1603,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1603",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE204_6ewjlefg",
+          "pid": "TS0601",
+          "drivers": [
+            "thermostat_vrf_bvrf_l001"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1604,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1604",
+      "state": "closed",
+      "closedAt": "2026-12-04T23:48:18Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE284_aaeasoll",
+          "pid": "TS0601",
+          "drivers": [
+            "light_sensor_outdoor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1605,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1605",
+      "state": "closed",
+      "closedAt": "2026-12-04T23:51:52Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE284_myd45weu",
+          "pid": "TS0601",
+          "drivers": [
+            "soil_sensor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1606,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1606",
+      "state": "closed",
+      "closedAt": "2026-12-04T23:55:28Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZB210_rkgngb5o",
+          "pid": "TS0501B",
+          "drivers": [
+            "led_controller_dimmable"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1607,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1607",
+      "state": "closed",
+      "closedAt": "2026-12-05T00:10:37Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE204_yvx5lh6k",
+          "pid": "TS0601",
+          "drivers": [
+            "air_quality_co2"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1608,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1608",
+      "state": "closed",
+      "closedAt": "2026-12-05T00:14:55Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZ3000_ja5osu5g",
+          "pid": "TS004F",
+          "drivers": [
+            "smart_knob"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1609,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1609",
+      "state": "closed",
+      "closedAt": "2026-12-05T00:26:34Z",
+      "regression": true,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE284_m1cvyneb",
+          "pid": "TS0601",
+          "drivers": [
+            "wall_dimmer_tuya"
+          ]
+        }
+      ],
+      "acceptance": "behaviour"
     }
   ]
 }
