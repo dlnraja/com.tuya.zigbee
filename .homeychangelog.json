@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.599": {
+  "5.12.600": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.599": {
+    "en": "New: Flow cards and battery reporting & pairing and device recognition. Fixed: motion sensors & battery reporting.",
+    "fr": "Nouveau : cartes Flow et niveau de batterie & appairage et reconnaissance des appareils. Corrigé : détecteurs de mouvement & niveau de batterie."
   },
   "5.12.598": {
     "en": "Fixed: curtains and blinds & battery reporting, pairing and device recognition (TS0601) and thermostats (TS0601). Behind the scenes: tests and publishing checks.",
