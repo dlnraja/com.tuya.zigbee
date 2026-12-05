@@ -125,6 +125,8 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     };
 
     if (config.hasIlluminance) {caps.add('measure_luminance');}
+    // WHY(P3491 / ZG-204Z): battery comes from genPowerCfg 0x0001 (Z2M fz.battery), not from a DP.
+    if (config.zclBattery === true) {addCap('measure_battery');}
 
     for (const mapping of Object.values(config.dpMap || {})) {
       addCap(mapping.cap);
@@ -2485,6 +2487,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    */
   async _sendTimeSync(zclNode) {
     try {
+      if ((this._getRadarConfig() || {}).noDpQuery === true) {return;} // P3491 ZG-204Z: no EF00 TX
       const ep1 = zclNode?.endpoints?.[1];
       const tuya = ep1?.clusters?.tuya || ep1?.clusters?.[61184];
       if (!tuya || !tuya.command) {return;}
@@ -2522,6 +2525,8 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         const ok = await this._queryCeilingPresenceDps('poll');
         if (ok) {return;}
       }
+      // WHY(P3491 / ZG-204Z): Z2M has no tuyaBase and no DP for this PIR - never query a sleepy battery node.
+      if ((this._getRadarConfig() || {}).noDpQuery === true) {return;}
       const ep1 = zclNode?.endpoints?.[1];
       const tuya = ep1?.clusters?.tuya || ep1?.clusters?.[61184];
       if (tuya?.dataQuery) {

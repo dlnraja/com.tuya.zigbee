@@ -720,6 +720,32 @@ const SENSOR_CONFIGS = {
     }
   },
 
+  // TYPE G5c: HOBEIAN ZG-204Z plain PIR (P3491, forum 140352 #2299 DomLAJO interview)
+  // WHY: modelId ZG-204Z (interview: 0x0000 0x0003 0x0500 0x0406 0xEF00 0x0001, zoneType motionSensor,
+  // occupancySensorType pir) fell through to the HOBEIAN brand-only HOBEIAN_ZG204ZM_FALLBACK: a
+  // luminance + EF00 DP radar map, a 60 s dataQuery on a sleepy battery PIR, and noIasMotion.
+  // Z2M zigbee-herdsman-converters hobeian.ts ZG-204Z (Koenkk and contributors) has no tuyaBase and no DP:
+  // motion = IAS Zone ssIasZone alarm_1, battery = genPowerCfg only, no illuminance, no temperature.
+  // So: IAS (+ occupancySensing 0x0406 RX fallback in the base) primary, battery from 0x0001, no EF00 TX.
+  'HOBEIAN_ZG204Z': {
+    configName: 'HOBEIAN_ZG204Z',
+    // exact modelId only (routed in getSensorConfig); no manufacturer ids: HOBEIAN is a brand, not a couple
+    sensors: [],
+    modelId: 'ZG-204Z',
+    battery: true,
+    zclBattery: true,
+    useZcl: true,
+    useIasZone: true,
+    useTuyaDP: false,
+    noDpQuery: true,
+    hasRelay: false,
+    hasIlluminance: false,
+    noTemperature: true,
+    noHumidity: true,
+    needsPolling: false,
+    dpMap: {},
+  },
+
   // TYPE G6: HOBEIAN ZG-204ZE (P2422 Z2M)
   'HOBEIAN_ZG204ZE': {
     configName: 'HOBEIAN_ZG204ZE',
@@ -833,6 +859,10 @@ function getSensorConfig(manufacturerName, modelId = null) {
   // WHY(P2421/P2422): route by modelId first, then verified TZE mfr - never invent pid.
   const cleanMfr = manufacturerName && manufacturerName !== 'null' ? String(manufacturerName).trim() : '';
   const model = modelId && modelId !== 'null' ? String(modelId).trim().toUpperCase() : '';
+  // WHY(P3491): exact modelId ZG-204Z (plain PIR) - must precede every includes() route below.
+  if (model === 'ZG-204Z') {
+    return { ...SENSOR_CONFIGS.HOBEIAN_ZG204Z, configName: 'HOBEIAN_ZG204Z' };
+  }
   if (model.includes('ZG-204ZH') || model.includes('AY208Z')) {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204ZH, configName: 'HOBEIAN_ZG204ZH' };
   }
