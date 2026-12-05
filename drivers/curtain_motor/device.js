@@ -149,7 +149,7 @@ class CurtainMotorDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedC
 
   getCoverWriteDps() {
     if (this._isSlidingWindowPusher()) {return pusherWriteDps();}
-    return null;
+    return super.getCoverWriteDps(); // P3490: exact-couple zhc profile (write DP9 etc.) or null
   }
 
   encodeCoverState(state) {
@@ -161,7 +161,12 @@ class CurtainMotorDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedC
   }
 
   // v5.5.322: Extended DP mappings with lux sensor and button support
+  // P3490: exact-couple zhc profile (lib/covers/CoverCoupleProfiles) overlaid on the map below
   get dpMappings() {
+    return this._withCoverProfile(this._baseDpMappings());
+  }
+
+  _baseDpMappings() {
     if (this._isSlidingWindowPusher()) {
       const invert = Boolean(this.getSetting?.('invert_position') || this.getSetting?.('moes_control_invert'));
       return slidingWindowPusherDpMappings(invert);

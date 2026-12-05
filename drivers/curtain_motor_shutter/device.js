@@ -40,7 +40,12 @@ class CurtainMotorDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedC
   }
 
   // v5.5.322: Extended DP mappings with lux sensor and button support
+  // P3490: exact-couple zhc profile (lib/covers/CoverCoupleProfiles) overlaid on the map below
   get dpMappings() {
+    return this._withCoverProfile(this._baseDpMappings());
+  }
+
+  _baseDpMappings() {
     return {
       1: { capability: 'windowcoverings_state', transform: (v) => v === 0 || v === 'open' ? 'up' : v === 2 || v === 'close' ? 'down' : 'idle' },
       2: { capability: 'windowcoverings_set', transform: (v) => v / 100 },

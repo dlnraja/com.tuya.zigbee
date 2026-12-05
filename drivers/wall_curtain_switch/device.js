@@ -6,6 +6,7 @@ const TuyaZigbeeDevice = require('../../lib/tuya/TuyaZigbeeDevice');
 const PhysicalButtonMixin = require('../../lib/mixins/PhysicalButtonMixin');
 const VirtualButtonMixin = require('../../lib/mixins/VirtualButtonMixin');
 const { safeSetTimeout } = require('../../lib/utils/safe-timers');
+const { trackCover } = require('../../lib/covers/CoverIdleSettle');
 
 /**
  * WallCurtainSwitchDevice - TS130F ZCL windowCovering (cluster 258)
@@ -80,6 +81,7 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
     if (this.hasCapability('windowcoverings_set')) {
       this.registerCapabilityListener('windowcoverings_set', async (value) => {
         if (!cover?.goToLiftPercentage) {return;}
+        trackCover(this, 'command', value); // P3490
         const percentageLiftValue = this._toDevicePercent(value);
         this.log(`[WallCurtain] TX lift ${Math.round(value * 100)}% -> device ${percentageLiftValue}%`);
         return cover.goToLiftPercentage({ percentageLiftValue });
@@ -89,6 +91,7 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
     if (this.hasCapability('windowcoverings_state')) {
       this.registerCapabilityListener('windowcoverings_state', async (value) => {
         if (!cover) {return;}
+        trackCover(this, 'command', value); // P3490: idle again once the position settles
         switch (value) {
           case 'up': return cover.upOpen?.();
           case 'down': return cover.downClose?.();
@@ -102,6 +105,7 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
       cover.on('attr.currentPositionLiftPercentage', async (v) => {
         try {
           const homey = this._fromDevicePercent(v);
+          trackCover(this, 'position', homey); // P3490
           await this.safeSetCapabilityValue('windowcoverings_set', homey);
         } catch (_e) { /* noop */ }
       });
