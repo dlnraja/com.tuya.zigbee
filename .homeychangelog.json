@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.281": {
+    "en": "Fixed: curtains and blinds & battery reporting and thermostats & pairing and device recognition (TS0601). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : rideaux et volets & niveau de batterie et thermostats & appairage et reconnaissance des appareils (TS0601). En coulisses : tests et contrôles de publication."
+  },
   "1.0.280": {
     "en": "Changed: redact personal mailbox traces and extend the hash guard.",
     "fr": "Modifié : redact personal mailbox traces and extend the hash guard."
