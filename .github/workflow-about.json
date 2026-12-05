@@ -199,7 +199,7 @@
     },
     "forum-poll.yml": {
       "group": "forum",
-      "what": "Every four hours: scans topic 140352 and other Homey app threads via public Discourse JSON. Writes a structured request digest, candidate tasks and reply candidates into the SSOT. Never posts."
+      "what": "Every four hours and once on weekdays: scans Homey forum threads via public JSON or an optional read-only User API. Writes digests and forum-leads.jsonl. Never posts or auto-adds couples."
     },
     "free-scrape-crossref.yml": {
       "group": "enrich",
@@ -446,7 +446,7 @@
     },
     "crash-triage.yml": {
       "group": "autopilot",
-      "what": "After Fetch Diagnostics and daily: groups crashes by signature, ranks impact × installs, keeps one tracking issue per signature in this repo with a safe-pattern fix proposal. No external post."
+      "what": "After Fetch Diagnostics and daily: groups crashes by signature, ranks impact \u00d7 installs, keeps one tracking issue per signature in this repo with a safe-pattern fix proposal. No external post."
     },
     "secret-scan.yml": {
       "group": "autopilot",
