@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1663] - 2026-12-03
+## [9.0.1664] - 2026-12-05
+
+Fixed: thermostats & pairing and device recognition (TS0601). Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1663] - 2026-12-03
 
 Changed: redact personal mailbox traces and extend the hash guard.
 ---
