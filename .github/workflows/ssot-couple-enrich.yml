@@ -49,6 +49,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
+      gap: ${{ steps.diff.outputs.gap }}
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -104,10 +105,32 @@ jobs:
           node tools/ci/ssot-couple-enrich.js --z2m=/tmp/src/tuya.ts \
             --zha="$(ls -d /tmp/src/zha/*/zhaquirks 2>/dev/null | head -1)" --johan=/tmp/src/johan.json
 
+      # P3475 (t1117u): weekly external catalog gap report (Z2M all vendor files + ZHA + Blakadder)
+      # for the 3 branches. Mondays only (or force). Data only, sources never executed.
+      - name: Catalog gap report (weekly)
+        id: gap
+        if: steps.probe.outputs.run == 'true' && (inputs.force == true || github.event_name == 'schedule')
+        env:
+          Z2M: ${{ steps.probe.outputs.z2m }}
+          ZHA: ${{ steps.probe.outputs.zha }}
+        run: |
+          if [ "${{ inputs.force }}" != "true" ] && [ "$(date -u +%u)" != "1" ]; then echo "not Monday, skip"; exit 0; fi
+          mkdir -p /tmp/src/z2m
+          [[ "$Z2M" =~ ^[0-9a-f]{40}$ ]] && curl -fsSL --max-time 120 "https://codeload.github.com/Koenkk/zigbee-herdsman-converters/tar.gz/$Z2M" | tar xz -C /tmp/src/z2m --wildcards '*/src/devices/*' || { echo "z2m soft-skip"; exit 0; }
+          curl -fsSL --max-time 60 -A 'catalog-gap (github actions)' -o /tmp/src/blakadder.js https://zigbee.blakadder.com/assets/js/database.js || echo "blakadder soft-skip"
+          for b in stable-v5 bastien-home; do git fetch -q --depth=1 origin "$b" && git worktree add -q --detach "/tmp/br-$b" FETCH_HEAD || echo "$b soft-skip"; done
+          node tools/ci/catalog-gap-report.js --z2m="$(ls -d /tmp/src/z2m/*/src/devices | head -1)" \
+            --zha="$(ls -d /tmp/src/zha/*/zhaquirks 2>/dev/null | head -1)" --blakadder=/tmp/src/blakadder.js \
+            --branch=master=. --branch=stable-v5=/tmp/br-stable-v5 --branch=bastien-home=/tmp/br-bastien-home \
+            --heads="z2m:$Z2M zha:$ZHA" --md=docs/knowledge/catalog-gap/SUMMARY.md
+          node scripts/ci/digest-guard.js docs/knowledge/catalog-gap/catalog-gap.json
+          echo "ran=true" >> "$GITHUB_OUTPUT"
+
       - name: Diff
         id: diff
         run: |
-          if git diff --quiet -- data/ssot/couple-sources.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if git diff --quiet -- data/ssot/couple-sources.json && [ -z "$(git status --porcelain -- docs/knowledge/catalog-gap)" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          echo "gap=${{ steps.gap.outputs.ran == 'true' }}" >> "$GITHUB_OUTPUT"
           mv .ssot-cursor/heads.next .ssot-cursor/heads
           if [ "${{ steps.probe.outputs.run }}" = "true" ]; then date +%s > .ssot-cursor/last; fi
 
@@ -122,7 +145,9 @@ jobs:
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (node24, P3025b)
         with:
           name: ssot-couple-sources
-          path: data/ssot/couple-sources.json
+          path: |
+            data/ssot/couple-sources.json
+            docs/knowledge/catalog-gap/
           retention-days: 3
 
   commit:
@@ -147,7 +172,7 @@ jobs:
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: ssot-couple-sources
-          path: data/ssot
+          path: .
 
       - name: Validate shape then commit
         env:
@@ -155,9 +180,16 @@ jobs:
         run: |
           node -e 'const d=require("./data/ssot/couple-sources.json");if(!d._meta||!d.couples||!d.drivers)process.exit(1);for(const k of Object.keys(d.couples))if(!/^_t[a-z0-9]{2,5}_[a-z0-9]{4,16}\|[A-Za-z0-9_. +/\-]{2,40}$/.test(k))throw new Error("bad key "+k)'
           node scripts/ci/digest-guard.js data/ssot/couple-sources.json  # P3138 fail-closed privacy gate
+          [ ! -f docs/knowledge/catalog-gap/catalog-gap.json ] || node scripts/ci/digest-guard.js docs/knowledge/catalog-gap/catalog-gap.json
           node tools/ci/house-data-guard.js
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/ci/safe-auto-commit.js --id=ssot-couple-enrich \
             --message="chore(ssot): refresh couple-sources ledger (P3136) [skip ci]" \
-            --paths="data/ssot/couple-sources.json"
+            --paths="data/ssot/couple-sources.json docs/knowledge/catalog-gap"
+
+      - name: Catalog gap comment on the tracking issue (P3475, one comment edited in place)
+        if: needs.build.outputs.gap == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/ci/catalog-gap-comment.js --issue=557
