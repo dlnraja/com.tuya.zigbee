@@ -215,6 +215,7 @@ This fetches all 2032 posts of topic 140352 in ~5 minutes with 100% success.
 ## Don't Do
 
 - Do not add emoji or any raw character above U+00FF to shipped JS, and do not pack unreferenced logos or images (P3320, `docs/rules/SHIPPED_JS_LATIN1.md`).
+- Every change must keep Apple Home (HomeKit) and Siri compatibility: Homey's Matter Bridge and HomeKitty read the device class plus EXACT standard capability ids (a custom capability, a sub-capability like `onoff.gang2`, or a value outside the standard range/enum is invisible to them). So: a standard class (not `other`) and the standard capabilities for the core function (onoff, dim 0..1, windowcoverings_set 0..1, windowcoverings_state up/idle/down, locked, target_temperature + thermostat_mode off/heat/cool/auto, alarm_* / measure_*, measure_battery 0..100); custom capabilities only alongside them, never renamed or removed (Flows), never null into a standard capability; class changes only for new pairings (`setClass` on existing devices only through `lib/utils/DeviceClassMigration`, one-shot). Guard: `test/critical/p3510-homekit-matter-compat.test.js` (allowlist `data/homekit-matter-compat-allowlist.json`); report: `node tools/ci/homekit-matter-compat-report.js` -> `docs/knowledge/HOMEKIT_MATTER_COMPAT.md` (P3510).
 - Do not retry an Athom AggregateError more than once, and only when it is bare (stateMeta exactly `AggregateError`); with a message it is never retried (P3341, `.agents/rules/athom-bare-aggregate-retry.md`).
 
 - **Don't** push to `stable-v5` directly. Wait for master to be verified.
