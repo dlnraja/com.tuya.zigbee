@@ -1545,6 +1545,46 @@
    "ref": "2026.12.0b4",
    "title": "2026.12.0b4",
    "url": "https://github.com/home-assistant/core/releases/tag/2026.12.0b4"
+  },
+  {
+   "at": "2026-12-05T14:13:39.601Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "9b4439c82b",
+   "title": "feat(add): eTRV-ZB01 (#13186)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/9b4439c82be3d8f730bd70a64df4f7f3a58c54e8"
+  },
+  {
+   "at": "2026-12-05T14:13:39.601Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "5176e31189",
+   "title": "fix: Tuya TS0207_water_leak_detector: prevent false 1% battery readings (#14008)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/5176e311892aad28fc84cc8babafda1d57df8bec"
+  },
+  {
+   "at": "2026-12-05T14:13:39.601Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "f67ccdf91d",
+   "title": "fix: Lonsonho QS-Zigbee-C03: allow setting intermediate positions (#14029)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/f67ccdf91dd6ccd520a46924cb704f02716d24dc"
+  },
+  {
+   "at": "2026-12-05T14:13:39.601Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "ce95a47305",
+   "title": "feat(add): TS0004_switch_module_3 (#13655)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/ce95a47305b1fc931eb042fbc57f2dd6b861e31b"
+  },
+  {
+   "at": "2026-12-05T14:13:39.601Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.140.0",
+   "title": "v26.140.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.140.0"
   }
  ]
 }

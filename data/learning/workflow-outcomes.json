@@ -1,10 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-04T05:52:08.115Z",
+ "watermark": "2026-12-05T14:13:37.937Z",
  "seen": [
-  "watch:ci-d2c3bf9ae874",
-  "watch:ci-6e84c480a105",
-  "watch:ci-5be26e541885",
   "watch:ci-4b363edeecc7",
   "watch:ci-4343ee8f200b",
   "watch:ci-57f650364735",
@@ -601,15 +598,18 @@
   "watch:27e216d430b7",
   "watchdog-run:2026-12-03",
   "automation-loop:2026-12-03",
-  "self-maintain:2026-12-04"
+  "self-maintain:2026-12-04",
+  "watchdog-run:2026-12-04",
+  "automation-loop:2026-12-04",
+  "self-maintain:2026-12-05"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 39,
+   "ok": 40,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 39,
+   "okStreak": 40,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-04T05:52:08.115Z",
+   "lastAt": "2026-12-05T14:13:37.937Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -820,11 +820,10 @@
    "ok": 8,
    "fail": 0,
    "transient": 0,
-   "warn": 30,
+   "warn": 31,
    "okStreak": 8,
    "failStreak": 0,
    "last": [
-    "warn",
     "warn",
     "warn",
     "warn",
@@ -833,17 +832,18 @@
     "warn",
     "warn",
     "warn",
+    "warn",
     "warn"
    ],
-   "lastAt": "2026-12-03T04:52:42.927Z",
+   "lastAt": "2026-12-04T05:53:25.396Z",
    "hint": "normal"
   },
   "automation-loop": {
-   "ok": 38,
+   "ok": 39,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 38,
+   "okStreak": 39,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-03T04:53:02.525Z",
+   "lastAt": "2026-12-04T05:53:43.101Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
