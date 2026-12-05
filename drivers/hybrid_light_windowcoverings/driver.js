@@ -10,13 +10,15 @@ class HybridLightWindowCoveringsDriver extends ZigBeeDriver {
     this._registerFlowCards();
   }
 
+  // P3510: windowcoverings_set is a 0..1 standard capability (Matter Bridge / HomeKitty scale it); the flow
+  // arguments are 0-100 %, so the action cards must write 1 / position/100, never 100.
   _registerFlowCards() {
     try {
       const card = this.homey.flow.getActionCard('hybrid_light_windowcoverings_open');
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('windowcoverings_set', 100).catch(() => {});
+          await args.device.setCapabilityValue('windowcoverings_set', 1).catch(() => {});
           return true;
         });
       }
@@ -38,7 +40,7 @@ class HybridLightWindowCoveringsDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('windowcoverings_set', args.position).catch(() => {});
+          await args.device.setCapabilityValue('windowcoverings_set', Math.min(1, Math.max(0, Number(args.position) / 100))).catch(() => {});
           return true;
         });
       }
