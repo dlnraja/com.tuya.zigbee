@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1666": {
+    "en": "Fixed: curtains and blinds & battery reporting.",
+    "fr": "Corrigé : rideaux et volets & niveau de batterie."
+  },
   "9.0.1665": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1664": {
     "en": "Fixed: thermostats & pairing and device recognition (TS0601). Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1647": {
     "en": "Fixed: general reliability (ZG-204ZK) and Flow cards. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1646": {
-    "en": "New: safety sensors & memory and timers and device support (ZG-204ZK, ZG-204ZP). Fixed: general reliability (ZG-204ZK) and Flow cards. Plus 5 other changes in the app core. Behind the scenes: tests and publishing checks."
   }
 }
