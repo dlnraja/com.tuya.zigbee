@@ -186,7 +186,7 @@ test('P3030 Homey glue: trigger fires with device id state, run listener matches
   dev._coverMotion.noteCommand('idle');
   await tick();
   assert.strictEqual(fired.length, 1);
-  assert.deepStrictEqual(fired[0][0], { success: true, reached: false, position: -1, reason: 'stopped' });
+  assert.deepStrictEqual(fired[0][0], { success: true, reached: false, position: -1, reason: 'stopped', direction: 'down' }); // P3495: direction token added
   assert.deepStrictEqual(fired[0][1], { deviceId: 'cv1' });
   assert.strictEqual(await cards.cover_movement_finished.fn({ device: dev }, fired[0][1]), true);
   assert.strictEqual(await cards.cover_movement_finished.fn({ device: { getData: () => ({ id: 'x' }) } }, fired[0][1]), false);
@@ -205,7 +205,7 @@ test('P3030 cards are declared in compose and app.json, registered by the loader
     assert.deepStrictEqual(built, compose, `${id} in app.json matches compose`);
   }
   const trig = app.flow.triggers.find((c) => c.id === 'cover_movement_finished');
-  assert.deepStrictEqual(trig.tokens.map((t) => t.name), ['success', 'reached', 'position', 'reason']);
+  assert.deepStrictEqual(trig.tokens.map((t) => t.name), ['success', 'reached', 'position', 'reason', 'direction']);
   const loader = fs.readFileSync(path.join(ROOT, 'lib/flow/UniversalFlowCardLoader.js'), 'utf8');
   assert.ok(loader.includes('registerCoverMotionCards'));
   const base = fs.readFileSync(path.join(ROOT, 'lib/devices/UnifiedCoverBase.js'), 'utf8');
