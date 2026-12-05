@@ -1,0 +1,152 @@
+{
+  "id": "capability_alarm_sustained",
+  "title": {
+    "en": "An alarm stayed active for a while",
+    "fr": "Une alarme est restée active un moment",
+    "nl": "Een alarm bleef een tijd actief",
+    "de": "Ein Alarm blieb eine Weile aktiv"
+  },
+  "hint": {
+    "en": "Counts from when the value turns on, cancelled when it turns off. Pick \"repeating\" to keep firing while it stays on (min. 1 min).",
+    "fr": "Le compte part quand la valeur passe à on, annulé si elle repasse à off. Choisissez « en boucle » pour continuer tant qu'elle reste active (min. 1 min).",
+    "nl": "Telt vanaf het aanzetten, geannuleerd bij uitzetten. Kies \"herhalen\" om door te gaan zolang het actief blijft (min. 1 min).",
+    "de": "Zählt ab dem Einschalten, bei Ausschalten abgebrochen. \"wiederholt\" feuert weiter, solange aktiv (min. 1 Min.)."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "capability",
+      "title": {
+        "en": "Alarm or on/off value",
+        "fr": "Alarme ou valeur on/off",
+        "nl": "Alarm of aan/uit-waarde",
+        "de": "Alarm oder An/Aus-Wert"
+      },
+      "placeholder": {
+        "en": "Search...",
+        "fr": "Rechercher...",
+        "nl": "Zoeken...",
+        "de": "Suchen..."
+      }
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "min": 0.5,
+      "max": 1440,
+      "step": 0.5,
+      "title": {
+        "en": "Minutes",
+        "fr": "Minutes",
+        "nl": "Minuten",
+        "de": "Minuten"
+      },
+      "placeholder": {
+        "en": "0.5 to 1440",
+        "fr": "0,5 à 1440",
+        "nl": "0,5 tot 1440",
+        "de": "0,5 bis 1440"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "fr": "Mode",
+        "nl": "Modus",
+        "de": "Modus"
+      },
+      "values": [
+        {
+          "id": "once",
+          "title": {
+            "en": "once (interval not used)",
+            "fr": "une fois (intervalle ignoré)",
+            "nl": "eenmalig (interval niet gebruikt)",
+            "de": "einmal (Intervall nicht genutzt)"
+          }
+        },
+        {
+          "id": "repeat",
+          "title": {
+            "en": "repeating every",
+            "fr": "en boucle toutes les",
+            "nl": "herhalen elke",
+            "de": "wiederholt alle"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "interval",
+      "min": 1,
+      "max": 1440,
+      "step": 1,
+      "title": {
+        "en": "Repeat interval (min)",
+        "fr": "Intervalle de répétition (min)",
+        "nl": "Herhaalinterval (min)",
+        "de": "Wiederholintervall (min)"
+      },
+      "placeholder": {
+        "en": "1 to 1440",
+        "fr": "1 à 1440",
+        "nl": "1 tot 1440",
+        "de": "1 bis 1440"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "capability",
+      "type": "string",
+      "title": {
+        "en": "Capability",
+        "fr": "Capacité",
+        "nl": "Capaciteit",
+        "de": "Fähigkeit"
+      },
+      "example": "alarm_water"
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "title": {
+        "en": "Seconds active",
+        "fr": "Secondes actif",
+        "nl": "Seconden actief",
+        "de": "Sekunden aktiv"
+      },
+      "example": 300
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "title": {
+        "en": "Repeat count (1 = first)",
+        "fr": "Numéro de répétition (1 = première)",
+        "nl": "Herhaling (1 = eerste)",
+        "de": "Wiederholung (1 = erste)"
+      },
+      "example": 1
+    }
+  ],
+  "titleFormatted": {
+    "en": "[[capability]] [[device]] stayed active for [[minutes]] min, [[mode]] [[interval]] min",
+    "fr": "[[capability]] [[device]] est resté actif [[minutes]] min, [[mode]] [[interval]] min",
+    "nl": "[[capability]] [[device]] bleef [[minutes]] min actief, [[mode]] [[interval]] min",
+    "de": "[[capability]] [[device]] blieb [[minutes]] Min. aktiv, [[mode]] [[interval]] Min."
+  }
+}
