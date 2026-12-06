@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.601": {
+  "5.12.602": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.601": {
+    "en": "New: device support (TS0603, TS0001, TS0002). Fixed: presence radars & motion sensors (ZG-204Z, ZG-204) and general reliability (TS0002, TS004F). Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : prise en charge des appareils (TS0603, TS0001, TS0002). Corrigé : radars de présence & détecteurs de mouvement (ZG-204Z, ZG-204) et fiabilité générale (TS0002, TS004F). En coulisses : tests et contrôles de publication."
   },
   "5.12.600": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
