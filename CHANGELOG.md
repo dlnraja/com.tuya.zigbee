@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1670] - 2026-12-06
+## [9.0.1671] - 2026-12-06
+
+Fixed: motion sensors & battery reporting. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1670] - 2026-12-06
 
 New: sirens & Flow cards. Behind the scenes: tests and publishing checks.
 ---
