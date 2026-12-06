@@ -33,7 +33,15 @@ const FRANKEVER_VALVE_MFRS = [...FRANKEVER_FK_V02_MFRS, ...FRANKEVER_FK_BV05_MFR
 // DP26 = battery voltage. The generic METERED map read DP1 as on/off and wrote the valve to DP1.
 const ZEMISMART_214C_MFRS = ['_tze284_vuwtqx0t', '_tze200_vuwtqx0t'];
 // WHY(forum 140352#2268 + Z2M neo.ts NAS-WV03B2): DP1 valve, DP9 flow, DP11 battery, DP15 total.
-const NEO_SPRINKLER_MFRS = ['_tze204_z7a2jmyy', '_tze284_z7a2jmyy'];
+// WHY(P3522 / Z2M neo.ts NAS-WV03B / NAS-WV03B2 / Nous L14): gallon models were dead tiles on climate_sensor;
+// litre models (z7a2jmyy) were already here. Exact couples |TS0601 only.
+const NEO_SPRINKLER_MFRS = [
+  '_tze204_z7a2jmyy', '_tze284_z7a2jmyy',
+  '_tze204_rzrrjkz2', '_tze284_rzrrjkz2',
+  '_tze204_uab532m0', '_tze284_uab532m0',
+  '_tze204_nnhwcvbk', '_tze284_nnhwcvbk',
+  '_tze204_a9ojznj8', '_tze284_a9ojznj8',
+];
 const NEO_LITRE_MFRS = ['_tze204_z7a2jmyy', '_tze284_z7a2jmyy'];
 // WHY(P3436 / Z2M neo.ts NAS-WV03B2): on_with_countdown is DP101 on these couples, DP109 on the other NEO ones.
 const NEO_DP101_TIMER_MFRS = ['_tze204_a9ojznj8', '_tze284_a9ojznj8'];
