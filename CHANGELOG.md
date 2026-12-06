@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1672] - 2026-12-06
+## [9.0.1673] - 2026-12-06
+
+Changed: reported Unknown couples kept through publish compaction.
+---
+
+ [9.0.1672] - 2026-12-06
 
 New: door and window sensors & pairing and device recognition (TS0603). Fixed: general reliability (TS0002, TS004F). Behind the scenes: tests and publishing checks.
 ---
