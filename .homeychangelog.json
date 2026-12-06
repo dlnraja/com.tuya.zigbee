@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.292": {
+    "en": "Changed: move NEO/Nous NAS-WV03B/B2 gallon sprinklers off climate_sensor onto water_valve_smart.",
+    "fr": "Modifié : move NEO/Nous NAS-WV03B/B2 gallon sprinklers off climate_sensor onto water_valve_smart."
+  },
   "1.0.291": {
     "en": "Fixed: pairing and device recognition (TS011F). Behind the scenes: tests and publishing checks.",
     "fr": "Corrigé : appairage et reconnaissance des appareils (TS011F). En coulisses : tests et contrôles de publication."
