@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T15:55:32.887Z",
+  "updated": "2026-12-06T20:12:25.947Z",
   "threads": {
     "21313": {
       "lastPost": 2825,
@@ -25669,11 +25669,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
+        ],
+        "sources": 35
       }
     },
     {
@@ -25747,7 +25750,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -25774,7 +25777,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -25787,11 +25790,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/BASIC-ZB1GSP.html",
+          "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -25840,11 +25846,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -25861,7 +25869,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -25878,7 +25886,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -25958,7 +25966,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -26046,7 +26054,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -26093,7 +26101,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 23
       }
     },
     {
@@ -26133,7 +26141,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -26180,7 +26188,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -26249,11 +26257,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -27256,11 +27264,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -27278,7 +27288,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -27342,11 +27352,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -27419,11 +27433,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -27439,11 +27453,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -27487,7 +27503,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -27500,11 +27516,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -49199,7 +49215,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -49212,11 +49228,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -49233,7 +49251,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -49268,7 +49286,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -50157,7 +50175,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -50170,11 +50188,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -50192,7 +50212,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -50210,7 +50230,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -50244,7 +50264,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -50274,11 +50294,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -50475,11 +50495,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -50497,7 +50519,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -50535,11 +50557,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -50555,11 +50581,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -50575,11 +50601,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -50623,7 +50651,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -50636,11 +50664,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -58790,11 +58818,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
+        ],
+        "sources": 35
       }
     },
     {
@@ -58828,7 +58859,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -58845,7 +58876,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -58858,11 +58889,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/BASIC-ZB1GSP.html",
+          "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -58875,11 +58909,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -58896,7 +58932,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -58913,7 +58949,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -58965,7 +59001,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -58983,7 +59019,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -59017,7 +59053,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 23
       }
     },
     {
@@ -59034,7 +59070,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -59068,7 +59104,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -59081,11 +59117,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -59307,11 +59343,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -59329,7 +59367,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -59367,11 +59405,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -59387,11 +59429,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -59407,11 +59449,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -59455,7 +59499,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -59468,11 +59512,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -61183,11 +61227,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
+        ],
+        "sources": 35
       }
     },
     {
@@ -61221,7 +61268,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -61238,7 +61285,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -61251,11 +61298,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/BASIC-ZB1GSP.html",
+          "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -61268,11 +61318,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -61289,7 +61341,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -61306,7 +61358,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -61358,7 +61410,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -61376,7 +61428,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -61410,7 +61462,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 23
       }
     },
     {
@@ -61427,7 +61479,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -61461,7 +61513,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -61474,11 +61526,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -61700,11 +61752,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -61722,7 +61776,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -61760,11 +61814,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -61780,11 +61838,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -61800,11 +61858,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -61848,7 +61908,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -61861,11 +61921,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -63598,11 +63658,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
+        ],
+        "sources": 35
       }
     },
     {
@@ -63636,7 +63699,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -63653,7 +63716,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -63666,11 +63729,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/BASIC-ZB1GSP.html",
+          "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -63683,11 +63749,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -63704,7 +63772,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -63721,7 +63789,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -63773,7 +63841,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -63791,7 +63859,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -63825,7 +63893,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 23
       }
     },
     {
@@ -63842,7 +63910,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -63876,7 +63944,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -63889,11 +63957,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -64115,11 +64183,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -64137,7 +64207,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -64175,11 +64245,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -64195,11 +64269,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -64215,11 +64289,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -64263,7 +64339,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -64276,11 +64352,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -65991,11 +66067,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
+        ],
+        "sources": 35
       }
     },
     {
@@ -66029,7 +66108,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -66046,7 +66125,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -66059,11 +66138,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/BASIC-ZB1GSP.html",
+          "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -66076,11 +66158,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -66097,7 +66181,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -66114,7 +66198,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -66166,7 +66250,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -66184,7 +66268,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -66218,7 +66302,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 23
       }
     },
     {
@@ -66235,7 +66319,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -66269,7 +66353,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -66282,11 +66366,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -66508,11 +66592,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -66530,7 +66616,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -66568,11 +66654,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -66588,11 +66678,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -66608,11 +66698,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -66656,7 +66748,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -66669,11 +66761,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -68384,11 +68476,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
+        ],
+        "sources": 35
       }
     },
     {
@@ -68422,7 +68517,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -68439,7 +68534,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -68452,11 +68547,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/BASIC-ZB1GSP.html",
+          "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -68469,11 +68567,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -68490,7 +68590,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -68507,7 +68607,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -68559,7 +68659,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -68577,7 +68677,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -68611,7 +68711,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 23
       }
     },
     {
@@ -68628,7 +68728,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -68662,7 +68762,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -68675,11 +68775,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -68901,11 +69001,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -68923,7 +69025,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -68961,11 +69063,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -68981,11 +69087,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -69001,11 +69107,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -69049,7 +69157,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -69062,11 +69170,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -70777,11 +70885,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
+        ],
+        "sources": 35
       }
     },
     {
@@ -70815,7 +70926,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -70832,7 +70943,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -70845,11 +70956,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/BASIC-ZB1GSP.html",
+          "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -70862,11 +70976,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -70883,7 +70999,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -70900,7 +71016,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -70952,7 +71068,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -70970,7 +71086,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -71004,7 +71120,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 23
       }
     },
     {
@@ -71021,7 +71137,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -71055,7 +71171,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -71068,11 +71184,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -71294,11 +71410,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -71316,7 +71434,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -71354,11 +71472,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -71374,11 +71496,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -71394,11 +71516,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -71442,7 +71566,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -71455,11 +71579,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -78286,11 +78410,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
+        ],
+        "sources": 35
       }
     },
     {
@@ -78324,7 +78451,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 12
       }
     },
     {
@@ -78341,7 +78468,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -78354,11 +78481,14 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/BASIC-ZB1GSP.html",
+          "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -78371,11 +78501,13 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/TLC2206.html"
+        ],
+        "sources": 12
       }
     },
     {
@@ -78392,7 +78524,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -78409,7 +78541,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -78461,7 +78593,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 34
       }
     },
     {
@@ -78479,7 +78611,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -78513,7 +78645,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 23
       }
     },
     {
@@ -78530,7 +78662,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 21
       }
     },
     {
@@ -78564,7 +78696,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -78577,11 +78709,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -78803,11 +78935,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -78825,7 +78959,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -78863,11 +78997,15 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 1
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZV.html"
+        ],
+        "sources": 37
       }
     },
     {
@@ -78883,11 +79021,11 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -78903,11 +79041,13 @@
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -78951,7 +79091,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -78964,11 +79104,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-06",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
