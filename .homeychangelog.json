@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1673": {
+    "en": "Changed: reported Unknown couples kept through publish compaction.",
+    "fr": "Modifié : reported Unknown couples kept through publish compaction."
+  },
   "9.0.1672": {
-    "en": "New: door and window sensors & pairing and device recognition (TS0603). Fixed: general reliability (TS0002, TS004F). Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : capteurs d'ouverture & appairage et reconnaissance des appareils (TS0603). Corrigé : fiabilité générale (TS0002, TS004F). En coulisses : tests et contrôles de publication."
+    "en": "New: door and window sensors & pairing and device recognition (TS0603). Fixed: general reliability (TS0002, TS004F). Behind the scenes: tests and publishing checks."
   },
   "9.0.1671": {
     "en": "Fixed: motion sensors & battery reporting. Behind the scenes: tests and publishing checks."
@@ -966,8 +969,5 @@
   },
   "9.0.1654": {
     "en": "Fixed: battery reporting (ZG-204ZK, TS0601). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1653": {
-    "en": "Fixed: general reliability (ZG-204ZK): changelog subjects walk past a late skip-ci version writeback so store notes are not a .; ZG-204ZK stale measure_battery=10 one-shot heal until a real DP121 or 0x0001 report (P3459, P3458)."
   }
 }
