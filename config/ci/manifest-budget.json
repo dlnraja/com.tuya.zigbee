@@ -1,13 +1,14 @@
 {
  "max": {
   "appBytes": 2644719,
-  "combos": 133948,
-  "parasites": 68194,
+  "combos": 134060,
+  "parasites": 68208,
   "appDrivers": 445
  },
  "hypothesis": "athom-manifest-size-limit (P3243): any never-published driver -> AggregateError",
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "note_p3439": "P3438/P3439 port: TS020C pid on pir_sensor_2 (ZHA quirks #5709 sourced couples) adds mfr x pid parasites; budget lifted to the measured value only, no slack",
  "note_p3451": "P3451 port of the P3445 weekly upstream couples (zhc 0d29896: Nous E6 _TZE2841000000_s4ihi63r, Moes ZSS-QY-HP _TZE28C1000000_fwondbzy, Ayvolt _TZE284_q9xty0ad, Novato ZPV-01 _TZE2841000000_zm8zpwas, ZT08 _TZE2841000000_hodyryli), each next to its exact upstream sibling; budget lifted to the measured value only, no slack: combos 133909->133947, parasites 68103->68194. The AggregateError behind the size hypothesis was fixed on the Athom side (athombv homey-apps-sdk-issues #488, 17/11).",
- "note_p3471": "P3471 port of P3423/P3471: Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat (zhc tuya.ts 119710, exact couple); budget lifted to the measured value only, no slack: combos 133947->133948."
+ "note_p3471": "P3471 port of P3423/P3471: Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat (zhc tuya.ts 119710, exact couple); budget lifted to the measured value only, no slack: combos 133947->133948.",
+ "note_p3500": "P3500/P3475 port: MOES ZML4LT2 _TZ3000_ao0jtacj|TS0002 on switch_2gang (forum 156967 #145 interview, ZHA Switch_2G_Var03, sibling _TZ3000_criiahcg) + catalog batch 1 master-parity couples next to their exact zhc siblings; budget lifted to the measured value only, no slack: combos 133948->134060, parasites 68194->68208 (appBytes unchanged)"
 }
