@@ -147,14 +147,15 @@ describe('P3524 ZG-205Z/A parallel RX layers: EF00 primary, IAS and ZCL lux fall
   it('IAS motion is a fallback until the first DP1 frame, then ignored', () => {
     const d = fakeRadar('_TZE200_2aaelwxk', 'TS0225');
     const cfg = d._getRadarConfig();
-    assert.strictEqual(typeof Base._radarIasMotionBlocked, 'function');
-    assert.strictEqual(d._radarIasMotionBlocked(cfg), false, 'no DP1 yet: IAS may drive motion');
-    d._handleDP = Radar.prototype._handleDP; // keep the real stamp path below
+    assert.strictEqual(typeof Base._radarIasFallbackBlocked, 'function');
+    assert.strictEqual(d._radarIasFallbackBlocked(cfg), false, 'no DP1 yet: IAS may drive motion');
     d._dp1SeenAt = Date.now();
-    assert.strictEqual(d._radarIasMotionBlocked(cfg), true, 'DP1 seen: EF00 wins');
-    assert.strictEqual(d._radarIasMotionBlocked({ noIasMotion: true }), true, 'noIasMotion stays unconditional');
-    assert.strictEqual(d._radarIasMotionBlocked({}), false);
-    assert.strictEqual(d._radarIasMotionBlocked(null), false);
+    assert.strictEqual(d._radarIasFallbackBlocked(cfg), true, 'DP1 seen: EF00 wins');
+    assert.strictEqual(d._radarIasFallbackBlocked({}), false);
+    assert.strictEqual(d._radarIasFallbackBlocked(null), false);
+    const src = fs.readFileSync(path.join(ROOT, 'lib/devices/UnifiedSensorBase.js'), 'utf8');
+    assert.match(src, /radarCfgIas\?\.noIasMotion === true \|\| this\._radarIasFallbackBlocked\(radarCfgIas\)/, 'noIasMotion stays unconditional (P3432b)');
+    assert.match(src, /radarCfgZcl\?\.noIasMotion === true \|\| this\._radarIasFallbackBlocked\(radarCfgZcl\)/);
   });
 
   it('ZCL 0x0400 lux is a fallback until DP106 was seen (Z2M #19803: ZCL reads 100x too high)', () => {
