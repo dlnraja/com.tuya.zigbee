@@ -1,36 +1,36 @@
 {
   "sources": {
     "z2m-converters": {
-      "lastSha": "cc22d0001fd5457da2aa1f08553ec313cfeae941",
-      "checkedAt": "2026-12-05T11:12:31.491Z",
+      "lastSha": "57740aa2913a7886af9265aac099e6ff652a32ad",
+      "checkedAt": "2026-12-06T10:53:51.786Z",
       "lastError": null
     },
     "z2m-issues": {
       "lastSha": "11eb3b11ecf942e1668ffefa250dc039734e30c6",
-      "issuesSince": "2026-12-05T10:47:18Z",
-      "checkedAt": "2026-12-05T11:12:32.287Z",
+      "issuesSince": "2026-12-06T08:26:39Z",
+      "checkedAt": "2026-12-06T10:53:53.167Z",
       "lastError": null
     },
     "z2m-device-pages": {
-      "lastSha": "6a7d529ea66d69a1a1074d9c6c0d62aec63aebe3",
-      "checkedAt": "2026-11-29T10:59:05.843Z",
+      "lastSha": "2648222260c8b2f2a50eec83f1a5725c2c4b6bd6",
+      "checkedAt": "2026-12-06T10:53:55.618Z",
       "lastError": null
     },
     "zha-quirks": {
       "lastSha": "1c6d1dc2af35d63e39a44d9f53d0e7c553b4d035",
-      "issuesSince": "2026-12-05T10:44:24Z",
-      "checkedAt": "2026-12-05T11:12:33.217Z",
+      "issuesSince": "2026-12-06T10:51:28Z",
+      "checkedAt": "2026-12-06T10:53:56.361Z",
       "lastError": null
     },
     "zha": {
-      "lastSha": "2a15354eae46f77ee9497160c72eb81fc553ce92",
-      "checkedAt": "2026-11-29T10:59:07.427Z",
+      "lastSha": "cf7ebc0b3ba7ac98b5eb8e9a1e3b83e8a048ed79",
+      "checkedAt": "2026-12-06T10:53:57.132Z",
       "lastError": null
     },
     "deconz": {
-      "lastSha": "a4c17adfa04abc63637ad17de7f85256a825a2cb",
-      "issuesSince": "2026-11-29T02:26:51Z",
-      "checkedAt": "2026-11-29T10:59:08.342Z",
+      "lastSha": "497fe7876f3e0891529b0a7a670611f75bd5115d",
+      "issuesSince": "2026-12-03T18:21:31Z",
+      "checkedAt": "2026-12-06T10:53:58.903Z",
       "lastError": null
     },
     "localtuya": {
@@ -40,13 +40,13 @@
     },
     "hass-localtuya": {
       "lastSha": "63a2dc924779c52255b967e8254aab028af62723",
-      "checkedAt": "2026-11-29T10:59:08.847Z",
+      "checkedAt": "2026-12-06T10:53:59.169Z",
       "lastError": null
     },
     "tuya-local": {
-      "lastSha": "3c27ffb3bcc725a115f903bbdbfcd24f7172c6b9",
-      "issuesSince": "2026-11-27T08:24:01Z",
-      "checkedAt": "2026-11-29T10:59:10.742Z",
+      "lastSha": "881d29bc5f712fede9b1f771ab09b86c375e28b4",
+      "issuesSince": "2026-12-06T09:02:08Z",
+      "checkedAt": "2026-12-06T10:54:01.031Z",
       "lastError": null
     },
     "blakadder": {
@@ -56,69 +56,69 @@
     },
     "st-edge-mariano": {
       "lastSha": "88f56fd20466dee8bbb0c0264f5eb7a473765179",
-      "checkedAt": "2026-11-29T10:59:13.042Z",
+      "checkedAt": "2026-12-06T10:54:01.617Z",
       "lastError": null
     },
     "hubitat-kkossev": {
-      "lastSha": "be29f39d74e4f8dc872cb220fa4354d328ba2d2a",
-      "checkedAt": "2026-11-29T10:59:13.321Z",
+      "lastSha": "5fa684a25f466eaa6a0747743bd476bb3ec375ac",
+      "checkedAt": "2026-12-06T10:54:02.419Z",
       "lastError": null
     },
     "jeedom-abeille": {
-      "lastSha": "2bc6da42ec683ab9275682bca414d0349bf60c83",
-      "checkedAt": "2026-11-29T10:59:13.789Z",
+      "lastSha": "cb8aac5b92fc5b3a277530b10e26db4d6c259084",
+      "checkedAt": "2026-12-06T10:54:03.382Z",
       "lastError": null
     },
     "homed": {
-      "lastSha": "7d7944b750657ebe3e4162b2d8b9e46290203cb5",
-      "checkedAt": "2026-11-29T10:59:14.559Z",
+      "lastSha": "f4fdf9e3fbf172dfc7b11fac439a9491aa51bcd1",
+      "checkedAt": "2026-12-06T10:54:04.132Z",
       "lastError": null
     },
     "athombv-zigbee-clusters": {
       "lastSha": "1e926b119c5b481b2f50de4e80057f69a8b27daf",
-      "issuesSince": "2026-11-14T10:28:49Z",
-      "checkedAt": "2026-11-29T10:59:15.069Z",
+      "issuesSince": "2026-12-05T18:35:53Z",
+      "checkedAt": "2026-12-06T10:54:04.715Z",
       "lastError": null
     },
     "athombv-zigbeedriver": {
       "lastSha": "29eccfc5e503cb79559d5bd69de067aabc36986a",
-      "checkedAt": "2026-11-29T10:59:15.690Z",
+      "checkedAt": "2026-12-06T10:54:05.322Z",
       "lastError": null,
       "issuesSince": "2026-10-27T14:58:39Z"
     },
     "athombv-matter-bridge": {
       "lastSha": "5f7cf4783330d95ce3d00b187a2ca53f3d3416a2",
-      "issuesSince": "2026-11-26T15:05:31Z",
-      "checkedAt": "2026-11-29T10:59:16.286Z",
+      "issuesSince": "2026-12-02T02:03:32Z",
+      "checkedAt": "2026-12-06T10:54:06.031Z",
       "lastError": null
     },
     "johan": {
       "lastSha": "328d24ed315131528f2358b66bb0b8259615a49e",
-      "issuesSince": "2026-12-05T00:28:54Z",
-      "checkedAt": "2026-12-05T11:12:34.293Z",
+      "issuesSince": "2026-12-05T23:39:07Z",
+      "checkedAt": "2026-12-06T10:54:06.684Z",
       "lastError": null
     },
     "johan-forks": {
-      "pushedSince": "2026-11-29T10:27:00.000Z",
-      "checkedAt": "2026-11-29T10:59:18.543Z",
+      "pushedSince": "2026-12-06T10:29:03.000Z",
+      "checkedAt": "2026-12-06T10:54:09.325Z",
       "lastError": null
     },
     "homey-forum": {
       "lastPost": {
         "26439": 5546,
-        "140352": 2299
+        "140352": 2301
       },
-      "checkedAt": "2026-12-05T11:12:34.718Z",
+      "checkedAt": "2026-12-06T10:54:09.980Z",
       "lastError": null
     },
     "homey-sdk-changelog": {
       "hash": "84bd3d217afdf69fa7e2c08463971c7901b58c3a0c83dad39b82b979624c21bc",
-      "checkedAt": "2026-11-29T10:59:19.404Z",
+      "checkedAt": "2026-12-06T10:54:10.395Z",
       "lastError": null
     },
     "homey-sdk-sitemap": {
       "hash": "9881133d5c2ad085a41d7986e60de25d6d3e2cfde871092bda022b49516eed2c",
-      "checkedAt": "2026-11-29T10:59:19.508Z",
+      "checkedAt": "2026-12-06T10:54:10.573Z",
       "lastError": null
     },
     "tuya-zigbee-docs": {
@@ -129,8 +129,8 @@
     "homey-app-store-tuya": {
       "lastError": null,
       "erroredAt": "2026-10-04T02:19:08.776Z",
-      "hash": "58bc59cf890ab678290ea0ea085b0de3bad2fdb8785419ef1d75a5035a32d474",
-      "checkedAt": "2026-11-29T10:59:22.439Z"
+      "hash": "012c5a8cf2bf4339ce77b20eb874369f1a3b6b2075c10e016538a6fd4cfd86b8",
+      "checkedAt": "2026-12-06T10:54:10.941Z"
     },
     "homey-news": {
       "seen": [
@@ -248,41 +248,42 @@
         "/news/welcome-to-the-official-athom-blog/",
         "/news/alphaess-app-for-homey/",
         "/news/black-friday-partner-deals/",
-        "/news/black-friday-deals/"
+        "/news/black-friday-deals/",
+        "/news/skoda-app-for-homey/"
       ],
-      "checkedAt": "2026-11-29T10:59:19.805Z",
+      "checkedAt": "2026-12-06T10:54:10.876Z",
       "lastError": null
     },
     "ha-tuya-device-handlers": {
       "lastSha": "1eebb34c9b62995cb30d78c5d5e5da18d12e0d0d",
-      "checkedAt": "2026-11-29T10:59:11.629Z",
+      "checkedAt": "2026-12-06T10:54:01.336Z",
       "lastError": null
     },
     "homey-forum-apps-category": {
       "maxTopicId": 163108,
-      "checkedAt": "2026-12-05T11:12:35.487Z",
+      "checkedAt": "2026-12-06T10:54:15.682Z",
       "lastError": null,
       "tracked": {
-        "156": 7641,
-        "19001": 591,
-        "20535": 4264,
-        "35206": 2845,
-        "42966": 1110,
-        "42967": 776,
-        "77116": 426,
-        "116744": 391,
-        "120365": 436,
-        "143139": 562,
-        "154077": 555,
-        "155475": 422,
-        "159938": 4,
-        "160059": 13,
-        "160116": 64,
-        "161065": 32,
-        "161154": 28,
-        "163021": 10,
-        "163094": 3,
-        "163108": 1
+        "10019": 684,
+        "35206": 2850,
+        "77116": 429,
+        "80708": 440,
+        "81861": 131,
+        "118749": 87,
+        "145155": 142,
+        "151169": 1783,
+        "152510": 40,
+        "155018": 7,
+        "157617": 2,
+        "158877": 120,
+        "160353": 2,
+        "160366": 55,
+        "161151": 73,
+        "161321": 50,
+        "161433": 78,
+        "162451": 17,
+        "162841": 15,
+        "163095": 8
       }
     },
     "homey-forum-apps-tracked": {
@@ -312,7 +313,7 @@
     },
     "homey-forum-tag-zigbee": {
       "maxTopicId": 162706,
-      "checkedAt": "2026-12-05T11:12:36.906Z",
+      "checkedAt": "2026-12-06T10:54:17.271Z",
       "lastError": null,
       "tracked": {
         "156": 7641,
@@ -320,7 +321,7 @@
         "33262": 339,
         "36418": 563,
         "65588": 253,
-        "74924": 761,
+        "74924": 765,
         "76161": 488,
         "83214": 624,
         "91489": 73,
@@ -329,7 +330,7 @@
         "104664": 59,
         "114193": 98,
         "117926": 5,
-        "140352": 2299,
+        "140352": 2301,
         "142201": 43,
         "143578": 27,
         "145469": 24,
@@ -359,105 +360,105 @@
       "erroredAt": "2026-11-22T10:19:18.647Z"
     },
     "homey-forum-tag-app": {
-      "maxTopicId": 163021,
+      "maxTopicId": 163115,
       "tracked": {
-        "8828": 184,
-        "18214": 914,
-        "19267": 4024,
-        "20535": 4250,
-        "33262": 339,
-        "42966": 1100,
-        "76161": 488,
-        "78213": 202,
-        "109007": 101,
-        "116302": 116,
-        "118309": 152,
-        "130895": 257,
-        "134605": 106,
-        "137603": 65,
-        "137678": 90,
-        "140156": 8089,
-        "143139": 561,
-        "147985": 417,
-        "150571": 145,
-        "150931": 129,
-        "154176": 29,
-        "155017": 36,
-        "155720": 188,
-        "157676": 8,
-        "158017": 26,
-        "159166": 7,
-        "159349": 36,
-        "159528": 11,
-        "159666": 22,
-        "160116": 63,
-        "160118": 174,
-        "160358": 17,
-        "160366": 51,
-        "161408": 12,
-        "161466": 52,
-        "161490": 113,
-        "161491": 41,
-        "162728": 8,
-        "162838": 15,
-        "163021": 1
+        "10019": 684,
+        "19001": 596,
+        "20535": 4269,
+        "42966": 1111,
+        "74924": 765,
+        "77116": 429,
+        "80708": 440,
+        "81861": 131,
+        "86268": 662,
+        "94520": 680,
+        "98096": 399,
+        "116744": 391,
+        "118749": 87,
+        "134605": 107,
+        "140156": 8147,
+        "140352": 2301,
+        "142645": 7,
+        "145155": 142,
+        "146021": 21,
+        "150571": 148,
+        "152510": 40,
+        "153591": 238,
+        "154675": 6,
+        "155018": 7,
+        "155475": 424,
+        "155679": 38,
+        "157617": 2,
+        "158091": 24,
+        "159528": 14,
+        "159640": 2,
+        "160059": 14,
+        "160366": 55,
+        "160962": 42,
+        "161433": 78,
+        "161744": 3,
+        "162451": 17,
+        "163021": 10,
+        "163095": 8,
+        "163111": 1,
+        "163115": 10
       },
-      "checkedAt": "2026-12-03T01:05:51.826Z",
-      "lastError": "HTTP 429 https://community.homey.app/t/42966.json",
+      "checkedAt": "2026-12-06T10:54:20.062Z",
+      "lastError": null,
       "erroredAt": "2026-12-05T11:12:38.195Z"
     },
     "npm-homey-cli": {
       "hash": "e854e07074d90b7e8d95e4a6d97e058a106796c7b2ad3e9661be2104151f5f4b",
-      "checkedAt": "2026-11-29T10:59:22.567Z",
+      "checkedAt": "2026-12-06T10:54:11.087Z",
       "lastError": null
     },
     "npm-homey-lib": {
       "hash": "667631950920af8439f74da64de0baf3d4512414f04d8fb283ae8e64c599a73f",
-      "checkedAt": "2026-11-29T10:59:22.662Z",
+      "checkedAt": "2026-12-06T10:54:11.188Z",
       "lastError": null
     },
     "athombv-node-homey": {
       "lastSha": "02d9e1a03097d1385d9021a6ed1d043953fd7126",
-      "checkedAt": "2026-11-29T10:59:23.634Z",
+      "checkedAt": "2026-12-06T10:54:11.565Z",
       "lastError": null
     },
     "homey-sdk-v3-docs": {
       "hash": "fdce1a01ec3baf3ff377ceb740e391d30fff536c12b8cc022905f794e1c493ec",
-      "checkedAt": "2026-11-29T10:59:23.761Z",
+      "checkedAt": "2026-12-06T10:54:11.709Z",
       "lastError": null
     },
     "athom-dev-blog": {
       "hash": "9881133d5c2ad085a41d7986e60de25d6d3e2cfde871092bda022b49516eed2c",
-      "checkedAt": "2026-11-29T10:59:23.825Z",
+      "checkedAt": "2026-12-06T10:54:11.803Z",
       "lastError": null
     },
     "homey-forum-ecosystem": {
       "lastPost": {
-        "156": 7626,
+        "156": 7641,
         "36418": 563,
-        "43287": 2326,
+        "43287": 2343,
         "144805": 13,
-        "146735": 511,
+        "146735": 516,
         "146971": 160,
-        "154077": 545,
+        "154077": 557,
         "158748": 285
       },
-      "checkedAt": "2026-11-29T10:59:25.947Z",
+      "checkedAt": "2026-12-06T10:54:14.024Z",
       "lastError": null
     },
     "npm-zigbee-clusters": {
       "hash": "1ac388363788f7b4b9ec362b0aad3bc6d30355a99de35c2170d7a559e2f67d66",
-      "checkedAt": "2026-11-29T10:59:26.052Z",
+      "checkedAt": "2026-12-06T10:54:14.137Z",
       "lastError": null
     },
     "npm-homey-zigbeedriver": {
       "hash": "ce475e670b66b36c06e3606d469ab2e726add672d69b3fe6a38fe3f1d059ea48",
-      "checkedAt": "2026-11-29T10:59:26.149Z",
+      "checkedAt": "2026-12-06T10:54:14.240Z",
       "lastError": null
     },
     "npm-homey-sdk-types": {
       "hash": "46625be47d0b9282f70763cadcc4512f99d1a1b625f81fbb862ec2e2bdd7f4c3",
-      "checkedAt": "2026-11-29T10:59:26.239Z",
+      "checkedAt": "2026-12-06T10:54:14.347Z",
       "lastError": null
     },
     "silabs-zigbee-release-notes": {
@@ -467,8 +468,8 @@
       "erroredAt": "2026-11-08T09:29:14.282Z"
     },
     "homey-firmware-changelog": {
-      "hash": "d6ab21ac0dc859e0a2c17cb2e7a0007acc800d142175841ef1f8cf10ff649319",
-      "checkedAt": "2026-11-29T10:59:26.795Z",
+      "hash": "5cef9f0a45122731714d2262aec8d0c76f12d4f9a71042e978f4e3f948805432",
+      "checkedAt": "2026-12-06T10:54:14.932Z",
       "lastError": null
     }
   }
