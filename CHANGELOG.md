@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1669] - 2026-12-05
+## [9.0.1670] - 2026-12-06
+
+New: sirens & Flow cards. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1669] - 2026-12-05
 
 New: Flow triggers when an alarm or a value stays above or below a limit for a set time, once or repeating.
 ---
