@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1676": {
+    "en": "New: presence radars & motion sensors (ZG-205Z, TS0225, ZG-204ZM).",
+    "fr": "Nouveau : radars de présence & détecteurs de mouvement (ZG-205Z, TS0225, ZG-204ZM)."
+  },
   "9.0.1675": {
-    "en": "Fixed: pairing and device recognition (TS011F). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : appairage et reconnaissance des appareils (TS011F). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: pairing and device recognition (TS011F). Behind the scenes: tests and publishing checks."
   },
   "9.0.1674": {
     "en": "Fixed: buttons and remotes & wall switches and valves & battery reporting (TS0601). Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
@@ -967,11 +970,5 @@
   },
   "9.0.1657": {
     "en": "Fixed: motion sensors & climate sensors."
-  },
-  "9.0.1656": {
-    "en": "New: presence radars (ZG-204ZK). Fixed: pairing and device recognition & device settings (ZG-204ZL, TS0505B). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1655": {
-    "en": "Fixed: presence radars & device settings (ZG-204ZK). Behind the scenes: tests and publishing checks."
   }
 }
