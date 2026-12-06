@@ -76,7 +76,9 @@ describe('P3037 NEO sprinkler on water_valve_smart', () => {
     }
   });
   it('other valves keep their previous map (METERED default battery from mV, Zemismart DP13)', () => {
-    const def = fake('_TZE200_a7sghmms').dpMappings;
+    // P3520: _TZE200_a7sghmms is a GiEX QT06_2 (own DP profile, see p3520-giex-qt06-valve.test.js);
+    // the generic 'previous map' is now checked on _TZE200_yltivvzb, which keeps it.
+    const def = fake('_TZE200_yltivvzb').dpMappings;
     assert.equal(def[11].transform(3000), 100);
     assert.equal(def[15].setting, 'auto_clean');
     assert.equal(fake('_TZE284_vuwtqx0t').dpMappings[13].capability, 'onoff');
