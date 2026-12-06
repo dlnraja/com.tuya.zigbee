@@ -3073,6 +3073,12 @@
       "pid": "TS0505B",
       "driverId": "light_rgbcct_ts0505b",
       "note": "P3465 2026-12-01: GU10 5 W RGBCW lamp, interview in JohanBendz/com.tuya.zigbee#665 (EP1 clusters 0,3,4,5,6,8,0x0300 colour, router). Mfr was only on wall_dimmer_tuya, which has no TS0505B, so the couple had no driver."
+    },
+    {
+      "mfr": "_TZ3000_ao0jtacj",
+      "pid": "TS0002",
+      "driverId": "switch_2gang",
+      "note": "P3500 2026-12-05: MOES ZML4LT2 2-gang module, interview in Homey forum 156967 #145 (EP1+EP2 genOnOff, devId 256, 0xE000/0xE001, router); same layout as sibling _TZ3000_criiahcg (Z2M ZM4LT2, TS0002_switch_module)"
     }
   ]
 }

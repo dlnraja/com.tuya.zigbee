@@ -27,6 +27,12 @@ class SmartKnobRotaryDevice extends SmartKnobRotationMixin(TuyaZigbeeDevice) {
     await super.onNodeInit({ zclNode });
     this.log('Smart Knob Rotary device initialized');
 
+    // WHY(P3501 / forum 26439 #5532 #5537): TS004F knobs repeat the very same ZCL frame (same
+    // transaction sequence number) when no default response comes back, ~0.4-1 s later, so the
+    // 400 ms press window let the repeat through. Drop byte-identical retransmits at the raw node
+    // entry, upstream of every receive path (zhc hasAlreadyProcessedMessage, ZHA TS004X last_tsn).
+    this._installKnobTsnGate();
+
     this._registerPassiveButtonCapabilityListeners();
     
     // Store zclNode for later use
@@ -146,6 +152,15 @@ class SmartKnobRotaryDevice extends SmartKnobRotationMixin(TuyaZigbeeDevice) {
     } catch (err) {
       this.log('Battery setup error:', err.message);
     }
+  }
+
+  // P3501: ButtonDevice already installs this gate; the knob extends TuyaZigbeeDevice and had none.
+  // A real second press or rotation step always carries a new TSN, so only byte-identical copies drop.
+  _installKnobTsnGate() {
+    try {
+      return require('../../lib/buttons/ZclTsnGate').installZclTsnGate(this, this.node);
+    } catch (_e) { /* soft - never block init */ }
+    return false;
   }
 
   async _setupKnobEventHandling(zclNode) {
