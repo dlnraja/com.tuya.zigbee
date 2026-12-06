@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-06T14:59:19.316Z",
+ "updated": "2026-12-06T15:57:47.726Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -377,12 +377,12 @@
    }
   },
   "autopilot-issue:683": {
-   "status": "pending",
-   "date": "2026-12-02",
-   "hash": "ec6aef98b42175ae",
-   "note": "fix-in-code: supported, symptom(s): unknown-device, battery; owner replies (draft in autopilot report), never auto-closed",
+   "status": "deferred",
+   "date": "2026-12-06",
+   "hash": "399defbf2dc3fc64",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
-   "kind": "fix-in-code",
+   "kind": "already-supported",
    "author": "ericnobel",
    "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/683",
    "mfrs": [
@@ -397,16 +397,16 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 0
+    "fixCommits": 1
    }
   },
   "autopilot-issue:686": {
-   "status": "pending",
-   "date": "2026-12-03",
-   "hash": "b9a68a17b08bcb00",
-   "note": "fix-in-code: supported, symptom(s): unknown-device, battery, flow; owner replies (draft in autopilot report), never auto-closed",
+   "status": "deferred",
+   "date": "2026-12-06",
+   "hash": "5d73f96071689405",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
-   "kind": "fix-in-code",
+   "kind": "already-supported",
    "author": "JohnHomey",
    "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/686",
    "mfrs": [
@@ -421,7 +421,55 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 0
+    "fixCommits": 1
+   }
+  },
+  "autopilot-issue:693": {
+   "status": "deferred",
+   "date": "2026-12-06",
+   "hash": "628de81fc4a1218a",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "already-supported",
+   "author": "ips219",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/693",
+   "mfrs": [
+    "_TZE204_vw5ufrvc"
+   ],
+   "pids": [
+    "TS0601"
+   ],
+   "drivers": [
+    "air_quality_co2"
+   ],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 1
+   }
+  },
+  "autopilot-issue:694": {
+   "status": "deferred",
+   "date": "2026-12-06",
+   "hash": "266d58745f230c8e",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "already-supported",
+   "author": "ips219",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/694",
+   "mfrs": [
+    "_TZE284_agcxaw3f"
+   ],
+   "pids": [
+    "TS0601"
+   ],
+   "drivers": [
+    "device_radiator_valve"
+   ],
+   "counts": {
+    "dps": 5,
+    "diag": 3,
+    "fixCommits": 1
    }
   },
   "autopilot-pr:579": {
@@ -52724,19 +52772,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-05",
-   "hash": "e7abc473cb74028d",
+   "date": "2026-12-06",
+   "hash": "6f5afb533c8c2c12",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
     "branchesDeleted": 0,
-    "issues": 13,
+    "issues": 15,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "47538682258"
+   "lastChangeRun": "47669734114"
   }
  }
 }
