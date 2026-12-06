@@ -1,12 +1,5 @@
 {
-  "at": "2026-12-05T14:14:47.354Z",
+  "at": "2026-12-06T14:20:43.676Z",
   "checked": 70,
-  "findings": [
-    {
-      "kind": "stale",
-      "sig": "cf8d8a652784",
-      "wf": "diag-autoreply-bastien.yml",
-      "detail": "no scheduled run for 19 h (expected <= 18 h)"
-    }
-  ]
+  "findings": []
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T14:15:03.091Z",
+  "generated": "2026-12-06T14:21:08.487Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,75 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 33
+    "issues": 42
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 686,
+      "about": "bouton — `_TZ3000_kt7obmnn` `TS0042`",
+      "author": "JohnHomey",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/686",
+      "commit": "b11c8d84b0",
+      "commitAt": "2026-12-06T13:32:37Z",
+      "ci": "pending",
+      "lastAuthor": "JohnHomey",
+      "reason": "CI pending"
+    },
+    {
+      "issue": 683,
+      "about": "appairage — `_TZE200_rhgsbacq` `TS0601`",
+      "author": "ericnobel",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/683",
+      "commit": "b11c8d84b0",
+      "commitAt": "2026-12-06T13:32:37Z",
+      "ci": "pending",
+      "lastAuthor": "ericnobel",
+      "reason": "CI pending"
+    },
+    {
+      "issue": 557,
+      "about": "non classé",
+      "author": "dlnraja",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/557",
+      "commit": "d971b2238a",
+      "commitAt": "2026-12-06T12:45:52Z",
+      "ci": "green",
+      "lastAuthor": "github-actions[bot]",
+      "reason": "last message from a bot"
+    },
+    {
+      "issue": 145,
+      "reason": "closed"
+    },
+    {
+      "issue": 2298,
+      "reason": "not found"
+    },
+    {
+      "issue": 5709,
+      "reason": "not found"
+    },
+    {
+      "issue": 2271,
+      "reason": "not found"
+    },
+    {
+      "issue": 2299,
+      "reason": "not found"
+    },
+    {
+      "issue": 8266,
+      "reason": "not found"
+    },
+    {
+      "issue": 2760,
+      "reason": "not found"
+    },
+    {
+      "issue": 2764,
+      "reason": "not found"
+    },
     {
       "issue": 3736,
       "reason": "not found"
@@ -52,10 +117,6 @@
     },
     {
       "issue": 3735,
-      "reason": "not found"
-    },
-    {
-      "issue": 2298,
       "reason": "not found"
     },
     {
@@ -149,18 +210,6 @@
     {
       "issue": 2281,
       "reason": "not found"
-    },
-    {
-      "issue": 588,
-      "reason": "closed"
-    },
-    {
-      "issue": 94305,
-      "reason": "not found"
-    },
-    {
-      "issue": 634,
-      "reason": "pull request"
     }
   ]
 }

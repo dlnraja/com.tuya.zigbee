@@ -1,12 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-05T14:13:37.937Z",
+ "watermark": "2026-12-06T14:19:25.084Z",
  "seen": [
-  "watch:ci-4b363edeecc7",
-  "watch:ci-4343ee8f200b",
-  "watch:ci-57f650364735",
-  "watchdog-run:2026-10-27",
-  "automation-loop:2026-10-27",
   "self-maintain:2026-10-28",
   "ci-fail:40536744357:1",
   "ci-fail:40509850186:1",
@@ -601,15 +596,20 @@
   "self-maintain:2026-12-04",
   "watchdog-run:2026-12-04",
   "automation-loop:2026-12-04",
-  "self-maintain:2026-12-05"
+  "self-maintain:2026-12-05",
+  "watchdog-run:2026-12-05",
+  "automation-loop:2026-12-05",
+  "self-maintain:2026-12-06",
+  "ci-fail:47655001895:1",
+  "ci-fail:47561629128:1"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 40,
+   "ok": 41,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 40,
+   "okStreak": 41,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-05T14:13:37.937Z",
+   "lastAt": "2026-12-06T14:19:19.049Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -820,11 +820,10 @@
    "ok": 8,
    "fail": 0,
    "transient": 0,
-   "warn": 31,
+   "warn": 32,
    "okStreak": 8,
    "failStreak": 0,
    "last": [
-    "warn",
     "warn",
     "warn",
     "ok",
@@ -833,17 +832,18 @@
     "warn",
     "warn",
     "warn",
+    "warn",
     "warn"
    ],
-   "lastAt": "2026-12-04T05:53:25.396Z",
+   "lastAt": "2026-12-05T14:14:47.352Z",
    "hint": "normal"
   },
   "automation-loop": {
-   "ok": 39,
+   "ok": 40,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 39,
+   "okStreak": 40,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-04T05:53:43.101Z",
+   "lastAt": "2026-12-05T14:15:03.992Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
@@ -1055,11 +1055,11 @@
   },
   "autonomous-review.yml": {
    "ok": 0,
-   "fail": 64,
+   "fail": 66,
    "transient": 0,
    "warn": 4,
    "okStreak": 0,
-   "failStreak": 64,
+   "failStreak": 66,
    "last": [
     "fail",
     "fail",
@@ -1072,7 +1072,7 @@
     "fail",
     "fail"
    ],
-   "lastAt": "2026-11-30T16:49:11.414Z",
+   "lastAt": "2026-12-06T14:19:25.084Z",
    "hint": "backoff"
   },
   "capability-coherence.yml": {

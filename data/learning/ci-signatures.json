@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-05T14:13:39.564Z",
+ "updatedAt": "2026-12-06T14:19:25.127Z",
  "cap": 300,
  "seenKeys": [
   "ci-fail:40227923450:1",
@@ -581,7 +581,9 @@
   "ci-fail:46741964850:1",
   "ci-fail:46732397043:1",
   "ci-fail:46730533341:1",
-  "ci-fail:46701151182:1"
+  "ci-fail:46701151182:1",
+  "ci-fail:47655001895:1",
+  "ci-fail:47561629128:1"
  ],
  "signatures": {
   "c567adb8a6e1": {
@@ -3256,8 +3258,8 @@
    "unit": "critical tests / Full critical suite",
    "test": "",
    "firstSeen": "2026-11-14T12:05:05.587Z",
-   "lastSeen": "2026-11-29T14:08:08.931Z",
-   "fails": 16,
+   "lastSeen": "2026-12-06T14:19:25.084Z",
+   "fails": 17,
    "transient": 0,
    "recovered": 0,
    "branches": [
@@ -3331,6 +3333,10 @@
     [
      "2026-11-29T14:08:08.931Z",
      "f"
+    ],
+    [
+     "2026-12-06T14:19:25.084Z",
+     "f"
     ]
    ]
   },
@@ -3340,8 +3346,8 @@
    "unit": "semantic review / Exact couples, weakened tests, identity",
    "test": "",
    "firstSeen": "2026-11-14T12:05:20.451Z",
-   "lastSeen": "2026-11-30T16:49:11.414Z",
-   "fails": 11,
+   "lastSeen": "2026-12-06T14:19:22.965Z",
+   "fails": 12,
    "transient": 0,
    "recovered": 0,
    "branches": [
@@ -3393,6 +3399,10 @@
     ],
     [
      "2026-11-30T16:49:11.414Z",
+     "f"
+    ],
+    [
+     "2026-12-06T14:19:22.965Z",
      "f"
     ]
    ]
