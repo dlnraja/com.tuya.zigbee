@@ -96,6 +96,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // internal). config.dpMap must win so UnifiedSensorBase / DP-AUTO cannot
     // guess measure_battery=10 from the constant radar self-test value.
     const fromConfig = config.dpMap || {};
+    // WHY(P3524 ZG-205Z/A, unconfirmed): zhc/ZHA define the exact DP list; the generic HOBEIAN/crq3r3la variation maps
+    // (DP3 distance, DP9, DP121 battery) are not part of it and must not paint capabilities on this couple.
+    if (config.exactDpMap === true) {return { ...fromConfig };}
     return { ...dyn, ...fromConfig };
   }
 
@@ -149,7 +152,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     }
     const cachedName = this._cachedRadarConfig.configName || 'DEFAULT';
     const nextName = resolved.configName || 'DEFAULT';
-    if ((cachedName === 'DEFAULT' || /_FALLBACK$/.test(cachedName) || !mfr) && nextName !== cachedName && nextName !== 'DEFAULT' && mfr) {
+    // P3524: modelId can resolve after the manufacturer - TS0225 on a ZG-204ZM-keyed mfr (_TZE200_2aaelwxk) upgrades once
+    const zg205zaLate = cachedName === 'HOBEIAN_ZG204ZM' && nextName === 'HOBEIAN_ZG205ZA';
+    if ((cachedName === 'DEFAULT' || /_FALLBACK$/.test(cachedName) || !mfr || zg205zaLate) && nextName !== cachedName && nextName !== 'DEFAULT' && mfr) {
       this.log(`[RADAR] P2391 config upgrade ${cachedName} -> ${nextName} (mfr resolved)`);
       this._cachedRadarConfig = resolved;
       // WHY(P2459 / VicHY #2227): Homey app update often resolves mfr AFTER first heal -
@@ -1429,6 +1434,15 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
             settingKey = aliased;
           }
         }
+        // P3524 (ZG-205Z/A, unconfirmed): the shared radar settings page only has the generic lookalikes; map them
+        // onto the zhc setting names through the config (settingAliases), never on other models.
+        if (!dpId && config.settingAliases && Object.prototype.hasOwnProperty.call(config.settingAliases, key)) {
+          const aliased = config.settingAliases[key];
+          if (!canonicalChanged.has(aliased)) {
+            dpId = Object.keys(config.dpMap).find((id) => config.dpMap[id].setting === aliased);
+            settingKey = aliased;
+          }
+        }
         if (!dpId) {continue;}
         let value = newSettings[key];
         const dpConfig = config.dpMap[dpId];
@@ -1964,6 +1978,10 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     }
     const config = this._getRadarConfig();
     const mapping = config.dpMap?.[dp];
+    // WHY(P3524 ZG-205Z/A, unconfirmed): the EF00 DP frame is primary - once DP1 / DP106 were seen, the IAS 0x0500
+    // motion and ZCL 0x0400 lux fallbacks in UnifiedSensorBase stay quiet (they only cover a missing DP cluster).
+    if (config.iasMotionFallbackOnly === true && dp === 1) {this._dp1SeenAt = Date.now();}
+    if (config.luxDpPrimary === true && dp === 106) {this._luxDpSeenAt = Date.now();}
     // WHY(P3150 / ZHA PR #5514): 1youk3hj DP12 unset sentinel 0xFFFFFF08 -> keep value unknown
     if (require('../../lib/tuya/UpstreamDpGuards').isUnsetFadingTime(this.getSetting?.('zb_manufacturer_name'), dp, rawValue)) {return;}
 
