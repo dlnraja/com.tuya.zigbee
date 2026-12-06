@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.289": {
+    "en": "Changed: reported Unknown couples kept through publish compaction.",
+    "fr": "Modifié : reported Unknown couples kept through publish compaction."
+  },
   "1.0.288": {
     "en": "Fixed: valves & battery reporting and pairing and device recognition (TS0207).",
     "fr": "Corrigé : vannes & niveau de batterie et appairage et reconnaissance des appareils (TS0207)."
