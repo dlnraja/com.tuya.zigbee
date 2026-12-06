@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.287": {
+    "en": "New: device support (TS0603, TS0001, TS0002). Fixed: general reliability (TS0002, TS004F). Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : prise en charge des appareils (TS0603, TS0001, TS0002). Corrigé : fiabilité générale (TS0002, TS004F). En coulisses : tests et contrôles de publication."
+  },
   "1.0.286": {
     "en": "Fixed: presence radars & motion sensors (ZG-204Z, ZG-204).",
     "fr": "Corrigé : radars de présence & détecteurs de mouvement (ZG-204Z, ZG-204)."
