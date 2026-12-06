@@ -2479,6 +2479,30 @@
       "pid": "TS0002",
       "driverId": "switch_2gang",
       "note": "P3500 2026-12-05: MOES ZML4LT2 2-gang module, interview in Homey forum 156967 #145 (EP1+EP2 genOnOff, devId 256, 0xE000/0xE001, router); same layout as sibling _TZ3000_criiahcg (Z2M ZM4LT2, TS0002_switch_module)"
+    },
+    {
+      "mfr": "_TZE204_vw5ufrvc",
+      "pid": "TS0601",
+      "driverId": "air_quality_co2",
+      "note": "P3511 2026-12-06 GH#693: 5-in-1 air quality sensor paired as Unknown on 9.0.1671; couple is in the source driver but the publish compaction dropped it (replayed compact + TS0601 top-up + sourced pass). zhc tuya.ts TS0601_air_quality_sensor_3: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L5112"
+    },
+    {
+      "mfr": "_TZ3000_kt7obmnn",
+      "pid": "TS0042",
+      "driverId": "button_wireless_2",
+      "note": "P3511 2026-12-06 GH#686: 2-button remote paired as Unknown on 9.0.1663; couple is in the source driver but the publish compaction dropped it. SmartThings obmaz zigbee-tuya-button fingerprints.yaml lists _TZ3000_kt7obmnn TS0042: https://github.com/obmaz/smartthings_edge_driver/blob/master/drivers/zigbee-tuya-button/fingerprints.yaml"
+    },
+    {
+      "mfr": "_TZE200_rhgsbacq",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3511 2026-12-06 GH#683: 4-in-1 mmWave sensor paired as Unknown on 9.0.1658/9.0.1664; couple is in the source driver but the publish compaction dropped it. zhc hobeian.ts ZG-204ZV (TS0601 _TZE200_uli8wasj/_TZE200_grgol3xp/_TZE200_rhgsbacq): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/hobeian.ts"
+    },
+    {
+      "mfr": "_TZE284_agcxaw3f",
+      "pid": "TS0601",
+      "driverId": "device_radiator_valve",
+      "note": "P3512 2026-12-06 GH#694: Beok BOT-R15W wall thermostat (battery). Exact bot_r15w DP profile in device_radiator_valve (DP1 mode bool, DP2 setpoint /10, DP3 temp /10, DP9 lock, DP101 running, DP113 battery). Before this pin the couple only shipped through the TS0601 top-up. zhc tuya.ts BOT-R15W: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L16182"
     }
   ]
 }

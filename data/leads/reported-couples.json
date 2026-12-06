@@ -115,6 +115,21 @@
       "mfr": "_TZ3210_j4pdtz9v",
       "pid": "TS0001",
       "source": "PR #577 iassael fingerbot (P3248)"
+    },
+    {
+      "mfr": "_TZE204_vw5ufrvc",
+      "pid": "TS0601",
+      "source": "GH#693 ips219 Homey advanced settings (exact wire string), Unknown on 9.0.1671. zhc tuya.ts TS0601_air_quality_sensor_3 (P3511)"
+    },
+    {
+      "mfr": "_TZ3000_kt7obmnn",
+      "pid": "TS0042",
+      "source": "GH#686 JohnHomey Homey Developer Tools (exact wire string), Unknown on 9.0.1663. SmartThings obmaz zigbee-tuya-button (P3511)"
+    },
+    {
+      "mfr": "_TZE200_rhgsbacq",
+      "pid": "TS0601",
+      "source": "GH#683 ericnobel Homey advanced settings (exact wire string), Unknown on 9.0.1658/9.0.1664. zhc hobeian.ts ZG-204ZV (P3511)"
     }
   ]
 }
