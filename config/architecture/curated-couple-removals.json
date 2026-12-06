@@ -1071,6 +1071,25 @@
       ],
       "why": "P3212 (2026-11-02): Saswell SEA801 TRV (zhc saswell.ts) was on climate_sensor, which has no setpoint/valve control. Owner is now radiator_valve with the 'saswell' DP profile (101 state, 102 local temp/10, 103 setpoint/10, 104 valve, 105 battery low). Canonical forms kept on radiator_valve; case duplicates dropped. One couple, one driver.",
       "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/saswell.ts (SEA801 fingerprints)"
+    },
+    {
+      "driver": "climate_sensor",
+      "mfr": [
+        "_tze200_stvgmdjz",
+        "_TZE200_stvgmdjz",
+        "_TZE200_STVGMDJZ",
+        "_tze200_STVGMDJZ",
+        "_tze200_ydkqbmpt",
+        "_TZE200_ydkqbmpt",
+        "_TZE200_YDKQBMPT",
+        "_tze200_YDKQBMPT",
+        "_tze200_z3u99qxt",
+        "_TZE200_z3u99qxt",
+        "_TZE200_Z3U99QXT",
+        "_tze200_Z3U99QXT"
+      ],
+      "why": "P3218/P3521 (owner approved 2026-12-06, t1131s5972): Moes SFL02-Z-1 (zhc moes.ts) is a TS0601 1-gang wall switch, not a climate sensor; moved to switch_1gang as on master, relay DP24. One couple, one driver.",
+      "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts (SFL02-Z-1)"
     }
   ]
 }

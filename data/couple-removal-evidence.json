@@ -412,10 +412,10 @@
     {
       "couple": "_TZE200_stvgmdjz|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3218",
-      "verdict": "moved to switch_1gang (DP1 onoff); SFL02 switch is not a climate sensor",
+      "pr": "P3218/P3521",
+      "verdict": "Moes SFL02-Z-1 is a TS0601 1-gang wall switch (zhc moes.ts), not a climate sensor; moved to switch_1gang as on master, relay DP24; owner approved 2026-12-06 (t1131s5972)",
       "sources": {
-        "z2m": "z2m:SFL02 moes.ts",
+        "z2m": "z2m:SFL02-Z-1; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts (tuya.fingerprint TS0601 _TZE200_stvgmdjz, _TZE284_stvgmdjz, _TZE200_ydkqbmpt, _TZE200_z3u99qxt)",
         "zha": "not checked",
         "deconz": "not checked",
         "blakadder": "not checked",
@@ -430,10 +430,10 @@
     {
       "couple": "_TZE284_stvgmdjz|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3218",
-      "verdict": "moved to switch_1gang (DP1 onoff); SFL02 switch is not a climate sensor",
+      "pr": "P3218/P3521",
+      "verdict": "Moes SFL02-Z-1 is a TS0601 1-gang wall switch (zhc moes.ts), not a climate sensor; moved to switch_1gang as on master, relay DP24; owner approved 2026-12-06 (t1131s5972)",
       "sources": {
-        "z2m": "z2m:SFL02 moes.ts",
+        "z2m": "z2m:SFL02-Z-1; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts (tuya.fingerprint TS0601 _TZE200_stvgmdjz, _TZE284_stvgmdjz, _TZE200_ydkqbmpt, _TZE200_z3u99qxt)",
         "zha": "not checked",
         "deconz": "not checked",
         "blakadder": "not checked",
@@ -448,10 +448,10 @@
     {
       "couple": "_TZE200_ydkqbmpt|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3218",
-      "verdict": "moved to switch_1gang (DP1 onoff); SFL02 switch is not a climate sensor",
+      "pr": "P3218/P3521",
+      "verdict": "Moes SFL02-Z-1 is a TS0601 1-gang wall switch (zhc moes.ts), not a climate sensor; moved to switch_1gang as on master, relay DP24; owner approved 2026-12-06 (t1131s5972)",
       "sources": {
-        "z2m": "z2m:SFL02 moes.ts",
+        "z2m": "z2m:SFL02-Z-1; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts (tuya.fingerprint TS0601 _TZE200_stvgmdjz, _TZE284_stvgmdjz, _TZE200_ydkqbmpt, _TZE200_z3u99qxt)",
         "zha": "not checked",
         "deconz": "not checked",
         "blakadder": "not checked",
@@ -466,10 +466,10 @@
     {
       "couple": "_TZE200_z3u99qxt|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3218",
-      "verdict": "moved to switch_1gang (DP1 onoff); SFL02 switch is not a climate sensor",
+      "pr": "P3218/P3521",
+      "verdict": "Moes SFL02-Z-1 is a TS0601 1-gang wall switch (zhc moes.ts), not a climate sensor; moved to switch_1gang as on master, relay DP24; owner approved 2026-12-06 (t1131s5972)",
       "sources": {
-        "z2m": "z2m:SFL02 moes.ts",
+        "z2m": "z2m:SFL02-Z-1; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts (tuya.fingerprint TS0601 _TZE200_stvgmdjz, _TZE284_stvgmdjz, _TZE200_ydkqbmpt, _TZE200_z3u99qxt)",
         "zha": "not checked",
         "deconz": "not checked",
         "blakadder": "not checked",
