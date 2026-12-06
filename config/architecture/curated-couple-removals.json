@@ -1090,6 +1090,26 @@
       ],
       "why": "P3218/P3521 (owner approved 2026-12-06, t1131s5972): Moes SFL02-Z-1 (zhc moes.ts) is a TS0601 1-gang wall switch, not a climate sensor; moved to switch_1gang as on master, relay DP24. One couple, one driver.",
       "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts (SFL02-Z-1)"
+    },
+    {
+      "driver": "usb_dongle_triple",
+      "mfr": [
+        "_tz3000_cicwjqth",
+        "_TZ3000_CICWJQTH",
+        "_TZ3000_cicwjqth",
+        "_tz3000_CICWJQTH"
+      ],
+      "why": "2026-12-06 owner approved 2026-12-06 GH#680 (dlnraja t1131s5972): _TZ3000_cicwjqth + TS011F is the GreenSun HSC-ZW-EU single outdoor smart plug with power monitoring (zhc tuya.ts TS011F_plug_1 whitelabel), not a 3-port USB dongle. Moves from usb_dongle_triple to plug_energy_monitor (EP1 clusters 6 + 2820 as in the user's report). One couple, one driver.",
+      "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS011F_plug_1 whitelabel GreenSun HSC-ZW-EU, _TZ3000_cicwjqth)"
+    },
+    {
+      "driver": "button_wireless_2",
+      "mfr": [],
+      "pid": [
+        "CK-BL702-SWP-01(7020)"
+      ],
+      "why": "2026-12-06 owner approved 2026-12-06 GH#681 (dlnraja t1131s5972): modelId CK-BL702-SWP-01(7020) is the Woolley BSD29/BSD59 Zigbee 3.0 smart plug with metering (zhc woolley.ts), not a wireless button. The pid leaves button_wireless_2 and stays on plug_energy_monitor.",
+      "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/woolley.ts (BSD29/BSD59, zigbeeModel CK-BL702-SWP-01(7020))"
     }
   ]
 }

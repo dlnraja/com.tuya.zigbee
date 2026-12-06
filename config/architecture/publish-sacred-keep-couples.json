@@ -2503,6 +2503,12 @@
       "pid": "TS0601",
       "driverId": "device_radiator_valve",
       "note": "P3512 2026-12-06 GH#694: Beok BOT-R15W wall thermostat (battery). Exact bot_r15w DP profile in device_radiator_valve (DP1 mode bool, DP2 setpoint /10, DP3 temp /10, DP9 lock, DP101 running, DP113 battery). Before this pin the couple only shipped through the TS0601 top-up. zhc tuya.ts BOT-R15W: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L16182"
+    },
+    {
+      "mfr": "_TZ3000_cicwjqth",
+      "pid": "TS011F",
+      "driverId": "plug_energy_monitor",
+      "note": "P3530 2026-12-06 GH#680 (owner approved): GreenSun HSC-ZW-EU outdoor plug with power monitoring, moved from usb_dongle_triple. zhc tuya.ts TS011F_plug_1 whitelabel: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts"
     }
   ]
 }
