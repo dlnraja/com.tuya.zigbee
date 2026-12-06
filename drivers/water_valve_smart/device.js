@@ -13,6 +13,12 @@ const {
 const { tuyaPercentToValvePosition, valvePositionToTuyaPercent, powerOffStateFromDp, powerOffStateToDp } = require('../../lib/tuya/valvePosition');
 
 const GARDEN_TIMER_MFRS = ['_tze200_sh1btabb', '_tze200_fphxkxue', '_tze204_sh1btabb', '_tze204_fphxkxue'];
+// WHY(P3520 / zhc giex.ts QT06_2 + lib/legacy.ts dataPoints.giexWaterValve): GiEX QT06_2 / GX02 irrigation
+// valves. DP1 is the irrigation MODE (duration/capacity), the valve STATE is DP2, battery % DP108, last
+// irrigation litres DP111, target DP104, cycle times/interval DP103/DP105, start/end/duration text
+// DP101/DP102/DP114, DP106 ignored (zhc: not a valid temperature). The generic map read DP1 as the valve
+// and wrote on/off to DP1 (= switched the mode). Exact zhc QT06_2 couples only.
+const GIEX_QT06_2_MFRS = ['_tze200_a7sghmms', '_tze204_a7sghmms', '_tze200_7ytb3h8u', '_tze204_7ytb3h8u', '_tze284_7ytb3h8u'];
 // WHY(P2464/P2468/P2473): FrankEver FK family - Z2M splits FK_V02 vs FK-BV05 DP maps
 // Interview is EF00-only [0,4,5,61184] - compose must NOT require OnOff(6).
 const FRANKEVER_FK_V02_MFRS = [
@@ -45,6 +51,10 @@ const NEO_DP101_TIMER_MFRS = ['_tze204_a9ojznj8', '_tze284_a9ojznj8'];
 // Z2M neo.ts status_sprinkler enum (DP3).
 const NEO_STATUS = ['off', 'on_auto', 'button_locked', 'on_manual_app', 'on_manual_button'];
 const TRUE_VALUES = new Set([true, 1, '1', 'true', 'open', 'on']);
+
+function isGiexTrue(value) {
+  return value === true || value === 1 || value === '1' || (typeof value === 'string' && value.toLowerCase() === 'true');
+}
 
 function isTuyaTrue(value) {
   return TRUE_VALUES.has(typeof value === 'string' ? value.toLowerCase() : value);
@@ -106,6 +116,14 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
     return this._neoCached;
   }
 
+  /** P3520: exact GiEX QT06_2 couple (zhc giex.ts), lower-case equality, no substring match. */
+  get isGiexQt06() {
+    if (this._giexCached !== undefined) {return this._giexCached;}
+    const mfr = String(this.getSetting('zb_manufacturer_name') || this.getData?.()?.manufacturerName || '').trim().toLowerCase();
+    this._giexCached = GIEX_QT06_2_MFRS.includes(mfr);
+    return this._giexCached;
+  }
+
   /**
    * WHY(P3040b): UnifiedPlugBase declares every plug mains powered, so FirmwareQuirkCompensator and
    * SmartBatteryManager stripped measure_battery (and set energy mains) on the battery families of this
@@ -115,7 +133,7 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
    */
   get isBatteryValve() {
     try {
-      return !!(this.isNeoSprinkler || this.isGardenTimer || this.isZemismart214c);
+      return !!(this.isNeoSprinkler || this.isGardenTimer || this.isZemismart214c || this.isGiexQt06);
     } catch (_e) {
       return false;
     }
@@ -146,6 +164,18 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
 
   get dpMappings() {
     const parentMappings = super.dpMappings || {};
+    if (this.isGiexQt06) {
+      // P3520: own map, no generic spread (the generic DP1 = valve entry is exactly the bug). Only the valve
+      // and the battery are exposed; mode/target/cycle/time/litres DPs stay unmapped (logged, never a capability).
+      return {
+        2: { capability: 'onoff', transform: isGiexTrue },
+        108: { capability: 'measure_battery', transform: (v) => {
+          const n = Number(v);
+          if (!Number.isFinite(n)) {return null;}
+          return Math.max(0, Math.min(100, Math.round(n)));
+        } },
+      };
+    }
     // WHY(P3037): NEO sprinkler - battery is a plain % (not mV like the METERED default), DP15 is the
     // total. Only the litre model maps DP15 to meter_water (L/1000 -> m3 = raw/1e6); the gallon models
     // keep it internal so we never show a wrong unit. Everything else stays internal (read-only).
@@ -270,6 +300,10 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
         // WHY(P3037): NEO / Nous L14 interview is EF00-only on EP1 (forum 140352#2268), no genOnOff
         forcePureTuyaDp(this, { force: true });
         this.log('[WATER-VALVE] P3037 NEO sprinkler EF00-only - pure Tuya DP (valve = DP1)');
+      } else if (this.isGiexQt06) {
+        // WHY(P3520): GiEX QT06_2 is a Tuya DP valve (zhc tuyaBase), valve = DP2
+        forcePureTuyaDp(this, { force: true });
+        this.log('[WATER-VALVE] P3520 GiEX QT06_2 EF00-only - pure Tuya DP (valve = DP2)');
       } else if (this.isZemismart214c) {
         // WHY(P2864): 214C interview is EF00-only too ([0,4,5,61184] + 0xED00), no genOnOff to talk to
         forcePureTuyaDp(this, { force: true });
@@ -280,7 +314,7 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
       await super.onNodeInit({ zclNode });
       try {
         const mgr = this.tuyaEF00Manager || this._tuyaEF00Manager;
-        if ((this.isFrankeverValve || this.isNeoSprinkler || this.isZemismart214c) && mgr && zclNode && typeof mgr.initialize === 'function') {
+        if ((this.isFrankeverValve || this.isNeoSprinkler || this.isZemismart214c || this.isGiexQt06) && mgr && zclNode && typeof mgr.initialize === 'function') {
           await mgr.initialize(zclNode);
           this.log('[WATER-VALVE] P3434b EF00-only TuyaEF00Manager.initialize armed');
         }
@@ -311,6 +345,12 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
    * WHY(P2473): FrankEver TX must use max EF00/raw cascade - never ZCL OnOff(6).
    */
   async _setOnOff(value) {
+    if (this.isGiexQt06) {
+      // P3520: the GiEX valve state is DP2 (DP1 would switch the irrigation mode)
+      this.log(`[WATER-VALVE] P3520 GiEX QT06_2 valve TX DP2=${value}`);
+      await sendEf00DpMaxFallback(this, 2, Boolean(value), 'bool');
+      return true;
+    }
     if (this.isZemismart214c) {
       // WHY(P2864): the valve is DP13 on the 214C; DP1 is the (read-only) water meter total.
       this.log(`[WATER-VALVE] P2864 Zemismart 214C valve TX DP13=${value}`);

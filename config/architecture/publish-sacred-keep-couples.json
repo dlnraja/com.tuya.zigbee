@@ -3103,6 +3103,24 @@
       "pid": "TS0601",
       "driverId": "device_radiator_valve",
       "note": "P3512 2026-12-06 GH#694: Beok BOT-R15W wall thermostat (battery). Exact bot_r15w DP profile in device_radiator_valve (DP1 mode bool, DP2 setpoint /10, DP3 temp /10, DP9 lock, DP101 running, DP113 battery). Before this pin the couple only shipped through the TS0601 top-up. zhc tuya.ts BOT-R15W: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L16182"
+    },
+    {
+      "mfr": "_TZE200_7ytb3h8u",
+      "pid": "TS0601",
+      "driverId": "water_valve_smart",
+      "note": "P3520 2026-12-06: GiEX QT06_2 / GX02 irrigation valve, exact member of the zhc giex.ts QT06_2 fingerprint next to _TZE200/_TZE204_a7sghmms already on water_valve_smart; valve DP2, mode DP1, battery DP108 (zhc lib/legacy.ts giexWaterValve)"
+    },
+    {
+      "mfr": "_TZE204_7ytb3h8u",
+      "pid": "TS0601",
+      "driverId": "water_valve_smart",
+      "note": "P3520 2026-12-06: GiEX QT06_2 / GX02 irrigation valve, exact member of the zhc giex.ts QT06_2 fingerprint next to _TZE200/_TZE204_a7sghmms already on water_valve_smart; valve DP2, mode DP1, battery DP108 (zhc lib/legacy.ts giexWaterValve)"
+    },
+    {
+      "mfr": "_TZE284_7ytb3h8u",
+      "pid": "TS0601",
+      "driverId": "water_valve_smart",
+      "note": "P3520 2026-12-06: GiEX QT06_2 / GX02 irrigation valve, exact member of the zhc giex.ts QT06_2 fingerprint next to _TZE200/_TZE204_a7sghmms already on water_valve_smart; valve DP2, mode DP1, battery DP108 (zhc lib/legacy.ts giexWaterValve)"
     }
   ]
 }
