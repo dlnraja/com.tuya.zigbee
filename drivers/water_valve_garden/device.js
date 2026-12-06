@@ -4,6 +4,17 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const VirtualButtonMixin = require('../../lib/mixins/VirtualButtonMixin');
 const UnifiedPlugBase = require('../../lib/devices/UnifiedPlugBase');
 const PhysicalButtonMixin = require('../../lib/mixins/PhysicalButtonMixin');
+const { forcePureTuyaDp, sendEf00DpMaxFallback } = require('../../lib/zigbee/Ef00OnlyInterview');
+// WHY(P3520 / zhc giex.ts QT06_2 + lib/legacy.ts dataPoints.giexWaterValve): GiEX QT06_2 / GX02 irrigation
+// valves. DP1 is the irrigation MODE (duration/capacity), the valve STATE is DP2, battery % DP108, last
+// irrigation litres DP111, target DP104, cycle times/interval DP103/DP105, start/end/duration text
+// DP101/DP102/DP114, DP106 ignored (zhc: not a valid temperature). The generic map read DP1 as the valve
+// and wrote on/off to DP1 (= switched the mode). Exact zhc QT06_2 couples only.
+const GIEX_QT06_2_MFRS = ['_tze200_a7sghmms', '_tze204_a7sghmms', '_tze200_7ytb3h8u', '_tze204_7ytb3h8u', '_tze284_7ytb3h8u'];
+function isGiexTrue(value) {
+  return value === true || value === 1 || value === '1' || (typeof value === 'string' && value.toLowerCase() === 'true');
+}
+
 
 /**
  * +==============================================================================+
@@ -19,18 +30,55 @@ class WaterValveGardenDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unif
   
   get plugCapabilities() { return ['onoff', 'measure_battery']; }
 
+  /** P3520: exact GiEX QT06_2 couple (zhc giex.ts), lower-case equality, no substring match. */
+  get isGiexQt06() {
+    if (this._giexCached !== undefined) {return this._giexCached;}
+    const mfr = String(this.getSetting('zb_manufacturer_name') || this.getData?.()?.manufacturerName || '').trim().toLowerCase();
+    this._giexCached = GIEX_QT06_2_MFRS.includes(mfr);
+    return this._giexCached;
+  }
+
   async onNodeInit({ zclNode }) {
     await this._safeInvoke(async () => { // v9.7.3: Initialization is orchestrated by the mixin hierarchy.
       // Handles battery reporting, physical button detection, and relay logic.
+      if (this.isGiexQt06) {
+        // WHY(P3520): GiEX QT06_2 is a Tuya DP valve (zhc tuyaBase), valve = DP2
+        forcePureTuyaDp(this, { force: true });
+        this.log('[VALVE-GARDEN] P3520 GiEX QT06_2 EF00-only - pure Tuya DP (valve = DP2)');
+      }
       await super.onNodeInit({ zclNode  });
       await this.initVirtualButtons();
       this.log('[VALVE-GARDEN] [OK] v9.7.3 Universal initialization complete');
     }, 'onNodeInit');
   }
 
+  /** P3520: GiEX QT06_2 valve TX goes to DP2; every other garden valve keeps the base path. */
+  async _setOnOff(value) {
+    if (this.isGiexQt06) {
+      // P3520: the GiEX valve state is DP2 (DP1 would switch the irrigation mode)
+      this.log(`[WATER-VALVE] P3520 GiEX QT06_2 valve TX DP2=${value}`);
+      await sendEf00DpMaxFallback(this, 2, Boolean(value), 'bool');
+      return true;
+    }
+    if (typeof super._setOnOff === 'function') {return super._setOnOff(value);}
+    return false;
+  }
+
   // v9.7.3: Custom DP mappings for specialized garden valve functions
   get dpMappings() {
     const parentMappings = super.dpMappings || {};
+    if (this.isGiexQt06) {
+      // P3520: own map, no generic spread (the generic DP1 = valve entry is exactly the bug). Only the valve
+      // and the battery are exposed; mode/target/cycle/time/litres DPs stay unmapped (logged, never a capability).
+      return {
+        2: { capability: 'onoff', transform: isGiexTrue },
+        108: { capability: 'measure_battery', transform: (v) => {
+          const n = Number(v);
+          if (!Number.isFinite(n)) {return null;}
+          return Math.max(0, Math.min(100, Math.round(n)));
+        } },
+      };
+    }
     return {
       ...parentMappings,
       1: { capability: 'onoff', transform: (v) => v === 1 || v === true },
