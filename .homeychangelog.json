@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.290": {
+    "en": "Fixed: wall switches & pairing and device recognition (TS0601).",
+    "fr": "Corrigé : interrupteurs & appairage et reconnaissance des appareils (TS0601)."
+  },
   "1.0.289": {
     "en": "Changed: reported Unknown couples kept through publish compaction.",
     "fr": "Modifié : reported Unknown couples kept through publish compaction."
