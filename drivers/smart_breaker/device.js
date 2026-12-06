@@ -45,6 +45,17 @@ class SmartBreakerDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedP
       };
     }
 
+    // P3523 (P3191 port from master): SUTON STB3L-125-ZJ (_TZE200/204/284_wbhaespm|TS0601, Z2M/ZHC tuya.ts):
+    // DP1 energy /100, DP6-8 phase structs (_handleDP), DP9 fault bitmap, DP16 switch. Exact couples only.
+    if (this._isSutonStb3l()) {
+      return {
+        ...parentMappings,
+        1: { capability: 'meter_power', divisor: 100 },
+        9: { capability: 'alarm_generic', transform: (v) => Number(v) !== 0 },
+        16: { capability: 'onoff', transform: (v) => v === 1 || v === true },
+      };
+    }
+
     // TOWSMR1-40 RCBO uses different DP layout: DP6-8 for energy, DP9=energy, DP10=fault
     if (isTOWSMR1) {
       return {
@@ -77,10 +88,18 @@ class SmartBreakerDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedP
     return /_(kv1nvirl|lyqazpe6|9xstqowh|mrffaamu)$/.test(mfr);
   }
 
+  _hasPhaseStruct() {
+    return this._isToqcb280() || this._isSutonStb3l();
+  }
+
+  _isSutonStb3l() {
+    return /^_tze(200|204|284)_wbhaespm$/.test(String(this.getSetting('zb_manufacturer_name') || '').toLowerCase());
+  }
+
   // #108: phase A struct feeds the main V/A/W tiles; B and C are logged only (P2519).
   _handleDP(dpId, rawValue) {
     const id = Number(dpId);
-    if ((id === 6 || id === 7 || id === 8) && this._isToqcb280()) {
+    if ((id === 6 || id === 7 || id === 8) && this._hasPhaseStruct()) {
       const ph = require('../../lib/tuya/TuyaPhaseStruct').decodePhaseVariant2(rawValue);
       if (!ph) {return;}
       if (id !== 6) {

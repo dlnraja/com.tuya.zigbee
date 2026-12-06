@@ -12,6 +12,21 @@ const VirtualButtonMixin = require('../../lib/mixins/VirtualButtonMixin');
 const PhysicalButtonMixin = require('../../lib/mixins/PhysicalButtonMixin');
 const setupSonoffTRVZB = require('../../lib/mixins/SonoffTRVZBMixin');
 
+// WHY(P3523 / P3067 family 5 port from master): ME168 differs from ME167 only above DP7 (Z2M avatto.ts ME168_AVATTO):
+// DP14 window detection switch, DP15 window state (0 = open, trueFalseEnum0) - not a battery %,
+// DP101 comfort temp /10, DP103 boost time min, DP104 boost countdown, DP105 eco temp /10.
+// Exact mfr only (zhc fingerprint TS0601 + _TZE200_ybsqljjg/_4aijvczq/_r5ksy7qo).
+const ME168_RE = /^_tze200_(ybsqljjg|4aijvczq|r5ksy7qo)$/i;
+const ME168_DPS = {
+  14: { internal: true, type: 'window_detection', writable: true },
+  15: { internal: true, type: 'window_open', transform: (v) => Number(v) === 0 },
+  101: { internal: true, type: 'comfort_temp', divisor: 10, writable: true },
+  102: { internal: true, type: 'switch_unused' },
+  103: { internal: true, type: 'boost_time', writable: true },
+  104: { internal: true, type: 'boost_countdown' },
+  105: { internal: true, type: 'eco_temp', divisor: 10, writable: true },
+};
+
 /**
  * 
  *       RADIATOR VALVE (TRV) - v5.6.0 + Bidirectional Buttons                  
@@ -75,6 +90,9 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
       // WHY(#560 TRV06 _TZE200_rxq4iti9): Z2M tuya.ts lists these in the same ME167/TRV06 definition (DP4 setpoint, DP5 temp)
       'rxq4iti9', 'yqgbrdyo', '6rdj8dzm', 'jkfbph7l', 'rxntag7i', '4utwozi2',
       'rv6iuyxb', 'c6wv4xyo', 'hvaxb2tc', 'ogx8u5z6',
+      // WHY(P3523 / P3067 family 5): AVATTO / Girier ME168 (Z2M avatto.ts ME168_AVATTO): DP2 mode, DP3 work state,
+      // DP4 setpoint /10, DP5 temperature /10, DP6 battery, DP7 lock, DP35 fault - the ME167 core.
+      'ybsqljjg', '4aijvczq', 'r5ksy7qo',
       // WHY(P2818/#2261): ANTIK ATK-TRV02 `_TZE200_fl8cuafl` - retail TV02-class (manual InS/AdA);
       // not yet in Z2M herdsman; soft ME167 map (DP4/5 ÷10) until user DP sniff proves otherwise.
       'fl8cuafl',
@@ -145,7 +163,7 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
       // Profile B: AVATTO ME167/TRV06 / thermostat_3 DP mapping
       // WHY(P2598 / Z2M#25199 / Michaelp #2253): DP4/5 are always ÷10 - never smartDivisor
       // (auto-detect can leave raw tenths as °C -> looks empty/wrong after pair).
-      return {
+      const me167 = {
         2: { capability: 'thermostat_mode', transform: (v) => ({ 0: 'auto', 1: 'heat', 2: 'off' }[v] ?? 'heat') },
         3: { internal: true, type: 'running_state', transform: (v) => v === 0 ? 'heat' : 'idle' },
         4: { capability: 'target_temperature', divisor: 10 },
@@ -167,6 +185,8 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
         101: { internal: true, type: 'eco_mode', writable: true },
         102: { internal: true, type: 'eco_temp', divisor: 10, writable: true },
       };
+      if (ME168_RE.test(mfr)) { return { ...me167, ...ME168_DPS }; }
+      return me167;
     }
     // Profile A: Standard TRV DP mapping (MOES, etc.)
     return {
