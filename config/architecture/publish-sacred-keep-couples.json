@@ -3121,6 +3121,12 @@
       "pid": "TS0601",
       "driverId": "water_valve_smart",
       "note": "P3520 2026-12-06: GiEX QT06_2 / GX02 irrigation valve, exact member of the zhc giex.ts QT06_2 fingerprint next to _TZE200/_TZE204_a7sghmms already on water_valve_smart; valve DP2, mode DP1, battery DP108 (zhc lib/legacy.ts giexWaterValve)"
+    },
+    {
+      "mfr": "_TZ3000_cicwjqth",
+      "pid": "TS011F",
+      "driverId": "plug_energy_monitor",
+      "note": "P3530 2026-12-06 GH#680 (owner approved): GreenSun HSC-ZW-EU outdoor plug with power monitoring, moved from usb_dongle_triple. zhc tuya.ts TS011F_plug_1 whitelabel: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts"
     }
   ]
 }

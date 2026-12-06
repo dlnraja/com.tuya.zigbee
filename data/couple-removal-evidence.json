@@ -1272,6 +1272,42 @@
         "git_history": "28528117f4 fix(P3457): promote ECODO ECD-ZB-REPEATER _TZ3210_cmnwaylf|TS0501B universal_zigbee -> bulb_dimmable (zhc tuya.ts tuyaLight, siblings dxroobu3/dbilpfqk); Vareo HYT001ZB + Appartme APRM-04-005 stay provisional (need per-couple DP profile) | 3285e03418 fix(P3432): HOBEIAN ZG-204ZK dead after pair (#2283) - keep Tuya DP primary for HOBEIAN DP radars (native modelId + IAS/0x0406 interview), passive EF00 RX when 0xEF00 hidden, one sleepy magic read, no 60 s poll; master CI green (AOYAN/HEOBIAN/odd-case forms off the shared radar compose, never published); add _TZE2841000000_nt4pquef to soil_sensor (#2284)",
         "sibling_pids": "_TZ3210_cmnwaylf|TS0501B"
       }
+    },
+    {
+      "couple": "_TZ3000_cicwjqth|TS011F",
+      "driver": "usb_dongle_triple",
+      "pr": "P3530",
+      "verdict": "owner approved 2026-12-06 GH#680/#681:  moved to plug_energy_monitor; zhc tuya.ts TS011F_plug_1 whitelabel GreenSun HSC-ZW-EU (single outdoor plug with power monitoring)",
+      "sources": {
+        "z2m": "not listed for TS011F",
+        "zha": "not listed for TS011F",
+        "deconz": "not listed for TS011F",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS011F",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
+        "sibling_pids": "none in kb"
+      }
+    },
+    {
+      "couple": "eWeLink|CK-BL702-SWP-01(7020)",
+      "driver": "button_wireless_2",
+      "pr": "P3530",
+      "verdict": "owner approved 2026-12-06 GH#680/#681:  pid CK-BL702-SWP-01(7020) removed from button_wireless_2, kept on plug_energy_monitor; zhc woolley.ts BSD29/BSD59 smart plug with metering (zigbeeModel)",
+      "sources": {
+        "z2m": "not listed for CK-BL702-SWP-01(7020)",
+        "zha": "not listed for CK-BL702-SWP-01(7020)",
+        "deconz": "deconz:Smart Plug (eWeLink)",
+        "blakadder": "maker in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for CK-BL702-SWP-01(7020)",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
+        "sibling_pids": "eWeLink|66666, eWeLink|CK-BL702-SWP-01(7020), eWeLink|CK-TLSR8656-SS5-01(7000), eWeLink|CK-TLSR8656-SS5-01(7002), eWeLink|CK-TLSR8656-SS5-01(7003), eWeLink|CK-TLSR8656-SS5-01(7014), eWeLink|CK-TLSR8656-SS5-01(7019), eWeLink|CK-TLSR8656-Z123SE24DY-01(7037), eWeLink|CK-TLSR8656-Z23SE11HW-01(7019), eWeLink|DS01, eWeLink|SNZB-01, eWeLink|SNZB-01P, eWeLink|SNZB-02, eWeLink|SNZB-02P, eWeLink|SNZB-03, eWeLink|SNZB-03P, eWeLink|SNZB-04, eWeLink|SNZB-04P, eWeLink|TH01, eWeLink|WB01, eWeLink|Z102LG03-1, eWeLink|ZB-CL01"
+      }
     }
   ]
 }
