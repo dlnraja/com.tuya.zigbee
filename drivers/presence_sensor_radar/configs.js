@@ -674,6 +674,70 @@ const SENSOR_CONFIGS = {
   },
 
   // TYPE G5: HOBEIAN ZG-204ZK (P2422 / P3428 Z2M hobeian.ts)
+  // TYPE G3 (P3524): ZG-205Z/A 5.8GHz/24GHz mains presence radar (TS0225 + _TZE200_2aaelwxk ...).
+  // PROFILE STATUS: UNCONFIRMED (no Homey interview/diag for this exact device yet). Best-evidence profile
+  // from two independent public sources that agree DP by DP, owner rule t1135u "implement even when unconfirmed":
+  //  - Z2M zigbee-herdsman-converters src/devices/hobeian.ts ZG-205Z/A (Koenkk + contributors, Zigbee2MQTT #18612/#19803)
+  //  - ZHA zha-device-handlers zhaquirks/tuya/tuya_motion.py (TuyaQuirkBuilder TS0225, zigpy contributors)
+  // Exact couples only (zhc fingerprint lists), routed in getSensorConfig() by manufacturer + modelId,
+  // never by manufacturer alone: _TZE200_2aaelwxk|TS0601 is the battery ZG-204ZM (HOBEIAN_ZG204ZM above).
+  // Interview signature (Z2M #19803, ZHA #2551, Johan #506/#831, Hubitat 122283): Router, mains, EP1 device type
+  // 0x0402, in-clusters 0x0000 0x0003 0x0400 0x0500 0xE000 0xE002 0xEE00 0xEF00, EP242 green power. Not the
+  // Linptech/Moes _TZ3218_ TS0225 (IAS occupancy + 0xE002 attributes): that is a different map.
+  // Rx/Tx layers: EF00 DP map below is primary (zhc + ZHA); IAS 0x0500 is only a fallback until the first DP1
+  // frame (iasMotionFallbackOnly); ZCL 0x0400 lux is only a fallback until the first DP106 frame (luxDpPrimary,
+  // Z2M #19803: ZCL value reads 100x too high). DP101 and DP122 stay internal on purpose (unconfirmed: the
+  // distance inference guards could clear a real presence), settings carry the tunables.
+  'HOBEIAN_ZG205ZA': {
+    configName: 'HOBEIAN_ZG205ZA',
+    // exact couples are routed in getSensorConfig() (ZG205ZA_COUPLES), HOBEIAN is a brand, not a manufacturer key
+    sensors: [],
+    modelId: 'ZG-205Z/A',
+    unconfirmed: true,
+    battery: false,
+    mainsPowered: true,
+    noBatteryCapability: true,
+    suppressBatteryCapability: true,
+    disableBatteryReporting: true,
+    needsPolling: false,
+    useZcl: true,
+    useIasZone: true,
+    useTuyaDP: true,
+    iasMotionFallbackOnly: true,
+    luxDpPrimary: true,
+    exactDpMap: true,
+    hasRelay: false,
+    hasIlluminance: true,
+    noTemperature: true,
+    noHumidity: true,
+    invertPresence: false,
+    writableDPs: [2, 4, 102, 104, 105, 107, 108, 109, 123],
+    // shared radar settings page -> zhc names (departure delay = fading_time, range = DP4 distance, sensitivity = DP2)
+    settingAliases: {
+      departure_delay: 'fading_time',
+      detection_range: 'large_motion_distance',
+      radar_sensitivity: 'large_motion_sensitivity',
+    },
+    dpMap: {
+      1: { cap: 'alarm_motion', type: 'presence_bool' },
+      2: { cap: null, setting: 'large_motion_sensitivity', min: 0, max: 10 },
+      4: { cap: null, setting: 'large_motion_distance', divisor: 100, min: 0, max: 10, step: 0.01 },
+      // none 0, large 1, medium 2, small 3, far 4, near 5 (zhc; ZHA names 4/5 Huge/Gigantic)
+      101: { cap: null, internal: 'motion_state' },
+      102: { cap: null, setting: 'fading_time', min: 0, max: 28800 },
+      104: { cap: null, setting: 'medium_motion_distance', divisor: 100, min: 0, max: 6, step: 0.01 },
+      105: { cap: null, setting: 'medium_motion_sensitivity', min: 0, max: 10 },
+      // raw lux (zhc valueConverter.raw since the 2024-07 fix 1a923cf, ZHA illuminance_lux): never /100
+      106: { cap: 'measure_luminance', type: 'lux_direct' },
+      107: { cap: null, setting: 'indicator', type: 'bool', enumMap: { 0: false, 1: true } },
+      108: { cap: null, setting: 'small_detection_distance', divisor: 100, min: 0, max: 6, step: 0.01 },
+      109: { cap: null, setting: 'small_detection_sensitivity', min: 0, max: 10 },
+      // zhc only: target_distance /100 (m)
+      122: { cap: null, internal: 'target_distance', divisor: 100 },
+      123: { cap: null, setting: 'minimum_range', divisor: 100, min: 0, max: 6, step: 0.01 },
+    }
+  },
+
   'HOBEIAN_ZG204ZK': {
     configName: 'HOBEIAN_ZG204ZK',
     sensors: ['_TZE200_ka8l86iu', '_TZE200_zbfmvj13', '_TZE204_ka8l86iu', '_TZE204_zbfmvj13', '_TZE284_ka8l86iu', '_TZE284_zbfmvj13'],
@@ -877,10 +941,29 @@ for (const [configName, config] of Object.entries(SENSOR_CONFIGS)) {
   }
 }
 
+// P3524 ZG-205Z/A exact couples (zhc hobeian.ts fingerprint + ZHA tuya_motion.py TS0225 quirk). Lower-case keys.
+// TS0225 + _TZD200_ pair is zhc only (HYSYIOT HS205Z/A whitelabel). HOBEIAN is matched on the 7016 module only.
+const ZG205ZA_COUPLES = {
+  'TS0225': ['_tze200_2aaelwxk', '_tze200_crq3r3la', '_tzd200_sjq0qok6', '_tzd200_1a9lu9iy'],
+  'CK-BL702-MWS-01(7016)': ['hobeian', '_tze200_crq3r3la'],
+};
+// zhc zigbeeModel / modelID-only fingerprints of the same definition
+const ZG205ZA_MODEL_IDS = ['ZG-205Z/A', 'HS205Z/A', 'HS205Z'];
+function isZg205zaCouple(cleanMfr, modelUpper) {
+  if (!modelUpper) {return false;}
+  if (ZG205ZA_MODEL_IDS.includes(modelUpper)) {return true;}
+  const mfrs = ZG205ZA_COUPLES[modelUpper];
+  return !!mfrs && mfrs.includes(normalize(cleanMfr));
+}
+
 function getSensorConfig(manufacturerName, modelId = null) {
   // WHY(P2421/P2422): route by modelId first, then verified TZE mfr - never invent pid.
   const cleanMfr = manufacturerName && manufacturerName !== 'null' ? String(manufacturerName).trim() : '';
   const model = modelId && modelId !== 'null' ? String(modelId).trim().toUpperCase() : '';
+  // WHY(P3524): exact ZG-205Z/A couples first (TS0225 + _TZE200_2aaelwxk is NOT the ZG-204ZM map). Unconfirmed profile.
+  if (isZg205zaCouple(cleanMfr, model)) {
+    return { ...SENSOR_CONFIGS.HOBEIAN_ZG205ZA, configName: 'HOBEIAN_ZG205ZA' };
+  }
   // WHY(P3491): exact modelId ZG-204Z (plain PIR) - must precede every includes() route below.
   if (model === 'ZG-204Z') {
     return { ...SENSOR_CONFIGS.HOBEIAN_ZG204Z, configName: 'HOBEIAN_ZG204Z' };
@@ -995,6 +1078,9 @@ function transformPresence(value, type, invertPresence, configName) {
 
 module.exports = {
   SENSOR_CONFIGS,
+  ZG205ZA_COUPLES,
+  ZG205ZA_MODEL_IDS,
+  isZg205zaCouple,
   getSensorConfig,
   transformPresence,
   normalize,
