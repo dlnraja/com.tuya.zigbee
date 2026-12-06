@@ -2491,6 +2491,12 @@
       "pid": "TS0601",
       "driverId": "wall_thermostat",
       "note": "P3471 port of P3423: zhc tuya.ts Tervix 119710 room thermostat (DP16 room temp /10, DP50 setpoint /10 on its own core map)"
+    },
+    {
+      "mfr": "_TZ3000_ao0jtacj",
+      "pid": "TS0002",
+      "driverId": "switch_2gang",
+      "note": "P3500 2026-12-05: MOES ZML4LT2 2-gang module, interview in Homey forum 156967 #145 (EP1+EP2 genOnOff, devId 256, 0xE000/0xE001, router); same layout as sibling _TZ3000_criiahcg (Z2M ZM4LT2, TS0002_switch_module)"
     }
   ]
 }
