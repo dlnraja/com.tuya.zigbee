@@ -184,7 +184,9 @@ test('P3495 GM25TEQ: inverted by default only when paired after this change (onA
 
 test('P3495 only GM25TEQ couples carry inv; ADCBZI01 and ZM25RX invert_cover are NOT guessed', () => {
   const inv = Object.keys(P.PROFILES).filter((k) => P.PROFILES[k].inv).sort();
-  assert.deepStrictEqual(inv, ['_tze200_xtrnjaoz|TS0601', '_tze204_xtrnjaoz|TS0601', '_tze284_8whfphjv|TS0601']);
+  // P3532: + ZM25TQ _TZE284_fzo2pocs (zhc 1ad0067 / #14022: the _TZE284_ form always uses coverPositionInverted).
+  assert.deepStrictEqual(inv, ['_tze200_xtrnjaoz|TS0601', '_tze204_xtrnjaoz|TS0601', '_tze284_8whfphjv|TS0601', '_tze284_fzo2pocs|TS0601']);
+  assert.strictEqual(P.invertDefault('_TZE200_fzo2pocs', 'TS0601'), false, 'ZM25TQ _TZE200_ form reports the position as is');
   assert.strictEqual(P.invertDefault('_TZ3210_sxtfesc6', 'TS030F'), false, 'zhc inverts only the DP3 report of ADCBZI01');
   assert.strictEqual(P.invertDefault('_TZE200_7eue9vhc', 'TS0601'), false, 'ZM25RX invert_cover is a zhc user option');
 });
