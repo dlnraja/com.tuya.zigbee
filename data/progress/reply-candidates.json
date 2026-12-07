@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T14:21:08.487Z",
+  "generated": "2026-12-07T16:54:37.784Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,38 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 42
+    "issues": 48
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 3743,
+      "reason": "not found"
+    },
+    {
+      "issue": 472,
+      "reason": "pull request"
+    },
+    {
+      "issue": 289,
+      "reason": "closed"
+    },
+    {
+      "issue": 473,
+      "reason": "pull request"
+    },
+    {
+      "issue": 479,
+      "reason": "pull request"
+    },
+    {
+      "issue": 680,
+      "reason": "closed"
+    },
+    {
+      "issue": 681,
+      "reason": "closed"
+    },
     {
       "issue": 686,
       "about": "bouton — `_TZ3000_kt7obmnn` `TS0042`",
@@ -181,34 +209,6 @@
     },
     {
       "issue": 2275,
-      "reason": "not found"
-    },
-    {
-      "issue": 2277,
-      "reason": "not found"
-    },
-    {
-      "issue": 2270,
-      "reason": "not found"
-    },
-    {
-      "issue": 2268,
-      "reason": "not found"
-    },
-    {
-      "issue": 2278,
-      "reason": "not found"
-    },
-    {
-      "issue": 2283,
-      "reason": "not found"
-    },
-    {
-      "issue": 2284,
-      "reason": "not found"
-    },
-    {
-      "issue": 2281,
       "reason": "not found"
     }
   ]

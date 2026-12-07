@@ -1593,6 +1593,38 @@
    "ref": "952d0369d9",
    "title": "feat: Salus SQ610RFNH and KL08RF: expose thermostat settings and wiring centre zones (#14041)",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/952d0369d98783529bd8c657ba4247dc38d66fe6"
+  },
+  {
+   "at": "2026-12-07T16:52:49.804Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "3c46e27827",
+   "title": "feat(devices): add Acmelec AE-T7-D thermostat",
+   "url": "https://github.com/make-all/tuya-local/commit/3c46e2782792dd9f2c8254c185efce69c957e35a"
+  },
+  {
+   "at": "2026-12-07T16:52:49.804Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "631e045932",
+   "title": "fix(manifest): list tuya as a dependency",
+   "url": "https://github.com/make-all/tuya-local/commit/631e045932480c4a8465265099d01d61061ee8b1"
+  },
+  {
+   "at": "2026-12-07T16:52:49.804Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "45b5591bf8",
+   "title": "Fix TS0222 illuminance datapoint and decode IAS status",
+   "url": "https://github.com/kkossev/Hubitat/commit/45b5591bf8edf1d66766cdcc748ea17e3f5b48d2"
+  },
+  {
+   "at": "2026-12-07T16:52:49.804Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "eeeae7710e",
+   "title": "Update Tuya temperature display HPM manifest",
+   "url": "https://github.com/kkossev/Hubitat/commit/eeeae7710e8dc95e4243d9549cf9cf58664341aa"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-06T14:19:25.127Z",
+ "updatedAt": "2026-12-07T16:52:49.763Z",
  "cap": 300,
  "seenKeys": [
   "ci-fail:40227923450:1",
@@ -583,7 +583,10 @@
   "ci-fail:46730533341:1",
   "ci-fail:46701151182:1",
   "ci-fail:47655001895:1",
-  "ci-fail:47561629128:1"
+  "ci-fail:47561629128:1",
+  "ci-fail:47800926515:1",
+  "ci-fail:47712590178:1",
+  "ci-recovered:47861784694"
  ],
  "signatures": {
   "c567adb8a6e1": {
@@ -1303,8 +1306,8 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-10-26T11:01:05.103Z",
-   "lastSeen": "2026-12-01T23:44:37.461Z",
-   "fails": 7,
+   "lastSeen": "2026-12-07T16:52:48.332Z",
+   "fails": 8,
    "transient": 4,
    "recovered": 0,
    "branches": [
@@ -1355,6 +1358,10 @@
     ],
     [
      "2026-12-01T23:44:37.461Z",
+     "f"
+    ],
+    [
+     "2026-12-07T16:52:48.332Z",
      "f"
     ]
    ]
@@ -3346,8 +3353,8 @@
    "unit": "semantic review / Exact couples, weakened tests, identity",
    "test": "",
    "firstSeen": "2026-11-14T12:05:20.451Z",
-   "lastSeen": "2026-12-06T14:19:22.965Z",
-   "fails": 12,
+   "lastSeen": "2026-12-07T16:52:46.824Z",
+   "fails": 13,
    "transient": 0,
    "recovered": 0,
    "branches": [
@@ -3403,6 +3410,10 @@
     ],
     [
      "2026-12-06T14:19:22.965Z",
+     "f"
+    ],
+    [
+     "2026-12-07T16:52:46.824Z",
      "f"
     ]
    ]
@@ -4678,6 +4689,27 @@
     [
      "2026-12-01T23:44:39.071Z",
      "f"
+    ]
+   ]
+  },
+  "12d302015b6d": {
+   "category": "other",
+   "workflow": "KB refresh (weekly)",
+   "unit": "same commit",
+   "test": "",
+   "firstSeen": "2026-12-07T16:52:49.722Z",
+   "lastSeen": "2026-12-07T16:52:49.722Z",
+   "fails": 0,
+   "transient": 0,
+   "recovered": 1,
+   "branches": [
+    "master"
+   ],
+   "sample": "##[error]Process completed with exit code 1.",
+   "events": [
+    [
+     "2026-12-07T16:52:49.722Z",
+     "r"
     ]
    ]
   }

@@ -1,13 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-06T14:19:25.084Z",
+ "watermark": "2026-12-07T16:52:49.722Z",
  "seen": [
-  "self-maintain:2026-10-28",
-  "ci-fail:40536744357:1",
-  "ci-fail:40509850186:1",
-  "watchdog-run:2026-10-28",
-  "automation-loop:2026-10-28",
-  "self-maintain:2026-10-29",
   "ci-fail:40729815939:1",
   "ci-fail:40701612319:1",
   "watchdog-run:2026-10-29",
@@ -601,15 +595,21 @@
   "automation-loop:2026-12-05",
   "self-maintain:2026-12-06",
   "ci-fail:47655001895:1",
-  "ci-fail:47561629128:1"
+  "ci-fail:47561629128:1",
+  "watchdog-run:2026-12-06",
+  "automation-loop:2026-12-06",
+  "self-maintain:2026-12-07",
+  "ci-fail:47800926515:1",
+  "ci-fail:47712590178:1",
+  "ci-recovered:47861784694"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 41,
+   "ok": 42,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 41,
+   "okStreak": 42,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-06T14:19:19.049Z",
+   "lastAt": "2026-12-07T16:52:42.352Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -672,14 +672,13 @@
   },
   "node22-tests.yml": {
    "ok": 0,
-   "fail": 187,
+   "fail": 188,
    "transient": 15,
    "warn": 8,
    "okStreak": 0,
-   "failStreak": 187,
+   "failStreak": 188,
    "last": [
     "fail",
-    "fail",
     "transient",
     "transient",
     "transient",
@@ -687,9 +686,10 @@
     "fail",
     "fail",
     "fail",
-    "warn"
+    "warn",
+    "fail"
    ],
-   "lastAt": "2026-12-01T23:45:57.444Z",
+   "lastAt": "2026-12-07T16:52:48.332Z",
    "hint": "backoff"
   },
   "syntax-check.yml": {
@@ -817,14 +817,13 @@
    "hint": "backoff"
   },
   "workflow-watchdog": {
-   "ok": 8,
+   "ok": 9,
    "fail": 0,
    "transient": 0,
    "warn": 32,
-   "okStreak": 8,
+   "okStreak": 9,
    "failStreak": 0,
    "last": [
-    "warn",
     "warn",
     "ok",
     "warn",
@@ -833,17 +832,18 @@
     "warn",
     "warn",
     "warn",
-    "warn"
+    "warn",
+    "ok"
    ],
-   "lastAt": "2026-12-05T14:14:47.352Z",
+   "lastAt": "2026-12-06T14:20:43.674Z",
    "hint": "normal"
   },
   "automation-loop": {
-   "ok": 40,
+   "ok": 41,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 40,
+   "okStreak": 41,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-05T14:15:03.992Z",
+   "lastAt": "2026-12-06T14:21:09.580Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
@@ -941,16 +941,17 @@
    "hint": "normal"
   },
   "kb-refresh.yml": {
-   "ok": 0,
+   "ok": 1,
    "fail": 1,
    "transient": 0,
    "warn": 0,
-   "okStreak": 0,
-   "failStreak": 1,
+   "okStreak": 1,
+   "failStreak": 0,
    "last": [
-    "fail"
+    "fail",
+    "ok"
    ],
-   "lastAt": "2026-11-02T13:27:01.672Z",
+   "lastAt": "2026-12-07T16:52:49.722Z",
    "hint": "normal"
   },
   "fetch-diags.yml": {
@@ -1055,11 +1056,11 @@
   },
   "autonomous-review.yml": {
    "ok": 0,
-   "fail": 66,
+   "fail": 67,
    "transient": 0,
    "warn": 4,
    "okStreak": 0,
-   "failStreak": 66,
+   "failStreak": 67,
    "last": [
     "fail",
     "fail",
@@ -1072,7 +1073,7 @@
     "fail",
     "fail"
    ],
-   "lastAt": "2026-12-06T14:19:25.084Z",
+   "lastAt": "2026-12-07T16:52:46.824Z",
    "hint": "backoff"
   },
   "capability-coherence.yml": {
