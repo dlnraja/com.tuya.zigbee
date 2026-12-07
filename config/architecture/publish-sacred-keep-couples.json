@@ -2551,6 +2551,12 @@
       "pid": "TS1001",
       "driverId": "remote_dimmer",
       "note": "P3532 2026-12-07 KB daily: zhc lidl.ts Livarno Lux FB21-001 remote (same extend as FB20-002 _TYZB01_bngwdjsr on this driver; battery + voltage exposed since c765ddc). The maker was only on scene_switch_1 without TS1001. https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/lidl.ts#L342"
+    },
+    {
+      "mfr": "eWeLink",
+      "pid": "CK-BL702-SWP-01(7020)",
+      "driverId": "plug_energy_monitor_ckbl702",
+      "note": "P3531 2026-12-06 GH#681 (owner t1134u): exact-pair so the Woolley BSD29 / ELIVCO LSPA9 plug pairs without adding eWeLink to plug_energy_monitor"
     }
   ]
 }

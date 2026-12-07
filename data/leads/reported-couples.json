@@ -135,6 +135,11 @@
       "mfr": "_TZ3000_cicwjqth",
       "pid": "TS011F",
       "source": "GH#680 john1v (exact wire string), shown as triple socket; owner approved move to plug_energy_monitor 2026-12-06. zhc tuya.ts GreenSun HSC-ZW-EU (P3530)"
+    },
+    {
+      "mfr": "eWeLink",
+      "pid": "CK-BL702-SWP-01(7020)",
+      "source": "GH#681 john1v ELIVCO LSPA9 (P3531 exact-pair plug_energy_monitor_ckbl702)"
     }
   ]
 }
