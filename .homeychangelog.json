@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.609": {
+  "5.12.610": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.609": {
+    "en": "Fixed: pairing and device recognition (TS011F).",
+    "fr": "Corrigé : appairage et reconnaissance des appareils (TS011F)."
   },
   "5.12.608": {
     "en": "Changed: Beok BOT-R15W exact bot_r15w DP profile on device_radiator_valve.",
