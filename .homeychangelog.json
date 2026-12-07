@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1677": {
+    "en": "New: smart plugs & pairing and device recognition (TS0601, TS011F, TS0202). Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : prises connectées & appairage et reconnaissance des appareils (TS0601, TS011F, TS0202). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1676": {
-    "en": "New: presence radars & motion sensors (ZG-205Z, TS0225, ZG-204ZM).",
-    "fr": "Nouveau : radars de présence & détecteurs de mouvement (ZG-205Z, TS0225, ZG-204ZM)."
+    "en": "New: presence radars & motion sensors (ZG-205Z, TS0225, ZG-204ZM)."
   },
   "9.0.1675": {
     "en": "Fixed: pairing and device recognition (TS011F). Behind the scenes: tests and publishing checks."
@@ -967,8 +970,5 @@
   },
   "9.0.1658": {
     "en": "Fixed: pairing and device recognition: intake triage report file names artifact-safe (P3469)."
-  },
-  "9.0.1657": {
-    "en": "Fixed: motion sensors & climate sensors."
   }
 }
