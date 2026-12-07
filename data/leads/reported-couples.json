@@ -130,6 +130,11 @@
       "mfr": "_TZE200_rhgsbacq",
       "pid": "TS0601",
       "source": "GH#683 ericnobel Homey advanced settings (exact wire string), Unknown on 9.0.1658/9.0.1664. zhc hobeian.ts ZG-204ZV (P3511, stable port P3535)"
+    },
+    {
+      "mfr": "_TZ3000_cicwjqth",
+      "pid": "TS011F",
+      "source": "GH#680 john1v (exact wire string), shown as triple socket; owner approved move to plug_energy_monitor 2026-12-06. zhc tuya.ts GreenSun HSC-ZW-EU (P3530)"
     }
   ]
 }

@@ -1218,6 +1218,42 @@
         "git_history": "51a86ac373 v9.0.217: 431 drivers, 2737 FPs [skip ci] | a98486fc78 fix(P44): R9 — 5 typo fixes + 1450 mfrs + 17 pids to driver.compose.json | 7b64ef71f1 v9.0.192: 430 drivers, 2637 FPs [skip ci]",
         "sibling_pids": "_TZE284_ac0fhfiq|TS0601"
       }
+    },
+    {
+      "couple": "_TZ3000_cicwjqth|TS011F",
+      "driver": "usb_dongle_triple",
+      "pr": "P3530",
+      "verdict": "owner approved 2026-12-06 GH#680/#681:  moved to plug_energy_monitor; zhc tuya.ts TS011F_plug_1 whitelabel GreenSun HSC-ZW-EU (single outdoor plug with power monitoring)",
+      "sources": {
+        "z2m": "not listed for TS011F",
+        "zha": "not listed for TS011F",
+        "deconz": "not listed for TS011F",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for TS011F",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "594276e814 fix(changelog P3075): stable bump/ensure-next write precise en/fr notes from our own commits (describe), stop at the last chore version bump instead of reading 400 subjects; test",
+        "sibling_pids": "none in kb"
+      }
+    },
+    {
+      "couple": "eWeLink|CK-BL702-SWP-01(7020)",
+      "driver": "button_wireless_2",
+      "pr": "P3530",
+      "verdict": "owner approved 2026-12-06 GH#680/#681:  pid CK-BL702-SWP-01(7020) removed from button_wireless_2, kept on plug_energy_monitor; zhc woolley.ts BSD29/BSD59 smart plug with metering (zigbeeModel)",
+      "sources": {
+        "z2m": "not listed for CK-BL702-SWP-01(7020)",
+        "zha": "not listed for CK-BL702-SWP-01(7020)",
+        "deconz": "deconz:Smart Plug (eWeLink)",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not listed for CK-BL702-SWP-01(7020)",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "6d02f83101 fix(P3310): stable no longer packs xlarge refs to missing images nor specs/ | 594276e814 fix(changelog P3075): stable bump/ensure-next write precise en/fr notes from our own commits (describe), stop at the last chore version bump instead of reading 400 subjects; test",
+        "sibling_pids": "eWeLink|66666, eWeLink|CK-BL702-SWP-01(7020), eWeLink|CK-TLSR8656-SS5-01(7000), eWeLink|CK-TLSR8656-SS5-01(7002), eWeLink|CK-TLSR8656-SS5-01(7003), eWeLink|CK-TLSR8656-SS5-01(7014), eWeLink|CK-TLSR8656-SS5-01(7019), eWeLink|CK-TLSR8656-Z123SE24DY-01(7037), eWeLink|CK-TLSR8656-Z23SE11HW-01(7019), eWeLink|DS01, eWeLink|SNZB-01, eWeLink|SNZB-01P, eWeLink|SNZB-02, eWeLink|SNZB-02P, eWeLink|SNZB-03, eWeLink|SNZB-03P, eWeLink|SNZB-04, eWeLink|SNZB-04P, eWeLink|TH01, eWeLink|WB01, eWeLink|Z102LG03-1, eWeLink|ZB-CL01"
+      }
     }
   ]
 }
