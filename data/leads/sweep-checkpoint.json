@@ -25144,7 +25144,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -25161,7 +25161,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#918",
@@ -25175,7 +25181,7 @@
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -25192,7 +25198,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#922",
@@ -25250,7 +25262,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -25267,7 +25279,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#931",
@@ -25378,7 +25396,7 @@
     },
     {
       "id": "forum:140352#946",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/140352/946",
       "mfrs": [],
@@ -25391,7 +25409,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply explaining how to request a device, no device of its own.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#947",
@@ -25505,7 +25526,7 @@
     },
     {
       "id": "forum:26439#5156",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5156",
       "mfrs": [],
@@ -25518,7 +25539,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply about generic Zigbee power monitoring, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5160",
@@ -25554,7 +25578,7 @@
     },
     {
       "id": "forum:26439#5163",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5163",
       "mfrs": [],
@@ -25567,7 +25591,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to run an interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5164",
@@ -25592,7 +25619,7 @@
     },
     {
       "id": "forum:26439#5165",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5165",
       "mfrs": [],
@@ -25607,7 +25634,10 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5167",
@@ -25641,7 +25671,7 @@
     },
     {
       "id": "forum:26439#5172",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5172",
       "mfrs": [],
@@ -25657,11 +25687,14 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about release timing, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5176",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "calabuta",
       "link": "https://community.homey.app/t/26439/5176",
       "mfrs": [],
@@ -25677,11 +25710,14 @@
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to build a local copy of the app.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5179",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rudi_Hendrix",
       "link": "https://community.homey.app/t/26439/5179",
       "mfrs": [],
@@ -25694,7 +25730,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: where manufacturerName/productId go in driver.compose.json.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5182",
@@ -25765,7 +25804,7 @@
     },
     {
       "id": "forum:26439#5196",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "SunBeech",
       "link": "https://community.homey.app/t/26439/5196",
       "mfrs": [],
@@ -25778,11 +25817,14 @@
         "couples": [],
         "candidates": [],
         "sources": 1
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5198",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5198",
       "mfrs": [],
@@ -25798,7 +25840,10 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about using interview data, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5200",
@@ -25857,7 +25902,7 @@
     },
     {
       "id": "forum:26439#5215",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5215",
       "mfrs": [],
@@ -25870,7 +25915,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: Tuya ids differ between units, read post 1.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5218",
@@ -25891,7 +25939,7 @@
     },
     {
       "id": "forum:26439#5220",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5220",
       "mfrs": [],
@@ -25904,7 +25952,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: generic mesh advice.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5222",
@@ -26059,7 +26110,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -26072,7 +26123,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5264",
@@ -48403,7 +48457,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -48420,11 +48474,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -48441,7 +48501,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#924",
@@ -48466,7 +48532,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -48483,7 +48549,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "johan-issue:826",
@@ -50100,7 +50172,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -50117,11 +50189,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -50138,11 +50216,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -50159,7 +50243,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5194",
@@ -50235,7 +50325,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -50248,7 +50338,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5282",
@@ -58524,7 +58617,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -58541,11 +58634,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -58562,7 +58661,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#924",
@@ -58587,7 +58692,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -58604,7 +58709,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#934",
@@ -58663,7 +58774,7 @@
     },
     {
       "id": "forum:140352#946",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/140352/946",
       "mfrs": [],
@@ -58676,7 +58787,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply explaining how to request a device, no device of its own.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5129",
@@ -58697,7 +58811,7 @@
     },
     {
       "id": "forum:26439#5156",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5156",
       "mfrs": [],
@@ -58710,7 +58824,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply about generic Zigbee power monitoring, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5160",
@@ -58733,7 +58850,7 @@
     },
     {
       "id": "forum:26439#5163",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5163",
       "mfrs": [],
@@ -58746,7 +58863,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to run an interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5164",
@@ -58771,7 +58891,7 @@
     },
     {
       "id": "forum:26439#5165",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5165",
       "mfrs": [],
@@ -58786,11 +58906,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5172",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5172",
       "mfrs": [],
@@ -58806,11 +58929,14 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about release timing, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5176",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "calabuta",
       "link": "https://community.homey.app/t/26439/5176",
       "mfrs": [],
@@ -58826,11 +58952,14 @@
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to build a local copy of the app.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5179",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rudi_Hendrix",
       "link": "https://community.homey.app/t/26439/5179",
       "mfrs": [],
@@ -58843,7 +58972,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: where manufacturerName/productId go in driver.compose.json.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5194",
@@ -58864,7 +58996,7 @@
     },
     {
       "id": "forum:26439#5196",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "SunBeech",
       "link": "https://community.homey.app/t/26439/5196",
       "mfrs": [],
@@ -58877,11 +59009,14 @@
         "couples": [],
         "candidates": [],
         "sources": 1
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5198",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5198",
       "mfrs": [],
@@ -58897,7 +59032,10 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about using interview data, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5214",
@@ -58920,7 +59058,7 @@
     },
     {
       "id": "forum:26439#5215",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5215",
       "mfrs": [],
@@ -58933,7 +59071,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: Tuya ids differ between units, read post 1.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5218",
@@ -58954,7 +59095,7 @@
     },
     {
       "id": "forum:26439#5220",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5220",
       "mfrs": [],
@@ -58967,7 +59108,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: generic mesh advice.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5231",
@@ -59024,7 +59168,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -59037,7 +59181,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5268",
@@ -60933,7 +61080,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -60950,11 +61097,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -60971,7 +61124,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#924",
@@ -60996,7 +61155,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -61013,7 +61172,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#934",
@@ -61072,7 +61237,7 @@
     },
     {
       "id": "forum:140352#946",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/140352/946",
       "mfrs": [],
@@ -61085,7 +61250,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply explaining how to request a device, no device of its own.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5129",
@@ -61106,7 +61274,7 @@
     },
     {
       "id": "forum:26439#5156",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5156",
       "mfrs": [],
@@ -61119,7 +61287,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply about generic Zigbee power monitoring, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5160",
@@ -61142,7 +61313,7 @@
     },
     {
       "id": "forum:26439#5163",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5163",
       "mfrs": [],
@@ -61155,7 +61326,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to run an interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5164",
@@ -61180,7 +61354,7 @@
     },
     {
       "id": "forum:26439#5165",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5165",
       "mfrs": [],
@@ -61195,11 +61369,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5172",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5172",
       "mfrs": [],
@@ -61215,11 +61392,14 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about release timing, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5176",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "calabuta",
       "link": "https://community.homey.app/t/26439/5176",
       "mfrs": [],
@@ -61235,11 +61415,14 @@
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to build a local copy of the app.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5179",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rudi_Hendrix",
       "link": "https://community.homey.app/t/26439/5179",
       "mfrs": [],
@@ -61252,7 +61435,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: where manufacturerName/productId go in driver.compose.json.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5194",
@@ -61273,7 +61459,7 @@
     },
     {
       "id": "forum:26439#5196",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "SunBeech",
       "link": "https://community.homey.app/t/26439/5196",
       "mfrs": [],
@@ -61286,11 +61472,14 @@
         "couples": [],
         "candidates": [],
         "sources": 1
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5198",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5198",
       "mfrs": [],
@@ -61306,7 +61495,10 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about using interview data, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5214",
@@ -61329,7 +61521,7 @@
     },
     {
       "id": "forum:26439#5215",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5215",
       "mfrs": [],
@@ -61342,7 +61534,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: Tuya ids differ between units, read post 1.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5218",
@@ -61363,7 +61558,7 @@
     },
     {
       "id": "forum:26439#5220",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5220",
       "mfrs": [],
@@ -61376,7 +61571,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: generic mesh advice.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5231",
@@ -61433,7 +61631,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -61446,7 +61644,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5268",
@@ -63364,7 +63565,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -63381,11 +63582,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -63402,7 +63609,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#924",
@@ -63427,7 +63640,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -63444,7 +63657,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#934",
@@ -63503,7 +63722,7 @@
     },
     {
       "id": "forum:140352#946",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/140352/946",
       "mfrs": [],
@@ -63516,7 +63735,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply explaining how to request a device, no device of its own.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5129",
@@ -63537,7 +63759,7 @@
     },
     {
       "id": "forum:26439#5156",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5156",
       "mfrs": [],
@@ -63550,7 +63772,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply about generic Zigbee power monitoring, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5160",
@@ -63573,7 +63798,7 @@
     },
     {
       "id": "forum:26439#5163",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5163",
       "mfrs": [],
@@ -63586,7 +63811,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to run an interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5164",
@@ -63611,7 +63839,7 @@
     },
     {
       "id": "forum:26439#5165",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5165",
       "mfrs": [],
@@ -63626,11 +63854,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5172",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5172",
       "mfrs": [],
@@ -63646,11 +63877,14 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about release timing, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5176",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "calabuta",
       "link": "https://community.homey.app/t/26439/5176",
       "mfrs": [],
@@ -63666,11 +63900,14 @@
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to build a local copy of the app.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5179",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rudi_Hendrix",
       "link": "https://community.homey.app/t/26439/5179",
       "mfrs": [],
@@ -63683,7 +63920,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: where manufacturerName/productId go in driver.compose.json.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5194",
@@ -63704,7 +63944,7 @@
     },
     {
       "id": "forum:26439#5196",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "SunBeech",
       "link": "https://community.homey.app/t/26439/5196",
       "mfrs": [],
@@ -63717,11 +63957,14 @@
         "couples": [],
         "candidates": [],
         "sources": 1
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5198",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5198",
       "mfrs": [],
@@ -63737,7 +63980,10 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about using interview data, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5214",
@@ -63760,7 +64006,7 @@
     },
     {
       "id": "forum:26439#5215",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5215",
       "mfrs": [],
@@ -63773,7 +64019,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: Tuya ids differ between units, read post 1.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5218",
@@ -63794,7 +64043,7 @@
     },
     {
       "id": "forum:26439#5220",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5220",
       "mfrs": [],
@@ -63807,7 +64056,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: generic mesh advice.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5231",
@@ -63864,7 +64116,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -63877,7 +64129,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5268",
@@ -65773,7 +66028,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -65790,11 +66045,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -65811,7 +66072,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#924",
@@ -65836,7 +66103,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -65853,7 +66120,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#934",
@@ -65912,7 +66185,7 @@
     },
     {
       "id": "forum:140352#946",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/140352/946",
       "mfrs": [],
@@ -65925,7 +66198,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply explaining how to request a device, no device of its own.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5129",
@@ -65946,7 +66222,7 @@
     },
     {
       "id": "forum:26439#5156",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5156",
       "mfrs": [],
@@ -65959,7 +66235,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply about generic Zigbee power monitoring, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5160",
@@ -65982,7 +66261,7 @@
     },
     {
       "id": "forum:26439#5163",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5163",
       "mfrs": [],
@@ -65995,7 +66274,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to run an interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5164",
@@ -66020,7 +66302,7 @@
     },
     {
       "id": "forum:26439#5165",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5165",
       "mfrs": [],
@@ -66035,11 +66317,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5172",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5172",
       "mfrs": [],
@@ -66055,11 +66340,14 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about release timing, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5176",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "calabuta",
       "link": "https://community.homey.app/t/26439/5176",
       "mfrs": [],
@@ -66075,11 +66363,14 @@
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to build a local copy of the app.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5179",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rudi_Hendrix",
       "link": "https://community.homey.app/t/26439/5179",
       "mfrs": [],
@@ -66092,7 +66383,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: where manufacturerName/productId go in driver.compose.json.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5194",
@@ -66113,7 +66407,7 @@
     },
     {
       "id": "forum:26439#5196",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "SunBeech",
       "link": "https://community.homey.app/t/26439/5196",
       "mfrs": [],
@@ -66126,11 +66420,14 @@
         "couples": [],
         "candidates": [],
         "sources": 1
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5198",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5198",
       "mfrs": [],
@@ -66146,7 +66443,10 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about using interview data, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5214",
@@ -66169,7 +66469,7 @@
     },
     {
       "id": "forum:26439#5215",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5215",
       "mfrs": [],
@@ -66182,7 +66482,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: Tuya ids differ between units, read post 1.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5218",
@@ -66203,7 +66506,7 @@
     },
     {
       "id": "forum:26439#5220",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5220",
       "mfrs": [],
@@ -66216,7 +66519,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: generic mesh advice.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5231",
@@ -66273,7 +66579,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -66286,7 +66592,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5268",
@@ -68182,7 +68491,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -68199,11 +68508,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -68220,7 +68535,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#924",
@@ -68245,7 +68566,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -68262,7 +68583,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#934",
@@ -68321,7 +68648,7 @@
     },
     {
       "id": "forum:140352#946",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/140352/946",
       "mfrs": [],
@@ -68334,7 +68661,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply explaining how to request a device, no device of its own.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5129",
@@ -68355,7 +68685,7 @@
     },
     {
       "id": "forum:26439#5156",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5156",
       "mfrs": [],
@@ -68368,7 +68698,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply about generic Zigbee power monitoring, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5160",
@@ -68391,7 +68724,7 @@
     },
     {
       "id": "forum:26439#5163",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5163",
       "mfrs": [],
@@ -68404,7 +68737,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to run an interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5164",
@@ -68429,7 +68765,7 @@
     },
     {
       "id": "forum:26439#5165",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5165",
       "mfrs": [],
@@ -68444,11 +68780,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5172",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5172",
       "mfrs": [],
@@ -68464,11 +68803,14 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about release timing, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5176",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "calabuta",
       "link": "https://community.homey.app/t/26439/5176",
       "mfrs": [],
@@ -68484,11 +68826,14 @@
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to build a local copy of the app.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5179",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rudi_Hendrix",
       "link": "https://community.homey.app/t/26439/5179",
       "mfrs": [],
@@ -68501,7 +68846,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: where manufacturerName/productId go in driver.compose.json.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5194",
@@ -68522,7 +68870,7 @@
     },
     {
       "id": "forum:26439#5196",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "SunBeech",
       "link": "https://community.homey.app/t/26439/5196",
       "mfrs": [],
@@ -68535,11 +68883,14 @@
         "couples": [],
         "candidates": [],
         "sources": 1
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5198",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5198",
       "mfrs": [],
@@ -68555,7 +68906,10 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about using interview data, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5214",
@@ -68578,7 +68932,7 @@
     },
     {
       "id": "forum:26439#5215",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5215",
       "mfrs": [],
@@ -68591,7 +68945,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: Tuya ids differ between units, read post 1.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5218",
@@ -68612,7 +68969,7 @@
     },
     {
       "id": "forum:26439#5220",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5220",
       "mfrs": [],
@@ -68625,7 +68982,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: generic mesh advice.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5231",
@@ -68682,7 +69042,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -68695,7 +69055,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5268",
@@ -70591,7 +70954,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -70608,11 +70971,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -70629,7 +70998,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#924",
@@ -70654,7 +71029,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -70671,7 +71046,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#934",
@@ -70730,7 +71111,7 @@
     },
     {
       "id": "forum:140352#946",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/140352/946",
       "mfrs": [],
@@ -70743,7 +71124,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply explaining how to request a device, no device of its own.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5129",
@@ -70764,7 +71148,7 @@
     },
     {
       "id": "forum:26439#5156",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5156",
       "mfrs": [],
@@ -70777,7 +71161,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply about generic Zigbee power monitoring, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5160",
@@ -70800,7 +71187,7 @@
     },
     {
       "id": "forum:26439#5163",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5163",
       "mfrs": [],
@@ -70813,7 +71200,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to run an interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5164",
@@ -70838,7 +71228,7 @@
     },
     {
       "id": "forum:26439#5165",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5165",
       "mfrs": [],
@@ -70853,11 +71243,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5172",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5172",
       "mfrs": [],
@@ -70873,11 +71266,14 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about release timing, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5176",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "calabuta",
       "link": "https://community.homey.app/t/26439/5176",
       "mfrs": [],
@@ -70893,11 +71289,14 @@
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to build a local copy of the app.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5179",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rudi_Hendrix",
       "link": "https://community.homey.app/t/26439/5179",
       "mfrs": [],
@@ -70910,7 +71309,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: where manufacturerName/productId go in driver.compose.json.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5194",
@@ -70931,7 +71333,7 @@
     },
     {
       "id": "forum:26439#5196",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "SunBeech",
       "link": "https://community.homey.app/t/26439/5196",
       "mfrs": [],
@@ -70944,11 +71346,14 @@
         "couples": [],
         "candidates": [],
         "sources": 1
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5198",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5198",
       "mfrs": [],
@@ -70964,7 +71369,10 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about using interview data, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5214",
@@ -70987,7 +71395,7 @@
     },
     {
       "id": "forum:26439#5215",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5215",
       "mfrs": [],
@@ -71000,7 +71408,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: Tuya ids differ between units, read post 1.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5218",
@@ -71021,7 +71432,7 @@
     },
     {
       "id": "forum:26439#5220",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5220",
       "mfrs": [],
@@ -71034,7 +71445,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: generic mesh advice.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5231",
@@ -71091,7 +71505,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -71104,7 +71518,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5268",
@@ -78116,7 +78533,7 @@
     },
     {
       "id": "forum:140352#917",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/917",
       "mfrs": [],
@@ -78133,11 +78550,17 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#920",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/920",
       "mfrs": [],
@@ -78154,7 +78577,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 34
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#924",
@@ -78179,7 +78608,7 @@
     },
     {
       "id": "forum:140352#930",
-      "status": "needs-info",
+      "status": "already-fixed",
       "author": "Ronny_M",
       "link": "https://community.homey.app/t/140352/930",
       "mfrs": [],
@@ -78196,7 +78625,13 @@
           "https://www.zigbee2mqtt.io/devices/ERS-10TZBVB-AA.html"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read: HOBEIAN ZG-101ZL is matched on master by button_wireless_1 (driver.compose.json + DeviceFingerprintDB HOBEIAN|ZG-101ZL, P2251) and its press frames on 0xE001 are handled by PhysicalButtonMixin (v10.4.0); \"unknown device\" / \"no press\" reports on .468-.481 predate that.",
+      "sources": [
+        "e478c661ec"
+      ],
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:140352#934",
@@ -78255,7 +78690,7 @@
     },
     {
       "id": "forum:140352#946",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_van_Werkhoven",
       "link": "https://community.homey.app/t/140352/946",
       "mfrs": [],
@@ -78268,7 +78703,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply explaining how to request a device, no device of its own.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5129",
@@ -78289,7 +78727,7 @@
     },
     {
       "id": "forum:26439#5156",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5156",
       "mfrs": [],
@@ -78302,7 +78740,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply about generic Zigbee power monitoring, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5160",
@@ -78325,7 +78766,7 @@
     },
     {
       "id": "forum:26439#5163",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5163",
       "mfrs": [],
@@ -78338,7 +78779,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to run an interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5164",
@@ -78363,7 +78807,7 @@
     },
     {
       "id": "forum:26439#5165",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "robertklep",
       "link": "https://community.homey.app/t/26439/5165",
       "mfrs": [],
@@ -78378,11 +78822,14 @@
           "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5172",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5172",
       "mfrs": [],
@@ -78398,11 +78845,14 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about release timing, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5176",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "calabuta",
       "link": "https://community.homey.app/t/26439/5176",
       "mfrs": [],
@@ -78418,11 +78868,14 @@
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/xiaomi/xiaomi_fp300_presence_multi_sensor.json"
         ],
         "sources": 35
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: how to build a local copy of the app.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5179",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Rudi_Hendrix",
       "link": "https://community.homey.app/t/26439/5179",
       "mfrs": [],
@@ -78435,7 +78888,10 @@
         "couples": [],
         "candidates": [],
         "sources": 33
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: where manufacturerName/productId go in driver.compose.json.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5194",
@@ -78456,7 +78912,7 @@
     },
     {
       "id": "forum:26439#5196",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "SunBeech",
       "link": "https://community.homey.app/t/26439/5196",
       "mfrs": [],
@@ -78469,11 +78925,14 @@
         "couples": [],
         "candidates": [],
         "sources": 1
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules of the thread.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5198",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Gabriel_Pedrosa_Mach",
       "link": "https://community.homey.app/t/26439/5198",
       "mfrs": [],
@@ -78489,7 +78948,10 @@
           "https://www.zigbee2mqtt.io/devices/MINI-ZB1GSP.html"
         ],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: general question about using interview data, no device identity.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5214",
@@ -78512,7 +78974,7 @@
     },
     {
       "id": "forum:26439#5215",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5215",
       "mfrs": [],
@@ -78525,7 +78987,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: Tuya ids differ between units, read post 1.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5218",
@@ -78546,7 +79011,7 @@
     },
     {
       "id": "forum:26439#5220",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Peter_Kawa",
       "link": "https://community.homey.app/t/26439/5220",
       "mfrs": [],
@@ -78559,7 +79024,10 @@
         "couples": [],
         "candidates": [],
         "sources": 31
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: generic mesh advice.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5231",
@@ -78616,7 +79084,7 @@
     },
     {
       "id": "forum:26439#5262",
-      "status": "needs-info",
+      "status": "no-action",
       "author": "Thunder",
       "link": "https://community.homey.app/t/26439/5262",
       "mfrs": [],
@@ -78629,7 +79097,10 @@
         "couples": [],
         "candidates": [],
         "sources": 32
-      }
+      },
+      "note": "P3533 re-read of the raw post: helper reply: request rules / remove interview.",
+      "triagedAt": "2026-12-07T08:45:00.000Z",
+      "triagedVia": "P3533"
     },
     {
       "id": "forum:26439#5268",
@@ -82952,9 +83423,9 @@
     "previousNext": 31
   },
   "stats": {
-    "already-fixed": 1913,
-    "no-action": 1623,
-    "needs-info": 1420,
+    "already-fixed": 1916,
+    "no-action": 1635,
+    "needs-info": 1405,
     "fixed": 12,
     "covered": 1,
     "deferred": 5,
@@ -84211,5 +84682,10 @@
     "at": "2026-12-02T09:30:00.000Z",
     "advanced": 30,
     "note": "P3471: next 30 oldest untriaged needs-info (all forum 21313 = Tuya Cloud Wi-Fi app topic, 2022): raw posts re-read, none carries a Zigbee mfr+pid; reclassified no-action. 116 stored copies updated."
+  },
+  "dailyResume20261207": {
+    "at": "2026-12-07T08:45:00.000Z",
+    "advanced": 127,
+    "note": "P3533: 30 oldest untriaged needs-info re-read from the raw forum posts. 3 HOBEIAN ZG-101ZL reports already covered on master (button_wireless_1); 12 helper or general replies without a device reclassified no-action; the rest stay needs-info (no manufacturerName+productId in the posts)."
   }
 }
