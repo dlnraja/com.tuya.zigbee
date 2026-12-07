@@ -11,13 +11,13 @@ Statuses: **absent** (no driver), **compacted** (in app.json, dropped from the p
 | z2m | 26.140.0 | 2296 | 0 |  |
 | zha | 1c6d1dc2af (2026-12-02) | 540 | 111 |  |
 | deconz | 497fe7876f (2026-12-02) | 417 | 356 |  |
-| johan | 61577d8ec2 (2026-10-25) | 1284 | 65 | driver lists are mfr×pid cross products (Homey semantics) |
+| johan | 67c25a6d3f (2026-12-03) | 1313 | 70 | driver lists are mfr×pid cross products (Homey semantics) |
 | blakadder | d96e8aaf72 (2025-10-03) | 626 | 0 | 63 ambiguous ids skipped |
-| hubitat | 1a2a0e67c1 (2026-12-05) | 556 | 194 |  |
-| smartthings | SmartThingsCommunity/SmartThingsEdgeDrivers@e08b2a4c18, Mariano-Github/Edge-Drivers-Beta@88f56fd204 | 550 | 1257 |  |
+| hubitat | 45b5591bf8 (2026-12-07) | 556 | 194 |  |
+| smartthings | SmartThingsCommunity/SmartThingsEdgeDrivers@c2dec91170, Mariano-Github/Edge-Drivers-Beta@88f56fd204 | 550 | 1257 |  |
 | iobroker | 037116f83d (2026-12-06) | 0 | 0 | device definitions come from zigbee-herdsman-converters; only adapter-local fingerprints are counted |
-| domoticz | dcead2ff51 (2026-11-23) | 402 | 21 |  |
-| tasmota | 7b1994559e (2026-12-06) | 10 | 1 |  |
+| domoticz | c26d86ffb2 (2026-12-05) | 404 | 21 |  |
+| tasmota | 6e24d2e6b4 (2026-12-07) | 10 | 1 |  |
 
 Wi-Fi / LAN projects (tuya-local, localtuya, tinytuya, esphome) belong to the separate wifi-local matrix: leads only here.
 
@@ -25,9 +25,9 @@ Wi-Fi / LAN projects (tuya-local, localtuya, tinytuya, esphome) belong to the se
 
 | Branch | App | Version | Payload combos / cap | Compacted, other case form kept |
 |---|---|---|---|---:|
-| master | com.dlnraja.tuya.zigbee | 9.0.1676 | 15497 / 15500 + TS0601 top-up → 19997 / 20000 | 205 |
-| stable-v5 | com.dlnraja.tuya.zigbee.stable | 5.12.603 | 16485 / 15500 (over) | 249 |
-| bastien-home | com.dlnraja.tuya.zigbee.bastien | 1.0.294 | 15481 / 15500 | 264 |
+| master | com.dlnraja.tuya.zigbee | 9.0.1677 | 15497 / 15500 + TS0601 top-up → 19997 / 20000 | 207 |
+| stable-v5 | com.dlnraja.tuya.zigbee.stable | 5.12.610 | 16642 / 15500 (over) | 250 |
+| bastien-home | com.dlnraja.tuya.zigbee.bastien | 1.0.296 | 15482 / 15500 | 264 |
 
 The payload cap (15,500 couples, our own heuristic shared with the publish workflows, plus the P3036 TS0601 top-up where the branch has it) is the binding limit: any couple added to app.json beyond it is compacted out again, so new couples are only worth adding together with a compaction gain (P3036). Couples we cannot ship are listed as on hold, never removed.
 
@@ -35,33 +35,33 @@ The payload cap (15,500 couples, our own heuristic shared with the publish workf
 
 | Source | Branch | Total | Absent | Compacted | Wrong class | Partial | Complete |
 |---|---|---:|---:|---:|---:|---:|---:|
-| all | master | 3770 | 578 | 1874 | 4 | 352 | 962 |
-| all | stable-v5 | 3770 | 629 | 2397 | 10 | 156 | 578 |
-| all | bastien-home | 3770 | 567 | 2377 | 7 | 166 | 653 |
-| z2m | master | 2296 | 202 | 1213 | 4 | 352 | 525 |
-| z2m | stable-v5 | 2296 | 239 | 1584 | 10 | 156 | 307 |
+| all | master | 3785 | 578 | 1886 | 4 | 324 | 993 |
+| all | stable-v5 | 3785 | 629 | 2406 | 10 | 158 | 582 |
+| all | bastien-home | 3785 | 567 | 2389 | 7 | 166 | 656 |
+| z2m | master | 2296 | 202 | 1213 | 4 | 324 | 553 |
+| z2m | stable-v5 | 2296 | 239 | 1581 | 10 | 158 | 308 |
 | z2m | bastien-home | 2296 | 177 | 1596 | 7 | 166 | 350 |
-| zha | master | 540 | 38 | 273 | 0 | 80 | 149 |
+| zha | master | 540 | 38 | 273 | 0 | 78 | 151 |
 | zha | stable-v5 | 540 | 32 | 378 | 2 | 35 | 93 |
 | zha | bastien-home | 540 | 38 | 370 | 1 | 34 | 97 |
 | deconz | master | 417 | 30 | 215 | 0 | 32 | 140 |
-| deconz | stable-v5 | 417 | 30 | 264 | 1 | 20 | 102 |
+| deconz | stable-v5 | 417 | 30 | 263 | 1 | 21 | 102 |
 | deconz | bastien-home | 417 | 29 | 262 | 0 | 20 | 106 |
-| johan | master | 1284 | 101 | 694 | 0 | 40 | 449 |
-| johan | stable-v5 | 1284 | 125 | 834 | 1 | 22 | 302 |
-| johan | bastien-home | 1284 | 112 | 798 | 1 | 23 | 350 |
-| blakadder | master | 626 | 60 | 284 | 0 | 53 | 229 |
+| johan | master | 1313 | 101 | 712 | 0 | 40 | 460 |
+| johan | stable-v5 | 1313 | 125 | 854 | 1 | 22 | 311 |
+| johan | bastien-home | 1313 | 112 | 817 | 1 | 23 | 360 |
+| blakadder | master | 626 | 60 | 284 | 0 | 52 | 230 |
 | blakadder | stable-v5 | 626 | 62 | 409 | 3 | 28 | 124 |
 | blakadder | bastien-home | 626 | 62 | 416 | 2 | 27 | 119 |
-| hubitat | master | 556 | 63 | 307 | 0 | 43 | 143 |
-| hubitat | stable-v5 | 556 | 62 | 377 | 1 | 21 | 95 |
+| hubitat | master | 556 | 63 | 307 | 0 | 42 | 144 |
+| hubitat | stable-v5 | 556 | 62 | 376 | 1 | 21 | 96 |
 | hubitat | bastien-home | 556 | 65 | 367 | 1 | 20 | 103 |
 | smartthings | master | 550 | 133 | 226 | 0 | 13 | 178 |
 | smartthings | stable-v5 | 550 | 136 | 284 | 0 | 13 | 117 |
 | smartthings | bastien-home | 550 | 140 | 277 | 0 | 10 | 123 |
-| domoticz | master | 402 | 13 | 217 | 0 | 47 | 125 |
-| domoticz | stable-v5 | 402 | 16 | 297 | 1 | 18 | 70 |
-| domoticz | bastien-home | 402 | 15 | 284 | 0 | 21 | 82 |
+| domoticz | master | 404 | 13 | 217 | 0 | 46 | 128 |
+| domoticz | stable-v5 | 404 | 16 | 296 | 1 | 19 | 72 |
+| domoticz | bastien-home | 404 | 16 | 284 | 0 | 21 | 83 |
 | tasmota | master | 10 | 1 | 6 | 0 | 2 | 1 |
 | tasmota | stable-v5 | 10 | 1 | 7 | 0 | 2 | 0 |
 | tasmota | bastien-home | 10 | 1 | 6 | 0 | 2 | 1 |
@@ -133,8 +133,8 @@ The payload cap (15,500 couples, our own heuristic shared with the publish workf
 
 - `AOYAN|AY-204ZX` → presence_radar_aoyan_ay204t (caps: measure_battery; DPs: -) [z2m]
 - `AOYAN|AY-302Z` → soil_sensor (caps: -; DPs: 3,5,9,15,102,104,105,106,109,110,111,112) [z2m]
-- `AOYAN|AY-303Z` → soil_sensor (caps: -; DPs: 3,5,9,15,102,104,105,106,109,110,111,112) [z2m]
-- `AOYAN|AY204T` → presence_radar_aoyan_ay204t (caps: measure_battery measure_humidity measure_temperature; DPs: 1,2,101,102,104,105,106,107,108,109,110,111) [z2m]
+- `AOYAN|AY-303Z` → soil_sensor (caps: -; DPs: 9,102,104,105,106,110,111,112) [z2m]
+- `AOYAN|AY204T` → presence_radar_aoyan_ay204t (caps: measure_battery measure_humidity measure_temperature; DPs: -) [z2m]
 - `AOYAN|AY205Z` → presence_radar_aoyan_ay204t (caps: measure_battery; DPs: -) [z2m]
 - `AOYAN|AY208Z` → presence_radar_aoyan_ay204t (caps: measure_battery measure_humidity measure_temperature; DPs: -) [z2m]
 - `AOYAN|AY222Z` → water_leak_aoyan_ay222z (caps: alarm_battery; DPs: -) [z2m]
