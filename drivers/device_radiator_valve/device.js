@@ -67,6 +67,13 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     if (mfr === '_tze204_qyr2m29i' || mfr === '_tze204_ltwbm23f' || mfr === '_tze284_ltwbm23f' || mfr === '_tze204_wo2axd51') {
       return 'trv602z';
     }
+    // WHY(P3512 / GH#694): Beok BOT-R15W battery wall thermostat, one exact couple in zhc tuya.ts (BOT-R15W):
+    // DP1 system mode bool (heat/off), DP2 setpoint /10, DP3 local temp /10, DP4 preset, DP9 lock,
+    // DP101 running state, DP102 frost, DP113 battery. Profile A wrote the setpoint to DP3 and the mode to DP2.
+    // https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L16182
+    if (mfr === '_tze284_agcxaw3f') {
+      return 'bot_r15w';
+    }
     const me167Tails = [
       'o3x45p96', 'p3dbf6qs',
       // WHY(#560 TRV06 _TZE200_rxq4iti9): Z2M tuya.ts lists these in the same ME167/TRV06 definition (DP4 setpoint, DP5 temp)
@@ -118,6 +125,23 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
         120: { internal: true, type: 'eco_temp', divisor: 10 },
         121: { internal: true, type: 'holiday_temp', divisor: 10 },
         127: { internal: true, type: 'hysteresis', transform: (v) => ['comfort', 'eco'][Number(v)] ?? null },
+      };
+    }
+
+    if (this.dpProfile === 'bot_r15w') {
+      // WHY(P3512 / GH#694 / zhc BOT-R15W): exact map, everything not exposed as a Homey capability stays internal.
+      return {
+        1: { capability: 'thermostat_mode', transform: (v) => v === true || v === 1 ? 'heat' : 'off' },
+        2: { capability: 'target_temperature', divisor: 10 },
+        3: { capability: 'measure_temperature', divisor: 10 },
+        4: { internal: true, type: 'preset', transform: (v) => ['manual', 'auto', 'mixed', 'away'][Number(v)] ?? null },
+        9: { capability: 'child_lock', transform: (v) => v === true || v === 1 },
+        15: { internal: true, type: 'max_temperature', divisor: 10 },
+        19: { internal: true, type: 'temp_calibration', divisor: 10 },
+        101: { internal: true, type: 'running_state', transform: (v) => Number(v) === 1 ? 'heat' : 'idle' },
+        102: { capability: 'frost_protection', transform: (v) => v === true || v === 1 },
+        107: { internal: true, type: 'temperature_delta', divisor: 10 },
+        113: { capability: 'measure_battery', divisor: 1, transform: (v) => Math.max(0, Math.min(100, Number(v))) },
       };
     }
 
@@ -466,7 +490,9 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     const profile = this.dpProfile;
     const profileLabel = profile === 'trv602z'
       ? 'TRV602Z DPs: 2 mode, 4 setpoint/10, 5 temp/10, 6 battery, 7 lock'
-      : profile === 'me167' ? 'ME167 DPs: 2-5,7,35,36,39,47' : 'Standard DPs: 1-10,13-15,101-109';
+      : profile === 'bot_r15w'
+        ? 'BOT-R15W DPs: 1 mode, 2 setpoint/10, 3 temp/10, 9 lock, 101 running, 113 battery'
+        : profile === 'me167' ? 'ME167 DPs: 2-5,7,35,36,39,47' : 'Standard DPs: 1-10,13-15,101-109';
     this.log(`[TRV] v5.6.0 - Profile: ${profile} | ${profileLabel}`);
 
     // WHY(P2326 / salvagr #533 diag c137a5d7): empty zb_manufacturer_name left TRV on
@@ -493,7 +519,7 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     // WHY(P2594): after mfr settings filled, lock me167 maps + re-arm EF00 RX
     // (super thermostat init may have run with empty mfr -> wrong/empty dynamic maps)
     try {
-      if (this.dpProfile === 'me167' || this.dpProfile === 'trv602z') {
+      if (this.dpProfile === 'me167' || this.dpProfile === 'trv602z' || this.dpProfile === 'bot_r15w') {
         this._dynamicDpMappings = { ...this._dynamicDpMappings || {}, ...this.dpMappings };
         this.log(this.dpProfile === 'me167'
           ? '[TRV] P2594 me167 DP maps re-locked after identity'
@@ -554,7 +580,8 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
       this.registerCapabilityListener('button_child_lock', async () => {
         this._markAppCommand();
         const currentLock = this.getStoreValue('child_lock') || false;
-        await this._sendTuyaDP(7, !currentLock, 'bool');
+        // WHY(P3512 / zhc BOT-R15W): that thermostat keeps child lock on DP9, every other profile on DP7.
+        await this._sendTuyaDP(this.dpProfile === 'bot_r15w' ? 9 : 7, !currentLock, 'bool');
         this.setStoreValue('child_lock', !currentLock).catch(() => {});
         this.log(`[TRV] Child lock ${!currentLock ? 'enabled' : 'disabled'} via virtual button`);
       });
@@ -579,7 +606,9 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
         if (this._destroyed) {return;}
         const dps = this.dpProfile === 'trv602z'
           ? [2, 3, 4, 5, 6, 7]
-          : this.dpProfile === 'me167'
+          : this.dpProfile === 'bot_r15w'
+            ? [1, 2, 3, 4, 101, 113]
+            : this.dpProfile === 'me167'
             ? [2, 3, 4, 5, 7, 13, 15, 35]
             : [1, 2, 3, 4, 13, 15];
         this.log(`[TRV] P2596 refresh DPs ${dps.join(',')}`);
@@ -650,7 +679,10 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     // Mode - different mapping per profile
     if (this.hasCapability('thermostat_mode')) {
       this.registerCapabilityListener('thermostat_mode', async (v) => {
-        if (this.dpProfile === 'trv602z') {
+        if (this.dpProfile === 'bot_r15w') {
+          // WHY(P3512 / GH#694 / zhc BOT-R15W): DP1 bool, heat=true / off=false; the device has no auto or cool over Zigbee.
+          await this._sendTuyaDP(1, v !== 'off', 'bool');
+        } else if (this.dpProfile === 'trv602z') {
           // WHY(GH#632 / zhc TRV602Z): system_mode off=0, auto=4, heat=5. Not the ME167 enum.
           await this._sendTuyaDP(2, { off: 0, auto: 4, heat: 5 }[v] ?? 5, 'enum');
         } else if (this.dpProfile === 'me167') {
@@ -667,10 +699,12 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     if (this.hasCapability('target_temperature')) {
       this.registerCapabilityListener('target_temperature', async (v) => {
         const dp = this.dpProfile === 'me167' || this.dpProfile === 'trv602z' ? 4 : 3;
+        // WHY(P3512 / GH#694): BOT-R15W setpoint is DP2 (/10), DP3 is its local temperature.
+        const txDp = this.dpProfile === 'bot_r15w' ? 2 : dp;
         // WHY(P3244 / #560): TRV06 keeps tenths/half degrees (Z2M step 0.5) unless the device echo proved whole °C.
         const target = this._trv06SetpointTx(v);
         // WHY(P2593 / Michaelp #2253): tenths °C as Tuya value DP (4-byte)
-        await this._sendTuyaDP(dp, Math.round(safeMultiply(target, 10)), 'value');
+        await this._sendTuyaDP(txDp, Math.round(safeMultiply(target, 10)), 'value');
       });
     }
   }

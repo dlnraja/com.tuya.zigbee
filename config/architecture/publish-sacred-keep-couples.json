@@ -2557,6 +2557,12 @@
       "pid": "TS0601",
       "driverId": "presence_sensor_radar",
       "note": "P3535 2026-12-07 port of master P3511 GH#683: 4-in-1 mmWave sensor paired as Unknown on master Test; stable replay showed it absent from the payload too. zhc hobeian.ts ZG-204ZV (TS0601 _TZE200_uli8wasj/_TZE200_grgol3xp/_TZE200_rhgsbacq): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/hobeian.ts"
+    },
+    {
+      "mfr": "_TZE284_agcxaw3f",
+      "pid": "TS0601",
+      "driverId": "device_radiator_valve",
+      "note": "P3512 2026-12-07 GH#694: Beok BOT-R15W wall thermostat (battery). Exact bot_r15w DP profile in device_radiator_valve (DP1 mode bool, DP2 setpoint /10, DP3 temp /10, DP9 lock, DP101 running, DP113 battery). Before this pin the couple only shipped through the TS0601 top-up. zhc tuya.ts BOT-R15W: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts#L16182"
     }
   ]
 }
