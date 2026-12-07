@@ -60,7 +60,11 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
     // the ME167 mode enum. https://www.zigbee2mqtt.io/devices/TRV602Z.html (zhc tuya.ts TRV602Z)
     // Exact couples only: _TZE204_qyr2m29i, _TZE204_ltwbm23f, _TZE284_ltwbm23f + TS0601.
     // DP2 system mode off=0 / auto=4 / heat=5, DP4 setpoint/10, DP5 local temp/10, DP6 battery, DP7 child lock.
-    if (mfr === '_tze204_qyr2m29i' || mfr === '_tze204_ltwbm23f' || mfr === '_tze284_ltwbm23f') {
+    // WHY(P3532, UNCONFIRMED until a Homey field report): Tesla SV60_TVR _TZE204_wo2axd51 + TS0601 has the same
+    // DP ids and scaling as TRV602Z in zhc (mode enum 0 standby / 1-3 presets / 4 auto / 5 on, DP4/DP5 /10, DP6 %,
+    // DP7 lock, DP14/15 window, DP9/10/47 /10, DP110-122).
+    // https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L2791
+    if (mfr === '_tze204_qyr2m29i' || mfr === '_tze204_ltwbm23f' || mfr === '_tze284_ltwbm23f' || mfr === '_tze204_wo2axd51') {
       return 'trv602z';
     }
     const me167Tails = [
