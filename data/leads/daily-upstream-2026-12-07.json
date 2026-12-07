@@ -1,0 +1,70 @@
+{
+ "note": "KB daily 2026-12-07 (P3532). Upstream couples absent from all three branches that were NOT placed: no existing driver can represent them (DP layout or protocol). Additive leads only, nothing removed.",
+ "source": "Koenkk/zigbee-herdsman-converters da28bc1efe4e2db249364b79e35a71a13d676ead; zigpy/zha-device-handlers 1c6d1dc",
+ "since": "2026-12-07",
+ "leads": [
+  {
+   "mfr": "_TZE284_zuabtihj",
+   "pid": "TS0601",
+   "model": "QAT42Z1PLUS",
+   "vendor": "QA",
+   "candidate": "(none)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/qa.ts#L539",
+   "why": "QA premium 1-channel scene switch (qa.ts a9c7cf1, #14002): DP1 scene action, DP5 single/double/hold, DP18 switch mode, DP24 relay state, DP30 countdown, DP38 power-on, DP101 backlight. No driver with relay state on DP24+n."
+  },
+  {
+   "mfr": "_TZE284_vusp1r3n",
+   "pid": "TS0601",
+   "model": "QAT42Z2PLUS",
+   "vendor": "QA",
+   "candidate": "(none)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/qa.ts#L540",
+   "why": "QA premium 2-channel scene switch, same layout (state DP25/26, scene DP5/6, power-on per gang DP39/40)."
+  },
+  {
+   "mfr": "_TZE284_bbr4v5zr",
+   "pid": "TS0601",
+   "model": "QAT42Z3PLUS",
+   "vendor": "QA",
+   "candidate": "(none)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/qa.ts#L541",
+   "why": "QA premium 3-channel scene switch, same layout (state DP25-27, scene DP5-7)."
+  },
+  {
+   "mfr": "_TZE284_syrqjxjk",
+   "pid": "TS0601",
+   "model": "QAT44Z6PLUS",
+   "vendor": "QA",
+   "candidate": "(none)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/qa.ts#L542",
+   "why": "QA premium 6-channel scene switch, same layout but scene events on DP7-12 (state DP25-30)."
+  },
+  {
+   "mfr": "_TYST12_snr3p274",
+   "pid": "TY0A01",
+   "model": "IFR 7001",
+   "vendor": "Intelbras",
+   "candidate": "(none)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/intelbras.ts#L481",
+   "why": "Mortise lock with an encrypted EF00 session (key negotiation before commands). Lead already noted 2026-11-16; still no lock driver can represent it."
+  },
+  {
+   "mfr": "_TYST12_srptwvak",
+   "pid": "TY0A01",
+   "model": "Stark Zigbee",
+   "vendor": "NEO by Avant",
+   "candidate": "(none)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/intelbras.ts#L561",
+   "why": "Same board and protocol as IFR 7001 (intelbras.ts 2d5b27c, #13990), pin/fingerprint id lists, no volume DP."
+  },
+  {
+   "mfr": "_TZ3210_pagajpog",
+   "pid": "TS110E",
+   "model": "TS110E_2gang_2",
+   "vendor": "Tuya",
+   "candidate": "dimmer_2_gang (owner-approved curated move needed)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/14388fa",
+   "why": "2-gang TS110E dimmer (zhc tuya.ts TS110E_2gang_2, ZHA ts110e.py #5077) currently on 1-gang wall_dimmer_tuya and compacted out of every payload; sibling _TZ3210_3mpwqzuu same situation. Not moved: moves need owner approval."
+  }
+ ]
+}

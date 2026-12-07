@@ -26,13 +26,13 @@ Scanned 2026-10-24 (Europe/Paris) for how they handle unknown commands, fallback
 
 | project | branch | licence | pointer | used for |
 |---|---|---|---|---|
-| [Koenkk/zigbee-herdsman-converters](https://github.com/Koenkk/zigbee-herdsman-converters) | master | MIT | 7462b54 (2026-10-25) | tuya.ts private commands, tuyaDatapoints names, magic packet, mcuSyncTime |
-| [Koenkk/zigbee-herdsman](https://github.com/Koenkk/zigbee-herdsman) | master | MIT | 6764136 (2026-10-25) | manuSpecificTuya cluster commands |
+| [Koenkk/zigbee-herdsman-converters](https://github.com/Koenkk/zigbee-herdsman-converters) | master | MIT | da28bc1 (2026-12-06) | tuya.ts private commands, tuyaDatapoints names, magic packet, mcuSyncTime |
+| [Koenkk/zigbee-herdsman](https://github.com/Koenkk/zigbee-herdsman) | master | MIT | 342ee26 (2026-12-07 pull) | manuSpecificTuya cluster commands |
 | [Koenkk/zigbee2mqtt](https://github.com/Koenkk/zigbee2mqtt) | master | GPL-3.0 | pushed 2026-10-24 (checked 2026-10-25) | ideas only |
-| [zigpy/zha-device-handlers](https://github.com/zigpy/zha-device-handlers) | dev | Apache-2.0 | 2b1abce (2026-10-26) | Tuya private clusters, TSN dedup, rotate_type |
+| [zigpy/zha-device-handlers](https://github.com/zigpy/zha-device-handlers) | dev | Apache-2.0 | 1c6d1dc (2026-12-07 pull) | Tuya private clusters, TSN dedup, rotate_type |
 | [zigpy/zha](https://github.com/zigpy/zha) | dev | Apache-2.0 | 6decce1ed4 (2026-10-24, deps only) | quirks v2 behaviour |
 | [dresden-elektronik/deconz-rest-plugin](https://github.com/dresden-elektronik/deconz-rest-plugin) | master | BSD-3-Clause | pushed 2026-09-10 | DDF read functions, refresh.interval |
-| [make-all/tuya-local](https://github.com/make-all/tuya-local) | main | MIT | 633c008 (2026-11-03) | unknown DP exposure, DP refresh |
+| [make-all/tuya-local](https://github.com/make-all/tuya-local) | main | MIT | 576fe31 (2026-12-07 pull) | unknown DP exposure, DP refresh |
 | [rospogrigio/localtuya](https://github.com/rospogrigio/localtuya) | master | GPL-3.0 | pushed 2026-01-29 | ideas only |
 | [xZetsubou/hass-localtuya](https://github.com/xZetsubou/hass-localtuya) | master | GPL-3.0 | pushed 2026-10-21 | ideas only |
 | [jasonacox/tinytuya](https://github.com/jasonacox/tinytuya) | master | MIT | pushed 2026-10-13 | DP_QUERY / UPDATEDPS |
@@ -103,3 +103,4 @@ Forum topics scanned for unknown commands: Homey Community 140352 and 26439 (ano
 - 2026-11-16: changed = zhc f368dcd (26.132.0: SA-6 `_TZE28C1000000_gxbdnfrh`, BSEED cover `_TZE28C1000000_uqfph8ah`, Girier presence `_TZE28C1000000_ntqql63p`, Intelbras IFR 7001), tuya-local 8d6f4ca (Wi-Fi only), zigbee-OTA 45cd873, Hubitat 44edbe5, ioBroker 56028ba, tinytuya b0482da, Tasmota 3ed67aa, z2m site c5763c305. Unchanged = herdsman 199c2f2, ZHA b07fa76, deCONZ c24e81c, SmartThings 30decd1, zigbee-clusters 2add8be, Domoticz 423e155, Johan 328d24e, localtuya 59c95cd, Blakadder d96e8aa. See KB/UPSTREAM_DAILY_2026-11-16.md.
 - 2026-11-16 weekly: window zhc c18c32d..f368dcd (184 commits, 67 couples added, 0 removed), ZHA 862124c..b07fa76 (9), deCONZ c24e81c (CI only), tuya-local 8d6f4ca (Wi-Fi), Blakadder and Johan unchanged. See KB/UPSTREAM_WEEKLY_2026-11-16.md.
 - 2026-11-24: changed = tuya-local af92a0e (Wi-Fi only), Tasmota 6d1a2e4 (build option), Domoticz z4d-certified dcead2f (non-Tuya + NTCHT01), Johan 61577d8 mirrored. Unchanged = zhc ed29f80, herdsman 892a1dd, ZHA 19fa63e, deCONZ c24e81c, Z2M site ee7f0244a, zigbee-OTA 0900397, Hubitat 355d1d6, SmartThings ce82361, Mariano 88f56fd, ioBroker 327293b, Blakadder, tinytuya, localtuya, zigbee-clusters. Notes: [KB/UPSTREAM_DAILY_2026-11-24.md](KB/UPSTREAM_DAILY_2026-11-24.md).
+- 2026-12-07: changed = zhc da28bc1 (26.140.0; placed TS0601_switch_4_gang_1 `_TZE284_o82bxgpq`, SNZ-GAS `_TZE28C1000000_z4octmnr`, BSEED `_TZ3000_bd5rxyna`, Lightpro 227A `_TZ3000_qdnrzbd3`, Skydance WZS2 `_TZ3210_3fokyaq6`, Tesla SV60_TVR `_TZE204_wo2axd51` (provisional), Lidl FB21-001 `_TYZB01_hww2py6b`; backported ZM25TQ 1ad0067; reviewed 5176e31, c765ddc), ZHA 1c6d1dc (reviewed d336b6b, 14388fa), herdsman 342ee26, deCONZ 497fe78, tuya-local 576fe31 (Wi-Fi only), zigbee-OTA 746f6e2, Z2M site 1b3ecbc3d0, Hubitat 1a2a0e6, ioBroker 037116f, SmartThings e08b2a4, Tasmota 7b19945, tinytuya 7cd1f74. Unchanged = Johan, Blakadder, localtuya, zigbee-clusters. Notes: [KB/UPSTREAM_DAILY_2026-12-07.md](KB/UPSTREAM_DAILY_2026-12-07.md).

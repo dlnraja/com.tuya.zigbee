@@ -3127,6 +3127,48 @@
       "pid": "TS011F",
       "driverId": "plug_energy_monitor",
       "note": "P3530 2026-12-06 GH#680 (owner approved): GreenSun HSC-ZW-EU outdoor plug with power monitoring, moved from usb_dongle_triple. zhc tuya.ts TS011F_plug_1 whitelabel: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts"
+    },
+    {
+      "mfr": "_TZE284_o82bxgpq",
+      "pid": "TS0601",
+      "driverId": "wall_switch_4_gang_tuya",
+      "note": "P3532 2026-12-07 KB daily: zhc tuya.ts TS0601_switch_4_gang_1 (Koenkk/zigbee-herdsman-converters#14003): DP1-4 state_l1..l4, same definition as _TZE204_lbhh5o6z/_TZE204_iik0pquw already on this driver (default EF00 v2_multigang_4 profile). https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L7834"
+    },
+    {
+      "mfr": "_TZE28C1000000_z4octmnr",
+      "pid": "TS0601",
+      "driverId": "gas_sensor",
+      "note": "P3532 2026-12-07 KB daily: zhc tuya.ts TS0601_gas_sensor_2, Nova Digital SNZ-GAS whitelabel (#14036): DP1 gas, DP2 gas value, same definition as _TZE204/_TZE284/_TZE28C1000000_chbyv06x on this driver. https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L5252"
+    },
+    {
+      "mfr": "_TZ3000_bd5rxyna",
+      "pid": "TS011F",
+      "driverId": "plug",
+      "note": "P3532 2026-12-07 KB daily: zhc tuya.ts TS011F_plug_2 (smart plug without power monitoring), BSEED wall socket whitelabel with _TZ3000_o1jzcxou (Koenkk/zigbee2mqtt#33861). Placed on plug (ZCL on/off only) next to _TZ3000_hyfvrar3 of the same definition; not on usb_dongle_triple (3-port metering dongle, see P3530). https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L13911"
+    },
+    {
+      "mfr": "_TZ3000_qdnrzbd3",
+      "pid": "TS0202",
+      "driverId": "sensor_motion_presence",
+      "note": "P3532 2026-12-07 KB daily: zhc tuya.ts Lightpro 227A (#14027): IAS zone occupancy (alarm_1, tamper, battery_low) + genPowerCfg battery with voltage, same IAS layout as _TZ3000_msl6wxk9/_TZ3000_mcxw5ehu TS0202 on this driver. https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L6273"
+    },
+    {
+      "mfr": "_TZ3210_3fokyaq6",
+      "pid": "TS0502B",
+      "driverId": "light_cct_ts0502b",
+      "note": "P3532 2026-12-07 KB daily: zhc tuya.ts Skydance WZS2 Zigbee 3.0 CCT LED controller (#13908): ZCL on/off + level + colour temperature 153-500 mireds, same cluster set as this driver. https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L8943"
+    },
+    {
+      "mfr": "_TZE204_wo2axd51",
+      "pid": "TS0601",
+      "driverId": "device_radiator_valve",
+      "note": "P3532 2026-12-07 KB daily: UNCONFIRMED (no Homey field report yet). zhc tuya.ts Tesla SV60_TVR (#13816): DP2 mode enum 0 standby/1 antifrost/2 eco/3 comfort/4 auto/5 on, DP4 setpoint /10, DP5 temperature /10, DP6 battery %, DP7 child lock, DP14 window check, DP15 window state, DP9/10 limits /10, DP47 calibration /10, DP110-122 same ids as TRV602Z. Uses the exact-couple trv602z profile of device_radiator_valve. https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L2791"
+    },
+    {
+      "mfr": "_TYZB01_hww2py6b",
+      "pid": "TS1001",
+      "driverId": "remote_dimmer",
+      "note": "P3532 2026-12-07 KB daily: zhc lidl.ts Livarno Lux FB21-001 remote (same extend as FB20-002 _TYZB01_bngwdjsr on this driver; battery + voltage exposed since c765ddc). The maker was only on scene_switch_1 without TS1001. https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/lidl.ts#L342"
     }
   ]
 }
