@@ -156,13 +156,29 @@ function parseState(body) {
  * was removed in P3232; nothing writes the key any more. Kept so a tracking issue whose
  * state still holds an old `selfcheck` block is re-rendered intact (additive, no data loss).
  */
+// P3538: ownership line written by the self-check digest job removed in P3232
+// (see P3241). The persisted state.selfcheck.markdown on #557 still carries it,
+// and renderBody re-renders it verbatim on every saveState. Scrub it on render
+// so the tracking issue stops citing a script that no longer exists; the rest
+// of the legacy block is preserved additive.
+const STALE_SELFCHECK_OWNER_RE = /^\*Section owned by `scripts\/digest\/self-check\.js`[^\n]*$/m;
+const SELFCHECK_OWNER_NOW = '*Legacy section preserved by `scripts/digest/lib.js` (renderSelfCheckSection); CI self-check: `.github/workflows/ci-self-check.yml`. No comment, no commit, no publish.*';
+function scrubLegacySelfCheckOwner(markdown) {
+  return String(markdown).replace(STALE_SELFCHECK_OWNER_RE, SELFCHECK_OWNER_NOW);
+}
 function renderSelfCheckSection(state) {
   const sc = state && state.selfcheck;
   if (!sc || typeof sc.markdown !== 'string' || !sc.markdown.trim()) return [];
-  return ['<!-- self-check:BEGIN -->', sc.markdown.slice(0, 6000), `<!-- self-check:END fp=${sc.fp || '?'} -->`, ''];
+  return ['<!-- self-check:BEGIN -->', scrubLegacySelfCheckOwner(sc.markdown).slice(0, 6000), `<!-- self-check:END fp=${sc.fp || '?'} -->`, ''];
 }
 
-function renderBody(state) {
+function renderBody(input) {
+  // P3538: scrub the persisted legacy block as well, so the state JSON written
+  // back to #557 no longer carries the stale citation either.
+  const state = { ...(input || {}) };
+  if (state.selfcheck && typeof state.selfcheck.markdown === 'string') {
+    state.selfcheck = { ...state.selfcheck, markdown: scrubLegacySelfCheckOwner(state.selfcheck.markdown) };
+  }
   return [
     '# 🤖 Daily digest',
     '',
