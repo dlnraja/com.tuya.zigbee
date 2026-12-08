@@ -3,32 +3,19 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "547d6d7849",
+    "sha": "4323e38e2e",
     "by": "github-actions[bot]",
-    "at": "2026-12-07T17:19:37.000Z",
-    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+    "at": "2026-12-07T20:59:27.000Z",
+    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
    },
-   "workflows_seen": 58,
+   "workflows_seen": 66,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 4,
-    "non_automation": [
-     {
-      "sha": "547d6d7849",
-      "by": "github-actions[bot]",
-      "at": "2026-12-07T17:19:37.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
-     },
-     {
-      "sha": "0a52b27b32",
-      "by": "github-actions[bot]",
-      "at": "2026-12-07T12:08:13.000Z",
-      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
-     }
-    ],
-    "fresh_2h": true
+    "noise_automation_commits": 2,
+    "non_automation": [],
+    "fresh_2h": false
    }
   },
   "stable-v5": {
@@ -44,15 +31,8 @@
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 0,
-    "non_automation": [
-     {
-      "sha": "da2cd061f9",
-      "by": "unknown",
-      "at": "2026-12-07T15:42:41.000Z",
-      "subject": "chore(P52-auto): sync safe changes from master"
-     }
-    ],
-    "fresh_2h": true
+    "non_automation": [],
+    "fresh_2h": false
    }
   },
   "bastien-home": {
@@ -330,94 +310,37 @@
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 4,
-   "auto_publish_success_24h": 4,
-   "other_master_publish_runs_24h": 5,
+   "auto_publish_runs_24h": 1,
+   "auto_publish_success_24h": 1,
+   "other_master_publish_runs_24h": 2,
    "in_progress": 0,
-   "test_writebacks_24h": 1,
+   "test_writebacks_24h": 0,
    "test_writebacks_48h": [
     {
      "sha": "2e52af1de5",
      "at": "2026-12-06T22:48:00.000Z",
      "subject": "chore(version): v9.0.1675 written back after Test [skip ci]"
-    },
-    {
-     "sha": "68ab0f8d97",
-     "at": "2026-12-05T19:33:36.000Z",
-     "subject": "chore(version): v9.0.1667 written back after Test [skip ci]"
     }
    ],
    "note": "a Test write-back commit is the evidence of an Athom upload; run success alone is not",
-   "slot_heuristic": "busy"
+   "slot_heuristic": "free"
   }
  },
  "github": {
-  "since": "2026-12-06T21:25:08.445Z",
+  "since": "2026-12-07T17:22:56.714Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 680,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "john1v",
-    "title": "[usb_dongle_triple] Bug: SM-PW732E Smart Plug is not a triple plug",
-    "comments": 1
-   },
-   {
-    "number": 681,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "john1v",
-    "title": "[button_wireless_2] Bug: CK-BL702-SWP-01(7020) is not a battery-powered button, but a Pow~",
-    "comments": 1
-   },
-   {
-    "number": 696,
+    "number": 697,
     "pr": false,
     "new": true,
     "state": "open",
     "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
+    "title": "Autonomy weekly digest",
     "comments": 0
-   },
-   {
-    "number": 695,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
-    "comments": 1
    }
   ],
-  "new_comments": [
-   {
-    "number": 680,
-    "by": "john1v",
-    "own": false,
-    "at": "2026-12-07T11:41:25.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 681,
-    "by": "john1v",
-    "own": false,
-    "at": "2026-12-07T11:41:15.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 695,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-07T06:46:26.000Z",
-    "mfrs": [],
-    "pids": []
-   }
-  ]
+  "new_comments": []
  },
  "forum": {
   "topic": 140352,
@@ -548,7 +471,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-07T17:22:56.714Z"
+  "checked_before": "2026-12-08T00:41:27.215Z"
  },
  "athom": {
   "available": true,
@@ -598,21 +521,21 @@
   "top": []
  },
  "personal_data_guard": {
-  "run_id": 47872064650,
-  "at": "2026-12-07T16:53:49.000Z",
+  "run_id": 47880062141,
+  "at": "2026-12-07T17:32:48.000Z",
   "jobs": {
-   "stable-v5": "success",
    "master": "success",
+   "stable-v5": "success",
    "bastien-home": "success"
   }
  },
- "generated_at": "2026-12-07T17:22:56.714Z",
+ "generated_at": "2026-12-08T00:41:27.215Z",
  "source": {
-  "run_id": "47877650197",
+  "run_id": "47955767374",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "547d6d7849",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47877650197",
+  "workflow_sha": "4323e38e2e",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47955767374",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -620,5 +543,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "0a6ab336362b"
+ "content_hash": "e75f3433f6f6"
 }
