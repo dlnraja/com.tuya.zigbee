@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-08T14:54:10.761Z",
+ "updated": "2026-12-08T19:00:22.145Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -228,8 +228,8 @@
   },
   "autopilot-issue:581": {
    "status": "deferred",
-   "date": "2026-11-02",
-   "hash": "6d4f6c0c0c7f5cdd",
+   "date": "2026-12-08",
+   "hash": "f473da5bc4cbef06",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -247,7 +247,7 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 1
+    "fixCommits": 2
    }
   },
   "autopilot-issue:584": {
@@ -300,8 +300,8 @@
   },
   "autopilot-issue:674": {
    "status": "deferred",
-   "date": "2026-11-30",
-   "hash": "1ca265b69a997530",
+   "date": "2026-12-08",
+   "hash": "f1eff523ec3359a7",
    "note": "already-supported: referenced by fix commit(s); no couple in the text; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -313,7 +313,7 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 1
+    "fixCommits": 4
    }
   },
   "autopilot-issue:680": {
@@ -360,11 +360,11 @@
   },
   "autopilot-issue:682": {
    "status": "deferred",
-   "date": "2026-12-02",
-   "hash": "7b845d9a4c19d3d8",
-   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "date": "2026-12-08",
+   "hash": "86f7a26e92fdc845",
+   "note": "already-supported: referenced by fix commit(s); no couple in the text; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
-   "kind": "needs-info",
+   "kind": "already-supported",
    "author": "john1v",
    "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/682",
    "mfrs": [],
@@ -373,13 +373,13 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 0
+    "fixCommits": 1
    }
   },
   "autopilot-issue:683": {
    "status": "deferred",
-   "date": "2026-12-06",
-   "hash": "399defbf2dc3fc64",
+   "date": "2026-12-08",
+   "hash": "dadc59c572c47ff2",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -397,7 +397,7 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 1
+    "fixCommits": 2
    }
   },
   "autopilot-issue:686": {
@@ -426,8 +426,8 @@
   },
   "autopilot-issue:693": {
    "status": "deferred",
-   "date": "2026-12-06",
-   "hash": "628de81fc4a1218a",
+   "date": "2026-12-08",
+   "hash": "c800fb5dea5eb364",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -445,13 +445,13 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 1
+    "fixCommits": 2
    }
   },
   "autopilot-issue:694": {
    "status": "deferred",
-   "date": "2026-12-06",
-   "hash": "266d58745f230c8e",
+   "date": "2026-12-08",
+   "hash": "51a1a2ea07a99807",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -469,7 +469,7 @@
    "counts": {
     "dps": 5,
     "diag": 3,
-    "fixCommits": 1
+    "fixCommits": 3
    }
   },
   "autopilot-pr:579": {
@@ -53546,19 +53546,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-07",
-   "hash": "524fc096b90238eb",
+   "date": "2026-12-08",
+   "hash": "b223639848b4aed1",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
-    "branchesDeleted": 1,
-    "issues": 13,
+    "branchesDeleted": 0,
+    "issues": 12,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "47907078295"
+   "lastChangeRun": "48136170068"
   }
  }
 }
