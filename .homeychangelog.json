@@ -1,12 +1,12 @@
 {
   "changelog": [],
   "1.0.298": {
-    "en": "Fixed: memory and timers: port master #709 + #710 (P3547, #709, #710, GH#698, #700).",
-    "fr": "Corrigé : mémoire et minuteries : port master #709 + #710 (P3547, #709, #710, GH#698, #700)."
+    "en": "Fixed: memory and timers: port master +.",
+    "fr": "Corrigé : mémoire et minuteries : port master +."
   },
   "1.0.297": {
     "en": "Fixed: energy meters, safety sensors & climate sensors (TS0601), general reliability (TS0601) and Flow cards & memory and timers. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : compteurs d'énergie, détecteurs de sécurité & capteurs d'ambiance (TS0601), fiabilité générale (TS0601) et cartes Flow & mémoire et minuteries. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Corrigé : compteurs d'énergie, détecteurs de sécurité & capteurs d'ambiance (TS0601), fiabilité générale (TS0601) et cartes Flow & mémoire et minuteries. Et 1 autre changement dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.296": {
     "en": "New: Wi-Fi devices & pairing and device recognition. Fixed: Flow cards.",
@@ -53,8 +53,8 @@
     "fr": "Corrigé : radars de présence & détecteurs de mouvement (ZG-204Z, ZG-204)."
   },
   "1.0.285": {
-    "en": "New: sirens & Flow cards: sustained Flow triggers - alarm stayed active / value stayed above or below for X min, ... (P3490b).",
-    "fr": "Nouveau : sirènes & cartes Flow : sustained Flow triggers - alarm stayed active / value stayed above or below for X min, ... (P3490b)."
+    "en": "New: sirens & Flow cards: sustained Flow triggers - alarm stayed active / value stayed above or below for X min,....",
+    "fr": "Nouveau : sirènes & cartes Flow : sustained Flow triggers - alarm stayed active / value stayed above or below for X min,...."
   },
   "1.0.284": {
     "en": "New: Flow triggers when an alarm or a value stays above or below a limit for a set time, once or repeating.",
@@ -74,7 +74,7 @@
   },
   "1.0.280": {
     "en": "Changed: redact personal mailbox traces and extend the hash guard.",
-    "fr": "Modifié : redact personal mailbox traces and extend the hash guard."
+    "fr": "Modifié : redact personal mailbox traces et extend the hash guard."
   },
   "1.0.279": {
     "en": "Fixed: thermostats, pairing and device recognition & device settings (ZG-204ZK) and battery reporting.",
