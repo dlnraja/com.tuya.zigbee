@@ -483,7 +483,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       // after DP3 = 18 % (frame bytes verified: 0x61 vs 0x12, temp 22.7 -> 23.1 C),
       // a jump no soil makes without watering. The SoilMoistureInference engine
       // (maxMoistureJump 25, created in onNodeInit) exists exactly for this, but
-      // was never called here — unlike the sibling soil drivers, which validate
+      // was never called here - unlike the sibling soil drivers, which validate
       // DP3 through it. Wire it up: a jump > 40 with no recent temperature
       // activity is smoothed to last +/- 10 instead of hitting the capability
       // and the soil_wet flow. First reading passes through unchanged.
