@@ -99,13 +99,53 @@ for (const d of fs.readdirSync(path.join(ROOT, 'drivers'))) {
   } catch { /* ignore */ }
 }
 
-const reference = {};
-let withBlak = 0, withBatteries = 0, withEnergy = 0;
+// WHY(P3552 / GH#682): one canonical key per manufacturer, not one per case form.
+// The compose matrices carry up to 4 case forms of the same mfr (pairing must match
+// whatever case the device reports), so allMfrs used to hold e.g. _tze204_f91miyhj,
+// _TZE204_F91MIYHJ, _TZE204_f91miyhj and _tze204_F91MIYHJ as 4 separate keys with
+// byte-identical content (16,811 keys for 4,334 real manufacturers). Consumers do
+// case-insensitive lookups, so the extra keys are pure duplication. The canonical
+// form is the wire-string style `_PREFIX_suffix` (uppercase prefix, lowercase
+// suffix, e.g. _TZE204_f91miyhj) when present, else the first form sorted.
+// Routing data (modelIds, driverId) is UNIONED across the forms: case forms can
+// disagree (2,525 groups differ on modelIds, 60 on driverId) because each form was
+// built from a different source snapshot, so picking one form would lose data.
+const CANONICAL_RE = /^_[A-Z0-9]+_[a-z0-9]+$/;
+const formsByLc = new Map(); // lc -> [forms in first-seen order]
 for (const mfr of allMfrs) {
   const lc = String(mfr).toLowerCase();
+  if (!formsByLc.has(lc)) {formsByLc.set(lc, []);}
+  if (!formsByLc.get(lc).includes(mfr)) {formsByLc.get(lc).push(mfr);}
+}
+function canonicalForm(forms) {
+  const wire = forms.filter((f) => CANONICAL_RE.test(f));
+  if (wire.length === 1) {return wire[0];}
+  if (wire.length > 1) {return wire.slice().sort()[0];}
+  return forms.slice().sort()[0];
+}
+let driverConflicts = 0;
+const reference = {};
+let withBlak = 0, withBatteries = 0, withEnergy = 0;
+for (const [lc, forms] of formsByLc) {
   if (!/^_t[zy][a-z0-9]{4,}_/i.test(lc) && !lc.startsWith('_ty')) {continue;}
+  const mfr = canonicalForm(forms);
 
-  const entry = mfsDb[mfr] || mfsDb[lc] || {};
+  // Merge the mfs_db rows of every case form (union, canonical form first).
+  const entry = {};
+  const modelIdSet = new Set();
+  const driverIds = new Set();
+  let source = null;
+  for (const form of [mfr, ...forms.filter((f) => f !== mfr)]) {
+    const row = mfsDb[form] || mfsDb[String(form).toLowerCase()] || {};
+    for (const pid of (row.modelIds || (row.pid ? [row.pid] : []) || [])) {modelIdSet.add(pid);}
+    if (row.driverId) {driverIds.add(row.driverId);}
+    if (!source && row.source) {source = row.source;}
+    if (!entry.driverId && row.driverId) {entry.driverId = row.driverId;}
+  }
+  if (driverIds.size > 1) {driverConflicts++;}
+  const modelIds = [...modelIdSet].sort();
+  entry.modelIds = modelIds.length ? modelIds : null;
+  entry.source = source;
   // driverId : mfs_db prioritaire ; sinon le seul driver qui revendique le mfr
   let driverId = entry.driverId || null;
   if (!driverId) {
@@ -124,7 +164,7 @@ for (const mfr of allMfrs) {
   const model = blak?.model || null;
   reference[mfr] = {
     driverId,
-    modelIds: entry.modelIds || (entry.pid ? [entry.pid] : []) || null,
+    modelIds: entry.modelIds,
     vendor: blak?.vendor || null,
     model,
     title: blak?.title || null,
@@ -178,4 +218,4 @@ fs.writeFileSync(OUT, JSON.stringify({
   count: Object.keys(reference).length,
   reference,
 }, null, 1));
-console.log(`[product-reference] ${Object.keys(reference).length} empreintes | blakadder: ${withBlak} | batteries: ${withBatteries} | énergie: ${withEnergy} | groupes de variants: ${Object.values(variantGroups).filter(g => g.length > 1).length}`);
+console.log(`[product-reference] ${Object.keys(reference).length} empreintes (1 cle canonique / fabricant) | blakadder: ${withBlak} | batteries: ${withBatteries} | énergie: ${withEnergy} | groupes de variants: ${Object.values(variantGroups).filter(g => g.length > 1).length} | conflits driver inter-casses: ${driverConflicts} (P3552 / GH#682, a resoudre en W4)`);

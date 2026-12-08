@@ -17,7 +17,9 @@ describe('product reference DB', () => {
   const db = require(path.join(ROOT, 'data', 'product-reference.json'));
 
   it('covers the fingerprint catalog', () => {
-    assert.ok(db.count > 5000, `count=${db.count}`);
+    // P3552 (GH#682): count is unique manufacturers, not keys incl. case forms
+    // (16,811 keys -> ~4,394). Thresholds below are post-dedup magnitudes.
+    assert.ok(db.count > 4000, `count=${db.count}`);
   });
 
   it('resolves driver and battery info for known devices', () => {
@@ -28,9 +30,9 @@ describe('product reference DB', () => {
 
   it('links blakadder product pages and image candidates', () => {
     const withImg = Object.values(db.reference).filter(e => e.imageCandidates?.length);
-    assert.ok(withImg.length > 1000, `withImg=${withImg.length}`);
+    assert.ok(withImg.length > 500, `withImg=${withImg.length}`);
     const withPage = Object.values(db.reference).filter(e => e.productPage);
-    assert.ok(withPage.length > 1000, `withPage=${withPage.length}`);
+    assert.ok(withPage.length > 500, `withPage=${withPage.length}`);
   });
 
   it('groups variants of the same product', () => {
