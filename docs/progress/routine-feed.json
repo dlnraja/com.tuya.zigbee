@@ -3,65 +3,65 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "d11f074368",
+    "sha": "1f7b93d3ca",
     "by": "github-actions[bot]",
-    "at": "2026-12-08T16:57:15.000Z",
-    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+    "at": "2026-12-08T22:16:27.000Z",
+    "subject": "v9.0.1683: 477 drivers, 4411 FPs [skip ci]"
    },
-   "workflows_seen": 37,
+   "workflows_seen": 22,
    "in_progress": 2,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 4,
+    "noise_automation_commits": 8,
     "non_automation": [
      {
-      "sha": "d11f074368",
+      "sha": "1f7b93d3ca",
       "by": "github-actions[bot]",
-      "at": "2026-12-08T16:57:15.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+      "at": "2026-12-08T22:16:27.000Z",
+      "subject": "v9.0.1683: 477 drivers, 4411 FPs [skip ci]"
      },
      {
-      "sha": "64b7f92851",
-      "by": "github-actions[bot]",
-      "at": "2026-12-08T14:21:43.000Z",
-      "subject": "v9.0.1681: 477 drivers, 4411 FPs [skip ci]"
-     },
-     {
-      "sha": "6caadda563",
-      "by": "github-actions[bot]",
-      "at": "2026-12-08T13:42:14.000Z",
-      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
-     },
-     {
-      "sha": "3eba7c386a",
+      "sha": "fda5c2b5b9",
       "by": "dlnraja",
-      "at": "2026-12-08T13:36:22.000Z",
-      "subject": "Merge PR #723: P3554: drop redundant parens in DiagnosticReportExport (lint ratchet)"
+      "at": "2026-12-08T21:50:30.000Z",
+      "subject": "Merge pull request #731 from [longsecret]"
      },
      {
-      "sha": "5b06c6b509",
+      "sha": "f863244179",
       "by": "dlnraja",
-      "at": "2026-12-08T13:35:34.000Z",
-      "subject": "Merge pull request #718 from [longsecret]"
+      "at": "2026-12-08T21:16:52.000Z",
+      "subject": "P3075: rewrite the vague 9.0.1681 changelog entry"
      },
      {
-      "sha": "0ea2870ea8",
+      "sha": "81835d6ae0",
       "by": "dlnraja",
-      "at": "2026-12-08T13:34:32.000Z",
-      "subject": "fix(P3554): drop redundant parens in DiagnosticReportExport (lint ratchet)"
+      "at": "2026-12-08T20:46:30.000Z",
+      "subject": "P3532: repair couple-sources ledger URLs so the strict gate passes"
      },
      {
-      "sha": "73ee4c55bd",
-      "by": "github-actions[bot]",
-      "at": "2026-12-08T13:33:13.000Z",
-      "subject": "v9.0.1680: 477 drivers, 4411 FPs [skip ci]"
-     },
-     {
-      "sha": "3505574401",
+      "sha": "8007b7329c",
       "by": "dlnraja",
-      "at": "2026-12-08T13:26:11.000Z",
-      "subject": "Merge PR #721: P3553: attach MemoryBudget heap history to diagnostic reports (GH#698 #699 #700 #701 #702)"
+      "at": "2026-12-08T20:36:06.000Z",
+      "subject": "P3549: refresh golden couple snapshot for the ir_blaster move"
+     },
+     {
+      "sha": "8e3b0e8ecd",
+      "by": "dlnraja",
+      "at": "2026-12-08T20:22:56.000Z",
+      "subject": "Merge pull request #732 from [longsecret]"
+     },
+     {
+      "sha": "6464cac660",
+      "by": "dlnraja",
+      "at": "2026-12-08T20:21:28.000Z",
+      "subject": "fix(P3555): hard-cap TuyaDPDataLogger._recentDPEvents at 500 (R21)"
+     },
+     {
+      "sha": "d7299e5a05",
+      "by": "dlnraja",
+      "at": "2026-12-08T20:20:12.000Z",
+      "subject": "P3549: move 4 long ZS06 identifiers on TS1201 from ir_blaster to ir_blaster_zs06 (same runtime)"
      }
     ],
     "fresh_2h": true
@@ -92,15 +92,8 @@
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 1,
-    "non_automation": [
-     {
-      "sha": "ae9dd3aa28",
-      "by": "unknown",
-      "at": "2026-12-08T15:40:33.000Z",
-      "subject": "chore(P52-auto): sync safe changes from master"
-     }
-    ],
-    "fresh_2h": true
+    "non_automation": [],
+    "fresh_2h": false
    }
   },
   "bastien-home": {
@@ -115,7 +108,7 @@
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 2,
+    "noise_automation_commits": 1,
     "non_automation": [],
     "fresh_2h": false
    }
@@ -124,6 +117,66 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 48169722732,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-08T21:50:34.000Z"
+   },
+   {
+    "run_id": 48169722716,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-08T21:50:34.000Z"
+   },
+   {
+    "run_id": 48153111075,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-08T20:23:00.000Z"
+   },
+   {
+    "run_id": 48153111258,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-08T20:23:00.000Z"
+   },
+   {
+    "run_id": 48148524040,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-08T19:59:33.000Z"
+   },
+   {
+    "run_id": 48122726906,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-08T17:48:42.000Z"
+   },
    {
     "run_id": 48071986278,
     "workflow": "Auto-Publish on Push",
@@ -303,94 +356,49 @@
     "status": "completed",
     "conclusion": "cancelled",
     "at": "2026-12-08T10:59:22.000Z"
-   },
-   {
-    "run_id": 48045231159,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-08T10:59:22.000Z"
-   },
-   {
-    "run_id": 48045021913,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-08T10:58:01.000Z"
-   },
-   {
-    "run_id": 48045021960,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "cancelled",
-    "at": "2026-12-08T10:58:01.000Z"
-   },
-   {
-    "run_id": 48044838156,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "cancelled",
-    "at": "2026-12-08T10:56:49.000Z"
-   },
-   {
-    "run_id": 48044838061,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-08T10:56:49.000Z"
-   },
-   {
-    "run_id": 48042933437,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "failure",
-    "at": "2026-12-08T10:45:19.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 19,
-   "auto_publish_success_24h": 11,
-   "other_master_publish_runs_24h": 20,
+   "auto_publish_runs_24h": 22,
+   "auto_publish_success_24h": 14,
+   "other_master_publish_runs_24h": 23,
    "in_progress": 0,
    "test_writebacks_24h": 0,
-   "test_writebacks_48h": [
-    {
-     "sha": "2e52af1de5",
-     "at": "2026-12-06T22:48:00.000Z",
-     "subject": "chore(version): v9.0.1675 written back after Test [skip ci]"
-    }
-   ],
+   "test_writebacks_48h": [],
    "note": "a Test write-back commit is the evidence of an Athom upload; run success alone is not",
    "slot_heuristic": "free"
   }
  },
  "github": {
-  "since": "2026-12-08T03:05:51.719Z",
+  "since": "2026-12-08T17:00:13.158Z",
   "open_prs": [
    {
-    "number": 724,
+    "number": 736,
     "by": "dlnraja",
     "draft": true,
     "base": "master",
-    "updated_at": "2026-12-08T14:27:19Z"
+    "updated_at": "2026-12-08T22:08:57Z"
+   },
+   {
+    "number": 735,
+    "by": "dlnraja",
+    "draft": true,
+    "base": "master",
+    "updated_at": "2026-12-08T22:08:24Z"
+   },
+   {
+    "number": 734,
+    "by": "dlnraja",
+    "draft": true,
+    "base": "master",
+    "updated_at": "2026-12-08T20:26:05Z"
+   },
+   {
+    "number": 733,
+    "by": "dlnraja",
+    "draft": true,
+    "base": "master",
+    "updated_at": "2026-12-08T20:22:50Z"
    },
    {
     "number": 722,
@@ -409,7 +417,43 @@
   ],
   "changed_issues": [
    {
-    "number": 722,
+    "number": 736,
+    "pr": true,
+    "new": true,
+    "state": "open",
+    "by": "dlnraja",
+    "title": "fix(P3556): unfreeze SGS01Z soil moisture stuck by SanityFilter outlier pin",
+    "comments": 0
+   },
+   {
+    "number": 735,
+    "pr": true,
+    "new": true,
+    "state": "open",
+    "by": "dlnraja",
+    "title": "P3556: constitution R26 ? never block on missing diagnostics",
+    "comments": 0
+   },
+   {
+    "number": 724,
+    "pr": true,
+    "new": false,
+    "state": "closed",
+    "by": "dlnraja",
+    "title": "P3549: move 4 long ZS06 identifiers on TS1201 from ir_blaster to ir_blaster_zs06 (same ru~",
+    "comments": 0
+   },
+   {
+    "number": 731,
+    "pr": true,
+    "new": true,
+    "state": "closed",
+    "by": "dlnraja",
+    "title": "P3549: move 4 long ZS06 identifiers on TS1201 from ir_blaster to ir_blaster_zs06",
+    "comments": 0
+   },
+   {
+    "number": 734,
     "pr": true,
     "new": true,
     "state": "open",
@@ -418,7 +462,16 @@
     "comments": 0
    },
    {
-    "number": 719,
+    "number": 732,
+    "pr": true,
+    "new": true,
+    "state": "closed",
+    "by": "dlnraja",
+    "title": "P3555: hard-cap TuyaDPDataLogger._recentDPEvents at 500 (R21)",
+    "comments": 0
+   },
+   {
+    "number": 733,
     "pr": true,
     "new": true,
     "state": "open",
@@ -427,240 +480,179 @@
     "comments": 0
    },
    {
-    "number": 724,
-    "pr": true,
+    "number": 694,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "ips219",
+    "title": "_TZE284_agcxaw3f / TS0601 (Beok BOT-R15W-Zigbee wall thermostat) is mapped to \"Radiator V~",
+    "comments": 0
+   },
+   {
+    "number": 674,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "ericnobel",
+    "title": "Feature request: LCD temperature and humidity sensor icon",
+    "comments": 3
+   },
+   {
+    "number": 682,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "john1v",
+    "title": "Bug: duplicate entries in manufacturer_name",
+    "comments": 0
+   },
+   {
+    "number": 581,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "hogseto",
+    "title": "[climate_sensor] Bug:",
+    "comments": 3
+   },
+   {
+    "number": 730,
+    "pr": false,
     "new": true,
     "state": "open",
-    "by": "dlnraja",
-    "title": "P3549: move 4 long ZS06 identifiers on TS1201 from ir_blaster to ir_blaster_zs06 (same ru~",
+    "by": "github-actions[bot]",
+    "title": "[crash] a8994dc2f3 (review)",
     "comments": 0
    },
    {
-    "number": 723,
-    "pr": true,
+    "number": 729,
+    "pr": false,
     "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] 5d47b55d95 (review)",
+    "comments": 0
+   },
+   {
+    "number": 728,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] c3ef959535 (review)",
+    "comments": 0
+   },
+   {
+    "number": 727,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] 8f9742a93b (bounded-cache)",
+    "comments": 0
+   },
+   {
+    "number": 726,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] a561cc0093 (review)",
+    "comments": 0
+   },
+   {
+    "number": 725,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] 759eb18002 (bounded-cache)",
+    "comments": 0
+   },
+   {
+    "number": 698,
+    "pr": false,
+    "new": false,
     "state": "closed",
-    "by": "dlnraja",
-    "title": "P3554: drop redundant parens in DiagnosticReportExport (lint ratchet)",
+    "by": "github-actions[bot]",
+    "title": "[crash] 759eb18002 (bounded-cache)",
     "comments": 1
    },
    {
-    "number": 718,
-    "pr": true,
-    "new": true,
+    "number": 699,
+    "pr": false,
+    "new": false,
     "state": "closed",
-    "by": "dlnraja",
-    "title": "P3551: BOT-R15W mode coercion (GH#694) + LCD lux icon (GH#674)",
-    "comments": 2
-   },
-   {
-    "number": 721,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3553: attach MemoryBudget heap history to diagnostic reports (GH#698 #699 #700 #701 #702)",
+    "by": "github-actions[bot]",
+    "title": "[crash] a561cc0093 (review)",
     "comments": 1
    },
    {
-    "number": 720,
-    "pr": true,
-    "new": true,
+    "number": 700,
+    "pr": false,
+    "new": false,
     "state": "closed",
-    "by": "dlnraja",
-    "title": "P3552: one canonical key per manufacturer in product-reference (GH#682)",
+    "by": "github-actions[bot]",
+    "title": "[crash] 8f9742a93b (bounded-cache)",
     "comments": 1
    },
    {
-    "number": 717,
-    "pr": true,
-    "new": true,
+    "number": 701,
+    "pr": false,
+    "new": false,
     "state": "closed",
-    "by": "dlnraja",
-    "title": "P3546: P3120 house-data guard - fake non-null IEEE in p3533/p3540/p3541 test fixtures",
+    "by": "github-actions[bot]",
+    "title": "[crash] c3ef959535 (review)",
     "comments": 1
    },
    {
-    "number": 716,
-    "pr": true,
-    "new": true,
+    "number": 702,
+    "pr": false,
+    "new": false,
     "state": "closed",
-    "by": "dlnraja",
-    "title": "P3546: drop unused rawValue param from IntelligentDeviceLearner.recordDP (CI self-check l~",
+    "by": "github-actions[bot]",
+    "title": "[crash] 5d47b55d95 (review)",
     "comments": 1
-   },
-   {
-    "number": 715,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3545: report daily-cap refusals on the tracking issue like other safe-auto-commit refusa~",
-    "comments": 0
-   },
-   {
-    "number": 714,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3544: it().timeout() -> this.timeout(), strict runner picks up dual-runner files, refres~",
-    "comments": 0
-   },
-   {
-    "number": 713,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3543: replace em-dash with ASCII hyphen in soil_sensor comment (C6 Latin-1)",
-    "comments": 0
-   },
-   {
-    "number": 712,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3539: run p3192 battery lock under both runners via P3020 dual-runner",
-    "comments": 0
-   },
-   {
-    "number": 711,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3542: fail publish when a reported couple is dropped from the real payload",
-    "comments": 0
-   },
-   {
-    "number": 710,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3541: Make TuyaDPDataLogger.initialize() idempotent, reuse logger (heap)",
-    "comments": 0
-   },
-   {
-    "number": 709,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3540: Freeze DP auto-discovery learning after the 15-min window (heap)",
-    "comments": 0
-   },
-   {
-    "number": 708,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3538: scrub stale self-check.js owner line from legacy digest selfcheck block",
-    "comments": 0
-   },
-   {
-    "number": 707,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3537: SGS01Z _TZE284_aao3yzhs validate soil moisture jumps, pin couple (diag 8e224a69)",
-    "comments": 0
-   },
-   {
-    "number": 706,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3536: SGS01Z _TZE284_aao3yzhs ? record DP14 battery state when P3021c skips it, declare ~",
-    "comments": 0
-   },
-   {
-    "number": 705,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3535: LCD icon for lcdtemphumidsensor_3 and sensor_lcdtemphumidsensor (#674)",
-    "comments": 0
-   },
-   {
-    "number": 703,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3533: bound Learner/DiagnosticAPI/Analytics caches to fix heap OOM (#698, #700)",
-    "comments": 0
-   },
-   {
-    "number": 704,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3534: mapping residuals ? fingerprint DB, LCD humidity x10, mains CO2 (#683, #581, #693)",
-    "comments": 0
    }
   ],
   "new_comments": [
    {
-    "number": 723,
+    "number": 698,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-08T13:36:26.000Z",
+    "at": "2026-12-08T17:52:54.000Z",
     "mfrs": [],
     "pids": []
    },
    {
-    "number": 721,
+    "number": 699,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-08T13:26:15.000Z",
+    "at": "2026-12-08T17:52:52.000Z",
     "mfrs": [],
     "pids": []
    },
    {
-    "number": 718,
+    "number": 700,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-08T13:08:14.000Z",
+    "at": "2026-12-08T17:52:50.000Z",
     "mfrs": [],
     "pids": []
    },
    {
-    "number": 720,
+    "number": 701,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-08T13:07:35.000Z",
+    "at": "2026-12-08T17:52:48.000Z",
     "mfrs": [],
     "pids": []
    },
    {
-    "number": 718,
+    "number": 702,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-08T13:02:36.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 717,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-08T13:02:00.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 716,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-08T12:05:13.000Z",
+    "at": "2026-12-08T17:52:46.000Z",
     "mfrs": [],
     "pids": []
    }
@@ -668,42 +660,25 @@
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2302,
-  "last_posted_at": "2026-12-08T15:46:25.888Z",
-  "prev_highest": 2301,
+  "highest_post": 2303,
+  "last_posted_at": "2026-12-08T20:31:03.520Z",
+  "prev_highest": 2302,
   "new_since_prev": [
    {
-    "n": 2302,
-    "by": "Wille_Engelbrektsson",
-    "at": "2026-12-08T15:46:25.888Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZE284_aao3yzhs"
-    ],
-    "pids": [
-     "TS0601"
-    ],
+    "n": 2303,
+    "by": "dlnraja",
+    "at": "2026-12-08T20:31:03.520Z",
+    "reply_to": 2302,
+    "mfrs": [],
+    "pids": [],
     "models": [],
     "images": 0,
-    "own": false,
+    "own": true,
     "skip_reply": false,
     "answered_by_owner": false
    }
   ],
   "recent": [
-   {
-    "n": 2295,
-    "by": "Robert_Kujda",
-    "at": "2026-11-30T15:42:50.752Z",
-    "reply_to": 2294,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 2,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
    {
     "n": 2296,
     "by": "Robert_Kujda",
@@ -814,10 +789,23 @@
     "images": 0,
     "own": false,
     "skip_reply": false,
+    "answered_by_owner": true
+   },
+   {
+    "n": 2303,
+    "by": "dlnraja",
+    "at": "2026-12-08T20:31:03.520Z",
+    "reply_to": 2302,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": true,
+    "skip_reply": false,
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-08T17:00:13.158Z"
+  "checked_before": "2026-12-08T22:33:12.685Z"
  },
  "athom": {
   "available": true,
@@ -837,11 +825,11 @@
    },
    "com.dlnraja.tuya.zigbee": {
     "latest": {
-     "id": 3759,
-     "version": "9.0.1681",
+     "id": 3761,
+     "version": "9.0.1683",
      "state": "test",
      "channel": null,
-     "at": "2026-12-08T14:20:53.098Z"
+     "at": "2026-12-08T22:15:45.076Z"
     },
     "failed": 0,
     "listed": 8,
@@ -906,13 +894,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-08T17:00:13.158Z",
+ "generated_at": "2026-12-08T22:33:12.685Z",
  "source": {
-  "run_id": "48112521937",
+  "run_id": "48177284274",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "d11f074368",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48112521937",
+  "workflow_sha": "1f7b93d3ca",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48177284274",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -920,5 +908,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "b385dc79a897"
+ "content_hash": "eae9e1a49dc1"
 }
