@@ -479,10 +479,25 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       const normalizedMoisture = this._normalizeSoilMoisture(moisture, dp);
       if (normalizedMoisture === null) {return;}
 
+      // WHY(P3537 / diag 8e224a69): the device itself sent DP3 = 97 % only 66 s
+      // after DP3 = 18 % (frame bytes verified: 0x61 vs 0x12, temp 22.7 -> 23.1 C),
+      // a jump no soil makes without watering. The SoilMoistureInference engine
+      // (maxMoistureJump 25, created in onNodeInit) exists exactly for this, but
+      // was never called here — unlike the sibling soil drivers, which validate
+      // DP3 through it. Wire it up: a jump > 40 with no recent temperature
+      // activity is smoothed to last +/- 10 instead of hitting the capability
+      // and the soil_wet flow. First reading passes through unchanged.
+      let validatedMoisture = normalizedMoisture;
+      if (this._soilInference) {
+        const currentTemp = this.getCapabilityValue?.('measure_temperature') ?? null;
+        const v = this._soilInference.validateMoisture(normalizedMoisture, currentTemp);
+        if (v !== null && Number.isFinite(v)) {validatedMoisture = v;}
+      }
+
       const targetCap = this.hasCapability('measure_humidity.soil') ? 'measure_humidity.soil' : 'measure_humidity';
-      this.safeSetCapabilityValue(targetCap, normalizedMoisture).catch(() => { });
+      this.safeSetCapabilityValue(targetCap, validatedMoisture).catch(() => { });
       this._updateWaterAlarm();
-      this._triggerMoistureFlows(normalizedMoisture);
+      this._triggerMoistureFlows(validatedMoisture);
       return;
     }
 
