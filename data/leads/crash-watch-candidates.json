@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-07T17:31:56.220Z",
+ "updated": "2026-12-08T17:10:27.502Z",
  "items": {
   "oom-heap|com.dlnraja.tuya.zigbee.bastien|1.0.229": {
    "status": "open",
@@ -9,6 +9,14 @@
    "appId": "com.dlnraja.tuya.zigbee.bastien",
    "version": "1.0.229",
    "task": "Investigate oom-heap on com.dlnraja.tuya.zigbee.bastien 1.0.229: heap limit at runtime (boot live set, caches, payload size). Evidence: diag e3d59e07, ae9f84a9; drivers switch_4gang, switch_1gang."
+  },
+  "oom-heap|com.dlnraja.tuya.zigbee|9.0.1677": {
+   "status": "open",
+   "created": "2026-12-08T17:10:27.502Z",
+   "sig": "oom-heap",
+   "appId": "com.dlnraja.tuya.zigbee",
+   "version": "9.0.1677",
+   "task": "Investigate oom-heap on com.dlnraja.tuya.zigbee 9.0.1677: heap limit at runtime (boot live set, caches, payload size). Evidence: diag 5183e154; drivers device_radiator_valve, switch_2gang."
   }
  }
 }
