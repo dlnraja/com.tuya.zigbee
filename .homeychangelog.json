@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.297": {
+    "en": "Fixed: energy meters, safety sensors & climate sensors (TS0601), general reliability (TS0601) and Flow cards & memory and timers. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : compteurs d'énergie, détecteurs de sécurité & capteurs d'ambiance (TS0601), fiabilité générale (TS0601) et cartes Flow & mémoire et minuteries. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "1.0.296": {
     "en": "New: Wi-Fi devices & pairing and device recognition. Fixed: Flow cards.",
     "fr": "Nouveau : appareils Wi-Fi & appairage et reconnaissance des appareils. Corrigé : cartes Flow."
