@@ -1,6 +1,6 @@
 {
   "$comment": "Change-driven proposals from data/sources/registry.json. Identifiers + our own one-line summaries; review before landing (W4 couples, research first).",
-  "updated": "2026-12-07T12:08:12.874Z",
+  "updated": "2026-12-08T13:42:14.818Z",
   "proposals": [
     {
       "source": "z2m-issues",
@@ -44037,6 +44037,511 @@
       "quirk": false,
       "credit": "Homey Community Forum members (tag: zigbee)",
       "seenAt": "2026-12-07T12:08:10.259Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/24635",
+      "summary": "issue #24635 (closed) by barchasse38, about: request",
+      "mfrs": [
+        "_TZE204_x9usygq1"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-08T13:42:05.703Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/33965",
+      "summary": "issue #33965 (open) by ygorkaua, about: request — `TS0601`",
+      "mfrs": [
+        "_TZE284_tdhnhhiy"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [
+        1
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-08T13:42:05.704Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/tuya/tuya_siren.py",
+      "summary": "modified zhaquirks/tuya/tuya_siren.py (+1/-1) between 1c6d1dc..0365b80",
+      "mfrs": [
+        "_TZE200_nlrfgpny"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:06.567Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/blob/0365b800f36201230e610abf53bb5c6340f48d26/zhaquirks/tuya/tuya_smoke.py",
+      "summary": "modified zhaquirks/tuya/tuya_smoke.py (+1/-1) between 1c6d1dc..0365b80",
+      "mfrs": [
+        "_TZE200_0zaf1cr8"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:06.567Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5932",
+      "summary": "PR #5932 (open) by zigpy-review-bot, about: thermostat, climate sensor",
+      "mfrs": [],
+      "pids": [],
+      "dps": [
+        27
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5934",
+      "summary": "PR #5934 (open) by zigpy-review-bot, about: `TS1201`",
+      "mfrs": [],
+      "pids": [
+        "TS1201"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/5935",
+      "summary": "issue #5935 (open) by zigpy-review-bot, about: switch, light — `_TZE200_wunufsil` `_TZE200_vhy3iakz` `_TZE200_k6jhsr0q`",
+      "mfrs": [
+        "_TZE200_wunufsil",
+        "_TZE200_vhy3iakz",
+        "_TZE200_k6jhsr0q",
+        "_TZE200_g1ib5ldv",
+        "_TZE200_tz32mtza",
+        "_TZE200_1ozguk6x"
+      ],
+      "pids": [],
+      "dps": [
+        15,
+        16,
+        14
+      ],
+      "bug": true,
+      "quirk": false,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/5931",
+      "summary": "issue #5931 (open) by zigpy-review-bot, about: climate sensor, error",
+      "mfrs": [
+        "_TZE200_e9ba97vf",
+        "_TZE200_hue3yfsn",
+        "_TZE200_sur6q7ko",
+        "_TZE200_b6wax7g0"
+      ],
+      "pids": [],
+      "dps": [
+        27
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/5933",
+      "summary": "issue #5933 (open) by zigpy-review-bot, about: error — `TS1201`",
+      "mfrs": [],
+      "pids": [
+        "TS1201"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/3181",
+      "summary": "issue #3181 (closed) by QuadGhoST, about: cover, request — `_TZE204_xu4a5rhj` `TS0601`",
+      "mfrs": [
+        "_TZE204_xu4a5rhj"
+      ],
+      "pids": [
+        "TS0601",
+        "TS0207",
+        "TS0202"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5939",
+      "summary": "PR #5939 (open) by zigpy-review-bot, about: climate sensor",
+      "mfrs": [
+        "_TZE200_d0yu2xgi",
+        "_TYST11_d0yu2xgi"
+      ],
+      "pids": [],
+      "dps": [
+        107,
+        108
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/5936",
+      "summary": "issue #5936 (closed) by zigpy-review-bot, about: safety sensor — `_TZE200_0zaf1cr8` `_TZE200_nlrfgpny`",
+      "mfrs": [
+        "_TZE200_0zaf1cr8",
+        "_TZE200_nlrfgpny",
+        "_TZE284_0zaf1cr8",
+        "_TZE204_nlrfgpny",
+        "_TZE284_nlrfgpny"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5937",
+      "summary": "PR #5937 (closed) by zigpy-review-bot, about: safety sensor, request",
+      "mfrs": [
+        "_TZE200_0zaf1cr8",
+        "_TZE200_nlrfgpny",
+        "_TZE284_0zaf1cr8",
+        "_TZE204_nlrfgpny",
+        "_TZE284_nlrfgpny"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/5938",
+      "summary": "issue #5938 (open) by zigpy-review-bot, about: climate sensor, error",
+      "mfrs": [
+        "_TZE200_d0yu2xgi",
+        "_TYST11_d0yu2xgi"
+      ],
+      "pids": [],
+      "dps": [
+        107,
+        108
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-08T13:42:07.326Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163223",
+      "summary": "new app topic #163223, about: battery (review for ideas; credit author)",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:09.007Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/159666/27",
+      "summary": "post #27 by Joost_Jansen",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:10.083Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/159666/28",
+      "summary": "post #28 by RM_de_Gruijter",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:10.083Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/159666/29",
+      "summary": "post #29 by Joost_Jansen",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:10.083Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/159666/30",
+      "summary": "post #30 by RM_de_Gruijter",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:10.083Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/134233/331",
+      "summary": "post #331 by RM_de_Gruijter",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:10.376Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/134233/332",
+      "summary": "post #332 by RM_de_Gruijter",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:10.376Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/134233/337",
+      "summary": "post #337 by RM_de_Gruijter",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:10.376Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/77116/436",
+      "summary": "post #436 by SCLS79",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-08T13:42:10.638Z"
+    },
+    {
+      "source": "homey-forum-tag-zigbee",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163213",
+      "summary": "new app topic #163213, about: light, request (review for ideas; credit author)",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Homey Community Forum members (tag: zigbee)",
+      "seenAt": "2026-12-08T13:42:10.800Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163151",
+      "summary": "new app topic #163151, about: unclassified (review for ideas; credit author)",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:12.448Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163189",
+      "summary": "new app topic #163189, about: unclassified (review for ideas; credit author)",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:12.448Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/19001/599",
+      "summary": "post #599 by Rudi_Hendrix",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:13.061Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163021/11",
+      "summary": "post #11 by Rammstein",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:13.363Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163021/14",
+      "summary": "post #14 by Teddy",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:13.363Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163021/16",
+      "summary": "post #16 by Teddy",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:13.363Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/77116/432",
+      "summary": "post #432 by Kay-Arne",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:13.928Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/77116/436",
+      "summary": "post #436 by SCLS79",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:13.928Z"
+    },
+    {
+      "source": "homey-forum-tag-app",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/42966/1112",
+      "summary": "post #1112 by Xa4",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "Homey Community Forum app authors (tag: app)",
+      "seenAt": "2026-12-08T13:42:14.809Z"
     }
   ]
 }
