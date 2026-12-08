@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-07T20:08:29.264Z",
+ "updated": "2026-12-08T02:24:09.353Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -6767,6 +6767,15 @@
    "kind": "general",
    "mailDate": "2026-10-21T09:29:11.000Z"
   },
+  "diag:04fc50c33c8258b1": {
+   "status": "done",
+   "date": "2026-12-08",
+   "hash": "4dbdc82523bb8d57",
+   "note": "github mail; nothing new to act on",
+   "by": "fetch-diags",
+   "kind": "github",
+   "mailDate": "2026-12-07T21:05:26.000Z"
+  },
   "diag:04fde3db9901caa1": {
    "status": "done",
    "date": "2026-11-16",
@@ -9186,6 +9195,22 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-11-30T11:22:15.000Z"
+  },
+  "diag:34c9a720fd4ca459": {
+   "status": "pending",
+   "date": "2026-12-08",
+   "hash": "f7e219eb0ba80125",
+   "note": "diagnostic mail; 4 error line(s)",
+   "by": "fetch-diags",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-07T22:55:20.000Z",
+   "appVersion": "9.0.1677",
+   "logIdShort": "5183e154",
+   "drivers": [
+    "device_radiator_valve",
+    "switch_2gang"
+   ],
+   "errors": 4
   },
   "diag:3508b93895f5a4da": {
    "status": "done",
@@ -11623,6 +11648,23 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-11-02T11:54:13.000Z"
+  },
+  "diag:6739e97c198f4d42": {
+   "status": "done",
+   "date": "2026-12-08",
+   "hash": "ee9125a2480fbb5b",
+   "note": "diagnostic mail; 1 couple(s); nothing new to act on",
+   "by": "fetch-diags",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-07T22:09:17.000Z",
+   "appVersion": "9.0.1677",
+   "logIdShort": "8e224a69",
+   "couples": [
+    "_TZE284_aao3yzhs|TS0601"
+   ],
+   "drivers": [
+    "soil_sensor"
+   ]
   },
   "diag:678232f03cba0504": {
    "status": "pending",
