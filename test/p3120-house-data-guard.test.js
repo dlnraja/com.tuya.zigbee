@@ -1,4 +1,7 @@
 'use strict';
+// P3544: run under both runners via the P3020 dual-runner (was bare mocha globals)
+// and move it().timeout() into this.timeout() (node:test has no it().timeout()).
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const g = require('../tools/ci/house-data-guard');
 describe('P3120 house-data guard', () => {
@@ -19,8 +22,9 @@ describe('P3120 house-data guard', () => {
     assert.deepStrictEqual(g.compare({ a: 1 }, { a: 1 }), []);
     assert.strictEqual(g.compare({ a: 2, b: 1 }, { a: 1 }).length, 2);
   });
-  it('tree is under baseline', () => {
+  it('tree is under baseline', function () {
+    this.timeout(60000); // P3544: it().timeout() does not exist under node:test
     const base = require('../config/house-data-baseline.json');
     assert.deepStrictEqual(g.compare(g.scan(), base), []);
-  }).timeout(60000);
+  });
 });

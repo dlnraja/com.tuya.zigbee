@@ -20,7 +20,11 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const NODE_TEST_RE = /require\(\s*['"]node:test['"]\s*\)|from\s+['"]node:test['"]/;
+// P3544: dual-runner files (test/_support/dual-runner, P3020) run under node:test
+// too, but only a direct require('node:test') matched before, so all 276 of
+// them were invisible to the strict job. Match the dual-runner require as well;
+// bare mocha-global files still do not match (they cannot run under node:test).
+const NODE_TEST_RE = /require\(\s*['"]node:test['"]\s*\)|from\s+['"]node:test['"]|require\(\s*['"][^'"]*dual-runner['"]\s*\)/;
 
 function listTestFiles(dir = path.join(ROOT, 'test'), out = []) {
   if (!fs.existsSync(dir)) {return out;}

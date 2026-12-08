@@ -43,13 +43,14 @@ describe('P3369b ZG-301Z ZCL time server', function() {
   });
 
   it('heal binds the time server on the exact couple only', async function() {
+    this.timeout(20000); // P3544: it().timeout() does not exist under node:test
     const d = fake('HOBEIAN', 'ZG-301Z');
     await healHobeianZg301z(d, d.zclNode).catch(() => {});
     assert.ok(d.binds.includes('time'), 'time bound');
     const blank = fake('HOBEIAN', '');
     await healHobeianZg301z(blank, blank.zclNode).catch(() => {});
     assert.ok(!blank.binds.includes('time'), 'soft-assumed blank pid must not bind');
-  }).timeout(20000);
+  });
 
   it('the bound server answers LocalTime', function() {
     const d = fake('HOBEIAN', 'ZG-301Z');
