@@ -529,6 +529,11 @@ try {
   // P3201: uncompacted view for the sourced dedupe/restore pass (payload only, source untouched).
   let p3201Source = null;
   try { p3201Source = process.env.HOMEY_P3201_SOURCED_PASS === '0' ? null : readJson(destAppJson); } catch (_) { p3201Source = null; }
+  // P3542: same uncompacted view for the reported-couples publish gate below:
+  // "listed in source" must mean the manifest the payload was built from, not a
+  // possibly-stale root app.json.
+  let p3541SourceManifest = null;
+  try { p3541SourceManifest = readJson(destAppJson); } catch (_) { p3541SourceManifest = null; }
   let p3036TopupSource = null;
   try { p3036TopupSource = Number(process.env.HOMEY_ZIGBEE_TOPUP_MAX_TOTAL) > 0 ? readJson(destAppJson) : null; } catch (_) { p3036TopupSource = null; }
   try {
@@ -743,6 +748,38 @@ try {
         process.exit(1);
       }
     } catch (e) { console.error(`FATAL: P3229 continuation split failed: ${e.message}`); process.exit(1); }
+  }
+  // P3542: reported couples must survive the REAL publish pipeline, not just the
+  // P3200 simulation. The simulation replays compaction + TS0601 top-up in memory;
+  // it cannot see drops introduced by the P3201 sourced pass or the P3229
+  // split-back. Check the real compacted payload here (before the hold step, so
+  // held drivers are still present and cannot false-positive) and fail the
+  // publish on any dropped reported couple. Escape hatch for a broken leads
+  // file: HOMEY_P3200_PUBLISH_GATE=0.
+  if (process.env.HOMEY_P3200_PUBLISH_GATE !== '0') {
+    try {
+      const gate = require('../tools/ci/reported-couples-publish-survival.js');
+      const reportedPath = path.join(__dirname, '..', 'data', 'leads', 'reported-couples.json');
+      const reported = fs.existsSync(reportedPath) ? (JSON.parse(fs.readFileSync(reportedPath, 'utf8')).couples || []) : [];
+      if (!p3541SourceManifest) {
+        console.warn('WARN(P3542): pre-compaction manifest unavailable — reported-couples publish gate skipped.');
+      } else if (!reported.length) {
+        console.warn('WARN(P3542): data/leads/reported-couples.json empty or missing — reported-couples publish gate skipped.');
+      } else {
+        const r = gate.check({ root: path.join(__dirname, '..'), manifest: p3541SourceManifest, reported, payload: readJson(destAppJson) });
+        for (const s of r.suspect) console.warn(`WARN(P3542): case-suspect reported couple ${s.mfr}|${s.pid} (${s.source}) — only another case in ${s.drivers.join(',')}, verify before pinning.`);
+        if (r.dropped.length) {
+          console.error(`FATAL(P3542): ${r.dropped.length} reported couple(s) dropped from the real publish payload by compaction/sourced-pass/split-back:`);
+          for (const d of r.dropped.slice(0, 20)) console.error(`  - ${d.mfr}|${d.pid} (${d.source}) listed in ${d.drivers.join(',')}`);
+          console.error('Add the missing couple(s) to config/architecture/publish-sacred-keep-couples.json or raise the driver budget.');
+          process.exit(1);
+        }
+        console.log(`[P3542] reported couples in real payload: ${r.ok.length}/${reported.length} (dropped 0, case-suspect ${r.suspect.length})`);
+      }
+    } catch (e) {
+      console.error(`FATAL(P3542): reported-couples publish gate failed: ${e.message}`);
+      process.exit(1);
+    }
   }
   // P3331: held driver folders hosted by a dormant published driver keep their JS in the payload.
   let p3331KeepDirs = new Set();
