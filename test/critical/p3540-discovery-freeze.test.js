@@ -21,7 +21,7 @@ function fakeDevice() {
   return {
     homey: {},
     log() {},
-    getData: () => ({ ieeeAddress: 'aa:bb:cc:dd:ee:ff:00:11', manufacturerName: '_TZE204_p3540tst', modelId: 'TS0601' }),
+    getData: () => ({ ieeeAddress: '00:00:00:00:00:00:00:00', manufacturerName: '_TZE204_p3540tst', modelId: 'TS0601' }),
     getCapabilities: () => [],
     getSetting: () => undefined,
     getStoreValue: () => null,

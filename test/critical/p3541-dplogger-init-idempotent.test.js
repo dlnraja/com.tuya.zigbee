@@ -21,7 +21,7 @@ function fakeDevice(manager) {
     log() {},
     tuyaEF00Manager: manager || null,
     zclNode: undefined,
-    getData: () => ({ ieeeAddress: 'aa:bb:cc:dd:ee:ff:00:11', manufacturerName: '_TZE204_p3541tst', modelId: 'TS0601' }),
+    getData: () => ({ ieeeAddress: '00:00:00:00:00:00:00:00', manufacturerName: '_TZE204_p3541tst', modelId: 'TS0601' }),
     getCapabilities: () => [],
     hasCapability: () => false,
     getSetting: () => undefined,
