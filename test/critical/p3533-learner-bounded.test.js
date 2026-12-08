@@ -21,7 +21,7 @@ function fakeDevice() {
 
 test('P3533: recordDP keeps at most 20 samples per DP, total count survives', () => {
   const learner = new IntelligentDeviceLearner(fakeDevice());
-  for (let i = 0; i < 5000; i++) { learner.recordDP(2, 20 + (i % 10), 200 + (i % 10)); }
+  for (let i = 0; i < 5000; i++) { learner.recordDP(2, 20 + (i % 10)); }
   const record = learner._observedDPs.get(2);
   assert.ok(record, 'DP2 record exists');
   assert.ok(record.values.length <= 20, `values length ${record.values.length} must be <= 20`);
@@ -45,7 +45,7 @@ test('P3533: recordZCL keeps at most 20 samples per attribute, total count survi
 
 test('P3533: _buildDPMappings reports the ever-seen sampleCount, not the window', () => {
   const learner = new IntelligentDeviceLearner(fakeDevice());
-  for (let i = 0; i < 100; i++) { learner.recordDP(1, i % 2, i % 2); }
+  for (let i = 0; i < 100; i++) { learner.recordDP(1, i % 2); }
   const record = learner._observedDPs.get(1);
   record.inferred = 'alarm_motion';
   record.valueType = 'boolean';
@@ -55,7 +55,7 @@ test('P3533: _buildDPMappings reports the ever-seen sampleCount, not the window'
 
 test('P3533: destroy() clears observed maps', () => {
   const learner = new IntelligentDeviceLearner(fakeDevice());
-  learner.recordDP(2, 21, 210);
+  learner.recordDP(2, 21);
   learner.recordZCL(1026, 'msTemperatureMeasurement', 'measuredValue', 210);
   learner.destroy();
   assert.strictEqual(learner._observedDPs.size, 0);
