@@ -281,7 +281,7 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
               // method+id, then skip quietly with the noop card.
               const missKey = `${m}:${args[0]}`;
               if (!missingLogged.has(missKey)) {
-                missingLogged.add(missKey);
+                if (missingLogged.size < 2000) { missingLogged.add(missKey); } // P3533: mirror failedIds cap
                 this.log('[FLOW-GUARD]', m, args[0], e.message, '(further misses for this card are silent)');
               }
               return noopCard;
