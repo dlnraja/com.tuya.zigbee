@@ -27957,6 +27957,19 @@
         "measure_maintenance_score"
       ]
     },
+    "appartme_aprm04005": {
+      "name": "Thermostatic Radiator Valve (Appartme APRM-04-005)",
+      "class": "thermostat",
+      "capabilities": [
+        "thermostat_mode",
+        "target_temperature",
+        "measure_temperature",
+        "measure_battery",
+        "child_lock",
+        "window_detection",
+        "window_open"
+      ]
+    },
     "blaster_remote": {
       "name": "Blaster Remote Hybrid",
       "class": "other",
