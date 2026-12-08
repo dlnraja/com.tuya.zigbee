@@ -90,7 +90,8 @@ describe('P3367 named imports of local lib modules exist', function() {
   });
 
   it('no new missing named import (ratchet)', function() {
+    this.timeout(120000); // P3544: it().timeout() does not exist under node:test
     const fresh = missingNamedImports().filter((x) => !KNOWN.has(x));
     assert.deepStrictEqual(fresh, []);
-  }).timeout(120000);
+  });
 });

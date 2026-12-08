@@ -19,6 +19,22 @@ describe('P3057-3 node:test strict runner', () => {
     assert.ok(!S.NODE_TEST_RE.test("const { expect } = require('chai');"));
   });
 
+  it('detects dual-runner files and still ignores bare mocha-global ones (P3544)', () => {
+    // P3020 dual-runner files run under node:test, so the strict job must pick
+    // them up; bare-describe files cannot run under node:test and stay excluded.
+    assert.ok(S.NODE_TEST_RE.test("const { describe, it } = require('../_support/dual-runner');"));
+    assert.ok(S.NODE_TEST_RE.test("const { describe, it } = require('./_support/dual-runner');"));
+    assert.ok(!S.NODE_TEST_RE.test("describe('x', () => { it('y', () => {}); });"));
+    const picked = S.nodeTestFiles([
+      path.join(ROOT, 'test/p3192-aao3yzhs-battery.test.js'),
+      path.join(ROOT, 'test/critical/p3320-shipped-latin1-assets.test.js'),
+      path.join(ROOT, 'test/ai-quota-guard.test.js'),
+    ]);
+    assert.ok(picked.some((f) => f.endsWith('p3192-aao3yzhs-battery.test.js')), 'dual-runner file picked up');
+    assert.ok(picked.some((f) => f.endsWith('p3320-shipped-latin1-assets.test.js')), 'dual-runner file picked up');
+    assert.ok(!picked.some((f) => f.endsWith('ai-quota-guard.test.js')), 'bare mocha-global file excluded');
+  });
+
   it('a new failure fails, a baselined one is tolerated, a passing baselined one is stale', () => {
     const failures = [{ file: 'test/a.test.js', name: 'x' }, { file: 'test/b.test.js', name: 'y' }];
     const r = S.evaluate(failures, ['test/b.test.js::y', 'test/c.test.js::z', 'test/gone.test.js::w'], ['test/a.test.js', 'test/b.test.js', 'test/c.test.js']);
