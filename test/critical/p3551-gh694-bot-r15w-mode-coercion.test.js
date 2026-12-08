@@ -4,7 +4,7 @@
 // because thermostat_mode values are driver-level. P3512 already sent DP1=true for
 // auto/cool; the displayed value stayed auto/cool while the device heated.
 // Fix: the bot_r15w TX listener coerces the displayed value back to heat/off.
-// Negative control: on unpatched code setCapabilityValue is never called for
+// Negative control: on unpatched code safeSetCapabilityValue is never called for
 // auto/cool, so the coercion assertions below fail.
 require('../_support/homey-stub');
 const { describe, it } = require('../_support/dual-runner');
@@ -30,7 +30,7 @@ function trv(mfr) {
   d.hasCapability = (c) => ['target_temperature', 'thermostat_mode', 'button_child_lock', 'onoff'].includes(c);
   d.registerCapabilityListener = (c, fn) => { listeners[c] = fn; };
   d._sendTuyaDP = async (dp, value, type) => { sent.push([dp, value, type]); return true; };
-  d.setCapabilityValue = async (cap, value) => { coerced.push([cap, value]); if (cap === 'thermostat_mode') { modeValue = value; } };
+  d.safeSetCapabilityValue = async (cap, value) => { coerced.push([cap, value]); if (cap === 'thermostat_mode') { modeValue = value; } };
   d.getCapabilityValue = (cap) => (cap === 'thermostat_mode' ? modeValue : undefined);
   return { d, sent, coerced, listeners, getMode: () => modeValue };
 }

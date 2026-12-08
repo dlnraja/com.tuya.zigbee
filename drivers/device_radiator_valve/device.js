@@ -748,10 +748,10 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
           // Coerce the displayed value to the real state so the UI never claims auto/cool while heating.
           // Fire-and-forget: the DP TX above is the listener's job; the UI fix must never delay or fail it.
           // Live-device guard (this.homey): stub harnesses without a Homey runtime must not enter the
-          // base setCapabilityValue path.
+          // base capability-write path. safeSetCapabilityValue (not raw setCapabilityValue) per TITAN v5.
           const shown = v !== 'off' ? 'heat' : 'off';
-          if (v !== shown && this.homey && typeof this.setCapabilityValue === 'function') {
-            try { this.setCapabilityValue('thermostat_mode', shown).catch(() => {}); } catch (_e) { /* soft */ }
+          if (v !== shown && this.homey && typeof this.safeSetCapabilityValue === 'function') {
+            try { this.safeSetCapabilityValue('thermostat_mode', shown).catch(() => {}); } catch (_e) { /* soft */ }
           }
         } else if (this.dpProfile === 'trv602z') {
           // WHY(GH#632 / zhc tuya.ts#L12037): system_mode off=0, auto=4, heat=5. Not the ME167 enum.
