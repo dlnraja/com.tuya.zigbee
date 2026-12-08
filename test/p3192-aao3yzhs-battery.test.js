@@ -1,5 +1,9 @@
 'use strict';
 // P3192: _TZE284_aao3yzhs DP15 battery 0 % ignored while DP14 battery_state is not low (exact couple only).
+// P3539: run under both runners via the P3020 dual-runner (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the lock never ran
+// in the node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
