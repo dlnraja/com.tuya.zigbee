@@ -102,7 +102,7 @@ body:
     id: diagnostic-id
     attributes:
       label: Diagnostic Report ID
-      description: If you sent a diagnostic report, paste the ID here
+      description: If you sent a diagnostic report, paste the ID here. A diagnostic helps a lot, but reports are investigated even without one (R26) — please still describe the symptoms, device and app version as precisely as you can.
       placeholder: ex. 6c8e96e2-06b1-4c1e-aa45-ed47923a71f2
     validations:
       required: false

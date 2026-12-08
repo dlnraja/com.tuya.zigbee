@@ -79,8 +79,13 @@ Never end with "waiting for the diagnostic" as the conclusion.
   notes that reports are investigated even without a diagnostic).
 - Investigation scripts: `tools/ci/auto-investigate-need-action.js`,
   `tools/ci/cross-source-user-report-triage.js`.
-- Workflows: `.github/workflows/auto-bot-issue-triage.yml`,
-  `.github/workflows/daily-digest.yml`.
+- Workflows: the R26 header references for
+  `.github/workflows/auto-bot-issue-triage.yml` and
+  `.github/workflows/daily-digest.yml` were **omitted from this change** —
+  the GitHub App integration used to push has no `workflows` permission and
+  the API refuses workflow-file writes (403). They are comment-only pointers
+  and can be added later via the GitHub web UI or once the permission is
+  granted; the rule itself is fully in force without them.
 - Gate: `test/critical/p3556-no-diag-block-rule.test.js`.
 - Grok bot "homey": text prepared in `~/workspace/homey-work/grok-bot-rule-no-diag-block.md`
   (to paste into the bot instructions when Grok access returns; the bot is a
