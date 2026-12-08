@@ -971,6 +971,62 @@
       ],
       "why": "2026-12-06 owner approved 2026-12-06 GH#681 (dlnraja t1131s5972): modelId CK-BL702-SWP-01(7020) is the Woolley BSD29/BSD59 Zigbee 3.0 smart plug with metering (zhc woolley.ts), not a wireless button. The pid leaves button_wireless_2 and stays on plug_energy_monitor.",
       "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/woolley.ts (BSD29/BSD59, zigbeeModel CK-BL702-SWP-01(7020))"
+    },
+    {
+      "driver": "climate_sensor",
+      "mfr": [
+        "_tze204_a9ojznj8",
+        "_TZE204_a9ojznj8",
+        "_TZE204_A9OJZNJ8",
+        "_tze204_A9OJZNJ8",
+        "_tze284_a9ojznj8",
+        "_TZE284_a9ojznj8",
+        "_TZE284_A9OJZNJ8",
+        "_tze284_A9OJZNJ8",
+        "_tze204_rzrrjkz2",
+        "_TZE204_rzrrjkz2",
+        "_TZE204_RZRRJKZ2",
+        "_tze204_RZRRJKZ2",
+        "_tze284_rzrrjkz2",
+        "_TZE284_rzrrjkz2",
+        "_TZE284_RZRRJKZ2",
+        "_tze284_RZRRJKZ2",
+        "_tze204_uab532m0",
+        "_TZE204_uab532m0",
+        "_TZE204_UAB532M0",
+        "_tze204_UAB532M0",
+        "_tze284_uab532m0",
+        "_TZE284_uab532m0",
+        "_TZE284_UAB532M0",
+        "_tze284_UAB532M0",
+        "_tze284_nnhwcvbk",
+        "_TZE284_nnhwcvbk",
+        "_TZE284_NNHWCVBK",
+        "_tze284_NNHWCVBK"
+      ],
+      "why": "P3522 (HOM-17 divergence, t1132u/t1133u, evidence zhc neo.ts): NEO/Nous battery sprinkler valves NAS-WV03B / NAS-WV03B2 / Nous L14 (_TZE204/_TZE284 a9ojznj8, rzrrjkz2, uab532m0, nnhwcvbk |TS0601) are irrigation valves, not climate sensors; moved to water_valve_smart as on master (P3037/P3436 DP map). Exact mfr+pid only. _TZE204_nnhwcvbk was not on climate_sensor (additive sibling on water_valve_smart).",
+      "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/neo.ts (NAS-WV03B / NAS-WV03B2 / Nous L14)"
+    },
+    {
+      "driver": "water_valve_smart",
+      "productId": [
+        "SWV-ZF2",
+        "SWV-ZFE",
+        "SWV-ZFU",
+        "SWV-ZN",
+        "SWV-ZNE",
+        "SWV-ZNU"
+      ],
+      "pid": [
+        "SWV-ZF2",
+        "SWV-ZFE",
+        "SWV-ZFU",
+        "SWV-ZN",
+        "SWV-ZNE",
+        "SWV-ZNU"
+      ],
+      "why": "P3522 (t1133u exact-couple / cross product): SWV-ZN/ZNE/ZFE/ZNU/ZFU/ZF2 are Sonoff zigbeeModels (zhc sonoff.ts, vendor SONOFF), not Tuya productIds. water_valve_smart only lists Tuya _TZ/_TZE/_TYZB mfrs, so those pids were parasites (mfr x pid). They stay on water_valve_garden. Required so adding the NEO Tuya mfrs does not invent Sonoff SWV couples.",
+      "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/sonoff.ts (SWV-ZN/ZNE/ZFE/ZNU/ZFU/ZF2, vendor SONOFF)"
     }
   ]
 }

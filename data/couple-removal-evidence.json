@@ -1254,6 +1254,132 @@
         "git_history": "6d02f83101 fix(P3310): stable no longer packs xlarge refs to missing images nor specs/ | 594276e814 fix(changelog P3075): stable bump/ensure-next write precise en/fr notes from our own commits (describe), stop at the last chore version bump instead of reading 400 subjects; test",
         "sibling_pids": "eWeLink|66666, eWeLink|CK-BL702-SWP-01(7020), eWeLink|CK-TLSR8656-SS5-01(7000), eWeLink|CK-TLSR8656-SS5-01(7002), eWeLink|CK-TLSR8656-SS5-01(7003), eWeLink|CK-TLSR8656-SS5-01(7014), eWeLink|CK-TLSR8656-SS5-01(7019), eWeLink|CK-TLSR8656-Z123SE24DY-01(7037), eWeLink|CK-TLSR8656-Z23SE11HW-01(7019), eWeLink|DS01, eWeLink|SNZB-01, eWeLink|SNZB-01P, eWeLink|SNZB-02, eWeLink|SNZB-02P, eWeLink|SNZB-03, eWeLink|SNZB-03P, eWeLink|SNZB-04, eWeLink|SNZB-04P, eWeLink|TH01, eWeLink|WB01, eWeLink|Z102LG03-1, eWeLink|ZB-CL01"
       }
+    },
+    {
+      "couple": "_TZE204_a9ojznj8|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3522",
+      "verdict": "NEO/Nous NAS-WV03B/B2 sprinkler valve (zhc neo.ts), not a climate sensor; moved to water_valve_smart as on master (P3037/P3436)",
+      "sources": {
+        "z2m": "z2m:NAS-WV03B / NAS-WV03B2 / Nous L14; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/neo.ts (NAS-WV03B / NAS-WV03B2 / Nous L14)",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "forum 140352#2268 seikossss",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE204_a9ojznj8|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE204_rzrrjkz2|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3522",
+      "verdict": "NEO/Nous NAS-WV03B/B2 sprinkler valve (zhc neo.ts), not a climate sensor; moved to water_valve_smart as on master (P3037/P3436)",
+      "sources": {
+        "z2m": "z2m:NAS-WV03B / NAS-WV03B2 / Nous L14; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/neo.ts (NAS-WV03B / NAS-WV03B2 / Nous L14)",
+        "zha": "zhaquirks/tuya/tuya_valve.py for rzrrjkz2/uab532m0",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "forum 140352#2268 seikossss",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE204_rzrrjkz2|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE204_uab532m0|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3522",
+      "verdict": "NEO/Nous NAS-WV03B/B2 sprinkler valve (zhc neo.ts), not a climate sensor; moved to water_valve_smart as on master (P3037/P3436)",
+      "sources": {
+        "z2m": "z2m:NAS-WV03B / NAS-WV03B2 / Nous L14; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/neo.ts (NAS-WV03B / NAS-WV03B2 / Nous L14)",
+        "zha": "zhaquirks/tuya/tuya_valve.py for rzrrjkz2/uab532m0",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "forum 140352#2268 seikossss",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE204_uab532m0|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE284_a9ojznj8|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3522",
+      "verdict": "NEO/Nous NAS-WV03B/B2 sprinkler valve (zhc neo.ts), not a climate sensor; moved to water_valve_smart as on master (P3037/P3436)",
+      "sources": {
+        "z2m": "z2m:NAS-WV03B / NAS-WV03B2 / Nous L14; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/neo.ts (NAS-WV03B / NAS-WV03B2 / Nous L14)",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "forum 140352#2268 seikossss",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE284_a9ojznj8|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE284_nnhwcvbk|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3522",
+      "verdict": "NEO/Nous NAS-WV03B/B2 sprinkler valve (zhc neo.ts), not a climate sensor; moved to water_valve_smart as on master (P3037/P3436)",
+      "sources": {
+        "z2m": "z2m:NAS-WV03B / NAS-WV03B2 / Nous L14; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/neo.ts (NAS-WV03B / NAS-WV03B2 / Nous L14)",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "forum 140352#2268 seikossss",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE284_nnhwcvbk|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE284_rzrrjkz2|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3522",
+      "verdict": "NEO/Nous NAS-WV03B/B2 sprinkler valve (zhc neo.ts), not a climate sensor; moved to water_valve_smart as on master (P3037/P3436)",
+      "sources": {
+        "z2m": "z2m:NAS-WV03B / NAS-WV03B2 / Nous L14; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/neo.ts (NAS-WV03B / NAS-WV03B2 / Nous L14)",
+        "zha": "zhaquirks/tuya/tuya_valve.py for rzrrjkz2/uab532m0",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "forum 140352#2268 seikossss",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE284_rzrrjkz2|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE284_uab532m0|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3522",
+      "verdict": "NEO/Nous NAS-WV03B/B2 sprinkler valve (zhc neo.ts), not a climate sensor; moved to water_valve_smart as on master (P3037/P3436)",
+      "sources": {
+        "z2m": "z2m:NAS-WV03B / NAS-WV03B2 / Nous L14; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/neo.ts (NAS-WV03B / NAS-WV03B2 / Nous L14)",
+        "zha": "zhaquirks/tuya/tuya_valve.py for rzrrjkz2/uab532m0",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "forum 140352#2268 seikossss",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE284_uab532m0|TS0601"
+      }
     }
   ]
 }
