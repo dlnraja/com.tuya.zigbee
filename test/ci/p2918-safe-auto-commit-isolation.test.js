@@ -45,4 +45,20 @@ describe('P2918 safe-auto-commit gate isolation', function () {
     assert.ok(fs.readFileSync(path.join(work, 'drivers/sw/driver.compose.json'), 'utf8').includes('DRIFT'), 'drift restored');
     assert.strictEqual(sh(work, 'stash', 'list').trim(), '', 'no stash left behind');
   });
+
+  it('reports a daily-cap refusal on the tracking issue instead of staying silent (P3545)', function () {
+    // WHY(P3545): the cap path stopped at a run summary; a capped workflow left
+    // files uncommitted with no trace on #557. report() writes the same in-place
+    // refusal comment as gate/conflict refusals (no GitHub call here: no token).
+    sh(work, 'commit', '-q', '--allow-empty', '-m', 'chore(t): earlier run [auto:t] [skip ci]');
+    sh(work, 'push', '-q', 'origin', 'master');
+    fs.writeFileSync(path.join(work, 'data/leads/x.json'), '{"n":3}\n');
+    const before = sh(work, 'log', '--format=%h').trim().split('\n').length;
+    const r = spawnSync(process.execPath, ['scripts/ci/safe-auto-commit.js', '--id=t', '--paths=data/leads/x.json', '--dry'],
+      { cwd: work, encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '', GITHUB_OUTPUT: '', GITHUB_TOKEN: '', GITHUB_EVENT_NAME: 'workflow_dispatch' } });
+    const out = (r.stdout || '') + (r.stderr || '');
+    assert.match(out, /daily cap reached \(1\/1\)/, out);
+    assert.match(out, /refused: plafond quotidien atteint/, out);
+    assert.strictEqual(sh(work, 'log', '--format=%h').trim().split('\n').length, before, 'nothing committed on cap');
+  });
 });

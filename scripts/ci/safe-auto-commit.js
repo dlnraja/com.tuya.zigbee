@@ -17,9 +17,11 @@
  *                    matrix, regression-lessons, anti-bot regression.
  *  4. Push         — commit "<message> [auto:<id>] [skip ci]", fetch + rebase + push, 5 tries, exp. backoff + jitter (P3025),
  *                    never force. Rebase conflict → abort.
- *  On any gate failure / conflict: nothing is pushed; ONE comment per workflow id on the tracking
- *  issue (#557, label bot-digest) is created or edited in place (no flood). Exit code stays 0 so the
- *  workflow does not go red for a refused commit; output `committed=true|false` → $GITHUB_OUTPUT.
+ *  On any gate failure / conflict / daily-cap refusal: nothing is pushed; ONE comment per workflow id
+ *  on the tracking issue (#557, label bot-digest) is created or edited in place (no flood). Exit code
+ *  stays 0 so the workflow does not go red for a refused commit; output `committed=true|false` → $GITHUB_OUTPUT.
+ *  P3545: the daily-cap path used to stop at a run summary only, so a capped workflow silently left
+ *  files uncommitted with no trace on #557; it now reports like every other refusal.
  */
 const fs = require('fs');
 const path = require('path');
@@ -131,7 +133,7 @@ function gate(files) {
   if (!files.length) { summary(`safe-auto-commit [${ID}]: nothing to commit.`); return; }
   const today = new Date().toISOString().slice(0, 10);
   const n = git('log', `origin/${BRANCH}`, `--since=${today}T00:00:00Z`, '--fixed-strings', `--grep=[auto:${ID}]`, '--format=%h').stdout.trim().split('\n').filter(Boolean).length;
-  if (n >= MAX) { git('reset', '-q'); summary(`safe-auto-commit [${ID}]: daily cap reached (${n}/${MAX}) — ${files.length} file(s) left for tomorrow.`); return; }
+  if (n >= MAX) { git('reset', '-q'); summary(`safe-auto-commit [${ID}]: daily cap reached (${n}/${MAX}) — ${files.length} file(s) left for tomorrow.`); await report(`plafond quotidien atteint (${n}/${MAX})`, `${files.length} file(s) not committed — left for tomorrow.`); return; }
   // 3. gate
   // WHY(P2918): earlier scan/apply steps of the same job can leave unrelated, unstaged edits (e.g. a
   // compose-only case variant on switch_2gang, forum-poll run 39513142380). The gates must judge the
