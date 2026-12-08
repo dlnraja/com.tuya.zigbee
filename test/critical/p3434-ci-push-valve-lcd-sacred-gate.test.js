@@ -58,6 +58,8 @@ describe('P3434 CI push hang, water valves (#2268/#2270), LCD icon (GH#674) & ZS
       // P3535 (GH#674): remaining LCD temp/humidity drivers get the same icon
       'drivers/lcdtemphumidsensor_3/assets/icon.svg',
       'drivers/sensor_lcdtemphumidsensor_temphumidsensor/assets/icon.svg',
+      // P3551 (GH#674): lux variant is the same LCD temp/humidity device + luminance
+      'drivers/lcdtemphumidluxsensor/assets/icon.svg',
     ];
     for (const rel of targets) {
       const full = path.join(ROOT, rel);

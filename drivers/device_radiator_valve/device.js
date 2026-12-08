@@ -744,6 +744,15 @@ class RadiatorValveDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unified
         if (this.dpProfile === 'bot_r15w') {
           // WHY(P3512 / GH#694 / zhc BOT-R15W): DP1 bool, heat=true / off=false; the device has no auto or cool over Zigbee.
           await this._sendTuyaDP(1, v !== 'off', 'bool');
+          // WHY(P3551 / GH#694): Homey still offers auto/cool (driver-level thermostat_mode enum).
+          // Coerce the displayed value to the real state so the UI never claims auto/cool while heating.
+          // Fire-and-forget: the DP TX above is the listener's job; the UI fix must never delay or fail it.
+          // Live-device guard (this.homey): stub harnesses without a Homey runtime must not enter the
+          // base capability-write path. safeSetCapabilityValue (not raw setCapabilityValue) per TITAN v5.
+          const shown = v !== 'off' ? 'heat' : 'off';
+          if (v !== shown && this.homey && typeof this.safeSetCapabilityValue === 'function') {
+            try { this.safeSetCapabilityValue('thermostat_mode', shown).catch(() => {}); } catch (_e) { /* soft */ }
+          }
         } else if (this.dpProfile === 'trv602z') {
           // WHY(GH#632 / zhc tuya.ts#L12037): system_mode off=0, auto=4, heat=5. Not the ME167 enum.
           await this._sendTuyaDP(2, { off: 0, auto: 4, heat: 5 }[v] ?? 5, 'enum');
