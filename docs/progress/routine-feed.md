@@ -1,13 +1,14 @@
-# Routine feed (generated 2026-12-08T00:41:27.215Z, run 47955767374, hash e75f3433f6f6)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47955767374
+# Routine feed (generated 2026-12-08T03:05:51.719Z, run 47975810994, hash de909251df33)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47975810994
 
 ## CI (latest run per workflow; red only)
-- master: tip 4323e38e2e by github-actions[bot] at 2026-12-07T20:59:27.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
+- master: tip acbcc0b98f by github-actions[bot] at 2026-12-08T02:42:27.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
 - stable-v5: tip da2cd061f9 by unknown at 2026-12-07T15:42:41.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 - bastien-home: tip b1741e10c8 by dlnraja at 2026-12-07T08:54:54.000Z; in progress 0; red 1; fresh non-automation commit <2h: no
   - RED Autonomous review run 47780410458 @802494aaba
 
-## Publish: master Auto-Publish runs 24h 1 (success 1, other publish runs 2), Test write-backs 24h 0, in progress 0, slot free
+## Publish: master Auto-Publish runs 24h 1 (success 1, other publish runs 3), Test write-backs 24h 0, in progress 0, slot free
+- 2026-12-08T01:28:09.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 47962802958)
 - 2026-12-07T11:10:58.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 47807496709)
 - 2026-12-07T11:10:58.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 47807496695)
 - 2026-12-07T10:31:02.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 47800926553)
@@ -17,12 +18,19 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - 2026-12-07T08:53:32.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 47784567574)
 - 2026-12-07T08:53:32.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 47784567636)
 - 2026-12-07T08:26:46.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 47780410494)
-- 2026-12-07T07:53:52.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 47775582303)
 - Test write-back 2e52af1de5 2026-12-06T22:48:00.000Z: chore(version): v9.0.1675 written back after Test [skip ci]
 
-## GitHub (since 2026-12-07T17:22:56.714Z)
+## GitHub (since 2026-12-08T00:41:27.215Z)
 - open PRs 0: none
-- issue #697 NEW open by github-actions[bot]: Autonomy weekly digest
+- issue #702 NEW open by github-actions[bot]: [crash] 5d47b55d95 (review)
+- issue #701 NEW open by github-actions[bot]: [crash] c3ef959535 (review)
+- issue #700 NEW open by github-actions[bot]: [crash] 8f9742a93b (bounded-cache)
+- issue #699 NEW open by github-actions[bot]: [crash] a561cc0093 (review)
+- issue #698 NEW open by github-actions[bot]: [crash] 759eb18002 (bounded-cache)
+- issue #696 upd closed by github-actions[bot]: [crash] a8994dc2f3 (review)
+- issue #697 upd closed by github-actions[bot]: Autonomy weekly digest
+- comment on #696 by dlnraja (owner) 2026-12-08T01:34:36.000Z
+- comment on #697 by dlnraja (owner) 2026-12-08T01:34:35.000Z
 
 ## Forum 140352: highest #2301, previous feed #2301, new 0; last 8 below (NEW = past the previous feed)
 - #2294 dlnraja 2026-11-30T14:59:17.208Z

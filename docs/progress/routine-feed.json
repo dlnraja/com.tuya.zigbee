@@ -3,17 +3,17 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "4323e38e2e",
+    "sha": "acbcc0b98f",
     "by": "github-actions[bot]",
-    "at": "2026-12-07T20:59:27.000Z",
-    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
+    "at": "2026-12-08T02:42:27.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
    },
-   "workflows_seen": 66,
+   "workflows_seen": 69,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 2,
+    "noise_automation_commits": 4,
     "non_automation": [],
     "fresh_2h": false
    }
@@ -68,6 +68,16 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 47962802958,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-08T01:28:09.000Z"
+   },
    {
     "run_id": 47807496709,
     "workflow": "?? Auto-Fix + Publish Pipeline",
@@ -297,22 +307,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-06T19:58:21.000Z"
-   },
-   {
-    "run_id": 47684730317,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-06T18:21:18.000Z"
    }
   ],
   "master": {
    "auto_publish_runs_24h": 1,
    "auto_publish_success_24h": 1,
-   "other_master_publish_runs_24h": 2,
+   "other_master_publish_runs_24h": 3,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [
@@ -327,20 +327,91 @@
   }
  },
  "github": {
-  "since": "2026-12-07T17:22:56.714Z",
+  "since": "2026-12-08T00:41:27.215Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 697,
+    "number": 702,
     "pr": false,
     "new": true,
     "state": "open",
     "by": "github-actions[bot]",
-    "title": "Autonomy weekly digest",
+    "title": "[crash] 5d47b55d95 (review)",
     "comments": 0
+   },
+   {
+    "number": 701,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] c3ef959535 (review)",
+    "comments": 0
+   },
+   {
+    "number": 700,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] 8f9742a93b (bounded-cache)",
+    "comments": 0
+   },
+   {
+    "number": 699,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] a561cc0093 (review)",
+    "comments": 0
+   },
+   {
+    "number": 698,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "github-actions[bot]",
+    "title": "[crash] 759eb18002 (bounded-cache)",
+    "comments": 0
+   },
+   {
+    "number": 696,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "github-actions[bot]",
+    "title": "[crash] a8994dc2f3 (review)",
+    "comments": 1
+   },
+   {
+    "number": 697,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "github-actions[bot]",
+    "title": "Autonomy weekly digest",
+    "comments": 1
    }
   ],
-  "new_comments": []
+  "new_comments": [
+   {
+    "number": 696,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-08T01:34:36.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 697,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-08T01:34:35.000Z",
+    "mfrs": [],
+    "pids": []
+   }
+  ]
  },
  "forum": {
   "topic": 140352,
@@ -471,7 +542,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-08T00:41:27.215Z"
+  "checked_before": "2026-12-08T03:05:51.719Z"
  },
  "athom": {
   "available": true,
@@ -529,13 +600,13 @@
    "bastien-home": "success"
   }
  },
- "generated_at": "2026-12-08T00:41:27.215Z",
+ "generated_at": "2026-12-08T03:05:51.719Z",
  "source": {
-  "run_id": "47955767374",
+  "run_id": "47975810994",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "4323e38e2e",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47955767374",
+  "workflow_sha": "acbcc0b98f",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47975810994",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -543,5 +614,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "e75f3433f6f6"
+ "content_hash": "de909251df33"
 }
