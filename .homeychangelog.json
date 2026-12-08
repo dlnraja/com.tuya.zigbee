@@ -232,12 +232,12 @@
     }
   ],
   "5.12.612": {
-    "en": "Device database and reliability updates.",
-    "fr": "Mises à jour de la base d’appareils et de la fiabilité."
+    "en": "v5.12.612: Device database and reliability updates.",
+    "fr": "v5.12.612 : Mises à jour de la base d'appareils et de la fiabilité."
   },
   "5.12.611": {
     "en": "Device database and reliability updates.",
-    "fr": "Mises à jour de la base d’appareils et de la fiabilité."
+    "fr": "Mises à jour de la base d'appareils et de la fiabilité."
   },
   "5.12.610": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
@@ -272,8 +272,8 @@
     "fr": "Corrigé : interrupteurs & appairage et reconnaissance des appareils (TS0601)."
   },
   "5.12.602": {
-    "en": "Fixed: valves & battery reporting: GiEX QT06_2 / GX02 irrigation valves get their own DP profile (P3520).",
-    "fr": "Corrigé : vannes & niveau de batterie : GiEX QT06_2 / GX02 irrigation valves get their own DP profile (P3520)."
+    "en": "Fixed: valves & battery reporting: GiEX QT06_2 / GX02 irrigation valves get their own DP profile.",
+    "fr": "Corrigé : vannes & niveau de batterie : GiEX QT06_2 / GX02 irrigation valves get their own DP profile."
   },
   "5.12.601": {
     "en": "New: device support (TS0603, TS0001, TS0002). Fixed: presence radars & motion sensors (ZG-204Z, ZG-204) and general reliability (TS0002, TS004F). Behind the scenes: tests and publishing checks.",
@@ -297,7 +297,7 @@
   },
   "5.12.596": {
     "en": "Changed: redact personal mailbox traces and extend the hash guard.",
-    "fr": "Modifié : redact personal mailbox traces and extend the hash guard."
+    "fr": "Modifié : redact personal mailbox traces et extend the hash guard."
   },
   "5.12.595": {
     "en": "Fixed: pairing and device recognition & device settings (ZG-204ZK), thermostats and battery reporting.",
@@ -2364,8 +2364,8 @@
     "fr": "v5.12.7: Stability improvements et Homey test publication retry."
   },
   "5.12.6": {
-    "en": "Stability improvements and Homey test publication retry.",
-    "fr": "Stability improvements et Homey test publication retry."
+    "en": "New: thermostats & pairing and device recognition and device support (TS0603, TS0001, TS0002). Fixed: pairing and device recognition (TS011F) and general reliability (TS0002, TS004F). Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : thermostats & appairage et reconnaissance des appareils et prise en charge des appareils (TS0603, TS0001, TS0002). Corrigé : appairage et reconnaissance des appareils (TS011F) et fiabilité générale (TS0002, TS004F). Et 3 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "5.12.5": {
     "en": "P75.26-stable: re-inject-manual-fixes.js - always check addIfMissing (fix logic bug that allowed auto-fix-all bot to revert forum-routing test mfrs). Re-applied P75.18-22 mfrs (button_wireless_4, smart_knob_rotary, switch_3gang, wall_switch_4gang_1way) + HOBEIAN to sensor_contact_zigbee (P61 fix preserved). 431 drivers, 2902 FPs.",
