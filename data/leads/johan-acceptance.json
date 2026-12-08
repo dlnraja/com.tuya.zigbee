@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T14:11:22.364Z",
+  "generated": "2026-12-08T14:54:11.563Z",
   "source": "data/leads/johan-canonical-index.json",
   "repo": "JohanBendz/com.tuya.zigbee",
   "note": "Acceptance view, structured fields only. missing-couple = identity cited upstream with no home driver here (verify real hardware before adding, W4). behaviour = needs physical test, not a pairing gap.",
@@ -14158,6 +14158,13 @@
       ],
       "coverage": [
         {
+          "mfr": "_TZ3210_j4pdtz9v",
+          "pid": "TS0001",
+          "drivers": [
+            "fingerbot"
+          ]
+        },
+        {
           "mfr": "_TZ3000_mhhxxjrs",
           "pid": "TS0003",
           "drivers": [
@@ -14807,7 +14814,8 @@
     {
       "n": 1616,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1616",
-      "state": "open",
+      "state": "closed",
+      "closedAt": "2026-12-07T23:32:10Z",
       "regression": false,
       "objectives": [],
       "coverage": [
