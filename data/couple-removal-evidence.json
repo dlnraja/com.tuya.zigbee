@@ -142,10 +142,10 @@
     {
       "couple": "_TZE200_iwn0gpzz|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3190",
-      "verdict": "wrong driver: Tuya SPM01V2.5 1P+N energy meter (Z2M/ZHC SPM01V2.5, deCONZ SPM01, tuya-local zemismart spm); bulk-added by P44; moved to power_meter",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc tuya.ts SPM01V2.5); moved to power_meter as on master with its DP map ported; exact couple |TS0601 only",
       "sources": {
-        "z2m": "z2m:SPM01V2.5; zhc:SPM01V2.5",
+        "z2m": "zhc tuya.ts SPM01V2.5 (tuya.fingerprint TS0601 _TZE200/_TZE204/_TZE284_iwn0gpzz): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts",
         "zha": "not listed for TS0601",
         "deconz": "deconz:1 Phase Energy meter SPM01",
         "blakadder": "not in scripts/sync/data/blakadder.json",
@@ -160,10 +160,10 @@
     {
       "couple": "_TZE204_iwn0gpzz|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3190",
-      "verdict": "wrong driver: Tuya SPM01V2.5 1P+N energy meter (Z2M/ZHC SPM01V2.5, deCONZ SPM01, tuya-local zemismart spm); bulk-added by P44; moved to power_meter",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc tuya.ts SPM01V2.5); moved to power_meter as on master with its DP map ported; exact couple |TS0601 only",
       "sources": {
-        "z2m": "z2m:SPM01V2.5; zhc:SPM01V2.5",
+        "z2m": "zhc tuya.ts SPM01V2.5 (tuya.fingerprint TS0601 _TZE200/_TZE204/_TZE284_iwn0gpzz): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts",
         "zha": "not listed for TS0601",
         "deconz": "deconz:1 Phase Energy meter SPM01",
         "blakadder": "not in scripts/sync/data/blakadder.json",
@@ -178,10 +178,10 @@
     {
       "couple": "_TZE284_iwn0gpzz|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3190",
-      "verdict": "wrong driver: Tuya SPM01V2.5 1P+N energy meter (Z2M/ZHC SPM01V2.5, deCONZ SPM01, tuya-local zemismart spm); bulk-added by P44; moved to power_meter",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc tuya.ts SPM01V2.5); moved to power_meter as on master with its DP map ported; exact couple |TS0601 only",
       "sources": {
-        "z2m": "z2m:SPM01V2.5; zhc:SPM01V2.5",
+        "z2m": "zhc tuya.ts SPM01V2.5 (tuya.fingerprint TS0601 _TZE200/_TZE204/_TZE284_iwn0gpzz): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts",
         "zha": "not listed for TS0601",
         "deconz": "deconz:1 Phase Energy meter SPM01",
         "blakadder": "not in scripts/sync/data/blakadder.json",
@@ -196,10 +196,10 @@
     {
       "couple": "_TZE200_wbhaespm|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3191",
-      "verdict": "wrong driver: SUTON STB3L-125-ZJ DIN RCBO energy meter (Z2M/ZHC STB3L-125-ZJ, zigpy/zha test tze204-wbhaespm, zha-device-handlers ts0601_power.py); bulk-added by P44; moved to smart_breaker",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc tuya.ts STB3L-125-ZJ); moved to smart_breaker as on master with its DP map ported; exact couple |TS0601 only",
       "sources": {
-        "z2m": "z2m:STB3L-125-ZJ; zhc:STB3L-125-ZJ",
+        "z2m": "zhc tuya.ts STB3L-125-ZJ (tuya.fingerprint TS0601 _TZE204/_TZE200/_TZE284_wbhaespm): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts",
         "zha": "zigpy/zha tests/data/devices/tze204-wbhaespm-ts0601; zhaquirks/tuya/ts0601_power.py (checked by hand 2026-11-01)",
         "deconz": "not listed for TS0601",
         "blakadder": "not in scripts/sync/data/blakadder.json",
@@ -214,10 +214,10 @@
     {
       "couple": "_TZE204_wbhaespm|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3191",
-      "verdict": "wrong driver: SUTON STB3L-125-ZJ DIN RCBO energy meter (Z2M/ZHC STB3L-125-ZJ, zigpy/zha test tze204-wbhaespm, zha-device-handlers ts0601_power.py); bulk-added by P44; moved to smart_breaker",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc tuya.ts STB3L-125-ZJ); moved to smart_breaker as on master with its DP map ported; exact couple |TS0601 only",
       "sources": {
-        "z2m": "z2m:STB3L-125-ZJ; z2m:ZXB3-125; zhc:STB3L-125-ZJ; zhc:ZXB3-125",
+        "z2m": "zhc tuya.ts STB3L-125-ZJ (tuya.fingerprint TS0601 _TZE204/_TZE200/_TZE284_wbhaespm): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts",
         "zha": "zigpy/zha tests/data/devices/tze204-wbhaespm-ts0601; zhaquirks/tuya/ts0601_power.py (checked by hand 2026-11-01)",
         "deconz": "not listed for TS0601",
         "blakadder": "not in scripts/sync/data/blakadder.json",
@@ -232,10 +232,10 @@
     {
       "couple": "_TZE284_wbhaespm|TS0601",
       "driver": "climate_sensor",
-      "pr": "P3191",
-      "verdict": "wrong driver: SUTON STB3L-125-ZJ DIN RCBO energy meter (Z2M/ZHC STB3L-125-ZJ, zigpy/zha test tze204-wbhaespm, zha-device-handlers ts0601_power.py); bulk-added by P44; moved to smart_breaker",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc tuya.ts STB3L-125-ZJ); moved to smart_breaker as on master with its DP map ported; exact couple |TS0601 only",
       "sources": {
-        "z2m": "z2m:STB3L-125-ZJ; zhc:STB3L-125-ZJ",
+        "z2m": "zhc tuya.ts STB3L-125-ZJ (tuya.fingerprint TS0601 _TZE204/_TZE200/_TZE284_wbhaespm): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts",
         "zha": "zigpy/zha tests/data/devices/tze204-wbhaespm-ts0601; zhaquirks/tuya/ts0601_power.py (checked by hand 2026-11-01)",
         "deconz": "not listed for TS0601",
         "blakadder": "not in scripts/sync/data/blakadder.json",
@@ -1379,6 +1379,60 @@
         "diags": "none",
         "git_history": "climate_sensor bulk import (dead tile)",
         "sibling_pids": "_TZE284_uab532m0|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE200_4aijvczq|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc avatto.ts ME168_AVATTO); moved to device_radiator_valve as on master with its DP map ported; exact couple |TS0601 only",
+      "sources": {
+        "z2m": "zhc avatto.ts ME168_AVATTO (tuya.fingerprint TS0601 _TZE200_ybsqljjg/_cxakecfo/_4aijvczq/_r5ksy7qo): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/avatto.ts",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "not checked",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE200_4aijvczq|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE200_r5ksy7qo|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc avatto.ts ME168_AVATTO); moved to device_radiator_valve as on master with its DP map ported; exact couple |TS0601 only",
+      "sources": {
+        "z2m": "zhc avatto.ts ME168_AVATTO (tuya.fingerprint TS0601 _TZE200_ybsqljjg/_cxakecfo/_4aijvczq/_r5ksy7qo): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/avatto.ts",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "not checked",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE200_r5ksy7qo|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE200_ybsqljjg|TS0601",
+      "driver": "climate_sensor",
+      "pr": "P3523",
+      "verdict": "Not a climate sensor (zhc avatto.ts ME168_AVATTO); moved to device_radiator_valve as on master with its DP map ported; exact couple |TS0601 only",
+      "sources": {
+        "z2m": "zhc avatto.ts ME168_AVATTO (tuya.fingerprint TS0601 _TZE200_ybsqljjg/_cxakecfo/_4aijvczq/_r5ksy7qo): https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/avatto.ts",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "not checked",
+        "diags": "none",
+        "git_history": "climate_sensor bulk import (dead tile)",
+        "sibling_pids": "_TZE200_ybsqljjg|TS0601"
       }
     }
   ]
