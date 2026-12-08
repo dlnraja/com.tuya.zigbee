@@ -140,6 +140,16 @@
       "mfr": "eWeLink",
       "pid": "CK-BL702-SWP-01(7020)",
       "source": "GH#681 john1v ELIVCO LSPA9 (P3531 exact-pair plug_energy_monitor_ckbl702)"
+    },
+    {
+      "mfr": "_TZE284_agcxaw3f",
+      "pid": "TS0601",
+      "source": "GH#694 ips219 Homey advanced settings (exact wire string), Beok BOT-R15W wall thermostat mapped to Radiator Valve TRV. zhc tuya.ts BOT-R15W (P3512)"
+    },
+    {
+      "mfr": "_TZE284_ltwbm23f",
+      "pid": "TS0601",
+      "source": "GH#632 rocosol, TRV602Z _TZE284 variant of _TZE204_ltwbm23f. Z2M TRV602Z https://www.zigbee2mqtt.io/devices/TRV602Z.html"
     }
   ]
 }
