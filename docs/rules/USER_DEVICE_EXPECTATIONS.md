@@ -6379,3 +6379,59 @@ _TZ3000_l9brjwau, _TZ3000_blhvsaqf, _TZ3000_ysdv91bk, _TZ3000_hafsqare, _TZ3000_
 | _tze204_ltwbm23f + SENSOR | dlnraja/com.tuya.zigbee#PR634 | pr |
 | _tze204_ltwbm23f + LIGHT | dlnraja/com.tuya.zigbee#PR634 | pr |
 | _tze204_ltwbm23f + TEST | dlnraja/com.tuya.zigbee#PR634 | pr |
+
+
+## Auto-discovered from GitHub (2026-12-08)
+
+| Fingerprint | Source | Type |
+|---|---|---|
+| _TZE284_fziifcxj + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _TZE284_ + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| matter + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| matter + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| matter + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| matter + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| vision + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| vision + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| vision + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| vision + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| tuya + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| TUYA + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Tuya + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| test + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| test + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| test + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| TEST + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| TEST + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| TEST + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Test + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Test + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Test + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| MATTER + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| MATTER + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| MATTER + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| MATTER + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| VISION + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| VISION + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| VISION + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| VISION + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _TZE284 + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _TZE284 + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _TZE284 + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _TZE284 + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _tze284 + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _tze284 + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _tze284 + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _tze284 + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Matter + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Matter + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Matter + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Matter + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Vision + TS0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Vision + ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Vision + Ts0601 | dlnraja/com.tuya.zigbee#PR722 | pr |
+| Vision + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _tze + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _tze284_ + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _TZE + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+| _tze284_fziifcxj + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
