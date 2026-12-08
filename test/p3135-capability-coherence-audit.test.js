@@ -9,7 +9,8 @@
 const assert = require('assert');
 const path = require('path');
 const audit = require('../scripts/ci/capability-coherence-audit');
-const BASE = {"A":29,"B":324,"C":160};
+// P3531 (2026-12-06): B 324 -> 326 = plug_energy_monitor_ckbl702 (exact-pair of plug_energy_monitor, same capability set) adds the same HomeKit-unmapped measure_voltage/measure_current entries plug_energy_monitor already has (net +2).
+const BASE = {"A":29,"B":326,"C":160};
 
 describe('P3135 capability coherence audit (ratchet)', () => {
   const r = audit.run(path.join(__dirname, '..'));

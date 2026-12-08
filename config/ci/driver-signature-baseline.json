@@ -1,5 +1,5 @@
 {
-  "_why": "P3238: drivers that already shared class+capabilities with another driver when the duplicate-signature gate landed. Never add an id here by hand: make the new driver a registered continuation or put its couples on the existing driver.",
+  "_why": "P3238: drivers that already shared class+capabilities with another driver when the duplicate-signature gate landed. Never add an id here by hand: make the new driver a registered continuation or put its couples on the existing driver. P3531 (2026-12-06): plug_energy_monitor_ckbl702 added; exact-pair split for eWeLink|CK-BL702-SWP-01(7020) (GH#681, zhc woolley.ts BSD29/BSD59, ELIVCO LSPA9), re-exports plug_energy_monitor (zero logic duplication). Not a continuation: this is one sourced couple, not a combo-budget overflow split. eWeLink must not be added to plug_energy_monitor (cartesian with every pid).",
   "since": "2026-11-02",
   "drivers": [
     "air_purifier_climate",
@@ -96,6 +96,7 @@
     "pirsensor",
     "plug",
     "plug_energy_monitor",
+    "plug_energy_monitor_ckbl702",
     "radar_sensor",
     "radar_sensor_2",
     "radar_sensor_ceiling",

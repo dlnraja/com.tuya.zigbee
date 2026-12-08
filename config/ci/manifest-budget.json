@@ -1,17 +1,18 @@
 {
- "max": {
-  "appBytes": 2644719,
-  "combos": 134151,
-  "parasites": 68358,
-  "appDrivers": 445
- },
- "hypothesis": "athom-manifest-size-limit (P3243): any never-published driver -> AggregateError",
- "updated": "2026-12-07",
- "note_p3439": "P3438/P3439 port: TS020C pid on pir_sensor_2 (ZHA quirks #5709 sourced couples) adds mfr x pid parasites; budget lifted to the measured value only, no slack",
- "note_p3451": "P3451 port of the P3445 weekly upstream couples (zhc 0d29896: Nous E6 _TZE2841000000_s4ihi63r, Moes ZSS-QY-HP _TZE28C1000000_fwondbzy, Ayvolt _TZE284_q9xty0ad, Novato ZPV-01 _TZE2841000000_zm8zpwas, ZT08 _TZE2841000000_hodyryli), each next to its exact upstream sibling; budget lifted to the measured value only, no slack: combos 133909->133947, parasites 68103->68194. The AggregateError behind the size hypothesis was fixed on the Athom side (athombv homey-apps-sdk-issues #488, 17/11).",
- "note_p3471": "P3471 port of P3423/P3471: Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat (zhc tuya.ts 119710, exact couple); budget lifted to the measured value only, no slack: combos 133947->133948.",
- "note_p3500": "P3500/P3475 port: MOES ZML4LT2 _TZ3000_ao0jtacj|TS0002 on switch_2gang (forum 156967 #145 interview, ZHA Switch_2G_Var03, sibling _TZ3000_criiahcg) + catalog batch 1 master-parity couples next to their exact zhc siblings; budget lifted to the measured value only, no slack: combos 133948->134060, parasites 68194->68208 (appBytes unchanged)",
- "note_p3521": "P3218/P3521 port: Moes SFL02-Z-1 _TZE200_stvgmdjz/_TZE284_stvgmdjz/_TZE200_ydkqbmpt/_TZE200_z3u99qxt|TS0601 moved from climate_sensor (dead tile, no switch DP map) to switch_1gang as on master (zhc moes.ts SFL02-Z-1); budget lifted to the measured value only, no slack: combos 134060->134116, parasites 68208->68226. Precedent note_p3500 / P3451 / P3471.",
- "note_p3532": "P3532 KB daily 2026-12-07: seven exact upstream couples (zhc da28bc1: _TZE284_o82bxgpq, _TZE28C1000000_z4octmnr, _TZ3000_bd5rxyna, _TZ3000_qdnrzbd3, _TZ3210_3fokyaq6, _TZE204_wo2axd51, _TYZB01_hww2py6b) each added next to a sibling of the same zhc definition; the host drivers have several pids, so the zero-parasite plan counts their unsourced cartesian combos. Budget lifted to the measured value only, no slack (precedent P3500/P3511/P3520/P3530): combos 134116->134151, parasites 68226->68255",
- "note_p3535": "P3535 port of master P3511 (b11c8d84b0 + budget 1aebb9f794), GH#693/#686/#683, diag bcf638c8: reported couples _TZE204_vw5ufrvc|TS0601, _TZ3000_kt7obmnn|TS0042, _TZE200_rhgsbacq|TS0601 added to the sacred-keep pins and the reported-couples ledger; no app.json change. The zero-parasite plan now counts the other pids of those sourced mfrs in their host drivers as parasites. Budget lifted to the measured value only, no slack: parasites 68255->68358 (appBytes/combos unchanged). BOT-R15W P3512 not ported."
+  "max": {
+    "appBytes": 2648751,
+    "combos": 134151,
+    "parasites": 68358,
+    "appDrivers": 446
+  },
+  "hypothesis": "athom-manifest-size-limit (P3243): any never-published driver -> AggregateError",
+  "updated": "2026-12-06",
+  "note_p3439": "P3438/P3439 port: TS020C pid on pir_sensor_2 (ZHA quirks #5709 sourced couples) adds mfr x pid parasites; budget lifted to the measured value only, no slack",
+  "note_p3451": "P3451 port of the P3445 weekly upstream couples (zhc 0d29896: Nous E6 _TZE2841000000_s4ihi63r, Moes ZSS-QY-HP _TZE28C1000000_fwondbzy, Ayvolt _TZE284_q9xty0ad, Novato ZPV-01 _TZE2841000000_zm8zpwas, ZT08 _TZE2841000000_hodyryli), each next to its exact upstream sibling; budget lifted to the measured value only, no slack: combos 133909->133947, parasites 68103->68194. The AggregateError behind the size hypothesis was fixed on the Athom side (athombv homey-apps-sdk-issues #488, 17/11).",
+  "note_p3471": "P3471 port of P3423/P3471: Tervix 119710 _TZE284_xr5yfele|TS0601 on wall_thermostat (zhc tuya.ts 119710, exact couple); budget lifted to the measured value only, no slack: combos 133947->133948.",
+  "note_p3500": "P3500/P3475 port: MOES ZML4LT2 _TZ3000_ao0jtacj|TS0002 on switch_2gang (forum 156967 #145 interview, ZHA Switch_2G_Var03, sibling _TZ3000_criiahcg) + catalog batch 1 master-parity couples next to their exact zhc siblings; budget lifted to the measured value only, no slack: combos 133948->134060, parasites 68194->68208 (appBytes unchanged)",
+  "note_p3521": "P3218/P3521 port: Moes SFL02-Z-1 _TZE200_stvgmdjz/_TZE284_stvgmdjz/_TZE200_ydkqbmpt/_TZE200_z3u99qxt|TS0601 moved from climate_sensor (dead tile, no switch DP map) to switch_1gang as on master (zhc moes.ts SFL02-Z-1); budget lifted to the measured value only, no slack: combos 134060->134116, parasites 68208->68226. Precedent note_p3500 / P3451 / P3471.",
+  "note_p3532": "P3532 KB daily 2026-12-07: seven exact upstream couples (zhc da28bc1: _TZE284_o82bxgpq, _TZE28C1000000_z4octmnr, _TZ3000_bd5rxyna, _TZ3000_qdnrzbd3, _TZ3210_3fokyaq6, _TZE204_wo2axd51, _TYZB01_hww2py6b) each added next to a sibling of the same zhc definition; the host drivers have several pids, so the zero-parasite plan counts their unsourced cartesian combos. Budget lifted to the measured value only, no slack (precedent P3500/P3511/P3520/P3530): combos 134116->134151, parasites 68226->68255",
+  "note_p3535": "P3535 port of master P3511 (b11c8d84b0 + budget 1aebb9f794), GH#693/#686/#683, diag bcf638c8: reported couples _TZE204_vw5ufrvc|TS0601, _TZ3000_kt7obmnn|TS0042, _TZE200_rhgsbacq|TS0601 added to the sacred-keep pins and the reported-couples ledger; no app.json change. The zero-parasite plan now counts the other pids of those sourced mfrs in their host drivers as parasites. Budget lifted to the measured value only, no slack: parasites 68255->68358 (appBytes/combos unchanged). BOT-R15W P3512 not ported.",
+  "note_p3531": "P3531: exact-pair driver plug_energy_monitor_ckbl702 (eWeLink|CK-BL702-SWP-01(7020), GH#681, zhc woolley.ts BSD29/BSD59). One new driver id, 4 case-form combos of one sourced couple; budget lifted to the measured value only, no slack (precedent P3422 ir_blaster_zs06 / P3439/P3511): appBytes 2644719->2648751, appDrivers 445->446"
 }

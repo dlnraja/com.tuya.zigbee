@@ -2569,6 +2569,12 @@
       "pid": "TS011F",
       "driverId": "plug_energy_monitor",
       "note": "P3530 2026-12-06 GH#680 (owner approved): GreenSun HSC-ZW-EU outdoor plug with power monitoring, moved from usb_dongle_triple. zhc tuya.ts TS011F_plug_1 whitelabel: https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts"
+    },
+    {
+      "mfr": "eWeLink",
+      "pid": "CK-BL702-SWP-01(7020)",
+      "driverId": "plug_energy_monitor_ckbl702",
+      "note": "P3531 2026-12-06 GH#681 (owner t1134u): exact-pair so the Woolley BSD29 / ELIVCO LSPA9 plug pairs without adding eWeLink to plug_energy_monitor"
     }
   ]
 }
