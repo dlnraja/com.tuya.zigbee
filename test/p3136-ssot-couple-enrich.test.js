@@ -12,7 +12,20 @@ describe('P3136 SSOT couple-sources ledger', () => {
     // which are real exact couples (P3451). The previous {2,5} chip group stopped
     // before the 1000000 pad, so those keys were rejected even though they are valid.
     const COUPLE_KEY = /^_t[a-z0-9]{2,5}(?:1000000)?_[a-z0-9]{4,16}\|[A-Za-z0-9_. +/\-]{2,40}$/;
-    for (const k of Object.keys(doc.couples)) assert.match(k, COUPLE_KEY);
+    // WHY(P3542): a few real exact couples are not Tuya-made (zhc woolley.ts eWeLink plug, zhc hobeian.ts
+    // HOBEIAN radar: vendor name + zigbeeModel). They are listed one by one here, never by pattern, and
+    // each must be verified with an http(s) source URL. Every other key still has to match the Tuya form.
+    const NON_TUYA_EXACT = new Set(['ewelink|CK-BL702-SWP-01(7020)', 'hobeian|CK-BL702-MWS-01(7016)']);
+    for (const k of Object.keys(doc.couples)) {
+      if (NON_TUYA_EXACT.has(k)) {
+        const c = doc.couples[k];
+        assert.strictEqual(c.status, 'verified', k);
+        assert.ok((c.sources || []).some((s) => /^https?:\/\//.test(String(s.url || ''))), k + ' needs an http(s) source URL');
+        assert.ok(Array.isArray(c.drivers) && c.drivers.length === 1, k + ' must name exactly one driver');
+        continue;
+      }
+      assert.match(k, COUPLE_KEY);
+    }
     // Strengthening: the four P3451 padded keys must stay in the ledger and match.
     for (const k of [
       '_tze2841000000_s4ihi63r|TS0601',

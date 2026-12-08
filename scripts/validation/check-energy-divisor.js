@@ -57,10 +57,31 @@ function getEnergyDrivers(dir) {
   return files;
 }
 
+/**
+ * P3542: exact-pair drivers (P3422 ir_blaster_zs06, P3531 plug_energy_monitor_ckbl702) are a pure
+ * re-export of a sibling driver's device.js. Their DP table and divisors live in that sibling, so
+ * read it (one hop, only drivers/<id>/device.js) instead of reporting the divisor as missing.
+ */
+function reexportedDriverSources(deviceFilePath) {
+  const out = [];
+  let src = '';
+  try { src = fs.readFileSync(deviceFilePath, 'utf8'); } catch (_) { return out; }
+  const re = /require\(\s*['"](\.\.\/[A-Za-z0-9_]+\/device(?:\.js)?)['"]\s*\)/g;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    let cand = path.resolve(path.dirname(deviceFilePath), m[1]);
+    if (!cand.endsWith('.js')) {cand = `${cand}.js`;}
+    if (path.dirname(path.dirname(cand)) !== DRIVERS_DIR) {continue;}
+    if (cand === path.resolve(deviceFilePath)) {continue;}
+    try { out.push(fs.readFileSync(cand, 'utf8')); } catch (_) { /* ignore */ }
+  }
+  return out;
+}
+
 // Check a single driver device file for divisor handling
 function checkDriver(driverName, deviceFilePath) {
   try {
-    const content = fs.readFileSync(deviceFilePath, 'utf8');
+    const content = [fs.readFileSync(deviceFilePath, 'utf8'), ...reexportedDriverSources(deviceFilePath)].join('\n');
 
     totalDrivers++;
 
