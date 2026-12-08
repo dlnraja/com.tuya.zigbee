@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1681": {
+    "en": "Changed: drop redundant parens in DiagnosticReportExport.",
+    "fr": "Modifié : drop redundant parens in DiagnosticReportExport."
+  },
   "9.0.1680": {
-    "en": "v9.0.1680: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "v9.0.1680 : Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "v9.0.1680: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1679": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
@@ -967,8 +970,5 @@
   },
   "9.0.1662": {
     "en": "v9.0.1662: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1661": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
