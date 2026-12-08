@@ -184,6 +184,12 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
           return num;
         }
       },
+      // P3536 (diag 8e224a69): DP9 = temperature_unit enum (Z2M TS0601_soil). Known
+      // auxiliary, driver-owned: keeps the generic TuyaEF00Manager table from mapping
+      // it to target_distance (a capability the soil driver does not have) and silences
+      // the "[TUYA] [WARN] Device missing capability target_distance for DP 9" warning.
+      // No capability is added; _handleDP already skips DP9 via the P3021c guard.
+      9: { cap: null, internal: 'temperature_unit' },
       14: {
         capability: 'measure_battery',
         transform: (v) => {
@@ -371,6 +377,15 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       const st = this._soilGuardState();
       const g = this._soilGuards.guardAux(dp, parsedValue, st);
       if (g && g.action === 'skip') {
+        // WHY(P3536 / diag 8e224a69): P3021c skips DP14 while DP15 is live, but the
+        // P3192 workaround reads _aaoBattState, which is written only by the DP14
+        // transform. Record the state here so P3192 can still ignore a bogus DP15
+        // = 0 % later; measure_battery itself is untouched, DP15 % keeps winning
+        // (P3021c intent preserved).
+        if (dp === 14 && this.isAao3yzhsVariant) {
+          const n = Number(parsedValue);
+          if (Number.isFinite(n) && n >= 0 && n <= 2) {this._aaoBattState = n;}
+        }
         this.log(`[SOIL] DP${dp} = ${parsedValue} not mapped (${g.reason})`);
         return;
       }
