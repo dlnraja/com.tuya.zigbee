@@ -1308,6 +1308,78 @@
         "git_history": "3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
         "sibling_pids": "eWeLink|66666, eWeLink|CK-BL702-SWP-01(7020), eWeLink|CK-TLSR8656-SS5-01(7000), eWeLink|CK-TLSR8656-SS5-01(7002), eWeLink|CK-TLSR8656-SS5-01(7003), eWeLink|CK-TLSR8656-SS5-01(7014), eWeLink|CK-TLSR8656-SS5-01(7019), eWeLink|CK-TLSR8656-Z123SE24DY-01(7037), eWeLink|CK-TLSR8656-Z23SE11HW-01(7019), eWeLink|DS01, eWeLink|SNZB-01, eWeLink|SNZB-01P, eWeLink|SNZB-02, eWeLink|SNZB-02P, eWeLink|SNZB-03, eWeLink|SNZB-03P, eWeLink|SNZB-04, eWeLink|SNZB-04P, eWeLink|TH01, eWeLink|WB01, eWeLink|Z102LG03-1, eWeLink|ZB-CL01"
       }
+    },
+    {
+      "couple": "_TZ3290_7v1k4vufotpowp9z|TS1201",
+      "driver": "ir_blaster",
+      "pr": "P3549",
+      "verdict": "Tuya TS1201 IR blaster (Z2M ZS06, ZHA ZosungIRBlaster_ZS06): the exact couple _TZ3290_7v1k4vufotpowp9z|TS1201 moves from ir_blaster to the exact-pair driver ir_blaster_zs06 (P3549, same runtime as ir_blaster). ir_blaster keeps its other couples; the couple stays matchable on TS1201 only.",
+      "sources": {
+        "z2m": "z2m:ZS06; zhc:ZS06 (tuya.ts, TS1201, 9 fingerprints incl. this mfr)",
+        "zha": "zhaquirks/tuya/ts1201.py ZosungIRBlaster_ZS06 MODELS_INFO lists this mfr",
+        "deconz": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "blakadder": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "a842526 (master, 2026-12-08): 477 drivers, v9.0.1679",
+        "sibling_pids": "_TZ3290_7v1k4vufotpowp9z|TS1201"
+      }
+    },
+    {
+      "couple": "_TZ3290_acv1iuslxi3shaaj|TS1201",
+      "driver": "ir_blaster",
+      "pr": "P3549",
+      "verdict": "Tuya TS1201 IR blaster (Z2M ZS06, ZHA ZosungIRBlaster_ZS06): the exact couple _TZ3290_acv1iuslxi3shaaj|TS1201 moves from ir_blaster to the exact-pair driver ir_blaster_zs06 (P3549, same runtime as ir_blaster). ir_blaster keeps its other couples; the couple stays matchable on TS1201 only.",
+      "sources": {
+        "z2m": "z2m:ZS06; zhc:ZS06 (tuya.ts, TS1201, 9 fingerprints incl. this mfr)",
+        "zha": "zhaquirks/tuya/ts1201.py ZosungIRBlaster_ZS06 MODELS_INFO lists this mfr",
+        "deconz": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "blakadder": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "a842526 (master, 2026-12-08): 477 drivers, v9.0.1679",
+        "sibling_pids": "_TZ3290_acv1iuslxi3shaaj|TS1201"
+      }
+    },
+    {
+      "couple": "_TZ3290_gnl5a6a5xvql7c2a|TS1201",
+      "driver": "ir_blaster",
+      "pr": "P3549",
+      "verdict": "Tuya TS1201 IR blaster (Z2M ZS06, ZHA ZosungIRBlaster_ZS06): the exact couple _TZ3290_gnl5a6a5xvql7c2a|TS1201 moves from ir_blaster to the exact-pair driver ir_blaster_zs06 (P3549, same runtime as ir_blaster). ir_blaster keeps its other couples; the couple stays matchable on TS1201 only.",
+      "sources": {
+        "z2m": "z2m:ZS06; zhc:ZS06 (tuya.ts, TS1201, 9 fingerprints incl. this mfr)",
+        "zha": "zhaquirks/tuya/ts1201.py ZosungIRBlaster_ZS06 MODELS_INFO lists this mfr",
+        "deconz": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "blakadder": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "a842526 (master, 2026-12-08): 477 drivers, v9.0.1679",
+        "sibling_pids": "_TZ3290_gnl5a6a5xvql7c2a|TS1201"
+      }
+    },
+    {
+      "couple": "_TZ3290_nba3knpsarkawgnt|TS1201",
+      "driver": "ir_blaster",
+      "pr": "P3549",
+      "verdict": "Tuya TS1201 IR blaster (Z2M ZS06, ZHA ZosungIRBlaster_ZS06): the exact couple _TZ3290_nba3knpsarkawgnt|TS1201 moves from ir_blaster to the exact-pair driver ir_blaster_zs06 (P3549, same runtime as ir_blaster). ir_blaster keeps its other couples; the couple stays matchable on TS1201 only.",
+      "sources": {
+        "z2m": "z2m:ZS06; zhc:ZS06 (tuya.ts, TS1201, 9 fingerprints incl. this mfr)",
+        "zha": "zhaquirks/tuya/ts1201.py ZosungIRBlaster_ZS06 MODELS_INFO lists this mfr",
+        "deconz": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "blakadder": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "hubitat": "not in local data (no Hubitat dump in repo); check by hand",
+        "johan": "not checked in this change (Z2M + ZHA agree on ZS06/TS1201)",
+        "forum": "no forum lead",
+        "diags": "no diag report",
+        "git_history": "a842526 (master, 2026-12-08): 477 drivers, v9.0.1679",
+        "sibling_pids": "_TZ3290_nba3knpsarkawgnt|TS1201"
+      }
     }
   ]
 }
