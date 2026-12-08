@@ -1881,6 +1881,12 @@
       "note": "P3037 2026-10-25 user diag GitHub mail 2026-10-20 (ledger diag:854eebd1a216648c); in compose but dropped by compaction"
     },
     {
+      "mfr": "_TZE284_aao3yzhs",
+      "pid": "TS0601",
+      "driverId": "soil_sensor",
+      "note": "P3537 2026-12-08 diag 8e224a69: 2x SGS01Z soil sensors (TS0601). Couple in source driver but never pinned; pin so publish compaction never drops it."
+    },
+    {
       "mfr": "_TZE204_z7a2jmyy",
       "pid": "TS0601",
       "driverId": "water_valve_smart",

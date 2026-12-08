@@ -75,6 +75,12 @@
       "pid": "ZG-303Z",
       "source": "Z2M dual pid forms",
       "note": "Some firmwares report ZG-303Z as modelId"
+    },
+    {
+      "mfr": "_TZE284_aao3yzhs",
+      "pid": "TS0601",
+      "source": "diag 8e224a69 2026-12-07, 2x SGS01Z soil sensors + Z2M TS0601_soil",
+      "note": "SGS01Z EF00 soil; DP3 moisture, DP5 temp, DP15 battery"
     }
   ],
   "forbiddenPhantoms": [

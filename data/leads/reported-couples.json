@@ -150,6 +150,11 @@
       "mfr": "_TZE284_ltwbm23f",
       "pid": "TS0601",
       "source": "GH#632 rocosol, TRV602Z _TZE284 variant of _TZE204_ltwbm23f. Z2M TRV602Z https://www.zigbee2mqtt.io/devices/TRV602Z.html"
+    },
+    {
+      "mfr": "_TZE284_aao3yzhs",
+      "pid": "TS0601",
+      "source": "diag 8e224a69 2026-12-07, 2x SGS01Z soil sensors, user report soil moisture stopped working; Z2M TS0601_soil (DP3 moisture, DP5 temp)"
     }
   ]
 }
