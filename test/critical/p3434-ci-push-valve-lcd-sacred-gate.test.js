@@ -55,6 +55,9 @@ describe('P3434 CI push hang, water valves (#2268/#2270), LCD icon (GH#674) & ZS
       'drivers/lcdtemphumidsensor/assets/icon.svg',
       'drivers/lcdtemphumidsensor_2/assets/icon.svg',
       'drivers/climate_sensor_zt08/assets/icon.svg',
+      // P3535 (GH#674): remaining LCD temp/humidity drivers get the same icon
+      'drivers/lcdtemphumidsensor_3/assets/icon.svg',
+      'drivers/sensor_lcdtemphumidsensor_temphumidsensor/assets/icon.svg',
     ];
     for (const rel of targets) {
       const full = path.join(ROOT, rel);
