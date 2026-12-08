@@ -290,7 +290,7 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
               // P2830: log each missing card id once per process (was once per capability event).
               const gk = `${m}:${args[0]}`;
               if (!missingLogged.has(gk)) {
-                missingLogged.add(gk);
+                if (missingLogged.size < 2000) { missingLogged.add(gk); } // P3540: mirror failedIds cap (heap OOM #698/#700)
                 this.log('[FLOW-GUARD]', m, args[0], e.message, '(logged once)');
               }
               return noopCard;
