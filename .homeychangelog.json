@@ -912,7 +912,8 @@
     "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
   },
   "9.0.1681": {
-    "en": "Changed: drop redundant parens in ."
+    "en": "Diagnostic report export: remove redundant parentheses in DiagnosticReportExport (P3554 lint cleanup, no behaviour change).",
+    "fr": "Export des rapports de diagnostic : suppression des parenthèses redondantes dans DiagnosticReportExport (nettoyage lint P3554, aucun changement de comportement)."
   },
   "9.0.1680": {
     "en": "v9.0.1680: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
