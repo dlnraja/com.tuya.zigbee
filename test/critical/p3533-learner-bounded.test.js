@@ -13,7 +13,7 @@ function fakeDevice() {
   return {
     homey: {},
     log() {},
-    getData: () => ({ ieeeAddress: 'aa:bb:cc:dd:ee:ff:00:11', manufacturerName: '_TZE200_p3533tst', modelId: 'TS0601' }),
+    getData: () => ({ ieeeAddress: '00:00:00:00:00:00:00:00', manufacturerName: '_TZE200_p3533tst', modelId: 'TS0601' }),
     getStoreValue: () => null,
     setStoreValue: async () => {},
   };
