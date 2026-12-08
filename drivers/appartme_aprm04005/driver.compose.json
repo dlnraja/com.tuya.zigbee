@@ -1,0 +1,144 @@
+{
+  "capabilities": [
+    "thermostat_mode",
+    "target_temperature",
+    "measure_temperature",
+    "measure_battery",
+    "child_lock",
+    "window_detection",
+    "window_open"
+  ],
+  "capabilitiesOptions": {
+    "measure_battery": {
+      "getable": true,
+      "preventInsights": false,
+      "units": "%"
+    },
+    "measure_temperature": {
+      "decimals": 1,
+      "getable": true,
+      "preventInsights": false,
+      "units": "°C"
+    },
+    "target_temperature": {
+      "decimals": 1,
+      "max": 30,
+      "min": 5,
+      "step": 0.5,
+      "units": "°C"
+    },
+    "thermostat_mode": {
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "de": "Zeitplan",
+            "en": "Schedule",
+            "fr": "Programme",
+            "nl": "Programma"
+          }
+        },
+        {
+          "id": "heat",
+          "title": {
+            "de": "Manuell",
+            "en": "Manual",
+            "fr": "Manuel",
+            "nl": "Handmatig"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "de": "Aus",
+            "en": "Off",
+            "fr": "Éteint",
+            "nl": "Uit"
+          }
+        }
+      ]
+    }
+  },
+  "class": "thermostat",
+  "connectivity": [
+    "zigbee"
+  ],
+  "energy": {
+    "batteries": [
+      "AA",
+      "AA"
+    ]
+  },
+  "id": "appartme_aprm04005",
+  "images": {
+    "large": "/drivers/appartme_aprm04005/assets/images/large.png",
+    "small": "/drivers/appartme_aprm04005/assets/images/small.png"
+  },
+  "metadata": {
+    "source": "zigbee-herdsman-converters tuya.ts APRM-04-005 (_TZE284_fziifcxj): DP2 mode/preset enum (0 schedule/heat, 3 manual/heat, 5 antifrost/off), DP4 setpoint /10 (5-30 C), DP5 local temperature /10, DP6 battery %, DP7 child lock, DP14 window detection, DP15 window open (NOT battery), DP47 local temperature calibration /10, DP48 valve testing. Reimplemented and credited (P3548), no upstream code copied."
+  },
+  "name": {
+    "de": "Thermostat-Heizkörperventil (Appartme APRM-04-005)",
+    "en": "Thermostatic Radiator Valve (Appartme APRM-04-005)",
+    "fr": "Vanne thermostatique de radiateur (Appartme APRM-04-005)",
+    "nl": "Thermostatische radiatorkraan (Appartme APRM-04-005)"
+  },
+  "platforms": [
+    "local"
+  ],
+  "settings": [
+    {
+      "hint": {
+        "en": "Add or subtract from the local temperature reading (DP47, -5 to +5 °C).",
+        "fr": "Ajouter ou soustraire de la température locale lue (DP47, -5 à +5 °C)."
+      },
+      "id": "temperature_calibration",
+      "label": {
+        "de": "Temperaturversatz (°C)",
+        "en": "Temperature Offset (°C)",
+        "fr": "Décalage Température (°C)",
+        "nl": "Temperatuurcorrectie (°C)"
+      },
+      "max": 5,
+      "min": -5,
+      "step": 0.5,
+      "type": "number",
+      "value": 0
+    },
+    {
+      "$extends": [
+        "zcl_cluster_layer"
+      ]
+    }
+  ],
+  "zigbee": {
+    "endpoints": {
+      "1": {
+        "bindings": [],
+        "clusters": [
+          0,
+          4,
+          5
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "de": "Folgen Sie der Geräteanleitung, um das Ventil in den Zigbee-Kopplungsmodus zu versetzen, und fügen Sie es dann in Homey hinzu.",
+        "en": "Follow the device manual to put the valve into Zigbee pairing mode, then add it in Homey.",
+        "fr": "Suivez le manuel de l'appareil pour mettre la vanne en mode d'appairage Zigbee, puis ajoutez-la dans Homey.",
+        "nl": "Volg de handleiding van het apparaat om de kraan in Zigbee-koppelmodus te zetten en voeg deze daarna toe in Homey."
+      }
+    },
+    "manufacturerName": [
+      "_TZE284_fziifcxj",
+      "_tze284_fziifcxj",
+      "_TZE284_FZIIFCXJ",
+      "_tze284_FZIIFCXJ"
+    ],
+    "productId": [
+      "TS0601"
+    ]
+  }
+}
