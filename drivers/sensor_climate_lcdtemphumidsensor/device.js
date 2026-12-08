@@ -1183,11 +1183,11 @@ return Math.min(100, safeMultiply(v, 2)); // Fallback: treat as raw with x2
 
         if (typeof humCluster.on === 'function') {
           humCluster.on('attr.measuredValue', (value) => {
-            let hum = value / 100; // P3002: ZCL 0.01 %
-            // v5.5.793: Auto-detect divisor for devices reporting 0-1000 scale
-            if (hum > VALIDATION.HUMIDITY_AUTO_DIVISOR_THRESHOLD) {
-              hum = Math.round(hum / 10); // P3002: comment says divide by 10
-            }
+            // P3534 (GH#581): use the shared scaler (P3245). The /100 + threshold
+            // check missed x10 firmware: raw 427 -> 4.27% instead of 42.7%.
+            // scaleZclHumidity returns null only for non-finite input.
+            let hum = require('../../lib/helpers/ZclHumidityScale').scaleZclHumidity(value, require('../../lib/helpers/ZclHumidityScale').mfrOf(this));
+            if (hum === null) { hum = value / 100; }
             if (hum >= VALIDATION.HUMIDITY_MIN && hum <= VALIDATION.HUMIDITY_MAX) {
               // v5.5.793: Apply calibration offset
               const calibratedHum = this._applyHumOffset(hum);
