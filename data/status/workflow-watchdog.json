@@ -1,5 +1,54 @@
 {
-  "at": "2026-12-07T16:54:12.361Z",
+  "at": "2026-12-08T16:36:27.227Z",
   "checked": 70,
-  "findings": []
+  "findings": [
+    {
+      "kind": "stale",
+      "sig": "cf8d8a652784",
+      "wf": "diag-autoreply-bastien.yml",
+      "detail": "no scheduled run for 21 h (expected <= 18 h)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-6d2c80d14bb1",
+      "wf": ".github/workflows/ci-self-check.yml",
+      "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix-p3545-safe-auto-commit-cap-report (self-check / Lint ratchet (lib/ drivers/ — total may only go down, no file may get worse): code-or-test)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-510d21345cba",
+      "wf": ".github/workflows/ci-self-check.yml",
+      "detail": "8 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix-p3537-soil-moisture-jump-validation (self-check / Lint ratchet (lib/ drivers/ — total may only go down, no file may get worse): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-351d901e2c87",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "13 failures in 72 h: Node 22 runtime tests failed on fix-p3537-soil-moisture-jump-validation (test / Full suite on Node 22: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-a614dec56b7b",
+      "wf": ".github/workflows/pr-gate.yml",
+      "detail": "5 failures in 72 h: 🚦 PR Gate failed on fix-p3537-soil-moisture-jump-validation (🚦 Version + Sacred Couple + routing / 🧪 Critical routing tests (mocha): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-6b7f6cfbf7a6",
+      "wf": ".github/workflows/autonomous-review.yml",
+      "detail": "7 failures in 72 h: Autonomous review failed on fix-p3537-soil-moisture-jump-validation (critical tests / Full critical suite: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-57f650364735",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "5 failures in 72 h: Node 22 runtime tests failed on fix-p3537-soil-moisture-jump-validation (strict / node:test strict (P3057-3): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-028c4e5e8331",
+      "wf": ".github/workflows/code-quality.yml",
+      "detail": "5 failures in 72 h: code-quality failed on fix-p3537-soil-moisture-jump-validation (Quality Checks / P3120 house-data guard (IEEE / Homey ids / room words, ratchet, counts only): no-log)"
+    }
+  ]
 }

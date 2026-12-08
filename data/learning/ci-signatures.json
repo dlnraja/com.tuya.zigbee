@@ -1,52 +1,8 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-07T16:52:49.763Z",
+ "updatedAt": "2026-12-08T16:35:13.517Z",
  "cap": 300,
  "seenKeys": [
-  "ci-fail:40227923450:1",
-  "ci-fail:40227753698:1",
-  "ci-fail:40226739577:1",
-  "ci-fail:40226194668:1",
-  "ci-fail:40225508083:1",
-  "ci-fail:40223927840:1",
-  "ci-fail:40222894044:1",
-  "ci-fail:40222231459:1",
-  "ci-fail:40219301030:1",
-  "ci-fail:40218315820:1",
-  "ci-fail:40217627081:1",
-  "ci-fail:40216986012:1",
-  "ci-fail:40216986038:1",
-  "ci-fail:40216828244:1",
-  "ci-fail:40216811891:1",
-  "ci-fail:40216497551:1",
-  "ci-fail:40216497502:1",
-  "ci-fail:40216267916:1",
-  "ci-fail:40216267889:1",
-  "ci-fail:40215863229:1",
-  "ci-fail:40215273279:1",
-  "ci-fail:40214053484:1",
-  "ci-fail:40214053564:1",
-  "ci-fail:40214053482:1",
-  "ci-fail:40214053476:1",
-  "ci-fail:40213052084:1",
-  "ci-fail:40213052169:1",
-  "ci-fail:40213052034:1",
-  "ci-fail:40213052083:1",
-  "ci-fail:40210995072:1",
-  "ci-fail:40210919998:1",
-  "ci-fail:40210763151:1",
-  "ci-fail:40210763197:1",
-  "ci-fail:40210044545:1",
-  "ci-fail:40209858158:1",
-  "ci-fail:40209858240:1",
-  "ci-fail:40209858164:1",
-  "ci-fail:40209188014:1",
-  "ci-fail:40209075717:1",
-  "ci-fail:40208233206:1",
-  "ci-fail:40208222626:1",
-  "ci-fail:40207199600:1",
-  "ci-fail:40206805282:1",
-  "ci-fail:40206567223:1",
   "ci-fail:40206552332:1",
   "ci-fail:40206538792:1",
   "ci-fail:40206005014:1",
@@ -586,7 +542,67 @@
   "ci-fail:47561629128:1",
   "ci-fail:47800926515:1",
   "ci-fail:47712590178:1",
-  "ci-recovered:47861784694"
+  "ci-recovered:47861784694",
+  "ci-fail:48071567263:1",
+  "ci-fail:48070132562:1",
+  "ci-fail:48069504677:1",
+  "ci-fail:48069504614:1",
+  "ci-fail:48066176660:1",
+  "ci-fail:48066176562:1",
+  "ci-fail:48066176541:1",
+  "ci-fail:48066176712:1",
+  "ci-fail:48066176661:1",
+  "ci-fail:48066176714:1",
+  "ci-fail:48066176554:1",
+  "ci-fail:48066176523:1",
+  "ci-fail:48065585328:1",
+  "ci-fail:48046990046:1",
+  "ci-fail:48046933431:1",
+  "ci-fail:48046662452:1",
+  "ci-fail:48045231252:1",
+  "ci-fail:48045184158:1",
+  "ci-fail:48045184548:1",
+  "ci-fail:48045021897:1",
+  "ci-fail:48044966567:1",
+  "ci-fail:48044960887:1",
+  "ci-fail:48044960881:1",
+  "ci-fail:48044925169:1",
+  "ci-fail:48044715968:1",
+  "ci-fail:48044716131:1",
+  "ci-fail:48044715976:1",
+  "ci-fail:48044716329:1",
+  "ci-fail:48042933437:1",
+  "ci-fail:48040454331:1",
+  "ci-fail:48039582169:1",
+  "ci-fail:48039582420:1",
+  "ci-fail:48039582248:1",
+  "ci-fail:48039582046:1",
+  "ci-fail:48039528789:1",
+  "ci-fail:48039527929:1",
+  "ci-fail:48039528639:1",
+  "ci-fail:48039527996:1",
+  "ci-fail:48039528029:1",
+  "ci-fail:48039461482:1",
+  "ci-fail:48038511082:1",
+  "ci-fail:48038414888:1",
+  "ci-fail:48038415098:1",
+  "ci-fail:48038414891:1",
+  "ci-fail:48038414849:1",
+  "ci-fail:48038402171:1",
+  "ci-fail:48038365338:1",
+  "ci-fail:48038340323:1",
+  "ci-fail:48038204530:1",
+  "ci-fail:48033252806:1",
+  "ci-fail:48033252517:1",
+  "ci-fail:48033252578:1",
+  "ci-fail:48033252554:1",
+  "ci-fail:48033177410:1",
+  "ci-fail:48033177328:1",
+  "ci-fail:48033177287:1",
+  "ci-fail:48033177367:1",
+  "ci-fail:48033177450:1",
+  "ci-fail:48032823787:1",
+  "ci-fail:48032715036:1"
  ],
  "signatures": {
   "c567adb8a6e1": {
@@ -770,13 +786,14 @@
    "unit": "syntax-check / P2138 BSEED dimmer + Poll Control tests",
    "test": "",
    "firstSeen": "2026-10-25T19:51:50.378Z",
-   "lastSeen": "2026-11-29T14:08:18.891Z",
-   "fails": 6,
+   "lastSeen": "2026-12-08T16:34:26.269Z",
+   "fails": 7,
    "transient": 0,
    "recovered": 0,
    "branches": [
     "master",
-    "stable-v5"
+    "stable-v5",
+    "p3547-zg205za-exact-driver"
    ],
    "sample": "Process completed with exit code <n>.",
    "events": [
@@ -802,6 +819,10 @@
     ],
     [
      "2026-11-29T14:08:18.891Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:26.269Z",
      "f"
     ]
    ]
@@ -1052,70 +1073,18 @@
    "unit": "test / Full suite on Node 22",
    "test": "",
    "firstSeen": "2026-10-25T19:52:02.854Z",
-   "lastSeen": "2026-11-29T14:08:55.742Z",
-   "fails": 72,
+   "lastSeen": "2026-12-08T16:35:12.709Z",
+   "fails": 85,
    "transient": 0,
    "recovered": 0,
    "branches": [
-    "cursor/stable-sleepy-tx-a632",
-    "bastien-home",
-    "stable-v5",
-    "master"
+    "fix-p3541-dplogger-init-idempotent",
+    "fix-p3538-digest-selfcheck-stale-owner",
+    "master",
+    "fix-p3537-soil-moisture-jump-validation"
    ],
    "sample": "Full suite on Node <n>",
    "events": [
-    [
-     "2026-11-22T13:15:58.014Z",
-     "f"
-    ],
-    [
-     "2026-11-22T13:15:58.690Z",
-     "f"
-    ],
-    [
-     "2026-11-22T13:16:00.793Z",
-     "f"
-    ],
-    [
-     "2026-11-28T14:06:29.167Z",
-     "f"
-    ],
-    [
-     "2026-11-28T14:06:29.799Z",
-     "f"
-    ],
-    [
-     "2026-11-28T14:06:41.953Z",
-     "f"
-    ],
-    [
-     "2026-11-28T14:06:45.375Z",
-     "f"
-    ],
-    [
-     "2026-11-28T14:06:50.428Z",
-     "f"
-    ],
-    [
-     "2026-11-28T14:06:57.712Z",
-     "f"
-    ],
-    [
-     "2026-11-29T14:08:27.821Z",
-     "f"
-    ],
-    [
-     "2026-11-29T14:08:29.193Z",
-     "f"
-    ],
-    [
-     "2026-11-29T14:08:32.631Z",
-     "f"
-    ],
-    [
-     "2026-11-29T14:08:37.274Z",
-     "f"
-    ],
     [
      "2026-11-29T14:08:37.965Z",
      "f"
@@ -1142,6 +1111,58 @@
     ],
     [
      "2026-11-29T14:08:55.742Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:41.445Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:42.246Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:44.587Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:48.608Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:50.601Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:53.192Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:56.956Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:58.290Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:04.256Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:05.009Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:06.411Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:10.299Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:12.709Z",
      "f"
     ]
    ]
@@ -1372,12 +1393,13 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-10-26T11:01:06.441Z",
-   "lastSeen": "2026-11-30T16:49:04.875Z",
-   "fails": 3,
+   "lastSeen": "2026-12-08T16:34:35.792Z",
+   "fails": 4,
    "transient": 0,
    "recovered": 0,
    "branches": [
-    "master"
+    "master",
+    "fix-p3551-bot-r15w-mode-coercion-lcd-lux-icon"
    ],
    "sample": "Process completed with exit code <n>.",
    "events": [
@@ -1391,6 +1413,10 @@
     ],
     [
      "2026-11-30T16:49:04.875Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:35.792Z",
      "f"
     ]
    ]
@@ -1479,23 +1505,17 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-10-27T10:30:16.422Z",
-   "lastSeen": "2026-12-01T23:44:29.918Z",
-   "fails": 20,
+   "lastSeen": "2026-12-08T16:34:34.557Z",
+   "fails": 22,
    "transient": 0,
    "recovered": 0,
    "branches": [
-    "master"
+    "master",
+    "p3548-aprm04005",
+    "p3547-zg205za-exact-driver"
    ],
    "sample": "\u001b[<n>;<n>mif [ \"$JOB_STATUS\" = \"success\" ]; then s=\"Every node:test file passed, or failed only inside the frozen baseline.\"; else s=\"A node:test file failed ou",
    "events": [
-    [
-     "2026-10-27T10:30:16.422Z",
-     "f"
-    ],
-    [
-     "2026-10-27T10:30:19.759Z",
-     "f"
-    ],
     [
      "2026-10-27T10:30:31.595Z",
      "f"
@@ -1566,6 +1586,14 @@
     ],
     [
      "2026-12-01T23:44:29.918Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:19.819Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:34.557Z",
      "f"
     ]
    ]
@@ -2005,37 +2033,18 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-10-27T10:30:39.571Z",
-   "lastSeen": "2026-11-29T14:08:48.257Z",
-   "fails": 24,
+   "lastSeen": "2026-12-08T16:35:13.470Z",
+   "fails": 29,
    "transient": 0,
    "recovered": 0,
    "branches": [
+    "fix-p3539-p3192-dual-runner",
+    "fix-p3540-discovery-freeze-after-window",
     "master",
-    "cursor/gh632-trv602z-ltwbm23f-3270",
-    "cursor/bastien-oom-sleepy-battery-a632"
+    "fix-p3537-soil-moisture-jump-validation"
    ],
    "sample": "node:test strict (P<n>-<n>)",
    "events": [
-    [
-     "2026-10-27T10:30:58.059Z",
-     "f"
-    ],
-    [
-     "2026-10-27T10:30:59.422Z",
-     "f"
-    ],
-    [
-     "2026-10-27T10:31:01.039Z",
-     "f"
-    ],
-    [
-     "2026-10-27T10:31:01.820Z",
-     "f"
-    ],
-    [
-     "2026-11-08T11:53:11.399Z",
-     "f"
-    ],
     [
      "2026-11-08T11:53:16.509Z",
      "f"
@@ -2094,6 +2103,26 @@
     ],
     [
      "2026-11-29T14:08:48.257Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:45.338Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:59.747Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:02.781Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:03.488Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:13.470Z",
      "f"
     ]
    ]
@@ -2362,14 +2391,15 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-11-01T11:48:24.401Z",
-   "lastSeen": "2026-11-22T13:15:48.269Z",
-   "fails": 9,
+   "lastSeen": "2026-12-08T16:34:38.269Z",
+   "fails": 13,
    "transient": 0,
    "recovered": 0,
    "branches": [
-    "master",
     "bastien-home",
-    "stable-v5"
+    "stable-v5",
+    "fix-p3553-diagnostic-heap-history",
+    "fix-p3545-safe-auto-commit-cap-report"
    ],
    "sample": "\u001b[<n>;<n>mif [ \"$JOB_STATUS\" = \"success\" ]; then s=\"Every CI file gate passed on this commit. Nothing to fix.\"; else s=\"At least one CI file gate failed; the fa",
    "events": [
@@ -2407,6 +2437,22 @@
     ],
     [
      "2026-11-22T13:15:48.269Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:21.098Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:23.835Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:37.037Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:38.269Z",
      "f"
     ]
    ]
@@ -3217,15 +3263,15 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-11-08T11:53:18.158Z",
-   "lastSeen": "2026-11-14T12:05:45.950Z",
-   "fails": 7,
+   "lastSeen": "2026-12-08T16:35:08.708Z",
+   "fails": 15,
    "transient": 0,
    "recovered": 0,
    "branches": [
     "master",
-    "bastien-home",
-    "stable-v5",
-    "cursor/gh632-trv602z-ltwbm23f-3270"
+    "fix-p3541-dplogger-init-idempotent",
+    "fix-p3540-discovery-freeze-after-window",
+    "fix-p3537-soil-moisture-jump-validation"
    ],
    "sample": "Lint ratchet (lib/ drivers/ — total may only go down, no file may get worse)",
    "events": [
@@ -3256,6 +3302,38 @@
     [
      "2026-11-14T12:05:45.950Z",
      "f"
+    ],
+    [
+     "2026-12-08T16:34:39.781Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:40.500Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:53.874Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:57.626Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:59.074Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:01.053Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:05.683Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:08.708Z",
+     "f"
     ]
    ]
   },
@@ -3265,15 +3343,15 @@
    "unit": "critical tests / Full critical suite",
    "test": "",
    "firstSeen": "2026-11-14T12:05:05.587Z",
-   "lastSeen": "2026-12-06T14:19:25.084Z",
-   "fails": 17,
+   "lastSeen": "2026-12-08T16:34:22.606Z",
+   "fails": 18,
    "transient": 0,
    "recovered": 0,
    "branches": [
-    "master",
     "fix/p3330-sacred-keep-collision",
     "bastien-home",
-    "stable-v5"
+    "stable-v5",
+    "fix-p3553-diagnostic-heap-history"
    ],
    "sample": "Process completed with exit code <n>.",
    "events": [
@@ -3343,6 +3421,10 @@
     ],
     [
      "2026-12-06T14:19:25.084Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:22.606Z",
      "f"
     ]
    ]
@@ -3527,46 +3609,18 @@
    "unit": "critical tests / Full critical suite",
    "test": "",
    "firstSeen": "2026-11-14T12:05:34.364Z",
-   "lastSeen": "2026-11-29T14:08:57.639Z",
-   "fails": 29,
+   "lastSeen": "2026-12-08T16:35:11.981Z",
+   "fails": 36,
    "transient": 0,
    "recovered": 0,
    "branches": [
-    "fix/rakazo-stable-v5-cleanup-emojis-ci",
     "master",
-    "bastien-home",
-    "stable-v5"
+    "fix-p3541-dplogger-init-idempotent",
+    "fix-p3540-discovery-freeze-after-window",
+    "fix-p3537-soil-moisture-jump-validation"
    ],
    "sample": "Full critical suite",
    "events": [
-    [
-     "2026-11-21T13:24:43.531Z",
-     "f"
-    ],
-    [
-     "2026-11-21T13:24:45.049Z",
-     "f"
-    ],
-    [
-     "2026-11-21T13:24:47.698Z",
-     "f"
-    ],
-    [
-     "2026-11-21T13:24:49.780Z",
-     "f"
-    ],
-    [
-     "2026-11-21T13:24:54.985Z",
-     "f"
-    ],
-    [
-     "2026-11-22T13:15:55.711Z",
-     "f"
-    ],
-    [
-     "2026-11-28T14:06:35.450Z",
-     "f"
-    ],
     [
      "2026-11-28T14:06:41.227Z",
      "f"
@@ -3618,6 +3672,34 @@
     [
      "2026-11-29T14:08:57.639Z",
      "f"
+    ],
+    [
+     "2026-12-08T16:34:43.822Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:47.760Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:52.435Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:56.157Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:02.022Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:07.321Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:11.981Z",
+     "f"
     ]
    ]
   },
@@ -3648,14 +3730,15 @@
    "unit": "semantic review / Exact couples, weakened tests, identity",
    "test": "",
    "firstSeen": "2026-11-14T12:05:40.951Z",
-   "lastSeen": "2026-11-22T13:16:01.659Z",
-   "fails": 3,
+   "lastSeen": "2026-12-08T16:34:39.153Z",
+   "fails": 4,
    "transient": 0,
    "recovered": 0,
    "branches": [
     "stable-v5",
     "master",
-    "bastien-home"
+    "bastien-home",
+    "fix-p3544-node-test-timeout-dual-runner"
    ],
    "sample": "Exact couples, weakened tests, identity",
    "events": [
@@ -3669,6 +3752,10 @@
     ],
     [
      "2026-11-22T13:16:01.659Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:39.153Z",
      "f"
     ]
    ]
@@ -3804,15 +3891,15 @@
    "unit": "",
    "test": "",
    "firstSeen": "2026-11-15T12:40:42.316Z",
-   "lastSeen": "2026-11-21T13:24:48.331Z",
-   "fails": 5,
+   "lastSeen": "2026-12-08T16:35:11.019Z",
+   "fails": 10,
    "transient": 0,
    "recovered": 0,
    "branches": [
-    "fix/master-critical-tests-green",
-    "fix/curtain-motor-2-continuation-hold",
-    "fix/rakazo-cleanup-emojis-ci",
-    "fix/rakazo-stable-v5-cleanup-emojis-ci"
+    "fix-p3542-publish-reported-couples-gate",
+    "fix-p3541-dplogger-init-idempotent",
+    "fix-p3540-discovery-freeze-after-window",
+    "fix-p3537-soil-moisture-jump-validation"
    ],
    "sample": "🧪 Critical routing tests (mocha)",
    "events": [
@@ -3834,6 +3921,26 @@
     ],
     [
      "2026-11-21T13:24:48.331Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:42.891Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:46.800Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:55.258Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:00.421Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:11.019Z",
      "f"
     ]
    ]
@@ -3907,8 +4014,8 @@
    "unit": "Publish to Draft / Publish to Draft",
    "test": "",
    "firstSeen": "2026-11-16T13:33:17.158Z",
-   "lastSeen": "2026-11-16T13:33:17.158Z",
-   "fails": 1,
+   "lastSeen": "2026-12-08T16:34:49.882Z",
+   "fails": 2,
    "transient": 0,
    "recovered": 0,
    "branches": [
@@ -3918,6 +4025,10 @@
    "events": [
     [
      "2026-11-16T13:33:17.158Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:49.882Z",
      "f"
     ]
    ]
@@ -4001,13 +4112,14 @@
    "unit": "staged publish validate / Compose, stage, validate, guard",
    "test": "",
    "firstSeen": "2026-11-21T13:24:33.898Z",
-   "lastSeen": "2026-11-23T15:52:50.502Z",
-   "fails": 4,
+   "lastSeen": "2026-12-08T16:34:33.246Z",
+   "fails": 5,
    "transient": 0,
    "recovered": 0,
    "branches": [
     "fix/master-critical-tests-green",
-    "master"
+    "master",
+    "p3547-zg205za-exact-driver"
    ],
    "sample": "Process completed with exit code <n>.",
    "events": [
@@ -4025,6 +4137,10 @@
     ],
     [
      "2026-11-23T15:52:50.502Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:33.246Z",
      "f"
     ]
    ]
@@ -4710,6 +4826,151 @@
     [
      "2026-12-07T16:52:49.722Z",
      "r"
+    ]
+   ]
+  },
+  "75e9aa2fd613": {
+   "category": "other",
+   "workflow": "🚦 PR Gate",
+   "unit": "",
+   "test": "",
+   "firstSeen": "2026-12-08T16:34:25.048Z",
+   "lastSeen": "2026-12-08T16:34:25.048Z",
+   "fails": 1,
+   "transient": 0,
+   "recovered": 0,
+   "branches": [
+    "p3547-zg205za-exact-driver"
+   ],
+   "sample": "Process completed with exit code <n>.",
+   "events": [
+    [
+     "2026-12-08T16:34:25.048Z",
+     "f"
+    ]
+   ]
+  },
+  "160078c1ae46": {
+   "category": "validate",
+   "workflow": "🔍 Validate Homey App",
+   "unit": "",
+   "test": "",
+   "firstSeen": "2026-12-08T16:34:27.547Z",
+   "lastSeen": "2026-12-08T16:34:27.547Z",
+   "fails": 1,
+   "transient": 0,
+   "recovered": 0,
+   "branches": [
+    "p3547-zg205za-exact-driver"
+   ],
+   "sample": "\u001b[<n>;<n>m s=\"Validation failed. Run npx homey app validate --level ${LEVEL} locally; the red step above has the reason.\"\u001b[<n>m",
+   "events": [
+    [
+     "2026-12-08T16:34:27.547Z",
+     "f"
+    ]
+   ]
+  },
+  "5477c5450065": {
+   "category": "other",
+   "workflow": "Homey App Validate (all levels)",
+   "unit": "",
+   "test": "",
+   "firstSeen": "2026-12-08T16:34:28.876Z",
+   "lastSeen": "2026-12-08T16:34:28.876Z",
+   "fails": 1,
+   "transient": 0,
+   "recovered": 0,
+   "branches": [
+    "p3547-zg205za-exact-driver"
+   ],
+   "sample": "\u001b[<n>;<n>mif [ \"$JOB_STATUS\" = \"success\" ]; then s=\"debug and publish validation passed; the verified level is shown for information only.\"; else s=\"debug or pu",
+   "events": [
+    [
+     "2026-12-08T16:34:28.876Z",
+     "f"
+    ]
+   ]
+  },
+  "9a25b86c252a": {
+   "category": "gate",
+   "workflow": "CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates)",
+   "unit": "",
+   "test": "",
+   "firstSeen": "2026-12-08T16:34:30.343Z",
+   "lastSeen": "2026-12-08T16:34:30.343Z",
+   "fails": 1,
+   "transient": 0,
+   "recovered": 0,
+   "branches": [
+    "p3547-zg205za-exact-driver"
+   ],
+   "sample": "\u001b[<n>;<n>mif [ \"$JOB_STATUS\" = \"success\" ]; then s=\"Every CI file gate passed on this commit. Nothing to fix.\"; else s=\"At least one CI file gate failed; the fa",
+   "events": [
+    [
+     "2026-12-08T16:34:30.343Z",
+     "f"
+    ]
+   ]
+  },
+  "08bbaf3b315f": {
+   "category": "other",
+   "workflow": "🛡️ Unified CI/CD Orchestrator",
+   "unit": "",
+   "test": "",
+   "firstSeen": "2026-12-08T16:34:31.722Z",
+   "lastSeen": "2026-12-08T16:34:31.722Z",
+   "fails": 1,
+   "transient": 0,
+   "recovered": 0,
+   "branches": [
+    "p3547-zg205za-exact-driver"
+   ],
+   "sample": "Process completed with exit code <n>.",
+   "events": [
+    [
+     "2026-12-08T16:34:31.722Z",
+     "f"
+    ]
+   ]
+  },
+  "028c4e5e8331": {
+   "category": "gate",
+   "workflow": "code-quality",
+   "unit": "",
+   "test": "",
+   "firstSeen": "2026-12-08T16:34:46.159Z",
+   "lastSeen": "2026-12-08T16:35:09.480Z",
+   "fails": 5,
+   "transient": 0,
+   "recovered": 0,
+   "branches": [
+    "fix-p3542-publish-reported-couples-gate",
+    "master",
+    "fix-p3541-dplogger-init-idempotent",
+    "fix-p3537-soil-moisture-jump-validation"
+   ],
+   "sample": "P<n> house-data guard (IEEE / Homey ids / room words, ratchet, counts only)",
+   "events": [
+    [
+     "2026-12-08T16:34:46.159Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:51.352Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:34:54.639Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:08.081Z",
+     "f"
+    ],
+    [
+     "2026-12-08T16:35:09.480Z",
+     "f"
     ]
    ]
   }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T16:54:37.784Z",
+  "generated": "2026-12-08T16:37:02.421Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,185 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 48
+    "issues": 66
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 723,
+      "reason": "pull request"
+    },
+    {
+      "issue": 718,
+      "reason": "pull request"
+    },
+    {
+      "issue": 721,
+      "reason": "pull request"
+    },
+    {
+      "issue": 699,
+      "about": "erreur",
+      "author": "github-actions[bot]",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/699",
+      "commit": "3505574401",
+      "commitAt": "2026-12-08T13:26:11Z",
+      "ci": "red",
+      "lastAuthor": "github-actions[bot]",
+      "reason": "CI red"
+    },
+    {
+      "issue": 700,
+      "about": "erreur",
+      "author": "github-actions[bot]",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/700",
+      "commit": "3505574401",
+      "commitAt": "2026-12-08T13:26:11Z",
+      "ci": "red",
+      "lastAuthor": "github-actions[bot]",
+      "reason": "CI red"
+    },
+    {
+      "issue": 701,
+      "about": "erreur",
+      "author": "github-actions[bot]",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/701",
+      "commit": "3505574401",
+      "commitAt": "2026-12-08T13:26:11Z",
+      "ci": "red",
+      "lastAuthor": "github-actions[bot]",
+      "reason": "CI red"
+    },
+    {
+      "issue": 702,
+      "about": "erreur",
+      "author": "github-actions[bot]",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/702",
+      "commit": "3505574401",
+      "commitAt": "2026-12-08T13:26:11Z",
+      "ci": "red",
+      "lastAuthor": "github-actions[bot]",
+      "reason": "CI red"
+    },
+    {
+      "issue": 720,
+      "reason": "pull request"
+    },
+    {
+      "issue": 717,
+      "reason": "pull request"
+    },
+    {
+      "issue": 716,
+      "reason": "pull request"
+    },
+    {
+      "issue": 715,
+      "reason": "pull request"
+    },
+    {
+      "issue": 714,
+      "reason": "pull request"
+    },
+    {
+      "issue": 713,
+      "reason": "pull request"
+    },
+    {
+      "issue": 712,
+      "reason": "pull request"
+    },
+    {
+      "issue": 711,
+      "reason": "pull request"
+    },
+    {
+      "issue": 710,
+      "reason": "pull request"
+    },
+    {
+      "issue": 709,
+      "reason": "pull request"
+    },
+    {
+      "issue": 708,
+      "reason": "pull request"
+    },
+    {
+      "issue": 707,
+      "reason": "pull request"
+    },
+    {
+      "issue": 706,
+      "reason": "pull request"
+    },
+    {
+      "issue": 705,
+      "reason": "pull request"
+    },
+    {
+      "issue": 674,
+      "about": "capteur climat, demande",
+      "author": "ericnobel",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/674",
+      "commit": "079ab7341b",
+      "commitAt": "2026-12-08T09:27:52Z",
+      "ci": "red",
+      "lastAuthor": "dlnraja",
+      "reason": "CI red"
+    },
+    {
+      "issue": 704,
+      "reason": "pull request"
+    },
+    {
+      "issue": 683,
+      "about": "appairage — `_TZE200_rhgsbacq` `TS0601`",
+      "author": "ericnobel",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/683",
+      "commit": "d074c854d3",
+      "commitAt": "2026-12-08T09:27:22Z",
+      "ci": "red",
+      "lastAuthor": "ericnobel",
+      "reason": "CI red"
+    },
+    {
+      "issue": 581,
+      "about": "non classé",
+      "author": "hogseto",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/581",
+      "commit": "d074c854d3",
+      "commitAt": "2026-12-08T09:27:22Z",
+      "ci": "red",
+      "lastAuthor": "dlnraja",
+      "reason": "CI red"
+    },
+    {
+      "issue": 693,
+      "about": "appairage — `_TZE204_vw5ufrvc` `TS0601`",
+      "author": "ips219",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/693",
+      "commit": "d074c854d3",
+      "commitAt": "2026-12-08T09:27:22Z",
+      "ci": "red",
+      "lastAuthor": "ips219",
+      "reason": "CI red"
+    },
+    {
+      "issue": 703,
+      "reason": "pull request"
+    },
+    {
+      "issue": 698,
+      "about": "erreur",
+      "author": "github-actions[bot]",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/698",
+      "commit": "88ff080253",
+      "commitAt": "2026-12-08T09:27:00Z",
+      "ci": "red",
+      "lastAuthor": "github-actions[bot]",
+      "reason": "CI red"
+    },
     {
       "issue": 3743,
       "reason": "not found"
@@ -70,17 +245,6 @@
       "reason": "CI pending"
     },
     {
-      "issue": 683,
-      "about": "appairage — `_TZE200_rhgsbacq` `TS0601`",
-      "author": "ericnobel",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/683",
-      "commit": "b11c8d84b0",
-      "commitAt": "2026-12-06T13:32:37Z",
-      "ci": "pending",
-      "lastAuthor": "ericnobel",
-      "reason": "CI pending"
-    },
-    {
       "issue": 557,
       "about": "non classé",
       "author": "dlnraja",
@@ -101,114 +265,6 @@
     },
     {
       "issue": 5709,
-      "reason": "not found"
-    },
-    {
-      "issue": 2271,
-      "reason": "not found"
-    },
-    {
-      "issue": 2299,
-      "reason": "not found"
-    },
-    {
-      "issue": 8266,
-      "reason": "not found"
-    },
-    {
-      "issue": 2760,
-      "reason": "not found"
-    },
-    {
-      "issue": 2764,
-      "reason": "not found"
-    },
-    {
-      "issue": 3736,
-      "reason": "not found"
-    },
-    {
-      "issue": 469,
-      "reason": "pull request"
-    },
-    {
-      "issue": 286,
-      "reason": "closed"
-    },
-    {
-      "issue": 2294,
-      "reason": "not found"
-    },
-    {
-      "issue": 2297,
-      "reason": "not found"
-    },
-    {
-      "issue": 3735,
-      "reason": "not found"
-    },
-    {
-      "issue": 2293,
-      "reason": "not found"
-    },
-    {
-      "issue": 3734,
-      "reason": "not found"
-    },
-    {
-      "issue": 467,
-      "reason": "pull request"
-    },
-    {
-      "issue": 468,
-      "reason": "pull request"
-    },
-    {
-      "issue": 284,
-      "reason": "pull request"
-    },
-    {
-      "issue": 285,
-      "reason": "closed"
-    },
-    {
-      "issue": 3733,
-      "reason": "not found"
-    },
-    {
-      "issue": 665,
-      "reason": "closed"
-    },
-    {
-      "issue": 2295,
-      "reason": "not found"
-    },
-    {
-      "issue": 466,
-      "reason": "pull request"
-    },
-    {
-      "issue": 283,
-      "reason": "pull request"
-    },
-    {
-      "issue": 3730,
-      "reason": "not found"
-    },
-    {
-      "issue": 461,
-      "reason": "pull request"
-    },
-    {
-      "issue": 280,
-      "reason": "closed"
-    },
-    {
-      "issue": 3719,
-      "reason": "not found"
-    },
-    {
-      "issue": 2275,
       "reason": "not found"
     }
   ]
