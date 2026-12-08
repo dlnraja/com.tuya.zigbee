@@ -1,0 +1,147 @@
+{
+  "triggers": [
+    {
+      "id": "presence_sensor_radar_zg205za_presence_detected",
+      "highlight": true,
+      "title": {
+        "en": "Presence detected",
+        "nl": "Aanwezigheid gedetecteerd",
+        "fr": "Présence détectée",
+        "de": "Anwesenheit erkannt"
+      },
+      "hint": {
+        "en": "When the mmWave radar detects human presence (even stationary)",
+        "nl": "Wanneer de mmWave radar menselijke aanwezigheid detecteert (zelfs stilstaand)",
+        "fr": "Quand le radar mmWave détecte une présence humaine (même immobile)",
+        "de": "Wenn der mmWave-Radar menschliche Anwesenheit erkennt (auch stationär)"
+      },
+      "args": []
+    },
+    {
+      "id": "presence_sensor_radar_zg205za_presence_cleared",
+      "title": {
+        "en": "Presence cleared",
+        "nl": "Aanwezigheid opgeheven",
+        "fr": "Présence terminée",
+        "de": "Anwesenheit beendet"
+      },
+      "hint": {
+        "en": "When no human presence is detected for the configured timeout",
+        "nl": "Wanneer geen menselijke aanwezigheid wordt gedetecteerd gedurende de geconfigureerde timeout",
+        "fr": "Quand aucune présence humaine n'est détectée pendant le délai configuré",
+        "de": "Wenn für die konfigurierte Zeitüberschreitung keine menschliche Anwesenheit erkannt wird"
+      },
+      "args": []
+    },
+    {
+      "id": "presence_sensor_radar_zg205za_motion_detected",
+      "title": {
+        "en": "Motion detected",
+        "nl": "Beweging gedetecteerd",
+        "fr": "Mouvement détecté",
+        "de": "Bewegung erkannt"
+      },
+      "hint": {
+        "en": "When active motion is detected (walking, moving)",
+        "nl": "Wanneer actieve beweging wordt gedetecteerd (lopen, bewegen)",
+        "fr": "Quand un mouvement actif est détecté (marche, mouvement)",
+        "de": "Wenn aktive Bewegung erkannt wird (Gehen, Bewegen)"
+      },
+      "args": []
+    },
+    {
+      "id": "presence_sensor_radar_zg205za_illuminance_changed",
+      "title": {
+        "en": "Illuminance changed",
+        "nl": "Lichtsterkte veranderd",
+        "fr": "Luminosité changée",
+        "de": "Helligkeit geändert"
+      },
+      "tokens": [
+        {
+          "name": "lux",
+          "type": "number",
+          "title": {
+            "en": "Illuminance (lux)",
+            "nl": "Lichtsterkte (lux)",
+            "fr": "Luminosité (lux)",
+            "de": "Helligkeit (lux)"
+          },
+          "example": 150
+        }
+      ],
+      "args": []
+    }
+  ],
+  "conditions": [
+    {
+      "id": "presence_sensor_radar_zg205za_is_present",
+      "title": {
+        "en": "Someone is present",
+        "nl": "Iemand is aanwezig",
+        "fr": "Quelqu'un est présent",
+        "de": "Jemand ist anwesend"
+      },
+      "args": []
+    },
+    {
+      "id": "presence_sensor_radar_zg205za_illuminance_above",
+      "title": {
+        "en": "Illuminance !{{is|is not}} above",
+        "nl": "Lichtsterkte !{{is|is niet}} boven",
+        "fr": "Luminosité !{{est|n'est pas}} au-dessus de",
+        "de": "Helligkeit !{{ist|ist nicht}} über"
+      },
+      "args": [
+        {
+          "name": "lux",
+          "type": "number",
+          "title": {
+            "en": "Lux",
+            "fr": "Lux"
+          },
+          "min": 0,
+          "max": 10000,
+          "step": 10,
+          "placeholder": {
+            "en": "100"
+          }
+        }
+      ],
+      "titleFormatted": {
+        "en": "Illuminance !{{is|is not}} above [[lux]]",
+        "nl": "Lichtsterkte !{{is|is niet}} boven [[lux]]",
+        "fr": "Luminosité !{{est|n'est pas}} au-dessus de [[lux]]",
+        "de": "Helligkeit !{{ist|ist nicht}} über [[lux]]"
+      }
+    },
+    {
+      "id": "presence_sensor_radar_zg205za_motion_active",
+      "title": {
+        "en": "Motion !{{is|is not}} detected",
+        "fr": "Mouvement !{{est|n'est pas}} détecté",
+        "nl": "Beweging !{{is|is niet}} gedetecteerd",
+        "de": "Bewegung !{{ist|ist nicht}} erkannt"
+      },
+      "args": []
+    }
+  ],
+  "actions": [
+    {
+      "id": "presence_sensor_radar_zg205za_clear_presence",
+      "title": {
+        "en": "Clear presence (maintenance)",
+        "nl": "Presence wissen (onderhoud)",
+        "fr": "Effacer la présence (maintenance)",
+        "de": "Anwesenheit löschen (Wartung)"
+      },
+      "hint": {
+        "en": "Force Homey presence OFF when the radar is stuck Occupied (ghost presence / MCU). Does not require unplugging.",
+        "nl": "Forceer Homey-presence UIT bij vastzittende Occupied (ghost / MCU).",
+        "fr": "Force la présence Homey à OFF si le radar reste Occupé (fantôme / MCU). Sans débrancher.",
+        "de": "Homey-Anwesenheit auf AUS setzen bei hängendem Occupied."
+      },
+      "args": []
+    }
+  ]
+}
