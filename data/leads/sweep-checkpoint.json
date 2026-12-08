@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T16:02:49.051Z",
+  "updated": "2026-12-08T18:09:04.623Z",
   "threads": {
     "21313": {
       "lastPost": 2825,
@@ -17118,11 +17118,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -24691,7 +24691,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -26311,11 +26311,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -27324,7 +27324,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -27513,7 +27513,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -27747,7 +27747,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 34
+        "sources": 32
       }
     },
     {
@@ -27863,10 +27863,12 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
+        ],
         "sources": 31
       }
     },
@@ -27913,7 +27915,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -28006,7 +28008,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -28038,7 +28040,7 @@
           "https://www.zigbee2mqtt.io/devices/CK-BL702-AL-01.html",
           "https://www.zigbee2mqtt.io/devices/CK-BL702-AL-01(7008_Z102LG01-1).html"
         ],
-        "sources": 38
+        "sources": 35
       }
     },
     {
@@ -28057,7 +28059,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -28463,7 +28465,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 34
+        "sources": 32
       }
     },
     {
@@ -28666,7 +28668,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 34
+        "sources": 32
       }
     },
     {
@@ -29033,10 +29035,12 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
+        ],
         "sources": 32
       }
     },
@@ -46269,11 +46273,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -48264,7 +48268,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -50139,11 +50143,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -50387,11 +50391,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -50594,7 +50598,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -50700,7 +50704,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -50884,7 +50888,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 34
+        "sources": 32
       }
     },
     {
@@ -50931,10 +50935,12 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
+        ],
         "sources": 31
       }
     },
@@ -50954,7 +50960,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -50976,7 +50982,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -50998,7 +51004,7 @@
           "https://www.zigbee2mqtt.io/devices/CK-BL702-AL-01.html",
           "https://www.zigbee2mqtt.io/devices/CK-BL702-AL-01(7008_Z102LG01-1).html"
         ],
-        "sources": 38
+        "sources": 35
       }
     },
     {
@@ -51017,7 +51023,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -51174,7 +51180,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 34
+        "sources": 32
       }
     },
     {
@@ -51294,7 +51300,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 34
+        "sources": 32
       }
     },
     {
@@ -51437,10 +51443,12 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
-        "confidence": 0,
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
+        ],
         "sources": 32
       }
     },
@@ -57568,11 +57576,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -58424,7 +58432,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -59264,11 +59272,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -59496,7 +59504,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -59602,7 +59610,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -60031,11 +60039,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -60887,7 +60895,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -61727,11 +61735,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -61959,7 +61967,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -62065,7 +62073,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -62516,11 +62524,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -63372,7 +63380,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -64212,11 +64220,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -64444,7 +64452,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -64550,7 +64558,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -64979,11 +64987,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -65835,7 +65843,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -66675,11 +66683,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -66907,7 +66915,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -67013,7 +67021,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -67442,11 +67450,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -68298,7 +68306,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -69138,11 +69146,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -69370,7 +69378,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -69476,7 +69484,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -69905,11 +69913,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -70761,7 +70769,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -71601,11 +71609,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -71833,7 +71841,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -71939,7 +71947,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -77484,11 +77492,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -78340,7 +78348,7 @@
           "https://www.zigbee2mqtt.io/devices/PS-S04D.html",
           "https://www.zigbee2mqtt.io/devices/SW600.html"
         ],
-        "sources": 35
+        "sources": 33
       }
     },
     {
@@ -79180,11 +79188,11 @@
       "why": "diag-only",
       "crossResearch": {
         "at": "2026-12-08",
-        "verdict": "lead",
+        "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 5
+        "sources": 4
       }
     },
     {
@@ -79412,7 +79420,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
@@ -79518,7 +79526,7 @@
         "candidates": [
           "https://www.zigbee2mqtt.io/devices/MG3-5RZ.html"
         ],
-        "sources": 33
+        "sources": 31
       }
     },
     {
