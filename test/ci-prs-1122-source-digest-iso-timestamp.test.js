@@ -2,6 +2,10 @@
 // ci-prs 22/11/2026 Paris: Intake triage run 44979635836 (master e1984ae0fb) failed with
 // "source-digest privacy guard: time" because assertClean() read "16:10" inside the digest's own
 // generated ISO timestamp. Machine ISO-8601 timestamps are masked before the leak check; bare times still fail.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const sd = require('../scripts/lib/source-digest');
 
