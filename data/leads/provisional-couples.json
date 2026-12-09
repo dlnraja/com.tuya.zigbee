@@ -91,7 +91,7 @@
    "mfr": "_TZE284_fziifcxj",
    "pid": "TS0601",
    "host": "universal_zigbee",
-   "status": "provisional",
+   "status": "demoted",
    "confidence": 0.6,
    "item": "dlnraja-issue:588",
    "evidence": "mfr in evidence + unique productId in references",
@@ -100,7 +100,9 @@
     "https://www.zigbee2mqtt.io/devices/APRM-04-005.html"
    ],
    "why": "no sibling manufacturerName of the reference is on a specific driver with this productId",
-   "since": "2026-11-01"
+   "since": "2026-11-01",
+   "reason": "manufacturerName now on appartme_aprm04005",
+   "at": "2026-12-09"
   },
   {
    "mfr": "_TZE284_xr5yfele",
