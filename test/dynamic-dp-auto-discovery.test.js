@@ -2,6 +2,10 @@
 
 /* global describe, it */
 
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const { EventEmitter } = require('events');
 

@@ -1,4 +1,8 @@
 'use strict';
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const { EventEmitter } = require('events');
 const MemwarnGuard = require('../lib/utils/MemwarnGuard');
@@ -29,18 +33,29 @@ describe('MemwarnGuard', () => {
     } finally { process.memoryUsage = orig; }
   });
   it('coalesces concurrent memwarns, awaits async cleaners with a timeout, flags repeats as high severity', async () => {
-    let runs = 0;
-    const g = new MemwarnGuard().register('slow', () => { runs++; return new Promise(() => {}); }).register('ok', () => { runs++; });
-    const p1 = g.handleAsync({ count: 1, limit: 3 }, { cleanerTimeoutMs: 20 });
-    const p2 = g.handleAsync({ count: 2, limit: 3 }, { cleanerTimeoutMs: 20 });
-    assert.strictEqual(p1, p2);
-    const ev = await p1;
-    assert.strictEqual(runs, 2);
-    assert.deepStrictEqual(ev.cleaners, ['slow', 'ok']);
-    assert.strictEqual(ev.severity, 'normal');
-    const ev2 = await g.handleAsync({ count: 3, limit: 3 }, { cleanerTimeoutMs: 20 });
-    assert.strictEqual(ev2.severity, 'high');
-    for (let i = 0; i < 40; i++) await g.handleAsync({}, { cleanerTimeoutMs: 5 });
-    assert.ok(g.events.length <= 20);
+    // P3020: MemwarnGuard races async cleaners against an unref'd timeout (deliberate
+    // in production: it must not keep Homey alive). The 'slow' cleaner below never
+    // resolves, so the race can only resolve via that unref'd timer; under node:test
+    // the event loop may drain first and the runner fails the test ("Promise
+    // resolution is still pending but the event loop has already resolved"). Keep
+    // the loop alive with a referenced guard interval while awaiting handleAsync.
+    const keepAlive = setInterval(() => {}, 1000);
+    try {
+      let runs = 0;
+      const g = new MemwarnGuard().register('slow', () => { runs++; return new Promise(() => {}); }).register('ok', () => { runs++; });
+      const p1 = g.handleAsync({ count: 1, limit: 3 }, { cleanerTimeoutMs: 20 });
+      const p2 = g.handleAsync({ count: 2, limit: 3 }, { cleanerTimeoutMs: 20 });
+      assert.strictEqual(p1, p2);
+      const ev = await p1;
+      assert.strictEqual(runs, 2);
+      assert.deepStrictEqual(ev.cleaners, ['slow', 'ok']);
+      assert.strictEqual(ev.severity, 'normal');
+      const ev2 = await g.handleAsync({ count: 3, limit: 3 }, { cleanerTimeoutMs: 20 });
+      assert.strictEqual(ev2.severity, 'high');
+      for (let i = 0; i < 40; i++) await g.handleAsync({}, { cleanerTimeoutMs: 5 });
+      assert.ok(g.events.length <= 20);
+    } finally {
+      clearInterval(keepAlive);
+    }
   });
 });
