@@ -1,18 +1,36 @@
 {
-  "at": "2026-12-08T16:36:27.227Z",
+  "at": "2026-12-09T18:53:26.400Z",
   "checked": 70,
   "findings": [
     {
       "kind": "stale",
       "sig": "cf8d8a652784",
       "wf": "diag-autoreply-bastien.yml",
-      "detail": "no scheduled run for 21 h (expected <= 18 h)"
+      "detail": "no scheduled run for 24 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "7356bb049710",
+      "wf": "publish-self-heal.yml",
+      "detail": "no scheduled run for 14 h (expected <= 14 h)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-5be26e541885",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "7 failures in 72 h: Node 22 runtime tests failed on p3548-aprm04005-r4 (strict / node:test strict (P3057-3): code-or-test)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-6d2c80d14bb1",
       "wf": ".github/workflows/ci-self-check.yml",
       "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix-p3545-safe-auto-commit-cap-report (self-check / Lint ratchet (lib/ drivers/ — total may only go down, no file may get worse): code-or-test)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-0bbdd15454c8",
+      "wf": ".github/workflows/autonomous-review.yml",
+      "detail": "3 failures in 72 h: Autonomous review failed on p3548-aprm04005-r4 (semantic review / Exact couples, weakened tests, identity: no-log)"
     },
     {
       "kind": "repeated-failure",
@@ -24,31 +42,61 @@
       "kind": "repeated-failure",
       "sig": "ci-351d901e2c87",
       "wf": ".github/workflows/node22-tests.yml",
-      "detail": "13 failures in 72 h: Node 22 runtime tests failed on fix-p3537-soil-moisture-jump-validation (test / Full suite on Node 22: no-log)"
+      "detail": "18 failures in 72 h: Node 22 runtime tests failed on p3547-zg205za-exact-driver-r3 (test / Full suite on Node 22: no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-a614dec56b7b",
       "wf": ".github/workflows/pr-gate.yml",
-      "detail": "5 failures in 72 h: 🚦 PR Gate failed on fix-p3537-soil-moisture-jump-validation (🚦 Version + Sacred Couple + routing / 🧪 Critical routing tests (mocha): no-log)"
+      "detail": "6 failures in 72 h: 🚦 PR Gate failed on fix-p3557-driver-mapping-memwarn-release (🚦 Version + Sacred Couple + routing / 🧪 Critical routing tests (mocha): no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-6b7f6cfbf7a6",
       "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "7 failures in 72 h: Autonomous review failed on fix-p3537-soil-moisture-jump-validation (critical tests / Full critical suite: no-log)"
+      "detail": "8 failures in 72 h: Autonomous review failed on p3547-zg205za-exact-driver-r4 (critical tests / Full critical suite: no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-57f650364735",
       "wf": ".github/workflows/node22-tests.yml",
-      "detail": "5 failures in 72 h: Node 22 runtime tests failed on fix-p3537-soil-moisture-jump-validation (strict / node:test strict (P3057-3): no-log)"
+      "detail": "12 failures in 72 h: Node 22 runtime tests failed on p3548-aprm04005-r4 (strict / node:test strict (P3057-3): no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-028c4e5e8331",
       "wf": ".github/workflows/code-quality.yml",
       "detail": "5 failures in 72 h: code-quality failed on fix-p3537-soil-moisture-jump-validation (Quality Checks / P3120 house-data guard (IEEE / Homey ids / room words, ratchet, counts only): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-985eb7e70d8b",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "3 failures in 72 h: Node 22 runtime tests failed on p3547-zg205za-exact-driver-r4 (test / Full suite on Node 22: unknown)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-c6d1ad4d0e56",
+      "wf": ".github/workflows/ci-self-check.yml",
+      "detail": "5 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on p3548-aprm04005-r4 (self-check / Manifest budget + parasite combos (P3243 — Athom refuses any never-published driver, likely a size limit): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-7cb53e213373",
+      "wf": ".github/workflows/ci-self-check.yml",
+      "detail": "5 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on p3547-zg205za-exact-driver-r4 (self-check / Driver signature duplicate gate (P3238 — new driver identical to an existing one is refused): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-fbcaabd6dba5",
+      "wf": ".github/workflows/validate.yml",
+      "detail": "3 failures in 72 h: 🔍 Validate Homey App failed on p3547-zg205za-exact-driver-r4 (🔍 Validate / 🛡️ Spec 002 native-matrix gate (mandatory non-native + dual couples + init guard + legacy duals): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-260836e66bca",
+      "wf": ".github/workflows/pr-gate.yml",
+      "detail": "3 failures in 72 h: 🚦 PR Gate failed on p3547-zg205za-exact-driver-r4 (🚦 Version + Sacred Couple + routing / 🛡️ Rules gates (shared) - anti-bot, P2138 sacred-couple matrix, P214 adaptation, Spec 002 native-matrix, flow titleFormatted: no-log)"
     }
   ]
 }

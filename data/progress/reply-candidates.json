@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T16:37:02.421Z",
+  "generated": "2026-12-09T18:53:53.712Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,42 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 66
+    "issues": 56
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 739,
+      "reason": "pull request"
+    },
+    {
+      "issue": 740,
+      "reason": "pull request"
+    },
+    {
+      "issue": 735,
+      "reason": "pull request"
+    },
+    {
+      "issue": 736,
+      "reason": "pull request"
+    },
+    {
+      "issue": 731,
+      "reason": "pull request"
+    },
+    {
+      "issue": 2302,
+      "reason": "not found"
+    },
+    {
+      "issue": 732,
+      "reason": "pull request"
+    },
+    {
+      "issue": 724,
+      "reason": "pull request"
+    },
     {
       "issue": 723,
       "reason": "pull request"
@@ -44,47 +76,19 @@
     },
     {
       "issue": 699,
-      "about": "erreur",
-      "author": "github-actions[bot]",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/699",
-      "commit": "3505574401",
-      "commitAt": "2026-12-08T13:26:11Z",
-      "ci": "red",
-      "lastAuthor": "github-actions[bot]",
-      "reason": "CI red"
+      "reason": "closed"
     },
     {
       "issue": 700,
-      "about": "erreur",
-      "author": "github-actions[bot]",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/700",
-      "commit": "3505574401",
-      "commitAt": "2026-12-08T13:26:11Z",
-      "ci": "red",
-      "lastAuthor": "github-actions[bot]",
-      "reason": "CI red"
+      "reason": "closed"
     },
     {
       "issue": 701,
-      "about": "erreur",
-      "author": "github-actions[bot]",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/701",
-      "commit": "3505574401",
-      "commitAt": "2026-12-08T13:26:11Z",
-      "ci": "red",
-      "lastAuthor": "github-actions[bot]",
-      "reason": "CI red"
+      "reason": "closed"
     },
     {
       "issue": 702,
-      "about": "erreur",
-      "author": "github-actions[bot]",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/702",
-      "commit": "3505574401",
-      "commitAt": "2026-12-08T13:26:11Z",
-      "ci": "red",
-      "lastAuthor": "github-actions[bot]",
-      "reason": "CI red"
+      "reason": "closed"
     },
     {
       "issue": 720,
@@ -144,14 +148,7 @@
     },
     {
       "issue": 674,
-      "about": "capteur climat, demande",
-      "author": "ericnobel",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/674",
-      "commit": "079ab7341b",
-      "commitAt": "2026-12-08T09:27:52Z",
-      "ci": "red",
-      "lastAuthor": "dlnraja",
-      "reason": "CI red"
+      "reason": "closed"
     },
     {
       "issue": 704,
@@ -170,14 +167,7 @@
     },
     {
       "issue": 581,
-      "about": "non classé",
-      "author": "hogseto",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/581",
-      "commit": "d074c854d3",
-      "commitAt": "2026-12-08T09:27:22Z",
-      "ci": "red",
-      "lastAuthor": "dlnraja",
-      "reason": "CI red"
+      "reason": "closed"
     },
     {
       "issue": 693,
@@ -196,14 +186,7 @@
     },
     {
       "issue": 698,
-      "about": "erreur",
-      "author": "github-actions[bot]",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/698",
-      "commit": "88ff080253",
-      "commitAt": "2026-12-08T09:27:00Z",
-      "ci": "red",
-      "lastAuthor": "github-actions[bot]",
-      "reason": "CI red"
+      "reason": "closed"
     },
     {
       "issue": 3743,
@@ -220,52 +203,6 @@
     {
       "issue": 473,
       "reason": "pull request"
-    },
-    {
-      "issue": 479,
-      "reason": "pull request"
-    },
-    {
-      "issue": 680,
-      "reason": "closed"
-    },
-    {
-      "issue": 681,
-      "reason": "closed"
-    },
-    {
-      "issue": 686,
-      "about": "bouton — `_TZ3000_kt7obmnn` `TS0042`",
-      "author": "JohnHomey",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/686",
-      "commit": "b11c8d84b0",
-      "commitAt": "2026-12-06T13:32:37Z",
-      "ci": "pending",
-      "lastAuthor": "JohnHomey",
-      "reason": "CI pending"
-    },
-    {
-      "issue": 557,
-      "about": "non classé",
-      "author": "dlnraja",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/557",
-      "commit": "d971b2238a",
-      "commitAt": "2026-12-06T12:45:52Z",
-      "ci": "green",
-      "lastAuthor": "github-actions[bot]",
-      "reason": "last message from a bot"
-    },
-    {
-      "issue": 145,
-      "reason": "closed"
-    },
-    {
-      "issue": 2298,
-      "reason": "not found"
-    },
-    {
-      "issue": 5709,
-      "reason": "not found"
     }
   ]
 }

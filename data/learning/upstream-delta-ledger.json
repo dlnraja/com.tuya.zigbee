@@ -1625,6 +1625,30 @@
    "ref": "eeeae7710e",
    "title": "Update Tuya temperature display HPM manifest",
    "url": "https://github.com/kkossev/Hubitat/commit/eeeae7710e8dc95e4243d9549cf9cf58664341aa"
+  },
+  {
+   "at": "2026-12-09T18:52:08.913Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "0365b800f3",
+   "title": "Add missing underscore to Tuya smoke and siren manufacturer ids (#5937)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/0365b800f36201230e610abf53bb5c6340f48d26"
+  },
+  {
+   "at": "2026-12-09T18:52:08.913Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "8ae179baaa",
+   "title": "Fix Zonnsmart TRV helper cluster writes going to the wrong device (#5654)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/8ae179baaac82cdc68f6cae92a278e81f49801ba"
+  },
+  {
+   "at": "2026-12-09T18:52:08.913Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "ff87e056fc",
+   "title": "feat(whm04_doorbell): add a Numeric doorbell event for dp 10",
+   "url": "https://github.com/make-all/tuya-local/commit/ff87e056fc14709890c76a535315cca319ee04f5"
   }
  ]
 }

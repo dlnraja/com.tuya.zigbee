@@ -4,35 +4,35 @@
  "sources": {
   "zhc": {
    "last": "da28bc1efe4e2db249364b79e35a71a13d676ead",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-09T18:52:08.913Z",
    "kind": "commits",
    "what": "Koenkk/zigbee-herdsman-converters",
    "changedAt": "2026-12-06T14:19:25.176Z"
   },
   "zhc-rel": {
    "last": "v26.140.0",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-09T18:52:08.913Z",
    "kind": "releases",
    "what": "Koenkk/zigbee-herdsman-converters",
    "changedAt": "2026-12-05T14:13:39.601Z"
   },
   "zha-quirks": {
-   "last": "1c6d1dc2af35d63e39a44d9f53d0e7c553b4d035",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "last": "0365b800f36201230e610abf53bb5c6340f48d26",
+   "checkedAt": "2026-12-09T18:52:08.913Z",
    "kind": "commits",
    "what": "zigpy/zha-device-handlers",
-   "changedAt": "2026-12-03T04:51:27.186Z"
+   "changedAt": "2026-12-09T18:52:08.913Z"
   },
   "deconz": {
    "last": "497fe7876f3e0891529b0a7a670611f75bd5115d",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-09T18:52:08.913Z",
    "kind": "commits",
    "what": "dresden-elektronik/deconz-rest-plugin",
    "changedAt": "2026-12-03T04:51:27.186Z"
   },
   "johan": {
    "last": "67c25a6d3ff14fa33bad951218ecc909333724da",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-09T18:52:08.913Z",
    "kind": "commits",
    "what": "JohanBendz/com.tuya.zigbee",
    "changedAt": "2026-12-04T05:52:10.100Z"
@@ -63,11 +63,11 @@
    "what": "athombv/homey-apps-sdk-issues"
   },
   "tuya-local": {
-   "last": "71607fc57309bc40f08498c1fe68741baf8d4a31",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "last": "114d1bf447adcc31cb30634512f9adee94ec51a4",
+   "checkedAt": "2026-12-09T18:52:08.913Z",
    "kind": "commits",
    "what": "make-all/tuya-local",
-   "changedAt": "2026-12-07T16:52:49.804Z"
+   "changedAt": "2026-12-09T18:52:08.913Z"
   },
   "localtuya": {
    "last": "59c95cd06c2696afc98f6bc52d5fa060f3c517da",
@@ -217,5 +217,5 @@
    }
   }
  },
- "updatedAt": "2026-12-08T16:35:13.565Z"
+ "updatedAt": "2026-12-09T18:52:08.913Z"
 }
