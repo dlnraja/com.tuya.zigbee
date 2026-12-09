@@ -1,5 +1,9 @@
 'use strict';
 // Dimmer drivers use class "light" (user decision 2026-10-04) and migrate paired devices once.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

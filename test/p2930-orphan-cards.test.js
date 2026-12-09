@@ -1,5 +1,9 @@
 'use strict';
 // P2930: orphan flow cards (device filter naming only drivers absent from the payload) are pruned.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const { pruneOrphanCards, findOrphanCards } = require('../scripts/maintenance/prune-orphan-flow-cards.cjs');
 

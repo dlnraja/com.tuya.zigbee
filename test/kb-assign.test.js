@@ -1,4 +1,8 @@
 'use strict';
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert=require('assert');const {assign,batches}=require('../scripts/kb/assign-drivers');const {plan}=require('../scripts/kb/apply-batch');
 const dm=(pairs)=>{const byCouple=new Map(),byPid=new Map();for(const [m,p,d] of pairs){const k=`${m}|${p}`.toLowerCase();(byCouple.get(k)||byCouple.set(k,new Set()).get(k)).add(d);(byPid.get(p)||byPid.set(p,new Set()).get(p)).add(d);}return {byCouple,byPid};};
 describe('P-KB couple assignment',()=>{
