@@ -3,17 +3,17 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "1f7b93d3ca",
+    "sha": "cf287a09a5",
     "by": "github-actions[bot]",
-    "at": "2026-12-08T22:16:27.000Z",
-    "subject": "v9.0.1683: 477 drivers, 4411 FPs [skip ci]"
+    "at": "2026-12-08T23:15:51.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-gmail-diagnostics] [skip ci]"
    },
-   "workflows_seen": 22,
-   "in_progress": 2,
+   "workflows_seen": 24,
+   "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 8,
+    "noise_automation_commits": 7,
     "non_automation": [
      {
       "sha": "1f7b93d3ca",
@@ -91,7 +91,7 @@
    ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
+    "noise_automation_commits": 0,
     "non_automation": [],
     "fresh_2h": false
    }
@@ -108,7 +108,7 @@
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
+    "noise_automation_commits": 0,
     "non_automation": [],
     "fresh_2h": false
    }
@@ -370,8 +370,22 @@
   }
  },
  "github": {
-  "since": "2026-12-08T17:00:13.158Z",
+  "since": "2026-12-08T22:33:12.685Z",
   "open_prs": [
+   {
+    "number": 738,
+    "by": "dlnraja",
+    "draft": true,
+    "base": "master",
+    "updated_at": "2026-12-08T23:25:33Z"
+   },
+   {
+    "number": 737,
+    "by": "dlnraja",
+    "draft": true,
+    "base": "master",
+    "updated_at": "2026-12-08T23:23:50Z"
+   },
    {
     "number": 736,
     "by": "dlnraja",
@@ -417,43 +431,7 @@
   ],
   "changed_issues": [
    {
-    "number": 736,
-    "pr": true,
-    "new": true,
-    "state": "open",
-    "by": "dlnraja",
-    "title": "fix(P3556): unfreeze SGS01Z soil moisture stuck by SanityFilter outlier pin",
-    "comments": 0
-   },
-   {
-    "number": 735,
-    "pr": true,
-    "new": true,
-    "state": "open",
-    "by": "dlnraja",
-    "title": "P3556: constitution R26 ? never block on missing diagnostics",
-    "comments": 0
-   },
-   {
-    "number": 724,
-    "pr": true,
-    "new": false,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3549: move 4 long ZS06 identifiers on TS1201 from ir_blaster to ir_blaster_zs06 (same ru~",
-    "comments": 0
-   },
-   {
-    "number": 731,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3549: move 4 long ZS06 identifiers on TS1201 from ir_blaster to ir_blaster_zs06",
-    "comments": 0
-   },
-   {
-    "number": 734,
+    "number": 738,
     "pr": true,
     "new": true,
     "state": "open",
@@ -462,222 +440,23 @@
     "comments": 0
    },
    {
-    "number": 732,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3555: hard-cap TuyaDPDataLogger._recentDPEvents at 500 (R21)",
-    "comments": 0
-   },
-   {
-    "number": 733,
+    "number": 737,
     "pr": true,
     "new": true,
     "state": "open",
     "by": "dlnraja",
     "title": "P3547: exact driver presence_sensor_radar_zg205za for TS0225 _TZD200_sjq0qok6/_TZD200_1a9~",
     "comments": 0
-   },
-   {
-    "number": 694,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "ips219",
-    "title": "_TZE284_agcxaw3f / TS0601 (Beok BOT-R15W-Zigbee wall thermostat) is mapped to \"Radiator V~",
-    "comments": 0
-   },
-   {
-    "number": 674,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "ericnobel",
-    "title": "Feature request: LCD temperature and humidity sensor icon",
-    "comments": 3
-   },
-   {
-    "number": 682,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "john1v",
-    "title": "Bug: duplicate entries in manufacturer_name",
-    "comments": 0
-   },
-   {
-    "number": 581,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "hogseto",
-    "title": "[climate_sensor] Bug:",
-    "comments": 3
-   },
-   {
-    "number": 730,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
-    "comments": 0
-   },
-   {
-    "number": 729,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] 5d47b55d95 (review)",
-    "comments": 0
-   },
-   {
-    "number": 728,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] c3ef959535 (review)",
-    "comments": 0
-   },
-   {
-    "number": 727,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] 8f9742a93b (bounded-cache)",
-    "comments": 0
-   },
-   {
-    "number": 726,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] a561cc0093 (review)",
-    "comments": 0
-   },
-   {
-    "number": 725,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] 759eb18002 (bounded-cache)",
-    "comments": 0
-   },
-   {
-    "number": 698,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] 759eb18002 (bounded-cache)",
-    "comments": 1
-   },
-   {
-    "number": 699,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] a561cc0093 (review)",
-    "comments": 1
-   },
-   {
-    "number": 700,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] 8f9742a93b (bounded-cache)",
-    "comments": 1
-   },
-   {
-    "number": 701,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] c3ef959535 (review)",
-    "comments": 1
-   },
-   {
-    "number": 702,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] 5d47b55d95 (review)",
-    "comments": 1
    }
   ],
-  "new_comments": [
-   {
-    "number": 698,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-08T17:52:54.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 699,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-08T17:52:52.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 700,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-08T17:52:50.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 701,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-08T17:52:48.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 702,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-08T17:52:46.000Z",
-    "mfrs": [],
-    "pids": []
-   }
-  ]
+  "new_comments": []
  },
  "forum": {
   "topic": 140352,
   "highest_post": 2303,
   "last_posted_at": "2026-12-08T20:31:03.520Z",
-  "prev_highest": 2302,
-  "new_since_prev": [
-   {
-    "n": 2303,
-    "by": "dlnraja",
-    "at": "2026-12-08T20:31:03.520Z",
-    "reply_to": 2302,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
+  "prev_highest": 2303,
+  "new_since_prev": [],
   "recent": [
    {
     "n": 2296,
@@ -805,7 +584,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-08T22:33:12.685Z"
+  "checked_before": "2026-12-09T00:14:02.923Z"
  },
  "athom": {
   "available": true,
@@ -894,13 +673,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-08T22:33:12.685Z",
+ "generated_at": "2026-12-09T00:14:02.923Z",
  "source": {
-  "run_id": "48177284274",
+  "run_id": "48193831801",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "1f7b93d3ca",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48177284274",
+  "workflow_sha": "cf287a09a5",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48193831801",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -908,5 +687,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "eae9e1a49dc1"
+ "content_hash": "091f60f010bc"
 }
