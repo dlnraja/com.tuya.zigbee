@@ -300,6 +300,30 @@
    ],
    "why": "Nova Digital SWDZ-1-B 1-gang touch dimmer; own definition, DP map to check | not hosted: not a valid manufacturerName",
    "since": "2026-11-30"
+  },
+  {
+   "mfr": "_TZE284_fziifcxj",
+   "pid": "TS0225",
+   "host": "universal_zigbee",
+   "status": "provisional",
+   "confidence": 0.4,
+   "item": "dlnraja-issue:557",
+   "evidence": "github-issue https://github.com/dlnraja/com.tuya.zigbee/issues/557 (multi-pid, confirmed pairing)",
+   "refs": [],
+   "why": "ids from evidence, no reference confirms the pairing yet",
+   "since": "2026-12-09"
+  },
+  {
+   "mfr": "_TZE284_fziifcxj",
+   "pid": "TS0042",
+   "host": "universal_zigbee",
+   "status": "provisional",
+   "confidence": 0.4,
+   "item": "dlnraja-issue:557",
+   "evidence": "github-issue https://github.com/dlnraja/com.tuya.zigbee/issues/557 (multi-pid, confirmed pairing)",
+   "refs": [],
+   "why": "ids from evidence, no reference confirms the pairing yet",
+   "since": "2026-12-09"
   }
  ]
 }

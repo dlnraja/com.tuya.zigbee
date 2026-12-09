@@ -84,6 +84,28 @@
    ],
    "via": "cross-research",
    "date": "2026-11-01"
+  },
+  {
+   "mfr": "_TZD200_sjq0qok6",
+   "pid": "TS0225",
+   "driver": "presence_sensor_radar",
+   "source": "dlnraja-issue:557",
+   "refs": [
+    "https://www.zigbee2mqtt.io/devices/ZG-205Z_A.html"
+   ],
+   "via": "cross-research",
+   "date": "2026-12-09"
+  },
+  {
+   "mfr": "_TZD200_1a9lu9iy",
+   "pid": "TS0225",
+   "driver": "presence_sensor_radar",
+   "source": "dlnraja-issue:557",
+   "refs": [
+    "https://www.zigbee2mqtt.io/devices/ZG-205Z_A.html"
+   ],
+   "via": "cross-research",
+   "date": "2026-12-09"
   }
  ]
 }
