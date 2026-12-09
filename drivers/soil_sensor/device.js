@@ -371,6 +371,20 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       return;
     }
 
+    // WHY(P3556 / diag 8e224a69, scenario D): one EF00 frame can reach
+    // _handleDP several times (P0/P1/P3/P4 paths, no shared dedupe). The
+    // inference ratchets +10 per duplicate delivery of the same DP3 value
+    // while the tile stays put. Ignore an identical moisture DP < 1000 ms
+    // after the previous one; distinct values always pass.
+    if (dp === 2 || dp === 3 || dp === 107) {
+      const now = Date.now();
+      const prev = this._lastMoistureDp;
+      if (prev && prev.dp === dp && prev.value === parsedValue && (now - prev.at) < 1000) {
+        return;
+      }
+      this._lastMoistureDp = { dp, value: parsedValue, at: now };
+    }
+
     // WHY(P3021c / forum #2093 blutch32, diag 3690dfdb): DP9 = temperature_unit, DP14 = battery_state
     // enum while DP15 = battery %, DP5 = °C×10 learned stickily (see lib/sensors/SoilDpGuards.js).
     try {
@@ -495,7 +509,20 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       }
 
       const targetCap = this.hasCapability('measure_humidity.soil') ? 'measure_humidity.soil' : 'measure_humidity';
-      this.safeSetCapabilityValue(targetCap, validatedMoisture).catch(() => { });
+      // WHY(P3556): _lastValidMoisture advances even when the tile write is
+      // rejected downstream (SanityFilter gel, throttle) - the inference then
+      // ratchets +10/report invisibly while the tile stays frozen. The write
+      // lands (or is dropped) before the promise resolves, so resync the
+      // inference on the value actually displayed once it has settled.
+      this.safeSetCapabilityValue(targetCap, validatedMoisture).then(() => {
+        try {
+          const displayed = this.getCapabilityValue?.(targetCap);
+          if (typeof displayed === 'number' && Number.isFinite(displayed)
+            && Math.abs(displayed - validatedMoisture) > 2) {
+            this._soilInference?.resyncMoisture(displayed);
+          }
+        } catch (_e) { /* fail-open: inference keeps its own value */ }
+      }).catch(() => { });
       this._updateWaterAlarm();
       this._triggerMoistureFlows(validatedMoisture);
       return;
@@ -580,6 +607,12 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
         } catch (_e) { /* fail-open */ }
       }
       this.log(`[SOIL] Temp DP${dp} = ${temp}°C`);
+      // WHY(P3556): validateMoisture's "temperature activity" escape hatch
+      // reads the 'temperature' history, which was only ever recorded inside
+      // validateMoisture itself - the DP5 branch never fed it, so the hatch
+      // was dead. Record every real temperature report so a watering
+      // accompanied by a temperature move is accepted instead of smoothed.
+      this._soilInference?.recordValue('temperature', temp);
       this.safeSetCapabilityValue('measure_temperature', parseFloat(temp)).catch(() => { });
       this._triggerTemperatureFlows(temp);
       return;
