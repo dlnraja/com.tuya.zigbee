@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1685": {
+    "en": "Changed: release parsed driver-mapping database on memwarn.",
+    "fr": "Modifié : release parsed driver-mapping database on memwarn."
+  },
   "9.0.1684": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1683": {
     "en": "Fixed: pairing and device recognition & the Repair screen. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
@@ -968,8 +971,5 @@
   "9.0.1666": {
     "en": "Fixed: curtains and blinds & battery reporting.",
     "fr": "Corrigé : rideaux et volets & niveau de batterie."
-  },
-  "9.0.1665": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
