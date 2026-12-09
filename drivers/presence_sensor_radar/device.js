@@ -92,6 +92,23 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
   }
 
   /**
+   * WHY(P3547): map a default literal card id to this device's driver prefix.
+   * The default driver fires the literal presence_sensor_radar_* ids — the
+   * P2524/P2526/P2534/P2546/P2551/P2589/P2826 locks grep them, and the
+   * dead-flow-autowire builder (P2803) treats template suffixes as handled
+   * for EVERY driver, so `${prefix}_...` ids here would silently unmap other
+   * drivers' motion/presence cards. A subclass with another flowCardPrefix
+   * (zg205za) gets the same suffix under its own prefix. Default prefix:
+   * identity, no behaviour change here.
+   */
+  _flowCardId(defaultId) {
+    const p = this.flowCardPrefix;
+    return p === 'presence_sensor_radar'
+      ? defaultId
+      : defaultId.replace('presence_sensor_radar_', `${p}_`);
+  }
+
+  /**
    * WHY(P2600 / GH#550): ceiling EF00 radars must active-query DP1/9/101 -
    * UnifiedSensorBase skips periodic DataQuery when mainsPowered, and native
    * tuya.dataQuery alone left distance "-" while lux flooded.
@@ -445,7 +462,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         if (!split || value === true) {this._triggerPresenceFlows(value);}
         else if (split && value === false) {
           try {
-            this.homey.flow.getDeviceTriggerCard(`${this.flowCardPrefix}_motion_cleared`)
+            this.homey.flow.getDeviceTriggerCard(this._flowCardId('presence_sensor_radar_motion_cleared'))
               ?.trigger?.(this, {}).catch(() => {});
           } catch (_e) { /* soft - card may be absent */ }
         }
@@ -470,9 +487,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // WHY(P2826 / VicHY #2255): declare=>wire lux/distance WHEN cards (compose had them
     // but device never fired - Advanced Flows cards looked broken / kept reloading).
     if (capability === 'measure_luminance' && Number.isFinite(Number(value))) {
-      this._emitRadarMeasureFlow(`${this.flowCardPrefix}_illuminance_changed`, { lux: Number(value) }, 'lux');
+      this._emitRadarMeasureFlow(this._flowCardId('presence_sensor_radar_illuminance_changed'), { lux: Number(value) }, 'lux');
     } else if (capability === 'measure_luminance.distance' && Number.isFinite(Number(value))) {
-      this._emitRadarMeasureFlow(`${this.flowCardPrefix}_distance_changed`, { distance: Number(value) }, 'distance');
+      this._emitRadarMeasureFlow(this._flowCardId('presence_sensor_radar_distance_changed'), { distance: Number(value) }, 'distance');
     }
     return result;
   }
@@ -3560,8 +3577,8 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     if (this._lastPresenceFlowEdge === next) {return;}
     this._lastPresenceFlowEdge = next;
     const cardId = next
-      ? `${this.flowCardPrefix}_presence_detected`
-      : `${this.flowCardPrefix}_presence_cleared`;
+      ? this._flowCardId('presence_sensor_radar_presence_detected')
+      : this._flowCardId('presence_sensor_radar_presence_cleared');
     try {
       this.log?.(`[P2526/P2546/P2551] flow ${cardId} edge=${next}`);
       this.homey.flow.getDeviceTriggerCard(cardId).trigger(this, {}).catch((e) => {
@@ -3570,7 +3587,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     } catch (_e) { /* soft */ }
     if (next) {
       try {
-        this.homey.flow.getDeviceTriggerCard(`${this.flowCardPrefix}_motion_detected`)
+        this.homey.flow.getDeviceTriggerCard(this._flowCardId('presence_sensor_radar_motion_detected'))
           .trigger(this, {}).catch(() => {});
       } catch (_e2) { /* soft */ }
     }

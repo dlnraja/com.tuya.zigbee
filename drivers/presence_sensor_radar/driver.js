@@ -35,37 +35,42 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
   // profile can only fire a subset: no zones, no temperature/humidity, no
   // movement classification, no distance value, non-split motion). Defaults keep
   // the historic full presence_sensor_radar set: no behaviour change here.
+  // Card ids stay LITERAL for the default driver: the P2524/P2526/P2534/P2589/
+  // P2826 locks grep them, and the dead-flow-autowire builder (P2803) treats
+  // template suffixes as handled for EVERY driver, so `${p}_...` ids here
+  // would silently unmap other drivers' motion/presence cards. Subclass ids
+  // are derived by _prefixedCardId.
   _registerFlowCards(prefix = 'presence_sensor_radar', only = null) {
-    const p = prefix;
     const want = (suffix) => !only || only.has(suffix);
+    const idFor = (defaultId) => this._prefixedCardId(defaultId, prefix);
     // WHY(P2526 / VicHY 74e5cae7): register ALL compose conditions - motion_active was
     // declared but never wired; users confuse native motion WHEN vs custom presence WHEN.
     // WHY(P2534 / #2240): warm trigger cards so getDeviceTriggerCard().trigger works after tip.
     // WHY(P2826 / VicHY #2255): warm EVERY declared WHEN card so Advanced Flows
     // does not drop/reload cards that Homey never saw getDeviceTriggerCard on.
-    for (const suffix of [
-      'presence_detected',
-      'presence_cleared',
-      'motion_detected',
-      'motion_cleared',
-      'illuminance_changed',
-      'distance_changed',
-      'zone1_presence',
-      'zone2_presence',
-      'zone3_presence',
-      'movement_classificatio_ee75a',
-      'temperature_changed',
-      'humidity_changed',
+    for (const id of [
+      'presence_sensor_radar_presence_detected',
+      'presence_sensor_radar_presence_cleared',
+      'presence_sensor_radar_motion_detected',
+      'presence_sensor_radar_motion_cleared',
+      'presence_sensor_radar_illuminance_changed',
+      'presence_sensor_radar_distance_changed',
+      'presence_sensor_radar_zone1_presence',
+      'presence_sensor_radar_zone2_presence',
+      'presence_sensor_radar_zone3_presence',
+      'presence_sensor_radar_movement_classificatio_ee75a',
+      'presence_sensor_radar_temperature_changed',
+      'presence_sensor_radar_humidity_changed',
     ]) {
-      if (!want(suffix)) {continue;}
+      if (!want(id.slice('presence_sensor_radar_'.length))) {continue;}
       try {
-        this.homey.flow.getDeviceTriggerCard(`${p}_${suffix}`);
+        this.homey.flow.getDeviceTriggerCard(idFor(id));
       } catch (_e) { /* soft - compose may omit zone cards */ }
     }
     const conditionCards = [
       {
         // WHY(P2524): condition must accept alarm_human OR alarm_motion (presence==motion)
-        id: `${p}_is_present`,
+        id: 'presence_sensor_radar_is_present',
         suffix: 'is_present',
         fn: async (args) => {
           const d = args.device;
@@ -74,7 +79,7 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
         }
       },
       {
-        id: `${p}_motion_active`,
+        id: 'presence_sensor_radar_motion_active',
         suffix: 'motion_active',
         fn: async (args) => {
           const d = args.device;
@@ -83,7 +88,7 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
         }
       },
       {
-        id: `${p}_illuminance_above`,
+        id: 'presence_sensor_radar_illuminance_above',
         suffix: 'illuminance_above',
         fn: async (args) => {
           const lux = args.device.getCapabilityValue('measure_luminance') || 0;
@@ -91,7 +96,7 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
         }
       },
       {
-        id: `${p}_distance_within`,
+        id: 'presence_sensor_radar_distance_within',
         suffix: 'distance_within',
         fn: async (args) => {
           const distance = args.device.getCapabilityValue('measure_luminance.distance') || 0;
@@ -99,7 +104,7 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
         }
       },
       {
-        id: `${p}_zone_active`,
+        id: 'presence_sensor_radar_zone_active',
         suffix: 'zone_active',
         fn: async (args) => {
           const z = String(args.zone || '1');
@@ -108,7 +113,7 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
         }
       },
       {
-        id: `${p}_movement_is`,
+        id: 'presence_sensor_radar_movement_is',
         suffix: 'movement_is',
         fn: async (args) => {
           const wanted = String(args.classification || 'none');
@@ -121,23 +126,23 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
     for (const { id, suffix, fn } of conditionCards) {
       if (!want(suffix)) {continue;}
       try {
-        const card = this.homey.flow.getConditionCard(id);
+        const card = this.homey.flow.getConditionCard(idFor(id));
         if (card) {
           card.registerRunListener(async (args) => {
             if (!args.device) {return false;}
             return fn(args);
           });
-          this.log(`[FLOW] Condition ${id} registered`);
+          this.log(`[FLOW] Condition ${idFor(id)} registered`);
         }
       } catch (err) {
-        if (this.developerDebugMode) { this.error(`[FLOW] Condition ${id} registration error: ${err.message}`); }
+        if (this.developerDebugMode) { this.error(`[FLOW] Condition ${idFor(id)} registration error: ${err.message}`); }
       }
     }
 
     // WHY(P2589): Flow action - clear stuck Occupied without unplug (same Contre quoi as ZHA refresh)
     if (want('clear_presence')) {
       try {
-        const clearCard = this.homey.flow.getActionCard(`${p}_clear_presence`);
+        const clearCard = this.homey.flow.getActionCard(idFor('presence_sensor_radar_clear_presence'));
         if (clearCard) {
           clearCard.registerRunListener(async (args) => {
             const d = args.device;
@@ -151,7 +156,7 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
             }
             return true;
           });
-          this.log(`[FLOW] Action ${p}_clear_presence registered`);
+          this.log(`[FLOW] Action ${idFor('presence_sensor_radar_clear_presence')} registered`);
         }
       } catch (err) {
         if (this.developerDebugMode) {
@@ -161,6 +166,14 @@ class PresenceSensorRadarDriver extends ZigBeeDriver {
     }
 
     this.log('[FLOW] Presence sensor radar flow cards registered');
+  }
+
+  // WHY(P3547): re-prefix a default literal card id for a subclass driver
+  // (zg205za). Default prefix: identity, no behaviour change here.
+  _prefixedCardId(defaultId, prefix) {
+    return prefix === 'presence_sensor_radar'
+      ? defaultId
+      : defaultId.replace('presence_sensor_radar_', `${prefix}_`);
   }
 }
 
