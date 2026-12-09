@@ -93,7 +93,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
   /**
    * WHY(P3547): map a default literal card id to this device's driver prefix.
-   * The default driver fires the literal presence_sensor_radar_* ids — the
+   * The default driver fires the literal presence_sensor_radar_* ids - the
    * P2524/P2526/P2534/P2546/P2551/P2589/P2826 locks grep them, and the
    * dead-flow-autowire builder (P2803) treats template suffixes as handled
    * for EVERY driver, so `${prefix}_...` ids here would silently unmap other

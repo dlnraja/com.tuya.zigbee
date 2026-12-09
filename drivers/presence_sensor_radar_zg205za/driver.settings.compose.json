@@ -41,23 +41,6 @@
     "units": "s"
   },
   {
-    "id": "entry_sensitivity",
-    "type": "number",
-    "label": { "en": "Entry sensitivity", "fr": "Sensibilité d'entrée", "nl": "Toegangsgevoeligheid" },
-    "value": 7,
-    "min": 0,
-    "max": 9
-  },
-  {
-    "id": "illuminance_threshold",
-    "type": "number",
-    "label": { "en": "Illuminance threshold", "fr": "Seuil d'éclairement", "nl": "Verlichtingsdrempel" },
-    "value": 50,
-    "min": 0,
-    "max": 420,
-    "units": "lux"
-  },
-  {
     "id": "sensor_mode",
     "type": "dropdown",
     "label": { "en": "Sensor mode", "fr": "Mode capteur", "nl": "Sensormodus" },
@@ -73,94 +56,6 @@
       { "id": "occupied", "label": { "en": "Occupied (firmware force — smart overlay OK)", "fr": "Occupé (force firmware — overlay smart OK)", "nl": "Bezet (firmware-force — slimme overlay OK)" } },
       { "id": "unoccupied", "label": { "en": "Unoccupied (force clear)", "fr": "Inoccupé (force absent)", "nl": "Onbezet (forceert afwezig)" } }
     ]
-  },
-  {
-    "id": "motion_detection_mode",
-    "type": "dropdown",
-    "label": {
-      "en": "Motion Detection Mode",
-      "fr": "Mode de Détection",
-      "nl": "Bewegingsdetectie Modus",
-      "de": "Bewegungserkennungsmodus"
-    },
-    "value": "1",
-    "values": [
-      {
-        "id": "0",
-        "label": {
-          "en": "PIR Only",
-          "fr": "PIR Uniquement",
-          "nl": "Alleen PIR",
-          "de": "Nur PIR"
-        }
-      },
-      {
-        "id": "1",
-        "label": {
-          "en": "PIR + Radar (Recommended)",
-          "fr": "PIR + Radar (Recommandé)",
-          "nl": "PIR + Radar (Aanbevolen)",
-          "de": "PIR + Radar (Empfohlen)"
-        }
-      },
-      {
-        "id": "2",
-        "label": {
-          "en": "Radar Only",
-          "fr": "Radar Uniquement",
-          "nl": "Alleen Radar",
-          "de": "Nur Radar"
-        }
-      }
-    ],
-    "hint": {
-      "en": "ZG-204ZM: Select detection method (PIR for motion, Radar for presence)",
-      "fr": "ZG-204ZM: Sélectionner la méthode de détection (PIR pour mouvement, Radar pour présence)"
-    }
-  },
-  {
-    "id": "zh_motion_detection_mode",
-    "type": "dropdown",
-    "label": {
-      "en": "Motion Detection Mode (ZG-204ZH)",
-      "fr": "Mode de Détection (ZG-204ZH)",
-      "nl": "Bewegingsdetectie Modus (ZG-204ZH)",
-      "de": "Bewegungserkennungsmodus (ZG-204ZH)"
-    },
-    "value": "1",
-    "values": [
-      {
-        "id": "0",
-        "label": {
-          "en": "PIR and Radar",
-          "fr": "PIR et Radar",
-          "nl": "PIR en Radar",
-          "de": "PIR und Radar"
-        }
-      },
-      {
-        "id": "1",
-        "label": {
-          "en": "PIR or Radar",
-          "fr": "PIR ou Radar",
-          "nl": "PIR of Radar",
-          "de": "PIR oder Radar"
-        }
-      },
-      {
-        "id": "2",
-        "label": {
-          "en": "Radar Only",
-          "fr": "Radar Uniquement",
-          "nl": "Alleen Radar",
-          "de": "Nur Radar"
-        }
-      }
-    ],
-    "hint": {
-      "en": "ZG-204ZH only (DP112, Z2M hobeian.ts): pir_and_radar / pir_or_radar / only_radar. Other models ignore this setting.",
-      "fr": "ZG-204ZH uniquement (DP112) : PIR et radar / PIR ou radar / radar seul. Ignoré par les autres modèles."
-    }
   },
   {
     "id": "smart_presence_while_occupied",
@@ -191,24 +86,6 @@
       "nl": "Zet sensormodus terug naar Aan na soft-clear. Uit = houd Bezet en gebruik slimme overlay."
     },
     "value": false
-  },
-  {
-    "id": "homey_curtain_flip_help",
-    "type": "label",
-    "label": {
-      "en": "If Homey shows Curtain/Rideau: update Test (≥9.0.995), restart the app 2–3 min. If still Curtain → remove device and re-pair as Presence Sensor Radar. Separate from sticky bathroom presence (VMC / Departure delay).",
-      "fr": "Si Homey affiche Rideau: Test (≥9.0.995), redémarrer l’app 2–3 min. Si toujours Rideau → supprimer et ré-associer en Presence Sensor Radar. Distinct du gel salle de bain (VMC / délai de départ).",
-      "nl": "Als Homey Gordijn toont: Test (≥9.0.995), app 2–3 min herstarten. Nog steeds Gordijn → verwijderen en opnieuw koppelen als Presence Sensor Radar. Los van sticky badkamer-presence (ventilator / vertrekvertraging)."
-    }
-  },
-  {
-    "id": "mtg_mcu_freeze_help",
-    "type": "label",
-    "label": {
-      "en": "If lux/distance still update but presence never changes: try unplug mains 2–3 min (MCU partial freeze). Also lower sensitivity 2–4 — default 7–9 often never clears in bathrooms.",
-      "fr": "Si lux/distance bougent mais la présence ne change plus: couper le 220V 2–3 min (MCU partiellement figé). Baisser aussi sensibilité 2–4 — défaut 7–9 ne clear souvent jamais en salle de bain.",
-      "nl": "Als lux/afstand nog updaten maar presence vastzit: 2–3 min stekker eruit (MCU freeze). Verlaag ook gevoeligheid naar 2–4."
-    }
   },
   {
     "id": "clear_presence_now",

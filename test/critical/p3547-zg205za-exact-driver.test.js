@@ -24,6 +24,20 @@
  * - zone1/2/3_presence, zone_active: no zone DPs in the ZG205ZA map.
  * - movement_classificatio_ee75a, movement_is: no movement-classification DP.
  * - temperature_changed, humidity_changed: noTemperature / noHumidity.
+ * Settings page is the slim subset this profile actually reads (P3342):
+ * only the 3 P3524 aliases + the 7 settings the shared device class reads
+ * directly for this driver (sensor_mode, smart_presence_while_occupied,
+ * auto_unlock_occupied_on_empty, clear_presence_now, survival_watchdog,
+ * radar_direct_mode, radar_direct_distance_scale). Dropped on purpose:
+ * entry_sensitivity / illuminance_threshold / motion_detection_mode /
+ * zh_motion_detection_mode (other models' DPs only: ZG-204ZM/ZH, see
+ * configs.js; onSettings ignores them for ZG205ZA, no direct read) and the
+ * homey_curtain_flip_help / mtg_mcu_freeze_help labels (read by no code).
+ * Same for capabilitiesOptions: no zone1/2/3, classification or onoff
+ * options (compose caps are the 4 slim ones; addCapability refuses zones,
+ * classification and onoff for this config: hasRelay false, no hasMultiZone).
+ * The parent's page keeps the full set for its other models. Keeping the
+ * dead rows here would only cost upload-manifest bytes (P3342 ceiling).
  */
 require('../_support/homey-stub');
 const { describe, it } = require('../_support/dual-runner');
@@ -143,7 +157,10 @@ describe('P3547 ZG-205Z/A exact driver hosting (one couple, one driver)', () => 
     assert.deepStrictEqual(c.zigbee.manufacturerName,
       ['_TZD200_sjq0qok6', '_tzd200_sjq0qok6', '_TZD200_1a9lu9iy', '_tzd200_1a9lu9iy']);
     assert.deepStrictEqual(c.zigbee.productId, ['TS0225', 'ts0225', 'Ts0225']);
-    assert.deepStrictEqual(c.zigbee.endpoints, { 1: { clusters: [0, 61184] } });
+    // D1 / native-matrix gate: 0xEF00 (61184) is a runtime Tuya-DP fallback,
+    // never mandatory for pairing. The exact driver drops it from the pairing
+    // manifest like ir_blaster_zs06 did (P3422); the parent keeps it baselined.
+    assert.deepStrictEqual(c.zigbee.endpoints, { 1: { clusters: [0] } });
     assert.strictEqual(c.class, 'sensor');
     assert.deepStrictEqual(c.capabilities, ['alarm_motion', 'measure_luminance', 'alarm_human', 'measure_luminance.distance']);
     assert.ok(!c.capabilities.includes('onoff'), 'no compose onoff (P2603)');
@@ -156,6 +173,25 @@ describe('P3547 ZG-205Z/A exact driver hosting (one couple, one driver)', () => 
     walk(settings);
     for (const src of ['departure_delay', 'detection_range', 'radar_sensitivity']) {
       assert.ok(ids.has(src), `alias source ${src} is a declared setting`);
+    }
+    // P3342: slim settings page — exactly the 10 settings this profile reads.
+    assert.deepStrictEqual([...ids].sort(), [
+      'auto_unlock_occupied_on_empty', 'clear_presence_now', 'departure_delay',
+      'detection_range', 'radar_direct_distance_scale', 'radar_direct_mode',
+      'radar_sensitivity', 'sensor_mode', 'smart_presence_while_occupied',
+      'survival_watchdog',
+    ]);
+    for (const dead of ['entry_sensitivity', 'illuminance_threshold',
+      'motion_detection_mode', 'zh_motion_detection_mode',
+      'homey_curtain_flip_help', 'mtg_mcu_freeze_help']) {
+      assert.ok(!ids.has(dead), `${dead} is dead for ZG205ZA (other models only)`);
+    }
+    // P3342: no options for capabilities this driver can never carry.
+    const optKeys = Object.keys(c.capabilitiesOptions || {});
+    for (const dead of ['alarm_motion.zone1', 'alarm_motion.zone2', 'alarm_motion.zone3',
+      'measure_luminance.distance.zone1', 'measure_luminance.distance.zone2',
+      'measure_luminance.distance.zone3', 'measure_motion.classification', 'onoff']) {
+      assert.ok(!optKeys.includes(dead), `no dead capabilitiesOptions ${dead}`);
     }
   });
 
