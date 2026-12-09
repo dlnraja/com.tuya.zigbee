@@ -6435,3 +6435,59 @@ _TZ3000_l9brjwau, _TZ3000_blhvsaqf, _TZ3000_ysdv91bk, _TZ3000_hafsqare, _TZ3000_
 | _tze284_ + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
 | _TZE + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
 | _tze284_fziifcxj + TEST | dlnraja/com.tuya.zigbee#PR722 | pr |
+
+
+## Auto-discovered from GitHub (2026-12-09)
+
+| Fingerprint | Source | Type |
+|---|---|---|
+| _TZD200_sjq0qok6 + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZD200_sjq0qok6 + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZD200_sjq0qok6 + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZD200_1a9lu9iy + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZD200_1a9lu9iy + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZD200_1a9lu9iy + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_48ye65rk + ZG-205Z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_48ye65rk + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_48ye65rk + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_48ye65rk + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_48ye65rk + zg-205z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| HOBEIAN + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| HOBEIAN + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| HOBEIAN + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_ + ZG-205Z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_ + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_ + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_ + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| _TZE284_ + zg-205z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| hobeian + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| hobeian + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| hobeian + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| vision + TS0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| vision + ZG-205Z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| vision + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| vision + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| vision + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| vision + ts0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| vision + Ts0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| vision + zg-205z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| Hobeian + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| Hobeian + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| Hobeian + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| tuya + TS0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| tuya + ZG-205Z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| tuya + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| tuya + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| tuya + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| tuya + ts0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| tuya + Ts0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| tuya + zg-205z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| TUYA + TS0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| TUYA + ZG-205Z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| TUYA + generic | dlnraja/com.tuya.zigbee#PR744 | pr |
+| TUYA + SENSOR | dlnraja/com.tuya.zigbee#PR744 | pr |
+| TUYA + TEST | dlnraja/com.tuya.zigbee#PR744 | pr |
+| TUYA + ts0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| TUYA + Ts0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
+| TUYA + zg-205z | dlnraja/com.tuya.zigbee#PR744 | pr |
+| Tuya + TS0225 | dlnraja/com.tuya.zigbee#PR744 | pr |
