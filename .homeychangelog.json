@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1686": {
+    "en": "Reliability: 1 small fix in the app core.",
+    "fr": "Fiabilité : 1 petite correction dans le cœur de l'app."
+  },
   "9.0.1685": {
-    "en": "Changed: release parsed driver-mapping database on memwarn.",
-    "fr": "Modifié : release parsed driver-mapping database on memwarn."
+    "en": "Changed: release parsed driver-mapping database on memwarn."
   },
   "9.0.1684": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
@@ -967,9 +970,5 @@
   },
   "9.0.1667": {
     "en": "New: battery reporting & pairing and device recognition. Fixed: presence radars & motion sensors (ZG-204Z, ZG-204). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1666": {
-    "en": "Fixed: curtains and blinds & battery reporting.",
-    "fr": "Corrigé : rideaux et volets & niveau de batterie."
   }
 }

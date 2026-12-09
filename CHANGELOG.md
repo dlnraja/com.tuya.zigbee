@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1684] - 2026-12-09
+## [9.0.1685] - 2026-12-09
+
+Changed: release parsed driver-mapping database on memwarn.
+---
+
+ [9.0.1684] - 2026-12-09
 
 Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
 ---
