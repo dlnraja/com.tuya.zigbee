@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09T17:20:37.532Z",
+ "updated": "2026-12-09T21:34:55.854Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -53783,19 +53783,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-08",
-   "hash": "b223639848b4aed1",
+   "date": "2026-12-09",
+   "hash": "fd5692af993e21a2",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
     "branchesDeleted": 0,
-    "issues": 12,
+    "issues": 8,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "48136170068"
+   "lastChangeRun": "48410274582"
   }
  }
 }
