@@ -2,6 +2,10 @@
 /* eslint-env mocha */
 // #100 source-proposals batch: ZY-N1 sound sensor, Zosung IR, RGBCW floodlight, TS0002 power-on via 0x4003,
 // and the light_bulb_rgb* decode repair (scales had been flipped to "* 1000" and HSV parsing returned NaN).
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

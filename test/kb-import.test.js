@@ -1,4 +1,8 @@
 'use strict';
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert=require('assert');const fs=require('fs');const os=require('os');const path=require('path');
 const imp=require('../scripts/kb/kb-import');const compact=require('../scripts/kb/build-compact');const kbLocal=require('../scripts/research/lib/kb-local');const enr=require('../scripts/kb/enrich-candidates');
 describe('P-KB importer',()=>{
