@@ -201,6 +201,16 @@ Merged without changing W1–W11 / P1–P7; where they overlap, they make an exi
   mark dynamic estimated `measure_power` with `approximated: true`; call `Device.setEnergy()` only on init/dirty
   transitions; never shadow system capabilities (`>=12.2.0`); pair persistent `setWarning()` with `unsetWarning()`;
   and never rely on `onZoneEnrollRequest` (Homey `>=13.1.2` handles cluster `1280` IAS enrollment automatically).
+- R26. Never block on missing diagnostics (P3556, 2026-12-08): when a report lacks a
+  diagnostic log, stack trace, device interview or user reply, do maximum research and
+  cross-checking with what exists instead of waiting: Zigbee2MQTT converters, ZHA quirks,
+  deCONZ/Blakadder, GitHub issues, forum reports, repo code and history, replay/simulation
+  with known values. Cross-check at least two independent sources before concluding.
+  Propose the most probable fix, tested, with its confidence level and what would confirm
+  it definitively — never end with "waiting for the diagnostic" as the conclusion.
+  Still ask for the diagnostic (R11/P5), but never wait for it before investigating.
+  This never overrides R6/R11: never invent a manufacturerName/productId couple, and a
+  guess stays a labelled hypothesis until verified. See docs/rules/NO_DIAG_BLOCK.md.
 
 ## Agent safety (generated)
 - Never post, comment, reply or send on GitHub, the Homey forum, email or chat on your own: draft and ask the maintainer.

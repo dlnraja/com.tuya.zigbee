@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * cross-source-user-report-triage.js — P184
+ * cross-source-user-report-triage.js — P184, R26
  *
  * Cross-references the Zigbee identities that REAL USERS mentioned against what
  * the drivers actually claim, using every local evidence source at once:
+ * R26: never block on missing diagnostics — cross-check every available source
+ * (issues, PRs, forum scan, Gmail diagnostics) and conclude with the most
+ * probable fix and its confidence level, instead of waiting for a diagnostic.
  *
  *   - GitHub issues and pull requests (cached, refreshed with --fetch)
  *   - Homey community forum scan  (.github/state/forum/forum-media-deep.json)

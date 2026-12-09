@@ -2,10 +2,12 @@
 'use strict';
 
 /**
- * auto-investigate-need-action.js (P2217)
+ * auto-investigate-need-action.js (P2217, R26)
  *
  * Investigate all need-action forum posts without waiting for user reply.
  * Cross-ref: registry, device-truth, compose, user history, diags, inbox, Blakadder.
+ * R26: never block on missing diagnostics — research and cross-check with what
+ * exists, propose the most probable fix with its confidence level.
  *
  * Usage:
  *   node tools/ci/auto-investigate-need-action.js
