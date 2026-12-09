@@ -1,4 +1,6 @@
 'use strict';
+// P3389 lazy device class (P3389: body runs on first use; see lib/utils/LazyDeviceClass.js)
+require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 
 // P3547: exact-pair driver for the HOBEIAN ZG-205Z/A / HYSYIOT HS205Z/A presence
 // radar (TS0225 + _TZD200_sjq0qok6 / _TZD200_1a9lu9iy). Same runtime and DP map
@@ -19,3 +21,5 @@ class PresenceSensorRadarZg205zaDevice extends PresenceSensorRadarDevice {
 }
 
 module.exports = PresenceSensorRadarZg205zaDevice;
+return module.exports;
+});
