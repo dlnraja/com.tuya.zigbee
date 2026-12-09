@@ -1,0 +1,176 @@
+{
+  "name": {
+    "en": "Presence Sensor Radar ZG-205Z/A (TS0225)",
+    "fr": "Capteur de présence radar ZG-205Z/A (TS0225)",
+    "nl": "Aanwezigheidssensor radar ZG-205Z/A (TS0225)",
+    "de": "Anwesenheitssensor Radar ZG-205Z/A (TS0225)"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "alarm_motion",
+    "measure_luminance",
+    "alarm_human",
+    "measure_luminance.distance"
+  ],
+  "capabilitiesOptions": {
+    "alarm_human": {
+      "title": {
+        "en": "Human presence",
+        "nl": "Menselijke aanwezigheid",
+        "fr": "Présence humaine",
+        "de": "Menschliche Anwesenheit",
+        "es": "Presencia humana"
+      },
+      "insightsTitleTrue": {
+        "en": "Presence detected",
+        "nl": "Aanwezigheid gedetecteerd",
+        "fr": "Présence détectée",
+        "de": "Anwesenheit erkannt",
+        "es": "Presencia detectada"
+      },
+      "insightsTitleFalse": {
+        "en": "No presence",
+        "nl": "Geen aanwezigheid",
+        "fr": "Aucune présence",
+        "de": "Keine Anwesenheit",
+        "es": "Sin presencia"
+      },
+      "getable": true,
+      "preventInsights": false
+    },
+    "alarm_motion": {
+      "title": {
+        "en": "Motion alarm",
+        "nl": "Bewegingsalarm",
+        "fr": "Alarme de mouvement",
+        "de": "Bewegungsalarm",
+        "es": "Alarma de movimiento"
+      },
+      "preventInsights": true,
+      "getable": true
+    },
+    "measure_luminance.distance": {
+      "title": {
+        "en": "Detection Distance",
+        "fr": "Distance de Détection",
+        "nl": "Detectieafstand",
+        "de": "Erkennungsdistanz"
+      },
+      "units": "m",
+      "getable": true,
+      "preventInsights": true
+    },
+    "measure_luminance": {
+      "getable": true,
+      "preventInsights": false,
+      "units": "lx"
+    },
+    "measure_temperature": {
+      "getable": true,
+      "preventInsights": false
+    },
+    "measure_humidity": {
+      "getable": true,
+      "preventInsights": false
+    }
+  },
+  "subDevices": [],
+  "zigbee": {
+    "manufacturerName": [
+      "_TZD200_sjq0qok6",
+      "_tzd200_sjq0qok6",
+      "_TZD200_1a9lu9iy",
+      "_tzd200_1a9lu9iy"
+    ],
+    "productId": [
+      "TS0225",
+      "ts0225",
+      "Ts0225"
+    ],
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "en": "Press and hold the pairing button for 5 seconds until the LED flashes.",
+        "fr": "Appuyez et maintenez le bouton d'appairage pendant 5 secondes jusqu'à ce que la LED clignote."
+      }
+    },
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0
+        ]
+      }
+    }
+  },
+  "images": {
+    "small": "/drivers/presence_sensor_radar_zg205za/assets/images/small.png",
+    "large": "/drivers/presence_sensor_radar_zg205za/assets/images/large.png"
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "zigbee"
+  ],
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "select_driver"
+      }
+    },
+    {
+      "id": "select_driver",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "maintenanceActions": [
+    {
+      "id": "ota_check",
+      "title": {
+        "en": "Check Zigbee OTA Update",
+        "fr": "Vérifier MàJ OTA",
+        "nl": "Controleer op OTA-updates"
+      }
+    },
+    {
+      "id": "tuya_revive",
+      "title": {
+        "en": "Tuya Revive (device recovery)",
+        "fr": "Tuya Revive (récupération appareil)",
+        "nl": "Tuya Revive (apparaatherstel)",
+        "de": "Tuya Revive (Gerätewiederherstellung)"
+      }
+    },
+    {
+      "id": "generate_issue_report",
+      "title": {
+        "en": "Generate support report (GitHub issue)",
+        "fr": "Générer rapport de support (issue GitHub)",
+        "nl": "Supportrapport genereren (GitHub issue)",
+        "de": "Supportbericht erstellen (GitHub Issue)"
+      }
+    },
+    {
+      "id": "zigbee_rebind",
+      "title": {
+        "en": "Re-bind & reconfigure reporting",
+        "fr": "Re-lier et reconfigurer les rapports",
+        "nl": "Opnieuw binden en rapportage instellen",
+        "de": "Neu binden und Reporting konfigurieren"
+      }
+    }
+  ],
+  "id": "presence_sensor_radar_zg205za",
+  "version": "1.0.0",
+  "ui": {
+    "quickAction": "alarm_human"
+  }
+}
