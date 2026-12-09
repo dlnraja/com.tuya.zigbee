@@ -28,11 +28,13 @@ describe('P3057-3 node:test strict runner', () => {
     const picked = S.nodeTestFiles([
       path.join(ROOT, 'test/p3192-aao3yzhs-battery.test.js'),
       path.join(ROOT, 'test/critical/p3320-shipped-latin1-assets.test.js'),
-      path.join(ROOT, 'test/ai-quota-guard.test.js'),
+      // Bare example, rotated as batches convert files: compact-zigbee-priority
+      // is still bare mocha-global (ai-quota-guard was converted to dual-runner).
+      path.join(ROOT, 'test/compact-zigbee-priority.test.js'),
     ]);
     assert.ok(picked.some((f) => f.endsWith('p3192-aao3yzhs-battery.test.js')), 'dual-runner file picked up');
     assert.ok(picked.some((f) => f.endsWith('p3320-shipped-latin1-assets.test.js')), 'dual-runner file picked up');
-    assert.ok(!picked.some((f) => f.endsWith('ai-quota-guard.test.js')), 'bare mocha-global file excluded');
+    assert.ok(!picked.some((f) => f.endsWith('compact-zigbee-priority.test.js')), 'bare mocha-global file excluded');
   });
 
   it('a new failure fails, a baselined one is tolerated, a passing baselined one is stale', () => {

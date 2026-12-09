@@ -5,6 +5,10 @@
 // endpoint list matches that interview. The old motion_sensor entry was later dropped by the W4
 // lost-couples pass (Z2M lists this mfr only with TS0201; no motion pid fits) and is recorded in
 // curated-couple-removals.json.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

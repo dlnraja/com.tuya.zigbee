@@ -2,6 +2,10 @@
 /* eslint-env mocha */
 // x-scan #111: 23-char Tuya names (_TZE28C1000000_*, _TZE2841000000_*) must never be truncated
 // or caught by a short-prefix rule; exact and case-insensitive lookups must both resolve.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const DB = require('../lib/tuya/DeviceFingerprintDB.js');
 
