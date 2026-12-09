@@ -14,9 +14,11 @@ const audit = require('../scripts/ci/capability-coherence-audit');
 // HomeKit-unmapped volume_up/volume_down/channel_up/channel_down entries ir_blaster already has (net +3, stale slack 1).
 // P3547 (2026-12-09): B 349 -> 350 = presence_sensor_radar_zg205za (exact-pair split of presence_sensor_radar, same
 // capability set) adds the same HomeKit-unmapped alarm_human entry the parent already has (net +1).
+// P3548 (2026-12-09): B 350 -> 353 = appartme_aprm04005 (new exact driver) adds child_lock, window_detection and
+// window_open, none mapped by the HomeKit bridge (net +3).
 // A tightened 27 -> 9 (current count).
 // P3436 (2026-11-29): C 184 -> 179 = NEO sprinkler DP3/5/6/19/104 (and the new DP109) exposed as water_valve_smart flow cards.
-const BASE = {"A":9,"B":350,"C":179};
+const BASE = {"A":9,"B":353,"C":179};
 
 describe('P3135 capability coherence audit (ratchet)', () => {
   const r = audit.run(path.join(__dirname, '..'));

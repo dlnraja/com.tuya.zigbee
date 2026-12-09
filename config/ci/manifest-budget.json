@@ -1,9 +1,9 @@
 {
  "max": {
-  "appBytes": 3206382,
+  "appBytes": 3229468,
   "combos": 126988,
   "parasites": 65727,
-  "appDrivers": 478
+  "appDrivers": 479
  },
  "hypothesis": "athom-manifest-size-limit (P3243): any never-published driver -> AggregateError",
  "updated": "2026-12-07",
@@ -17,6 +17,11 @@
    "at": "2026-12-09",
    "by": "P3547",
    "why": "one new exact driver presence_sensor_radar_zg205za (TS0225 + _TZD200_sjq0qok6/_TZD200_1a9lu9iy, Z2M HOBEIAN ZG-205Z/A); real subclass of presence_sensor_radar with its own flow cards (P2449 lock). Athom AggregateError was traced to packaged file count (athombv/homey-apps-sdk-issues#488, P3360); this adds 1 driver."
+  },
+  {
+   "at": "2026-12-09",
+   "by": "P3548",
+   "why": "one new exact driver appartme_aprm04005 (TS0601 + _TZE284_fziifcxj, Z2M APRM-04-005); DP15 window_open, DP6 battery. Athom AggregateError was traced to packaged file count (athombv/homey-apps-sdk-issues#488, P3360); this adds 1 driver. Stacked on P3547 (rebase 2026-12-09): app.json measured 3,209,468 B exceeds the 3,206,382 max, so appBytes is raised to measured + 20,000 ratchet slack (3,229,468) and appDrivers to 479."
   }
  ],
  "note_p3511": "P3511/P3512 (GH#693/#686/#683/#694): reported couples _TZE204_vw5ufrvc|TS0601, _TZ3000_kt7obmnn|TS0042, _TZE200_rhgsbacq|TS0601 and _TZE284_agcxaw3f|TS0601 added to the sacred-keep pins and the reported-couples ledger; no app.json change. The zero-parasite plan now counts the other pids of those sourced mfrs in button_wireless_2/air_quality_co2 as parasites. Budget lifted to the measured value only, no slack: parasites 65610->65681",
