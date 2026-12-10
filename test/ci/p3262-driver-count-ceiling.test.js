@@ -20,7 +20,7 @@ describe('P3262 driver-count ceiling', () => {
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee', 348), cfg, 'master').level, 'warn');
   });
   it('fails above the ceiling on stable-v5 and bastien-home', () => {
-    const s = cfg.apps['com.dlnraja.tuya.zigbee.stable'].lastAccepted;
+    const s = g.effectiveMax(cfg.apps['com.dlnraja.tuya.zigbee.stable']);
     const b = cfg.apps['com.dlnraja.tuya.zigbee.bastien'].lastAccepted;
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.stable', s + 1), cfg, 'stable-v5').level, 'fail');
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', b + 1), cfg, 'bastien-home').level, 'fail');
@@ -31,7 +31,8 @@ describe('P3262 driver-count ceiling', () => {
     assert.strictEqual(e.athomApiCount + e.apiOffset, e.lastAccepted);
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee', 347), cfg, 'master', 345).level, 'ok');
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee', 348), cfg, 'master', 345).level, 'warn');
-    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.stable', 343), cfg, 'stable-v5', 341).level, 'fail');
+    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.stable', 343), cfg, 'stable-v5', 341).level, 'ok');
+    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.stable', 344), cfg, 'stable-v5', 341).level, 'fail');
   });
   it('counts unique driver ids (one-for-one swap keeps the count)', () => {
     const a = app('com.dlnraja.tuya.zigbee', 347);
