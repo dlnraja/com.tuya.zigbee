@@ -150,6 +150,11 @@
       "mfr": "_TZE284_ltwbm23f",
       "pid": "TS0601",
       "source": "GH#632 rocosol, TRV602Z _TZE284 variant of _TZE204_ltwbm23f. Z2M TRV602Z https://www.zigbee2mqtt.io/devices/TRV602Z.html"
+    },
+    {
+      "mfr": "HOBEIAN",
+      "pid": "ZG-204Z",
+      "source": "forum #2299 DomLAJO + diag ca8bfdd8 2026-12-10 on v9.0.1689 (exact wire string), Unknown because publish compaction dropped ZG-204Z. zhc hobeian.ts ZG-204Z."
     }
   ]
 }
