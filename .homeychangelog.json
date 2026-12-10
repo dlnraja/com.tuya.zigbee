@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1689": {
+    "en": "Changed: sort plug_energy_monitor manufacturerName + add sort-driver-fingerprints script.",
+    "fr": "Modifié : sort plug_energy_monitor manufacturerName + add sort-driver-fingerprints script."
+  },
   "9.0.1688": {
-    "en": "Reliability: 4 small fixes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Fiabilité : 4 petites corrections dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "Reliability: 4 small fixes in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1687": {
     "en": "Reliability: 2 small fixes in the app core. Behind the scenes: tests and publishing checks."
@@ -966,8 +969,5 @@
   },
   "9.0.1670": {
     "en": "New: sirens & Flow cards. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1669": {
-    "en": "New: Flow triggers when an alarm or a value stays above or below a limit for a set time, once or repeating."
   }
 }
