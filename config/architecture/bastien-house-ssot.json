@@ -2,7 +2,7 @@
   "_meta": {
     "version": "1.0.0",
     "created": "2026-09-19",
-    "why": "Exclusive Homey Pro box for Bastien house — install/pair/fix on-site only",
+    "why": "Exclusive Homey Pro box for Bastien house ? install/pair/fix on-site only",
     "doctrine": "docs/rules/BASTIEN_HOUSE_APP.md"
   },
   "owner": "Bastien",
@@ -15,7 +15,7 @@
   "install": {
     "mode": "athom_first_publish_then_test_or_sideload",
     "storeUrlTest": "https://homey.app/a/com.dlnraja.tuya.zigbee.bastien/test/",
-    "firstCreate": "If Athom shows Create a Homey App → run Publish Zigbee Bastien workflow or `homey app publish` from bastien clone",
+    "firstCreate": "If Athom shows Create a Homey App ? run Publish Zigbee Bastien workflow or `homey app publish` from bastien clone",
     "publishWorkflow": ".github/workflows/bastien-publish.yml",
     "note": "First Athom create uses App ID com.dlnraja.tuya.zigbee.bastien only. Prefer Test channel or `homey app install` on Bastien Pro. NEVER publish onto Universal Tuya or Stable Test slots."
   },
@@ -64,7 +64,7 @@
     "priorExternalPass": {
       "at": "2026-09-21T02:30:00.000Z",
       "patch": "P2645",
-      "note": "sleepy remote skipBattCfg + wake-during-pair + quiet 0x000A; wall TS0041-only; flow P2644; tip ≥1.0.30"
+      "note": "sleepy remote skipBattCfg + wake-during-pair + quiet 0x000A; wall TS0041-only; flow P2644; tip ?1.0.30"
     },
     "priorExternalPassP2627": {
       "at": "2026-09-20T16:29:46.010Z",
@@ -104,7 +104,7 @@
     "memory": {
       "usedMb": 759.11,
       "totalGb": 1.99,
-      "note": "healthy — not OOM pressure (~38% used)"
+      "note": "healthy ? not OOM pressure (~38% used)"
     },
     "cpuLoadPercent": {
       "1m": 11,
@@ -121,7 +121,7 @@
       "connected": false
     },
     "lanApiHint": "HomeyAPI.createLocalAPI possible at http://[IP-LAN-1] or hostname .local when on same LAN",
-    "healthVerdict": "OK — Wi-Fi up, CPU low, RAM fine, DevMode off; proceed tip ≥1.0.30 + sleepy wake-re-pair"
+    "healthVerdict": "OK ? Wi-Fi up, CPU low, RAM fine, DevMode off; proceed tip ?1.0.30 + sleepy wake-re-pair"
   },
   "devicesInventory": [
     {
@@ -155,7 +155,7 @@
       "source": "live-homey-interview-P2630",
       "status": "live-house",
       "enrichedAt": "2026-09-20",
-      "note": "P2630 interview lock — update tip then remove+re-pair",
+      "note": "P2630 interview lock ? update tip then remove+re-pair",
       "ieee": "7c:c6:b6:ff:fe:a3:e1:58",
       "interview": {
         "ep1Clusters": [
@@ -535,7 +535,7 @@
       "driver": "button_wireless_3",
       "source": "live-interview-2026-09-20",
       "status": "live-house",
-      "note": "Was virtualdriverzigbee socket — re-pair to 3-Button Wireless Controller",
+      "note": "Was virtualdriverzigbee socket ? re-pair to 3-Button Wireless Controller",
       "ieee": "a4:c1:38:f6:3d:2d:c9:79",
       "enrichedAt": "2026-09-20",
       "interview": {
@@ -594,7 +594,7 @@
       "driver": "climate_sensor",
       "source": "live-mesh-P2631",
       "status": "live-house",
-      "note": "TH sensor Z2M — re-pair from Appareil Zigbee; never button 7000",
+      "note": "TH sensor Z2M ? re-pair from Appareil Zigbee; never button 7000",
       "ieee": "a4:c1:38:09:4f:ff:ff:ff",
       "enrichedAt": "2026-09-20",
       "protocol": "zcl_th",
@@ -606,18 +606,18 @@
       "driver": "switch_1gang",
       "source": "live-bastien-kitchen-light",
       "status": "live-house",
-      "note": "Eclairage table cuisine — P2632 auto-off heal",
+      "note": "Eclairage table cuisine ? P2632 auto-off heal",
       "enrichedAt": "2026-09-20"
     }
   ],
   "notes": [
     "On-site: pair each device, lock manufacturerName+productId, fix RX/TX on bastien-home first.",
-    "P2607: cron + enrich/forum hooks auto-apply AUTO_SAFE Bastien→master; BOTH reliability → stable-v5.",
+    "P2607: cron + enrich/forum hooks auto-apply AUTO_SAFE Bastien?master; BOTH reliability ? stable-v5.",
     "device.js overwrites stay manual-review (except brand-new drivers)."
   ],
   "externalAppsNote": {
-    "somfy_tahoma": "Blinds via com.somfy.tahoma — not Bastien; flows: Bastien button → Somfy windowcoverings_*",
-    "nodon_fil_pilote": "Radiators via com.nodon.app SIN-4-FP-21 — not Bastien"
+    "somfy_tahoma": "Blinds via com.somfy.tahoma ? not Bastien; flows: Bastien button ? Somfy windowcoverings_*",
+    "nodon_fil_pilote": "Radiators via com.nodon.app SIN-4-FP-21 ? not Bastien"
   },
   "p2630": {
     "couple": "_TZ3000_axpdxqgu+TS0041",
@@ -626,7 +626,7 @@
   },
   "liveMesh": {
     "capturedAt": "2026-09-20T21:55:00+02:00",
-    "source": "Homey Developer Tools → Zigbee → Nodes (Bastien)",
+    "source": "Homey Developer Tools ? Zigbee ? Nodes (Bastien)",
     "channel": 20,
     "panId": "1C41",
     "nodes": [
@@ -666,7 +666,7 @@
         "pid": "TS0041",
         "driver": "button_wireless_1",
         "status": "OK_VERIFY_FLOWS",
-        "note": "Moes Star Ring TS0041 1-btn (UI 3ch trompeur). P2638 Z2M#25720/ZHA: Flows single/double/long; CR2032; tip≥1.0.24"
+        "note": "Moes Star Ring TS0041 1-btn (UI 3ch trompeur). P2638 Z2M#25720/ZHA: Flows single/double/long; CR2032; tip?1.0.24"
       },
       {
         "nwk": 4,
@@ -739,7 +739,7 @@
         "pid": "TS0601",
         "driver": "lcdtemphumidsensor",
         "status": "NEED_REPAIR",
-        "note": "FP locked lcdtemphumidsensor — Homey cannot hot-swap; remove+re-pair after tip >=1.0.104",
+        "note": "FP locked lcdtemphumidsensor ? Homey cannot hot-swap; remove+re-pair after tip >=1.0.104",
         "z2m": "nous_lcd_temperature_humidity_sensor"
       },
       {
@@ -781,7 +781,7 @@
         "pid": "TS0042",
         "driver": "button_wireless_2",
         "status": "OK_VERIFY_AFTER_TIP",
-        "note": "Driver already button_wireless_2 — tip >=1.0.104 + press wake; re-pair only if still Generic"
+        "note": "Driver already button_wireless_2 ? tip >=1.0.104 + press wake; re-pair only if still Generic"
       },
       {
         "nwk": 15,
@@ -826,7 +826,7 @@
           "driver": "button_wireless_3"
         },
         "status": "OFFLINE_OR_BROKEN_INTERVIEW",
-        "note": "Ancien 3-bouton vsxvaj9i — P2645: tip ≥1.0.30, remove+re-pair as button_wireless_3, wake-tap 2–3s pendant tout l'appairage"
+        "note": "Ancien 3-bouton vsxvaj9i ? P2645: tip ?1.0.30, remove+re-pair as button_wireless_3, wake-tap 2?3s pendant tout l'appairage"
       },
       {
         "nwk": 19,
@@ -837,7 +837,7 @@
         "pid": "TS0004",
         "driver": "switch_4gang",
         "status": "OK_VERIFY_4GANG",
-        "note": "P2634/P2637 — doit être 4-gang (pas 1-gang). Re-pair si 1 canal seulement"
+        "note": "P2634/P2637 ? doit ?tre 4-gang (pas 1-gang). Re-pair si 1 canal seulement"
       }
     ]
   },
@@ -857,7 +857,7 @@
   "p2633": {
     "couple": "_TZ3000_adndolvx+TS0041",
     "driver": "button_wireless_1",
-    "note": "HA phantom 4EP firmware — collapse to btn1"
+    "note": "HA phantom 4EP firmware ? collapse to btn1"
   },
   "p2634": {
     "couple": "_TZ3000_ltt60asa+TS0004",
@@ -868,7 +868,7 @@
     "driver": "switch_4gang",
     "z2m": "TS0004_switch_module",
     "zha": "Switch_4G_Metering",
-    "tipNote": "1.0.20+ — was Zigbee unknown; E000/E001 + metering EP1 + heal",
+    "tipNote": "1.0.20+ ? was Zigbee unknown; E000/E001 + metering EP1 + heal",
     "rePairRequired": true,
     "forbid": [
       "wall_switch_4gang_1way",
@@ -878,7 +878,7 @@
   },
   "p2635": {
     "scope": "switches + buttons + actuators Flow",
-    "tipNote": "1.0.21+ — Homey SDK3 state from tokens; no !!args.device on triggers; SwitchActuatorFlowAutoWire",
+    "tipNote": "1.0.21+ ? Homey SDK3 state from tokens; no !!args.device on triggers; SwitchActuatorFlowAutoWire",
     "files": [
       "lib/flow/FlowCardDeviceResolve.js",
       "lib/flow/SwitchActuatorFlowAutoWire.js",
@@ -903,8 +903,8 @@
     ],
     "tip": "1.0.21",
     "userActions": [
-      "Update Bastien Test tip ≥1.0.21",
-      "Re-pair unknown Zigbee if _TZ3000_ltt60asa+TS0004 → 4-Gang Switch",
+      "Update Bastien Test tip ?1.0.21",
+      "Re-pair unknown Zigbee if _TZ3000_ltt60asa+TS0004 ? 4-Gang Switch",
       "Re-test button/switch Flows (dropdown Button N)",
       "Kitchen ZG-301Z: switch_mode=state if still auto-off"
     ]
@@ -912,7 +912,7 @@
   "p2636": {
     "couple": "_TZ3000_dzwgk7e2+TS0042",
     "driver": "button_wireless_2",
-    "tipNote": "1.0.22+ — was unrecognized; phantom EP3/4 ignored; 0xFD RX",
+    "tipNote": "1.0.22+ ? was unrecognized; phantom EP3/4 ignored; 0xFD RX",
     "interview": {
       "ep1": [
         0,
@@ -927,11 +927,11 @@
     "rePairRequired": true
   },
   "p2637": {
-    "tipNote": "1.0.23+ mesh inventory evening — strip ltt from switch_1gang; LCD vvmbj re-pair; dzwgk7e2 re-pair",
+    "tipNote": "1.0.23+ mesh inventory evening ? strip ltt from switch_1gang; LCD vvmbj re-pair; dzwgk7e2 re-pair",
     "actions": [
-      "Update Bastien ≥1.0.23",
-      "Node10 vvmbj46n+TS0601 → remove+re-pair as LCD Temp/Humidity",
-      "Node14 dzwgk7e2+TS0042 → remove+re-pair as Button Wireless 2",
+      "Update Bastien ?1.0.23",
+      "Node10 vvmbj46n+TS0601 ? remove+re-pair as LCD Temp/Humidity",
+      "Node14 dzwgk7e2+TS0042 ? remove+re-pair as Button Wireless 2",
       "Node18 wake/re-pair 3-btn vsxvaj9i",
       "Node19 verify 4 channels on Eclairage salon",
       "ZG-301Z lights: switch_mode=state if auto-off"
@@ -942,7 +942,7 @@
       "e8d98608",
       "4d4e1684"
     ],
-    "tipNote": "1.0.30+ — FLOW-GUARD switch_1gang_turned_* (no double gang invent); wall remote TS0041-only",
+    "tipNote": "1.0.30+ ? FLOW-GUARD switch_1gang_turned_* (no double gang invent); wall remote TS0041-only",
     "files": [
       "lib/flow/FlowCardHeuristics.js",
       "drivers/remote_button_wireless_wall/driver.compose.json"
@@ -955,12 +955,12 @@
     ],
     "ssot": "config/architecture/sleepy-remote-pairing-ssot.json",
     "human": "docs/architecture/SLEEPY_REMOTE_PAIRING_SSOT.md",
-    "tipNote": "1.0.30+ — skip battery configureReporting on sleepy remotes; quiet Time 0x000A; wake-tap during pair",
+    "tipNote": "1.0.30+ ? skip battery configureReporting on sleepy remotes; quiet Time 0x000A; wake-tap during pair",
     "userActions": [
-      "Update Bastien Test ≥1.0.30",
+      "Update Bastien Test ?1.0.30",
       "Remove 3ch remote",
       "Re-pair near Homey as Bouton sans fil 3",
-      "Tap a button every 2–3s until add completes"
+      "Tap a button every 2?3s until add completes"
     ],
     "runtime": [
       "lib/devices/BaseUnifiedDevice.js",
@@ -969,7 +969,7 @@
       "drivers/button_wireless_1/device.js",
       "drivers/button_wireless_3/device.js"
     ],
-    "contreQuoi": "battery cfg storm while SED asleep → mute buttons"
+    "contreQuoi": "battery cfg storm while SED asleep ? mute buttons"
   },
   "p2659": {
     "diags": [
@@ -977,14 +977,14 @@
     ],
     "appVersion": "1.0.34",
     "userMessage": "Bouton trois channel ne fonctionne sur aucun channel; app clic une fois puis erreur",
-    "tipNote": "1.0.35+ — String(value) on sub_capability_changed; no invent switch_1gang_*_scene",
+    "tipNote": "1.0.35+ ? String(value) on sub_capability_changed; no invent switch_1gang_*_scene",
     "files": [
       "lib/flow/UniversalFlowCardLoader.js",
       "lib/mixins/PhysicalButtonMixin.js",
       "lib/flow/FlowCardHeuristics.js"
     ],
     "userActions": [
-      "Update Bastien Test ≥1.0.35",
+      "Update Bastien Test ?1.0.35",
       "Node18 / 3-btn: remove+re-pair as Bouton sans fil 3 with wake-taps (still if silent)",
       "App onoff should no longer spam Expected string but got boolean"
     ],
@@ -1005,7 +1005,7 @@
       "docs/architecture/PAIRING_DISCOVERY_SSOT.md"
     ],
     "userActions": [
-      "Update Bastien Test tip ≥1.0.35",
+      "Update Bastien Test tip ?1.0.35",
       "Node18 / 3-btn: remove+re-pair button_wireless_3 with wake-taps",
       "Confirm no FLOW-GUARD switch_1gang_*_scene / sub_capability boolean spam"
     ]
@@ -1073,10 +1073,10 @@
   "improvementPlanP2736": {
     "at": "2026-09-25",
     "tipGit": "1.0.104",
-    "rootCauseHouse": "TIP_LAG — Homey box often stays on old Test (e.g. 1.0.93) while Athom tip is newer",
+    "rootCauseHouse": "TIP_LAG ? Homey box often stays on old Test (e.g. 1.0.93) while Athom tip is newer",
     "codeFix": "P2736 applyTs004xSnappyParity on every DEVICE_PROFILES exact match",
     "p0": [
-      "On Bastien Homey phone: Apps → Zigbee Bastien → Installer Test 1.0.104",
+      "On Bastien Homey phone: Apps ? Zigbee Bastien ? Installer Test 1.0.104",
       "Restart",
       "Press remotes",
       "Re-pair LCD vvmbj if Unknown"
@@ -1102,5 +1102,18 @@
     ],
     "athomTipLanded": "1.0.103 Test OK 2026-09-25",
     "tip104": "re-dispatched workflow_dispatch after concurrency cancel"
+  },
+  "upstreamFallbackSource": {
+    "patch": "P3560",
+    "mode": "surgical_on_miss_only",
+    "sources": [
+      "master",
+      "stable-v5"
+    ],
+    "script": "tools/ci/bastien-source-from-upstream.js",
+    "runtimeHelper": "lib/zigbee/BastienUpstreamResolver.js",
+    "workflow": ".github/workflows/bastien-source-upstream.yml",
+    "neverOverwriteIdentity": true,
+    "note": "When a driver or mfr|pid couple is missing in Bastien kept fleet, intelligently resolves and surgically sources it from master and/or stable-v5 without ever pulling wholesale or touching Bastien App ID/version."
   }
 }

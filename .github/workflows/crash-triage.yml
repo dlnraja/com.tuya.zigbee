@@ -1,5 +1,5 @@
 # >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
-# What it does: After Fetch Diagnostics and daily: groups crashes by signature, ranks impact × installs, keeps
+# What it does: After Fetch Diagnostics and daily: groups crashes by signature, ranks impact ? installs, keeps
 #   one tracking issue per signature in this repo with a safe-pattern fix proposal. No external post.
 # Ideas from (thank you): Renovate and Dependabot for the merge-when-green pattern; the actions/stale and
 #   actions/labeler maintainers.

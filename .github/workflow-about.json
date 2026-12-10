@@ -35,10 +35,6 @@
     ]
   },
   "workflows": {
-    "autonomous-review.yml": {
-      "group": "ci",
-      "what": "Reviews each pull request and push for exact couples, compaction, tests, the staged app and the app identity. A bot approval is not this review."
-    },
     "activity-monitor.yml": {
       "group": "autopilot",
       "what": "Collects one day of repo, forum and crash activity into a private report. The schedule is off; the orchestrator covers it."
@@ -78,9 +74,21 @@
       "group": "autopilot",
       "what": "Reopens a closed issue when a real person comments on it, so the daily jobs look at it again."
     },
+    "autonomous-review.yml": {
+      "group": "ci",
+      "what": "Reviews each pull request and push for exact couples, compaction, tests, the staged app and the app identity. A bot approval is not this review."
+    },
     "autonomous-verification.yml": {
       "group": "ci",
       "what": "Every six hours: checks red/green of every workflow and writes to our own digest issue only when the state changes."
+    },
+    "autonomy-digest.yml": {
+      "group": "autopilot",
+      "what": "Every Monday 07:07 UTC: one 'Autonomy weekly digest' issue in this repo, edited in place (red workflows, crash-triage, auto-reverts, ledger, kill switches). No external post."
+    },
+    "autonomy-watchdog.yml": {
+      "group": "autopilot",
+      "what": "Daily: personal-data check on the three branches, re-runs any core job that stopped succeeding, and a Monday cross-branch parity report. Honours the pause file."
     },
     "bastien-promote-upstream.yml": {
       "group": "autopilot",
@@ -94,9 +102,21 @@
       "group": "ci",
       "what": "Runs only the personal-data guard and the stray-file guard on bastien-home pushes and PRs; read-only, no installs."
     },
+    "bastien-source-upstream.yml": {
+      "group": "autopilot",
+      "what": "Intelligently sources missing drivers or device couples from master or stable-v5 into bastien-home when Bastien does not have them locally; never copies identity files."
+    },
     "blakadder-fetch.yml": {
       "group": "enrich",
       "what": "Reads the Blakadder Zigbee database and cross-references it with our device list."
+    },
+    "bot-data-fold.yml": {
+      "group": "autopilot",
+      "what": "Once a day, folds the bot data commits parked on the bot/data branch into one quiet master commit, keeping human edits."
+    },
+    "bot-revert-on-red.yml": {
+      "group": "autopilot",
+      "what": "Red tests or validate on master right after a bot commit with a green parent: reverts that one commit (never force, humans untouched). Kill switch config/autonomy-paused.revert."
     },
     "bug-report-auto-pr.yml": {
       "group": "autopilot",
@@ -125,6 +145,10 @@
     "continuous-flow.yml": {
       "group": "autopilot",
       "what": "One manual pipeline that replaces about ten older daily jobs (maintenance, enrich, reports)."
+    },
+    "crash-triage.yml": {
+      "group": "autopilot",
+      "what": "After Fetch Diagnostics and daily: groups crashes by signature, ranks impact ? installs, keeps one tracking issue per signature in this repo with a safe-pattern fix proposal. No external post."
     },
     "delete-johan-comments.yml": {
       "group": "autopilot",
@@ -311,6 +335,10 @@
       "group": "autopilot",
       "what": "Daily careful sync of reliability fixes from master to stable-v5."
     },
+    "secret-scan.yml": {
+      "group": "autopilot",
+      "what": "On every push and PR: gitleaks (pinned binary, checksum checked) scans only the new commits for secrets. Blocking."
+    },
     "self-improve.yml": {
       "group": "autopilot",
       "what": "Weekly self-review of scripts and data; no external calls."
@@ -327,12 +355,20 @@
       "group": "autopilot",
       "what": "Plans dependency and data updates; schedule off, manual only."
     },
+    "ssot-couple-enrich.yml": {
+      "group": "enrich",
+      "what": "Daily probe of Z2M, ZHA and Johan heads; on change (or weekly) rebuilds data/ssot/couple-sources.json: sources, driver, class, gangs, HomeKit per exact couple. No AI, unproven couples marked unverified."
+    },
     "stale.yml": {
       "group": "autopilot",
       "what": "Weekly marking of stale issues and PRs.",
       "also_thanks": [
         "the actions/stale maintainers"
       ]
+    },
+    "store-text-coherence.yml": {
+      "group": "autopilot",
+      "what": "Weekly and on demand: rebuild changelogs from the published history and check names, titles, locales and accents on all three app branches. Safe auto-commit only; leftovers are a report artifact."
     },
     "syntax-check.yml": {
       "group": "ci",
@@ -354,6 +390,14 @@
       "group": "ci",
       "what": "Reusable check that a workflow never writes to the upstream repository."
     },
+    "upstream-thread-miner.yml": {
+      "group": "enrich",
+      "what": "Adaptive miner of upstream issues/PRs (zigpy, Z2M, deCONZ, others): per-repo cursors, privacy-redacted digests in docs/knowledge/upstream, couple links and candidate tasks. No AI, fail-closed guard."
+    },
+    "upstream-watch.yml": {
+      "group": "kb",
+      "what": "Daily: compares Homey SDK, Athom and Z2M/ZHA versions through public APIs and keeps one digest issue up to date. Never posts elsewhere."
+    },
     "validate.yml": {
       "group": "ci",
       "what": "Daily and per-PR homey app validation."
@@ -369,46 +413,6 @@
     "weekly-sovereign-loop.yml": {
       "group": "autopilot",
       "what": "Weekly heavy pass on free GitHub minutes; later automation only reads its report."
-    },
-    "autonomy-watchdog.yml": {
-      "group": "autopilot",
-      "what": "Daily: personal-data check on the three branches, re-runs any core job that stopped succeeding, and a Monday cross-branch parity report. Honours the pause file."
-    },
-    "upstream-watch.yml": {
-      "group": "kb",
-      "what": "Daily: compares Homey SDK, Athom and Z2M/ZHA versions through public APIs and keeps one digest issue up to date. Never posts elsewhere."
-    },
-    "crash-triage.yml": {
-      "group": "autopilot",
-      "what": "After Fetch Diagnostics and daily: groups crashes by signature, ranks impact × installs, keeps one tracking issue per signature in this repo with a safe-pattern fix proposal. No external post."
-    },
-    "secret-scan.yml": {
-      "group": "autopilot",
-      "what": "On every push and PR: gitleaks (pinned binary, checksum checked) scans only the new commits for secrets. Blocking."
-    },
-    "autonomy-digest.yml": {
-      "group": "autopilot",
-      "what": "Every Monday 07:07 UTC: one 'Autonomy weekly digest' issue in this repo, edited in place (red workflows, crash-triage, auto-reverts, ledger, kill switches). No external post."
-    },
-    "bot-revert-on-red.yml": {
-      "group": "autopilot",
-      "what": "Red tests or validate on master right after a bot commit with a green parent: reverts that one commit (never force, humans untouched). Kill switch config/autonomy-paused.revert."
-    },
-    "ssot-couple-enrich.yml": {
-      "group": "enrich",
-      "what": "Daily probe of Z2M, ZHA and Johan heads; on change (or weekly) rebuilds data/ssot/couple-sources.json: sources, driver, class, gangs, HomeKit per exact couple. No AI, unproven couples marked unverified."
-    },
-    "upstream-thread-miner.yml": {
-      "group": "enrich",
-      "what": "Adaptive miner of upstream issues/PRs (zigpy, Z2M, deCONZ, others): per-repo cursors, privacy-redacted digests in docs/knowledge/upstream, couple links and candidate tasks. No AI, fail-closed guard."
-    },
-    "bot-data-fold.yml": {
-      "group": "autopilot",
-      "what": "Once a day, folds the bot data commits parked on the bot/data branch into one quiet master commit, keeping human edits."
-    },
-    "store-text-coherence.yml": {
-      "group": "autopilot",
-      "what": "Weekly and on demand: rebuild changelogs from the published history and check names, titles, locales and accents on all three app branches. Safe auto-commit only; leftovers are a report artifact."
     }
   }
 }

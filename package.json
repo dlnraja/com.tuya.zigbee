@@ -1,7 +1,7 @@
 {
   "name": "com.dlnraja.tuya.zigbee.bastien",
   "version": "1.0.300",
-  "description": "Private Zigbee house app for Bastien — local Homey Pro only. Learnings promote upstream to Universal Tuya / Stable (never the reverse wholesale).",
+  "description": "Private Zigbee house app for Bastien ? local Homey Pro only. Learnings promote upstream to Universal Tuya / Stable (never the reverse wholesale).",
   "main": "app.js",
   "scripts": {
     "audit:capabilities": "node scripts/ci/capability-coherence-audit.js .",
@@ -592,7 +592,9 @@
     "check:p2821": "node --test test/critical/p2821-forum-fleet-silent-treat.test.js",
     "check:p2822": "node --test test/critical/p2822-gh560-me167-dp4-not-battery.test.js",
     "sync:app-json-drivers": "node scripts/ci/sync-root-app-json-drivers.js",
-    "check:driver-ceiling": "node scripts/ci/driver-count-ceiling-gate.js"
+    "check:driver-ceiling": "node scripts/ci/driver-count-ceiling-gate.js",
+    "bastien:source": "node tools/ci/bastien-source-from-upstream.js",
+    "check:p3560": "node --test test/critical/p3560-bastien-upstream-source.test.js"
   },
   "keywords": [
     "homey",

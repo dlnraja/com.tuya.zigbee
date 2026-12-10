@@ -97,3 +97,13 @@ A fix that concerns Bastien's devices goes to `bastien-home` **at the same time*
 (no master soak wait), with the full pre-push checks run on **both** branches
 (mocha, node-test-strict, p3075 gates, `homey app validate --level publish`, hygiene, lint-ratchet).
 Stable-v5 follows the normal port cadence. Commits stay free of house data (rooms, device names).
+
+## Intelligent upstream fallback sourcing (P3560)
+
+When a driver or device couple (`mfr|pid`) is not found in Bastien's kept fleet, `tools/ci/bastien-source-from-upstream.js` (and `.github/workflows/bastien-source-upstream.yml`) searches `master` and `stable-v5`, ranks candidates intelligently (upstream pin, sacred-keep, exact case, already in `keepDriverIds`, confirmed on both branches, specific driver over generic), and surgically copies only what is missing while strictly blocking Bastien identity paths.
+
+```bash
+npm run bastien:source -- --couple "HOBEIAN|ZG-204Z" --apply
+npm run bastien:source -- --driver "zigbee_repeater" --add-to-fleet --apply
+npm run bastien:source -- --from-diag path/to/diag.log --apply
+```

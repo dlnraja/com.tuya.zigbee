@@ -1,0 +1,134 @@
+# >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
+# What it does: Intelligently sources missing drivers or device couples from master or stable-v5 into
+#   bastien-home when Bastien does not have them locally; never copies identity files.
+# Ideas from (thank you): Renovate and Dependabot for the merge-when-green pattern; the actions/stale and
+#   actions/labeler maintainers.
+# Ground rules: free GitHub minutes; any AI step is optional and stays inside included free quotas; public
+#   posting stays off or ledger-gated.
+# <<< about
+# P3560 — Intelligent upstream fallback sourcing: master / stable-v5 -> bastien-home
+# Surgical only: runs only when a driver or mfr|pid couple is missing in Bastien's kept fleet.
+# Never overwrites Bastien App ID, version, or identity files.
+
+name: Bastien Source from Master/Stable
+
+on:
+  workflow_dispatch:
+    inputs:
+      couples:
+        description: 'Comma-separated mfr|pid couples to source if missing (e.g. HOBEIAN|ZG-204Z)'
+        type: string
+        default: ''
+      drivers:
+        description: 'Comma-separated driver IDs to source if missing (e.g. zigbee_repeater)'
+        type: string
+        default: ''
+      prefer:
+        description: 'Upstream branch priority when resolving missing drivers/couples'
+        type: choice
+        default: 'master,stable-v5'
+        options:
+          - 'master,stable-v5'
+          - 'stable-v5,master'
+      add_to_fleet:
+        description: 'Also add sourced drivers to bastien-publish-fleet-ssot.json (+ trialAllow)'
+        type: boolean
+        default: false
+      apply:
+        description: 'Open a surgical PR onto bastien-home (false = dry-run report only)'
+        type: boolean
+        default: false
+  schedule:
+    # Daily audit of Bastien house inventory against master + stable-v5 (dry-run only on schedule)
+    - cron: '35 4 * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: bastien-source-upstream
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  source-upstream:
+    name: Source missing drivers/couples from master & stable-v5
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout bastien-home
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: bastien-home
+          fetch-depth: 1
+          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+
+      - name: Fetch master and stable-v5 refs
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin master:refs/remotes/origin/master stable-v5:refs/remotes/origin/stable-v5
+
+      - name: Setup Node 22
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+
+      - name: Run intelligent upstream sourcer
+        id: source
+        env:
+          IN_COUPLES: ${{ github.event.inputs.couples || '' }}
+          IN_DRIVERS: ${{ github.event.inputs.drivers || '' }}
+          IN_PREFER: ${{ github.event.inputs.prefer || 'master,stable-v5' }}
+          IN_ADD_FLEET: ${{ github.event.inputs.add_to_fleet || 'false' }}
+          IN_APPLY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.apply || 'false' }}
+        run: |
+          set -euo pipefail
+          ARGS=(--prefer "$IN_PREFER")
+          if [ -n "$IN_COUPLES" ]; then ARGS+=(--couple "$IN_COUPLES"); fi
+          if [ -n "$IN_DRIVERS" ]; then ARGS+=(--driver "$IN_DRIVERS"); fi
+          if [ -z "$IN_COUPLES" ] && [ -z "$IN_DRIVERS" ]; then ARGS+=(--auto); fi
+          if [ "$IN_ADD_FLEET" = "true" ]; then ARGS+=(--add-to-fleet); fi
+          if [ "$IN_APPLY" = "true" ]; then ARGS+=(--apply); fi
+          node tools/ci/bastien-source-from-upstream.js "${ARGS[@]}"
+          CHANGED=$(git status --porcelain -- drivers/ config/ lib/ | wc -l | tr -d ' ')
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          echo "## Bastien Intelligent Upstream Source" >> "$GITHUB_STEP_SUMMARY"
+          cat reports/bastien-upstream-source-latest.json | head -n 80 >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Guard Bastien App ID intact
+        run: |
+          set -euo pipefail
+          AID=$(node -p "require('./app.json').id")
+          test "$AID" = "com.dlnraja.tuya.zigbee.bastien"
+          echo "OK Bastien App ID=$AID"
+
+      - name: Open surgical PR onto bastien-home
+        if: steps.source.outputs.changed != '0' && github.event_name == 'workflow_dispatch' && github.event.inputs.apply == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BR="auto/bastien-source-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add drivers/ config/ lib/
+          git commit -m "feat(bastien): surgically source missing drivers/couples from master/stable-v5"
+          bash .github/scripts/git-push-retry.sh origin "$BR"
+          gh pr create \
+            --base bastien-home \
+            --head "$BR" \
+            --title "feat(bastien): source missing drivers/couples from master/stable-v5" \
+            --body "Automated surgical sourcing by \`tools/ci/bastien-source-from-upstream.js\` (P3560). Identity files untouched."
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: bastien-upstream-source-report
+          path: reports/bastien-upstream-source-latest.json
+          if-no-files-found: warn
