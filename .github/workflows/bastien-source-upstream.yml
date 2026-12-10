@@ -118,7 +118,7 @@ jobs:
           git checkout -b "$BR"
           git add drivers/ config/ lib/
           git commit -m "feat(bastien): surgically source missing drivers/couples from master/stable-v5"
-          git push origin "$BR"
+          bash .github/scripts/git-push-retry.sh origin "$BR"
           gh pr create \
             --base bastien-home \
             --head "$BR" \
