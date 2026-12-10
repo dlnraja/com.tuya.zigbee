@@ -3181,6 +3181,18 @@
       "pid": "ZG-204Z",
       "driverId": "presence_sensor_radar",
       "note": "2026-12-10 forum #2299 DomLAJO + diag ca8bfdd8 (v9.0.1689): HOBEIAN ZG-204Z PIR motion sensor paired as Unknown because ZG-204Z was missing from publish-sacred-keep-couples.json (all other ZG-204Z* siblings were pinned). zhc hobeian.ts ZG-204Z."
+    },
+    {
+      "mfr": "_TZE28C1000000_jtbgusdc",
+      "pid": "TS0601",
+      "driverId": "dimmer_2_gang_tuya",
+      "note": "2026-12-10 cross-audit forum #2135 RoyceRoy (Avatto 2-gang dimmer): dimmer_2_gang_tuya has >1500 combos; pin so publish compaction cannot drop it."
+    },
+    {
+      "mfr": "_TZE284_jtbgusdc",
+      "pid": "TS0601",
+      "driverId": "dimmer_2_gang_tuya",
+      "note": "2026-12-10 cross-audit forum #2135 RoyceRoy (Avatto 2-gang dimmer short mfr form): dimmer_2_gang_tuya has >1500 combos; pin so publish compaction cannot drop it."
     }
   ]
 }
