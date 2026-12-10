@@ -3,22 +3,22 @@
  "note": "P3073 upstream cursors: last thing seen per source (read-only watch).",
  "sources": {
   "zhc": {
-   "last": "da28bc1efe4e2db249364b79e35a71a13d676ead",
-   "checkedAt": "2026-12-09T18:52:08.913Z",
+   "last": "3602110c7ac87dcf74a3b5091403547c3434f935",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "commits",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-12-06T14:19:25.176Z"
+   "changedAt": "2026-12-10T20:46:20.848Z"
   },
   "zhc-rel": {
-   "last": "v26.140.0",
-   "checkedAt": "2026-12-09T18:52:08.913Z",
+   "last": "v26.141.0",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "releases",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-12-05T14:13:39.601Z"
+   "changedAt": "2026-12-10T20:46:20.848Z"
   },
   "zha-quirks": {
    "last": "0365b800f36201230e610abf53bb5c6340f48d26",
-   "checkedAt": "2026-12-09T18:52:08.913Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "commits",
    "what": "zigpy/zha-device-handlers",
    "changedAt": "2026-12-09T18:52:08.913Z"
@@ -32,33 +32,33 @@
   },
   "johan": {
    "last": "67c25a6d3ff14fa33bad951218ecc909333724da",
-   "checkedAt": "2026-12-09T18:52:08.913Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "commits",
    "what": "JohanBendz/com.tuya.zigbee",
    "changedAt": "2026-12-04T05:52:10.100Z"
   },
   "johan-forks": {
    "last": "2026-12-02T15:37:34Z",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "forks",
    "what": "JohanBendz/com.tuya.zigbee",
    "changedAt": "2026-12-04T05:52:10.100Z"
   },
   "athom-zigbeedriver": {
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "releases",
    "what": "athombv/node-homey-zigbeedriver"
   },
   "athom-clusters": {
    "last": "v3.9.2",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "releases",
    "what": "athombv/node-zigbee-clusters",
    "changedAt": "2026-10-30T11:22:11.610Z"
   },
   "athom-sdk-issues": {
    "last": "36ead0ea23a40688c6dc720074b0bca5d5863afc",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "commits",
    "what": "athombv/homey-apps-sdk-issues"
   },
@@ -71,37 +71,37 @@
   },
   "localtuya": {
    "last": "59c95cd06c2696afc98f6bc52d5fa060f3c517da",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "commits",
    "what": "rospogrigio/localtuya"
   },
   "hass-localtuya": {
    "last": "63a2dc924779c52255b967e8254aab028af62723",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "commits",
    "what": "xZetsubou/hass-localtuya",
    "changedAt": "2026-11-23T15:53:04.824Z"
   },
   "tinytuya": {
    "last": "v1.21.2",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "releases",
    "what": "jasonacox/tinytuya",
    "changedAt": "2026-11-30T16:49:15.075Z"
   },
   "hubitat-kkossev": {
    "last": "45b5591bf8edf1d66766cdcc748ea17e3f5b48d2",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "commits",
    "what": "kkossev/Hubitat",
    "changedAt": "2026-12-07T16:52:49.804Z"
   },
   "ha-core-rel": {
-   "last": "2026.12.0",
-   "checkedAt": "2026-12-07T16:52:49.804Z",
+   "last": "2026.12.2",
+   "checkedAt": "2026-12-10T20:46:20.848Z",
    "kind": "releases",
    "what": "home-assistant/core",
-   "changedAt": "2026-12-04T05:52:10.100Z"
+   "changedAt": "2026-12-10T20:46:20.848Z"
   },
   "r-homey": {
    "checkedAt": "2026-12-04T05:52:10.100Z",
@@ -217,5 +217,5 @@
    }
   }
  },
- "updatedAt": "2026-12-09T18:52:08.913Z"
+ "updatedAt": "2026-12-10T20:46:20.848Z"
 }

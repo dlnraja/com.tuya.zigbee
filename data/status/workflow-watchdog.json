@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-09T18:53:26.400Z",
+  "at": "2026-12-10T20:47:44.011Z",
   "checked": 70,
   "findings": [
     {
@@ -10,9 +10,15 @@
     },
     {
       "kind": "stale",
-      "sig": "7356bb049710",
-      "wf": "publish-self-heal.yml",
-      "detail": "no scheduled run for 14 h (expected <= 14 h)"
+      "sig": "27e216d430b7",
+      "wf": "gmail-diagnostics.yml",
+      "detail": "no scheduled run for 19 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
+      "sig": "51b1a88060ce",
+      "wf": "promote-live.yml",
+      "detail": "no scheduled run for 16 h (expected <= 8 h)"
     },
     {
       "kind": "repeated-failure",
@@ -24,7 +30,13 @@
       "kind": "repeated-failure",
       "sig": "ci-6d2c80d14bb1",
       "wf": ".github/workflows/ci-self-check.yml",
-      "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix-p3545-safe-auto-commit-cap-report (self-check / Lint ratchet (lib/ drivers/ — total may only go down, no file may get worse): code-or-test)"
+      "detail": "5 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on feat/bastien-upstream-source (self-check / Lint ratchet (lib/ drivers/ — total may only go down, no file may get worse): code-or-test)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-2a1553568063",
+      "wf": ".github/workflows/autonomous-review.yml",
+      "detail": "3 failures in 72 h: Autonomous review failed on feat/bastien-upstream-source (critical tests / Full critical suite: code-or-test)"
     },
     {
       "kind": "repeated-failure",
@@ -97,6 +109,18 @@
       "sig": "ci-260836e66bca",
       "wf": ".github/workflows/pr-gate.yml",
       "detail": "3 failures in 72 h: 🚦 PR Gate failed on p3547-zg205za-exact-driver-r4 (🚦 Version + Sacred Couple + routing / 🛡️ Rules gates (shared) - anti-bot, P2138 sacred-couple matrix, P214 adaptation, Spec 002 native-matrix, flow titleFormatted: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-b446e2740f9d",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "8 failures in 72 h: Node 22 runtime tests failed on feat/bastien-upstream-source (test / Full suite on Node 22: code-or-test)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-c1e1722576a0",
+      "wf": ".github/workflows/autonomous-review.yml",
+      "detail": "3 failures in 72 h: Autonomous review failed on fix/stable-p3556-p3557-ceiling-trial (critical tests / Tests that mention the touched drivers: unknown)"
     }
   ]
 }

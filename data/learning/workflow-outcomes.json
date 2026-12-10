@@ -1,33 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-09T18:52:08.012Z",
+ "watermark": "2026-12-10T20:46:20.740Z",
  "seen": [
-  "ci-fail:42431577308:1",
-  "ci-fail:42430488977:1",
-  "ci-fail:42430488114:1",
-  "ci-fail:42430488078:1",
-  "ci-fail:42421889618:1",
-  "ci-fail:42421875972:1",
-  "ci-fail:42421865877:1",
-  "ci-fail:42408470339:1",
-  "ci-fail:42408420378:1",
-  "ci-fail:42408403445:1",
-  "ci-fail:42408361809:1",
-  "ci-fail:42396847250:1",
-  "watch:ci-971d891f41dc",
-  "watch:ci-a3ea004b0cdf",
-  "watch:ci-fa3b79cd787a",
-  "watch:ci-510d21345cba",
-  "watchdog-run:2026-11-08",
-  "automation-loop:2026-11-08",
-  "self-maintain:2026-11-09",
-  "watch:cf8d8a652784",
-  "watchdog-run:2026-11-09",
-  "automation-loop:2026-11-09",
-  "self-maintain:2026-11-10",
-  "watchdog-run:2026-11-10",
-  "automation-loop:2026-11-10",
-  "self-maintain:2026-11-11",
   "watchdog-run:2026-11-11",
   "automation-loop:2026-11-11",
   "self-maintain:2026-11-12",
@@ -601,15 +575,41 @@
   "ci-fail:48184771380:1",
   "ci-fail:48184644157:1",
   "ci-fail:48183822305:1",
-  "ci-fail:48180512466:1"
+  "ci-fail:48180512466:1",
+  "watch:ci-5be26e541885",
+  "watch:ci-0bbdd15454c8",
+  "watch:ci-985eb7e70d8b",
+  "watch:ci-c6d1ad4d0e56",
+  "watch:ci-fbcaabd6dba5",
+  "watch:ci-260836e66bca",
+  "watchdog-run:2026-12-09",
+  "automation-loop:2026-12-09",
+  "self-maintain:2026-12-10",
+  "ci-fail:48606252769:1",
+  "ci-fail:48604413888:1",
+  "ci-fail:48604400263:1",
+  "ci-fail:48604157994:1",
+  "ci-fail:48601499960:1",
+  "ci-fail:48601494868:1",
+  "ci-fail:48599936514:1",
+  "ci-fail:48598744219:1",
+  "ci-fail:48598720341:1",
+  "ci-fail:48598184882:1",
+  "ci-fail:48597714702:1",
+  "ci-fail:48597157749:1",
+  "ci-fail:48491917534:1",
+  "ci-fail:48491836061:1",
+  "ci-fail:48481415346:1",
+  "ci-fail:48454418527:1",
+  "ci-fail:48454418339:1"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 44,
+   "ok": 45,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 44,
+   "okStreak": 45,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,16 +623,16 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-09T18:51:04.327Z",
+   "lastAt": "2026-12-10T20:45:52.200Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
    "ok": 0,
-   "fail": 95,
+   "fail": 97,
    "transient": 0,
-   "warn": 8,
+   "warn": 9,
    "okStreak": 0,
-   "failStreak": 95,
+   "failStreak": 97,
    "last": [
     "fail",
     "fail",
@@ -641,18 +641,18 @@
     "fail",
     "fail",
     "fail",
-    "fail",
+    "warn",
     "fail",
     "fail"
    ],
-   "lastAt": "2026-12-09T18:52:00.743Z",
+   "lastAt": "2026-12-10T20:46:12.574Z",
    "hint": "backoff"
   },
   "pr-gate.yml": {
    "ok": 0,
    "fail": 27,
    "transient": 0,
-   "warn": 2,
+   "warn": 3,
    "okStreak": 0,
    "failStreak": 27,
    "last": [
@@ -665,19 +665,20 @@
     "fail",
     "fail",
     "fail",
-    "fail"
+    "warn"
    ],
-   "lastAt": "2026-12-09T18:52:03.051Z",
+   "lastAt": "2026-12-09T18:53:26.395Z",
    "hint": "backoff"
   },
   "node22-tests.yml": {
    "ok": 0,
-   "fail": 228,
-   "transient": 16,
-   "warn": 9,
+   "fail": 236,
+   "transient": 17,
+   "warn": 11,
    "okStreak": 0,
-   "failStreak": 228,
+   "failStreak": 236,
    "last": [
+    "warn",
     "fail",
     "fail",
     "fail",
@@ -686,10 +687,9 @@
     "fail",
     "fail",
     "fail",
-    "fail",
-    "fail"
+    "transient"
    ],
-   "lastAt": "2026-12-09T18:52:08.012Z",
+   "lastAt": "2026-12-10T20:46:19.261Z",
    "hint": "backoff"
   },
   "syntax-check.yml": {
@@ -796,11 +796,11 @@
   },
   "auto-publish-on-push.yml": {
    "ok": 0,
-   "fail": 12,
+   "fail": 13,
    "transient": 0,
    "warn": 0,
    "okStreak": 0,
-   "failStreak": 12,
+   "failStreak": 13,
    "last": [
     "fail",
     "fail",
@@ -813,14 +813,14 @@
     "fail",
     "fail"
    ],
-   "lastAt": "2026-11-23T15:52:49.065Z",
+   "lastAt": "2026-12-10T20:46:20.042Z",
    "hint": "backoff"
   },
   "workflow-watchdog": {
    "ok": 10,
    "fail": 0,
    "transient": 0,
-   "warn": 33,
+   "warn": 34,
    "okStreak": 10,
    "failStreak": 0,
    "last": [
@@ -830,20 +830,20 @@
     "warn",
     "warn",
     "warn",
+    "ok",
+    "ok",
     "warn",
-    "ok",
-    "ok",
     "warn"
    ],
-   "lastAt": "2026-12-08T16:36:27.225Z",
+   "lastAt": "2026-12-09T18:53:26.398Z",
    "hint": "relax"
   },
   "automation-loop": {
-   "ok": 43,
+   "ok": 44,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 43,
+   "okStreak": 44,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-08T16:37:03.367Z",
+   "lastAt": "2026-12-09T18:53:54.838Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
@@ -995,11 +995,10 @@
    "ok": 0,
    "fail": 12,
    "transient": 0,
-   "warn": 2,
+   "warn": 3,
    "okStreak": 0,
    "failStreak": 12,
    "last": [
-    "warn",
     "fail",
     "fail",
     "fail",
@@ -1008,9 +1007,10 @@
     "fail",
     "fail",
     "fail",
-    "fail"
+    "fail",
+    "warn"
    ],
-   "lastAt": "2026-12-09T18:52:05.468Z",
+   "lastAt": "2026-12-09T18:53:26.390Z",
    "hint": "backoff"
   },
   "secret-scan.yml": {
@@ -1059,24 +1059,24 @@
   },
   "autonomous-review.yml": {
    "ok": 0,
-   "fail": 84,
+   "fail": 88,
    "transient": 0,
-   "warn": 4,
+   "warn": 5,
    "okStreak": 0,
-   "failStreak": 84,
+   "failStreak": 88,
    "last": [
     "fail",
     "fail",
     "fail",
     "fail",
     "fail",
-    "fail",
+    "warn",
     "fail",
     "fail",
     "fail",
     "fail"
    ],
-   "lastAt": "2026-12-09T18:52:04.076Z",
+   "lastAt": "2026-12-10T20:46:17.830Z",
    "hint": "backoff"
   },
   "capability-coherence.yml": {
@@ -1095,17 +1095,18 @@
   },
   "platform-budget.yml": {
    "ok": 0,
-   "fail": 3,
+   "fail": 4,
    "transient": 0,
    "warn": 0,
    "okStreak": 0,
-   "failStreak": 3,
+   "failStreak": 4,
    "last": [
+    "fail",
     "fail",
     "fail",
     "fail"
    ],
-   "lastAt": "2026-11-21T13:24:51.680Z",
+   "lastAt": "2026-12-10T20:46:20.740Z",
    "hint": "backoff"
   },
   "publish-hold-bisect.yml": {

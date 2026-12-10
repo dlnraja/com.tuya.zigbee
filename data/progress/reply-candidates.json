@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T18:53:53.712Z",
+  "generated": "2026-12-10T20:48:14.791Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,50 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 56
+    "issues": 61
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 754,
+      "reason": "pull request"
+    },
+    {
+      "issue": 2135,
+      "reason": "not found"
+    },
+    {
+      "issue": 2302,
+      "reason": "not found"
+    },
+    {
+      "issue": 751,
+      "reason": "pull request"
+    },
+    {
+      "issue": 2299,
+      "reason": "not found"
+    },
+    {
+      "issue": 750,
+      "reason": "pull request"
+    },
+    {
+      "issue": 747,
+      "reason": "pull request"
+    },
+    {
+      "issue": 746,
+      "reason": "pull request"
+    },
+    {
+      "issue": 738,
+      "reason": "pull request"
+    },
+    {
+      "issue": 744,
+      "reason": "pull request"
+    },
     {
       "issue": 739,
       "reason": "pull request"
@@ -49,10 +89,6 @@
     {
       "issue": 731,
       "reason": "pull request"
-    },
-    {
-      "issue": 2302,
-      "reason": "not found"
     },
     {
       "issue": 732,
@@ -152,56 +188,6 @@
     },
     {
       "issue": 704,
-      "reason": "pull request"
-    },
-    {
-      "issue": 683,
-      "about": "appairage — `_TZE200_rhgsbacq` `TS0601`",
-      "author": "ericnobel",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/683",
-      "commit": "d074c854d3",
-      "commitAt": "2026-12-08T09:27:22Z",
-      "ci": "red",
-      "lastAuthor": "ericnobel",
-      "reason": "CI red"
-    },
-    {
-      "issue": 581,
-      "reason": "closed"
-    },
-    {
-      "issue": 693,
-      "about": "appairage — `_TZE204_vw5ufrvc` `TS0601`",
-      "author": "ips219",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/693",
-      "commit": "d074c854d3",
-      "commitAt": "2026-12-08T09:27:22Z",
-      "ci": "red",
-      "lastAuthor": "ips219",
-      "reason": "CI red"
-    },
-    {
-      "issue": 703,
-      "reason": "pull request"
-    },
-    {
-      "issue": 698,
-      "reason": "closed"
-    },
-    {
-      "issue": 3743,
-      "reason": "not found"
-    },
-    {
-      "issue": 472,
-      "reason": "pull request"
-    },
-    {
-      "issue": 289,
-      "reason": "closed"
-    },
-    {
-      "issue": 473,
       "reason": "pull request"
     }
   ]
