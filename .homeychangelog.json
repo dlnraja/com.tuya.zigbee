@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1690": {
+    "en": "Fixed: general reliability (ZG-204Z): pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299).",
+    "fr": "Corrigé : fiabilité générale (ZG-204Z) : pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299)."
+  },
   "9.0.1689": {
-    "en": "Changed: sort plug_energy_monitor manufacturerName + add sort-driver-fingerprints script.",
-    "fr": "Modifié : sort plug_energy_monitor manufacturerName + add sort-driver-fingerprints script."
+    "en": "Changed: sort plug_energy_monitor manufacturerName + add sort-driver-fingerprints script."
   },
   "9.0.1688": {
     "en": "Reliability: 4 small fixes in the app core. Behind the scenes: tests and publishing checks."
@@ -966,8 +969,5 @@
   },
   "9.0.1671": {
     "en": "Fixed: motion sensors & battery reporting. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1670": {
-    "en": "New: sirens & Flow cards. Behind the scenes: tests and publishing checks."
   }
 }

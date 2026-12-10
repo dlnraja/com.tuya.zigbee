@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1688] - 2026-12-10
+## [9.0.1689] - 2026-12-10
+
+Changed: sort plug_energy_monitor manufacturerName + add sort-driver-fingerprints script.
+---
+
+ [9.0.1688] - 2026-12-10
 
 Reliability: 4 small fixes in the app core. Behind the scenes: tests and publishing checks.
 ---
