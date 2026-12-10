@@ -155,6 +155,11 @@
       "mfr": "_TZE284_aao3yzhs",
       "pid": "TS0601",
       "source": "diag 8e224a69 2026-12-07, 2x SGS01Z soil sensors, user report soil moisture stopped working; Z2M TS0601_soil (DP3 moisture, DP5 temp)"
+    },
+    {
+      "mfr": "HOBEIAN",
+      "pid": "ZG-204Z",
+      "source": "forum #2299 DomLAJO + diag ca8bfdd8 2026-12-10 on v9.0.1689 (exact wire string), Unknown because publish compaction dropped ZG-204Z. zhc hobeian.ts ZG-204Z."
     }
   ]
 }
