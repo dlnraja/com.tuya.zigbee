@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.299": {
+    "en": "Changed: port this.timeout; port SGS01Z unfreeze + memwarn release + fix PR Labeler.",
+    "fr": "Modifié : port this.timeout; port SGS01Z unfreeze + memwarn release + fix PR Labeler."
+  },
   "1.0.298": {
     "en": "Fixed: memory and timers: port master +.",
     "fr": "Corrigé : mémoire et minuteries : port master +."
