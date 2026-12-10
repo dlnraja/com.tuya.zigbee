@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1687": {
+    "en": "Reliability: 2 small fixes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Fiabilité : 2 petites corrections dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1686": {
-    "en": "Reliability: 1 small fix in the app core.",
-    "fr": "Fiabilité : 1 petite correction dans le cœur de l'app."
+    "en": "Reliability: 1 small fix in the app core."
   },
   "9.0.1685": {
     "en": "Changed: release parsed driver-mapping database on memwarn."
@@ -967,8 +970,5 @@
   "9.0.1668": {
     "en": "Changed: gate harvest auto-commit on FORUM_HARVEST_COMMIT, not SCRAPE_COMMIT.",
     "fr": "Modifié : gate harvest auto-commit on FORUM_HARVEST_COMMIT, not SCRAPE_COMMIT."
-  },
-  "9.0.1667": {
-    "en": "New: battery reporting & pairing and device recognition. Fixed: presence radars & motion sensors (ZG-204Z, ZG-204). Behind the scenes: tests and publishing checks."
   }
 }
