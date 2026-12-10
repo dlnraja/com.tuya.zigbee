@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1688": {
+    "en": "Reliability: 4 small fixes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Fiabilité : 4 petites corrections dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1687": {
-    "en": "Reliability: 2 small fixes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Fiabilité : 2 petites corrections dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "Reliability: 2 small fixes in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1686": {
     "en": "Reliability: 1 small fix in the app core."
@@ -966,9 +969,5 @@
   },
   "9.0.1669": {
     "en": "New: Flow triggers when an alarm or a value stays above or below a limit for a set time, once or repeating."
-  },
-  "9.0.1668": {
-    "en": "Changed: gate harvest auto-commit on FORUM_HARVEST_COMMIT, not SCRAPE_COMMIT.",
-    "fr": "Modifié : gate harvest auto-commit on FORUM_HARVEST_COMMIT, not SCRAPE_COMMIT."
   }
 }
