@@ -5,7 +5,7 @@
   "couples": 200,
   "dps": 16
  },
- "updatedAt": "2026-12-10T02:13:08.959Z",
+ "updatedAt": "2026-12-10T21:44:54.137Z",
  "seen": [
   "89502374e10c",
   "10ae1606f66a",
@@ -16,7 +16,8 @@
   "0ba07a22e9da",
   "cde874ad48f3",
   "4e499782b3df",
-  "e61e77760a4f"
+  "e61e77760a4f",
+  "c83b9eb95dfc"
  ],
  "couples": {
   "_TZE2XX_wjk6rurm|ZG-301Z": {
@@ -156,6 +157,19 @@
    ],
    "firstSeen": "2026-12-10T02:13:08.959Z",
    "lastSeen": "2026-12-10T02:13:08.959Z",
+   "dps": {},
+   "unavailable": 0,
+   "memwarn": 0,
+   "maxHeapMB": 0,
+   "anomalies": []
+  },
+  "_TZ3000_kt7obmnn|TS0042": {
+   "status": "candidate",
+   "sources": [
+    "gmail-diag"
+   ],
+   "firstSeen": "2026-12-10T21:44:54.137Z",
+   "lastSeen": "2026-12-10T21:44:54.137Z",
    "dps": {},
    "unavailable": 0,
    "memwarn": 0,
