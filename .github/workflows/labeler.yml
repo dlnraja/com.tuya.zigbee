@@ -6,7 +6,7 @@
 #   posting stays off or ledger-gated.
 # <<< about
 # PR Labeler
-# Triggers: pull_request_target | Secrets: GITHUB_TOKEN only
+# Triggers: pull_request | Secrets: GITHUB_TOKEN only
 # Doc header added 2026-07-29 (workflows genealogy enrichment).
 
 name: "PR Labeler"
@@ -17,8 +17,8 @@ name: "PR Labeler"
 
 
 on:
-  # P2206-ALLOW-PRT: labels only — does NOT checkout PR head / untrusted code
-  pull_request_target:
+  # Switched from pull_request_target (blocked by GitHub default event policy -> startup_failure)
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -48,6 +48,7 @@ env:
 jobs:
   label:
     name: "Auto-Label PR"
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

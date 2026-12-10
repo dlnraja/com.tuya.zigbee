@@ -1,6 +1,7 @@
 'use strict';
 // P3389 lazy device class (P3389: body runs on first use; see lib/utils/LazyDeviceClass.js)
 require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
+const { includesCI: _includesCI } = require('../../lib/utils/TuyaNormalizer');
 const { safeDivide, safeMultiply } = require('../../lib/utils/tuyaUtils.js');
 
 const TuyaUnifiedDevice = require('../../lib/devices/TuyaUnifiedDevice');
@@ -53,6 +54,13 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
 
   get hybridModeEnabled() { return true; }
 
+  // P3192: _TZE284_aao3yzhs (AAA) reports DP15 battery 0 % on many units while DP14 battery_state says
+  // not-low (ZHA #4288/#4519/#5126, Z2M #26215; ZHA quirk uses DP15 only, deCONZ DP14 = lowbattery).
+  get isAao3yzhsVariant() {
+    const manufacturer = this.getSetting?.('zb_manufacturer_name') || this.getData?.()?.manufacturerName || '';
+    return String(manufacturer).toLowerCase() === '_tze284_aao3yzhs';
+  }
+
   get isSgabhwa6Variant() {
     const manufacturer = this.getSetting?.('zb_manufacturer_name') || '';
     return manufacturer.toLowerCase() === '_tze284_sgabhwa6';
@@ -87,8 +95,10 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       '_tze284_myd45weu', '_tze284_oitavov2', '_tze284_2nhqasjh',
       '_tze284_aao3yzhs', '_tze284_tgrzpqf4', '_tze284_0ints6wl',
       '_tze200_npj9bug3', '_tze200_myd45weu', '_tze204_myd45weu',
+      // Weekly upstream 2026-11-16: HYSYIOT HS303Z, same Z2M ZG-303Z definition as _TZE200_wqashyqo
+      '_tzd200_7khnomgh',
     ];
-    return zg303Mfrs.includes(manufacturer);
+    return _includesCI(zg303Mfrs, manufacturer);
   }
 
   // P3401: Excellux ZS-300TF / ZS-301Z (exact couples _TZE284_hdml1aav|TS0601 and
@@ -174,11 +184,25 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
           return num;
         }
       },
+      // P3536 (diag 8e224a69): DP9 = temperature_unit enum (Z2M TS0601_soil). Known
+      // auxiliary, driver-owned: keeps the generic TuyaEF00Manager table from mapping
+      // it to target_distance (a capability the soil driver does not have) and silences
+      // the "[TUYA] [WARN] Device missing capability target_distance for DP 9" warning.
+      // No capability is added; _handleDP already skips DP9 via the P3021c guard.
+      9: { cap: null, internal: 'temperature_unit' },
       14: {
         capability: 'measure_battery',
-        transform: (v) => ({ 0: 10, 1: 50, 2: 100 }[v] ?? v)
+        transform: (v) => {
+          if (this.isAao3yzhsVariant) {this._aaoBattState = Number(v);} // P3192
+          return { 0: 10, 1: 50, 2: 100 }[v] ?? v;
+        }
       },
-      15: { capability: 'measure_battery', divisor: 1 },
+      15: {
+        capability: 'measure_battery',
+        divisor: 1,
+        // P3192: aao3yzhs firmware sends 0 % while DP14 says not low -> keep the DP14 tier instead of 0
+        transform: (v) => this.isAao3yzhsVariant && Number(v) === 0 && this._aaoBattState > 0 ? null : v,
+      },
       20: { capability: 'measure_ec', divisor: 1 }, // EC (Electrical Conductivity) - Z2M DP mapping
       22: { capability: 'measure_ec', divisor: 1 }, // EC (Fertilizer level) - Z2M DP mapping
       101: { capability: 'measure_humidity', divisor: 1 },
@@ -347,12 +371,35 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       return;
     }
 
+    // WHY(P3556 / diag 8e224a69, scenario D): one EF00 frame can reach
+    // _handleDP several times (P0/P1/P3/P4 paths, no shared dedupe). The
+    // inference ratchets +10 per duplicate delivery of the same DP3 value
+    // while the tile stays put. Ignore an identical moisture DP < 1000 ms
+    // after the previous one; distinct values always pass.
+    if (dp === 2 || dp === 3 || dp === 107) {
+      const now = Date.now();
+      const prev = this._lastMoistureDp;
+      if (prev && prev.dp === dp && prev.value === parsedValue && (now - prev.at) < 1000) {
+        return;
+      }
+      this._lastMoistureDp = { dp, value: parsedValue, at: now };
+    }
+
     // WHY(P3021c / forum #2093 blutch32, diag 3690dfdb): DP9 = temperature_unit, DP14 = battery_state
     // enum while DP15 = battery %, DP5 = °C×10 learned stickily (see lib/sensors/SoilDpGuards.js).
     try {
       const st = this._soilGuardState();
       const g = this._soilGuards.guardAux(dp, parsedValue, st);
       if (g && g.action === 'skip') {
+        // WHY(P3536 / diag 8e224a69): P3021c skips DP14 while DP15 is live, but the
+        // P3192 workaround reads _aaoBattState, which is written only by the DP14
+        // transform. Record the state here so P3192 can still ignore a bogus DP15
+        // = 0 % later; measure_battery itself is untouched, DP15 % keeps winning
+        // (P3021c intent preserved).
+        if (dp === 14 && this.isAao3yzhsVariant) {
+          const n = Number(parsedValue);
+          if (Number.isFinite(n) && n >= 0 && n <= 2) {this._aaoBattState = n;}
+        }
         this.log(`[SOIL] DP${dp} = ${parsedValue} not mapped (${g.reason})`);
         return;
       }
@@ -446,10 +493,38 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       const normalizedMoisture = this._normalizeSoilMoisture(moisture, dp);
       if (normalizedMoisture === null) {return;}
 
+      // WHY(P3537 / diag 8e224a69): the device itself sent DP3 = 97 % only 66 s
+      // after DP3 = 18 % (frame bytes verified: 0x61 vs 0x12, temp 22.7 -> 23.1 C),
+      // a jump no soil makes without watering. The SoilMoistureInference engine
+      // (maxMoistureJump 25, created in onNodeInit) exists exactly for this, but
+      // was never called here - unlike the sibling soil drivers, which validate
+      // DP3 through it. Wire it up: a jump > 40 with no recent temperature
+      // activity is smoothed to last +/- 10 instead of hitting the capability
+      // and the soil_wet flow. First reading passes through unchanged.
+      let validatedMoisture = normalizedMoisture;
+      if (this._soilInference) {
+        const currentTemp = this.getCapabilityValue?.('measure_temperature') ?? null;
+        const v = this._soilInference.validateMoisture(normalizedMoisture, currentTemp);
+        if (v !== null && Number.isFinite(v)) {validatedMoisture = v;}
+      }
+
       const targetCap = this.hasCapability('measure_humidity.soil') ? 'measure_humidity.soil' : 'measure_humidity';
-      this.safeSetCapabilityValue(targetCap, normalizedMoisture).catch(() => { });
+      // WHY(P3556): _lastValidMoisture advances even when the tile write is
+      // rejected downstream (SanityFilter gel, throttle) - the inference then
+      // ratchets +10/report invisibly while the tile stays frozen. The write
+      // lands (or is dropped) before the promise resolves, so resync the
+      // inference on the value actually displayed once it has settled.
+      this.safeSetCapabilityValue(targetCap, validatedMoisture).then(() => {
+        try {
+          const displayed = this.getCapabilityValue?.(targetCap);
+          if (typeof displayed === 'number' && Number.isFinite(displayed)
+            && Math.abs(displayed - validatedMoisture) > 2) {
+            this._soilInference?.resyncMoisture(displayed);
+          }
+        } catch (_e) { /* fail-open: inference keeps its own value */ }
+      }).catch(() => { });
       this._updateWaterAlarm();
-      this._triggerMoistureFlows(normalizedMoisture);
+      this._triggerMoistureFlows(validatedMoisture);
       return;
     }
 
@@ -532,6 +607,12 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
         } catch (_e) { /* fail-open */ }
       }
       this.log(`[SOIL] Temp DP${dp} = ${temp}°C`);
+      // WHY(P3556): validateMoisture's "temperature activity" escape hatch
+      // reads the 'temperature' history, which was only ever recorded inside
+      // validateMoisture itself - the DP5 branch never fed it, so the hatch
+      // was dead. Record every real temperature report so a watering
+      // accompanied by a temperature move is accepted instead of smoothed.
+      this._soilInference?.recordValue('temperature', temp);
       this.safeSetCapabilityValue('measure_temperature', parseFloat(temp)).catch(() => { });
       this._triggerTemperatureFlows(temp);
       return;
