@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.300": {
+    "en": "Fixed: general reliability (ZG-204Z): cross-audit pin missing recent forum/issue couples for publish compaction; pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299).",
+    "fr": "Corrigé : fiabilité générale (ZG-204Z) : cross-audit pin missing recent forum/issue couples for publish compaction; pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299)."
+  },
   "1.0.299": {
     "en": "Changed: port this.timeout; port SGS01Z unfreeze + memwarn release + fix PR Labeler.",
     "fr": "Modifié : port this.timeout; port SGS01Z unfreeze + memwarn release + fix PR Labeler."
