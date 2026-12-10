@@ -2575,6 +2575,12 @@
       "pid": "CK-BL702-SWP-01(7020)",
       "driverId": "plug_energy_monitor_ckbl702",
       "note": "P3531 2026-12-06 GH#681 (owner t1134u): exact-pair so the Woolley BSD29 / ELIVCO LSPA9 plug pairs without adding eWeLink to plug_energy_monitor"
+    },
+    {
+      "mfr": "HOBEIAN",
+      "pid": "ZG-204Z",
+      "driverId": "presence_sensor_radar",
+      "note": "2026-12-10 forum #2299 DomLAJO + diag ca8bfdd8 (v9.0.1689): HOBEIAN ZG-204Z PIR motion sensor paired as Unknown because ZG-204Z was missing from publish-sacred-keep-couples.json (all other ZG-204Z* siblings were pinned). zhc hobeian.ts ZG-204Z."
     }
   ]
 }
