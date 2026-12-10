@@ -3175,6 +3175,12 @@
       "pid": "TS1001",
       "driverId": "remote_dimmer",
       "note": "P3532 2026-12-07 KB daily: zhc lidl.ts Livarno Lux FB21-001 remote (same extend as FB20-002 _TYZB01_bngwdjsr on this driver; battery + voltage exposed since c765ddc). The maker was only on scene_switch_1 without TS1001. https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/lidl.ts#L342"
+    },
+    {
+      "mfr": "HOBEIAN",
+      "pid": "ZG-204Z",
+      "driverId": "presence_sensor_radar",
+      "note": "2026-12-10 forum #2299 DomLAJO + diag ca8bfdd8 (v9.0.1689): HOBEIAN ZG-204Z PIR motion sensor paired as Unknown because ZG-204Z was missing from publish-sacred-keep-couples.json (all other ZG-204Z* siblings were pinned). zhc hobeian.ts ZG-204Z."
     }
   ]
 }
