@@ -139,10 +139,19 @@ function getKeepSet(root = ROOT) {
   return new Set(Array.isArray(fleet.keepDriverIds) ? fleet.keepDriverIds : []);
 }
 
+function sacredEntryKey(entry) {
+  if (!entry) return '';
+  if (typeof entry === 'string') return entry.trim().toLowerCase();
+  if (typeof entry === 'object' && entry.mfr && entry.pid) {
+    return `${String(entry.mfr).trim().toLowerCase()}|${String(entry.pid).trim().toLowerCase()}`;
+  }
+  return '';
+}
+
 function getSacredCouplesSet(root = ROOT) {
   const sacred = readJsonSafe(path.join(root, 'config/architecture/publish-sacred-keep-couples.json'), {});
   const list = Array.isArray(sacred.couples) ? sacred.couples : (Array.isArray(sacred) ? sacred : []);
-  return new Set(list.map((c) => String(c).toLowerCase()));
+  return new Set(list.map(sacredEntryKey).filter(Boolean));
 }
 
 function composeHasCouple(compose, mfr, pid) {
@@ -224,7 +233,7 @@ function loadUpstreamIndex(ref, branchLabel, root = ROOT) {
   const pinMap = pins.pins || pins.couples || pins;
   const sacredRaw = gitReadJson(ref, 'config/architecture/publish-sacred-keep-couples.json', root) || {};
   const sacredList = Array.isArray(sacredRaw.couples) ? sacredRaw.couples : (Array.isArray(sacredRaw) ? sacredRaw : []);
-  const sacredSet = new Set(sacredList.map((c) => String(c).toLowerCase()));
+  const sacredSet = new Set(sacredList.map(sacredEntryKey).filter(Boolean));
   const driverFiles = gitListDir(ref, 'drivers', root).filter((p) => /^drivers\/[^/]+\/driver\.compose\.json$/.test(p));
   const driverIds = driverFiles.map((p) => p.split('/')[1]);
   return { ref, branchLabel, pinMap, sacredSet, driverIds, composeCache: new Map() };
@@ -348,13 +357,18 @@ function applyResolution(plan, opts = {}) {
         }
       }
 
-      // 3. Pin couple in publish-sacred-keep-couples.json
+      // 3. Pin couple in publish-sacred-keep-couples.json (object schema: { mfr, pid, driverId, note })
       const sacredPath = path.join(root, 'config/architecture/publish-sacred-keep-couples.json');
       const sacred = readJsonSafe(sacredPath);
       if (sacred && Array.isArray(sacred.couples)) {
-        const key = `${item.couple.mfr}|${item.couple.pid}`;
-        if (!sacred.couples.some((c) => String(c).toLowerCase() === key.toLowerCase())) {
-          sacred.couples.push(key);
+        const keyLow = `${item.couple.mfr.toLowerCase()}|${item.couple.pid.toLowerCase()}`;
+        if (!sacred.couples.some((c) => sacredEntryKey(c) === keyLow)) {
+          sacred.couples.push({
+            mfr: item.couple.mfr,
+            pid: item.couple.pid,
+            driverId: driver,
+            note: `P3560 sourced from ${item.winner.sourceBranch} (${item.winner.sourceRef})`,
+          });
           fs.writeFileSync(sacredPath, JSON.stringify(sacred, null, 2) + '\n', 'utf8');
           touched.push('config/architecture/publish-sacred-keep-couples.json');
         }
