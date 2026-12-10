@@ -1114,6 +1114,10 @@
     "runtimeHelper": "lib/zigbee/BastienUpstreamResolver.js",
     "workflow": ".github/workflows/bastien-source-upstream.yml",
     "neverOverwriteIdentity": true,
-    "note": "When a driver or mfr|pid couple is missing in Bastien kept fleet, intelligently resolves and surgically sources it from master and/or stable-v5 without ever pulling wholesale or touching Bastien App ID/version."
+    "note": "When a driver or mfr|pid couple is missing in Bastien kept fleet, intelligently resolves and surgically sources it from master and/or stable-v5 without ever pulling wholesale or touching Bastien App ID/version.",
+    "cadence": "weekly_max_once",
+    "cron": "35 4 * * 0",
+    "cooldownHours": 168,
+    "requireMasterAvailable": true
   }
 }

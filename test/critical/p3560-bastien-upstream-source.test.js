@@ -88,5 +88,11 @@ describe('P3560 Bastien intelligent upstream sourcer', () => {
     assert.strictEqual(ssot.enrichment.direction, 'bastien_to_public_only');
     assert.ok(ssot.upstreamFallbackSource);
     assert.deepStrictEqual(ssot.upstreamFallbackSource.sources, ['master', 'stable-v5']);
+    assert.strictEqual(ssot.upstreamFallbackSource.cadence, 'weekly_max_once');
+    assert.strictEqual(ssot.upstreamFallbackSource.cooldownHours, 168);
+    assert.strictEqual(ssot.upstreamFallbackSource.requireMasterAvailable, true);
+    assert.ok(yml.includes("cron: '35 4 * * 0'"), 'must run at most once per week (Sunday)');
+    assert.ok(yml.includes('168'), 'must enforce 168h weekly cooldown');
+    assert.ok(yml.includes('master_unavailable'), 'must gate on master availability');
   });
 });

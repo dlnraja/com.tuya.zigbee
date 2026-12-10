@@ -104,7 +104,7 @@
     },
     "bastien-source-upstream.yml": {
       "group": "autopilot",
-      "what": "Intelligently sources missing drivers or device couples from master or stable-v5 into bastien-home when Bastien does not have them locally; never copies identity files."
+      "what": "Intelligently sources missing drivers or device couples from master or stable-v5 into bastien-home at most once per week when master is available; never copies identity files."
     },
     "blakadder-fetch.yml": {
       "group": "enrich",
