@@ -3,26 +3,61 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "c8e37b967f",
+    "sha": "54e3f7bb5d",
     "by": "github-actions[bot]",
-    "at": "2026-12-09T22:43:57.000Z",
-    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
+    "at": "2026-12-10T03:26:17.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
    },
-   "workflows_seen": 46,
+   "workflows_seen": 49,
    "in_progress": 1,
-   "red": [],
+   "red": [
+    {
+     "workflow": "Auto-Publish on Push",
+     "run_id": 48454418527,
+     "sha": "2c0c6fe9f9",
+     "on_tip": false,
+     "created_at": "2026-12-10T02:11:03.000Z",
+     "event": "push",
+     "actor": "dlnraja",
+     "failed_job": "Validate & Auto-Publish to Homey App Store",
+     "failed_step": "Publish to Homey App Store"
+    },
+    {
+     "workflow": "Platform Budget (P3026)",
+     "run_id": 48454418339,
+     "sha": "2c0c6fe9f9",
+     "on_tip": false,
+     "created_at": "2026-12-10T02:11:03.000Z",
+     "event": "push",
+     "actor": "dlnraja",
+     "failed_job": "budget",
+     "failed_step": "Build + prepare payload (local only, no upload)"
+    }
+   ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 3,
+    "noise_automation_commits": 5,
     "non_automation": [
      {
-      "sha": "313ff1b740",
+      "sha": "6440cd23ef",
       "by": "github-actions[bot]",
-      "at": "2026-12-09T19:47:41.000Z",
-      "subject": "auto: batch close/respond state update [skip ci]"
+      "at": "2026-12-10T02:33:08.000Z",
+      "subject": "v9.0.1687: 478 drivers, 4413 FPs [skip ci]"
+     },
+     {
+      "sha": "2c0c6fe9f9",
+      "by": "dlnraja",
+      "at": "2026-12-10T02:10:59.000Z",
+      "subject": "Merge pull request #744 from dlnraja/p3547-zg205za-exact-driver-r6"
+     },
+     {
+      "sha": "3a71f867fa",
+      "by": "dlnraja",
+      "at": "2026-12-10T01:05:01.000Z",
+      "subject": "P3547: point auto-applied couples at presence_sensor_radar_zg205za"
      }
     ],
-    "fresh_2h": false
+    "fresh_2h": true
    }
   },
   "stable-v5": {
@@ -75,6 +110,26 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 48454418527,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "failure",
+    "at": "2026-12-10T02:11:03.000Z"
+   },
+   {
+    "run_id": 48454418338,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-10T02:11:03.000Z"
+   },
    {
     "run_id": 48394162870,
     "workflow": "?? Auto-Fix + Publish Pipeline",
@@ -294,30 +349,10 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-08T13:26:16.000Z"
-   },
-   {
-    "run_id": 48066762863,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "cancelled",
-    "at": "2026-12-08T13:07:35.000Z"
-   },
-   {
-    "run_id": 48066762884,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-08T13:07:35.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 4,
+   "auto_publish_runs_24h": 5,
    "auto_publish_success_24h": 4,
    "other_master_publish_runs_24h": 6,
    "in_progress": 0,
@@ -328,28 +363,14 @@
   }
  },
  "github": {
-  "since": "2026-12-09T19:13:37.126Z",
+  "since": "2026-12-10T01:40:36.224Z",
   "open_prs": [
-   {
-    "number": 744,
-    "by": "dlnraja",
-    "draft": true,
-    "base": "master",
-    "updated_at": "2026-12-10T01:05:04Z"
-   },
    {
     "number": 743,
     "by": "dlnraja",
     "draft": true,
     "base": "master",
     "updated_at": "2026-12-09T17:39:32Z"
-   },
-   {
-    "number": 742,
-    "by": "dlnraja",
-    "draft": false,
-    "base": "master",
-    "updated_at": "2026-12-09T18:06:05Z"
    },
    {
     "number": 738,
@@ -359,25 +380,11 @@
     "updated_at": "2026-12-09T15:00:12Z"
    },
    {
-    "number": 737,
-    "by": "dlnraja",
-    "draft": false,
-    "base": "master",
-    "updated_at": "2026-12-09T15:03:28Z"
-   },
-   {
     "number": 734,
     "by": "dlnraja",
     "draft": true,
     "base": "master",
     "updated_at": "2026-12-08T20:26:05Z"
-   },
-   {
-    "number": 733,
-    "by": "dlnraja",
-    "draft": true,
-    "base": "master",
-    "updated_at": "2026-12-08T20:22:50Z"
    },
    {
     "number": 722,
@@ -396,39 +403,48 @@
   ],
   "changed_issues": [
    {
-    "number": 744,
+    "number": 733,
     "pr": true,
-    "new": true,
-    "state": "open",
+    "new": false,
+    "state": "closed",
     "by": "dlnraja",
     "title": "P3547: exact driver presence_sensor_radar_zg205za for TS0225 _TZD200_sjq0qok6/_TZD200_1a9~",
     "comments": 0
    },
    {
-    "number": 745,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
+    "number": 737,
+    "pr": true,
+    "new": false,
+    "state": "closed",
+    "by": "dlnraja",
+    "title": "P3547: exact driver presence_sensor_radar_zg205za for TS0225 _TZD200_sjq0qok6/_TZD200_1a9~",
     "comments": 0
    },
    {
-    "number": 741,
-    "pr": false,
+    "number": 742,
+    "pr": true,
     "new": false,
     "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
+    "by": "dlnraja",
+    "title": "P3547: exact driver presence_sensor_radar_zg205za for TS0225 _TZD200_sjq0qok6/_TZD200_1a9~",
+    "comments": 1
+   },
+   {
+    "number": 744,
+    "pr": true,
+    "new": false,
+    "state": "closed",
+    "by": "dlnraja",
+    "title": "P3547: exact driver presence_sensor_radar_zg205za for TS0225 _TZD200_sjq0qok6/_TZD200_1a9~",
     "comments": 1
    }
   ],
   "new_comments": [
    {
-    "number": 741,
+    "number": 744,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-09T20:12:17.000Z",
+    "at": "2026-12-10T02:09:09.000Z",
     "mfrs": [],
     "pids": []
    }
@@ -567,7 +583,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-10T01:40:36.224Z"
+  "checked_before": "2026-12-10T04:22:35.349Z"
  },
  "athom": {
   "available": true,
@@ -656,13 +672,13 @@
    "bastien-home": "success"
   }
  },
- "generated_at": "2026-12-10T01:40:36.224Z",
+ "generated_at": "2026-12-10T04:22:35.349Z",
  "source": {
-  "run_id": "48450082855",
+  "run_id": "48471272619",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "c8e37b967f",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48450082855",
+  "workflow_sha": "54e3f7bb5d",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48471272619",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -670,5 +686,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "347606805f03"
+ "content_hash": "2a64c8a34ea7"
 }
