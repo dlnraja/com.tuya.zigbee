@@ -155,6 +155,26 @@
       "mfr": "HOBEIAN",
       "pid": "ZG-204Z",
       "source": "forum #2299 DomLAJO + diag ca8bfdd8 2026-12-10 on v9.0.1689 (exact wire string), Unknown because publish compaction dropped ZG-204Z. zhc hobeian.ts ZG-204Z."
+    },
+    {
+      "mfr": "_TZE28C1000000_jtbgusdc",
+      "pid": "TS0601",
+      "source": "forum #2135 RoyceRoy Avatto 2-gang dimmer TS0601 / _TZE28C1000000_jtbgusdc (cross-audit pin)"
+    },
+    {
+      "mfr": "_TZE284_jtbgusdc",
+      "pid": "TS0601",
+      "source": "forum #2135 RoyceRoy Avatto 2-gang dimmer TS0601 / _TZE284_jtbgusdc (cross-audit pin)"
+    },
+    {
+      "mfr": "_TZE284_aao3yzhs",
+      "pid": "TS0601",
+      "source": "forum #2302 Wille_Engelbrektsson SGS01Z soil sensor TS0601 / _TZE284_aao3yzhs (diag 8e224a69)"
+    },
+    {
+      "mfr": "_TZE204_ltwbm23f",
+      "pid": "TS0601",
+      "source": "GH#632 rocosol TRV601Z TS0601 / _TZE204_ltwbm23f (cross-audit parity with master)"
     }
   ]
 }
