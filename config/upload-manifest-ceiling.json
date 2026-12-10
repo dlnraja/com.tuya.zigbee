@@ -1,8 +1,21 @@
 {
-  "_why": "P3342 (16/11/2026 Paris): hard ceiling for the UPLOAD app.json bytes (the file prepare-publish writes, after the P3047 ASCII pass). P3340 ties Athom's processing failures (bare AggregateError) to the work per build, which grows with the manifest: stable at 2.85 MB has never been refused, master 3.39 MB was. P3342 brought master to ~3.17 MB losslessly (CI payload ~14 KB larger). Growth above this ceiling blocks prepare-publish and the Platform Budget check. Lower it as the manifest shrinks; raising it needs the owner's go and a new Athom data point (docs/knowledge/athom-driver-ceiling.md). P3360 (21/11/2026): ceilingBytes 3270000 after a measured 3255746 B ASCII manifest for the 368-driver package; see history. Goal unchanged. Athom 4 MB hard limit unchanged. P3342c (22/11/2026): lossless empty/schema-default strip brought the 370-driver upload app.json from 3272186 B to 3266532 B; ceiling stays 3270000. P3342d (22/11/2026, t1030u/t1032u): keeping tokens[].type (Homey validate warns if they are omitted; run 45075364135 refused to upload v9.0.1638) left the 370-driver upload app.json at 3271732 B, 1732 B over 3270000. Trial ceilingBytes 3300000 (Athom hard limit still 4 MB). Last Athom-accepted evidence: v9.0.1636 build #3717, 3194724 B, Test 21/11 20:33 Europe/Paris. Empty-default strips stay. If Athom rejects the larger build, revert to 3270000 and report.",
-  "ceilingBytes": 3300000,
+  "_why": "P3342 (16/11/2026 Paris): hard ceiling for the UPLOAD app.json bytes (the file prepare-publish writes, after the P3047 ASCII pass). P3340 ties Athom's processing failures (bare AggregateError) to the work per build, which grows with the manifest: stable at 2.85 MB has never been refused, master 3.39 MB was. P3342 brought master to ~3.17 MB losslessly (CI payload ~14 KB larger). Growth above this ceiling blocks prepare-publish and the Platform Budget check. Lower it as the manifest shrinks; raising it needs the owner's go and a new Athom data point (docs/knowledge/athom-driver-ceiling.md). P3360 (21/11/2026): ceilingBytes 3270000 after a measured 3255746 B ASCII manifest for the 368-driver package; see history. Goal unchanged. Athom 4 MB hard limit unchanged. P3342c (22/11/2026): lossless empty/schema-default strip brought the 370-driver upload app.json from 3272186 B to 3266532 B; ceiling stays 3270000. P3342d (22/11/2026, t1030u/t1032u): keeping tokens[].type (Homey validate warns if they are omitted; run 45075364135 refused to upload v9.0.1638) left the 370-driver upload app.json at 3271732 B, 1732 B over 3270000. Trial ceilingBytes 3300000 (Athom hard limit still 4 MB). Last Athom-accepted evidence: v9.0.1636 build #3717, 3194724 B, Test 21/11 20:33 Europe/Paris. Empty-default strips stay. If Athom rejects the larger build, revert to 3270000 and report. P3342e (10/12/2026, owner go Dylan): trial ceilingBytes 3310000 after the P3548 driver grew the upload app.json to 3304003 B with the CI top-up; Athom refusal observed at 3.39 MB (P3340), ~85 KB margin. If Athom rejects the larger build, revert to 3300000 and report.",
+  "ceilingBytes": 3310000,
   "goalBytes": 2850000,
   "history": [
+    {
+      "patch": "P3342e",
+      "date": "2026-12-10",
+      "ceilingBytes": 3310000,
+      "previousCeilingBytes": 3300000,
+      "measuredAsciiBytes": 3304003,
+      "lastAcceptedAthomBytes": 3194724,
+      "lastAcceptedVersion": "9.0.1636",
+      "lastAcceptedBuild": 3717,
+      "trial": true,
+      "fallbackCeilingBytes": 3300000,
+      "baseline": "P3342e (owner Dylan, 2026-12-10): driver appartme_aprm04005 (P3548, _TZE284_fziifcxj, 479 drivers, v9.0.1687) grows the upload app.json to 3304003 B with the CI TS0601 top-up (P3036 +460 groups/+3000 combos, +12581 B) — 4003 B over the 3300000 trial ceiling. Lossless trims found only ~1150 B (tokens[].type removal is forbidden: autonomous-review fails on any Warning, P3342d). Trial ceiling 3310000 (margin 5997 B). Athom data point: master 3.39 MB was refused (P3340); 3304003 B stays ~85 KB below that refusal. Athom 4 MB hard limit unchanged. Goal 2850000 unchanged. If Athom rejects the larger build, revert to 3300000 and report. No driver id, flow card id, capability or language was removed."
+    },
     {
       "patch": "P3342d",
       "date": "2026-11-22",

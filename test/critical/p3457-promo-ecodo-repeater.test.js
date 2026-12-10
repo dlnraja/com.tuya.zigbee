@@ -20,8 +20,15 @@ describe('P3457 ECD-ZB-REPEATER promotion', () => {
     assert.strictEqual(e.status, 'promoted');
     assert.strictEqual(e.driver, 'bulb_dimmable');
   });
-  it('the two Vareo/Appartme couples stay provisional (no per-couple DP profile yet)', () => {
+  it('the Vareo couple stays provisional; the Appartme couple is demoted (P3548 exact driver)', () => {
     const es = rj('data/leads/provisional-couples.json').entries;
-    for (const m of ['_TZE284_48ye65rk', '_TZE284_fziifcxj']) assert.strictEqual(es.find((x) => x.mfr === m).status, 'provisional');
+    // _TZE284_48ye65rk: still no per-couple DP profile, stays provisional.
+    assert.strictEqual(es.find((x) => x.mfr === '_TZE284_48ye65rk').status, 'provisional');
+    // _TZE284_fziifcxj: P3548 gave it the appartme_aprm04005 exact driver +
+    // DP profile, so the provisional record is demoted (P2936 demote path),
+    // kept with the reason, not deleted.
+    const fz = es.find((x) => x.mfr === '_TZE284_fziifcxj');
+    assert.strictEqual(fz.status, 'demoted');
+    assert.match(fz.reason, /appartme_aprm04005/);
   });
 });

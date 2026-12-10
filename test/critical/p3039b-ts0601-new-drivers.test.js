@@ -17,6 +17,7 @@ const DRIVERS = {
   keypad_alarm_wke502z: { dps: [3, 24] },
   wall_switch_rf_ews1154z: { dps: [19] },
   thermostat_vrf_bvrf_l001: { dps: [1, 2, 16, 24, 40, 49] },
+  appartme_aprm04005: { mfr: '_TZE284_fziifcxj', dps: [2, 4, 5, 6, 7, 14, 15] },
   ufh_controller_pro_line_x10: { mfr: '_TZE204_rfpyqax9', dps: [33, 101, 108, 109, 110, 111] },
   ufh_controller_ch8z: { mfr: '_TZE284_1oft6qso', dps: [1, 8, 29] },
   energy_meter_3ch_bidirectional: { dps: [16, 1, 2, 9, 101, 102, 105, 108, 125, 130, 131] },

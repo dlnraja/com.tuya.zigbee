@@ -108,12 +108,13 @@ test('pipeline wiring: prepare-publish, size-gate and p2842 projections strip; c
   assert.ok(!/upload-manifest-ceiling[^\n]*\|\|/.test(wf), 'ceiling step must block');
 });
 
-test('ceiling policy: at most 3.30 MB trial (P3342d), goal 2.85 MB; over the ceiling fails, under passes', () => {
+test('ceiling policy: at most 3.31 MB trial (P3342e), goal 2.85 MB; over the ceiling fails, under passes', () => {
   const pol = ceiling.policy();
-  // P3342d: trial 3300000 so v9.0.1638 can keep tokens[].type (validate warnings blocked the upload at 3271732 B).
+  // P3342e (owner Dylan, 2026-12-10): trial 3310000 — P3548 driver grows the upload app.json to 3304003 B
+  // with the CI TS0601 top-up; lossless trims found only ~1150 B; Athom refusal observed at 3.39 MB (P3340).
   // The gate still fails over the cap; this is not a disable.
-  assert.ok(pol.ceilingBytes <= 3300000, `ceiling raised to ${pol.ceilingBytes}`);
-  assert.ok(pol.ceilingBytes >= 3270000, `trial ceiling unexpectedly below last cap ${pol.ceilingBytes}`);
+  assert.ok(pol.ceilingBytes <= 3310000, `ceiling raised to ${pol.ceilingBytes}`);
+  assert.ok(pol.ceilingBytes >= 3300000, `trial ceiling unexpectedly below last cap ${pol.ceilingBytes}`);
   assert.strictEqual(pol.goalBytes, 2850000);
   const tmp = path.join(os.tmpdir(), `p3342-${process.pid}.json`);
   try {
