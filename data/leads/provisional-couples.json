@@ -91,7 +91,7 @@
    "mfr": "_TZE284_fziifcxj",
    "pid": "TS0601",
    "host": "universal_zigbee",
-   "status": "provisional",
+   "status": "demoted",
    "confidence": 0.6,
    "item": "dlnraja-issue:588",
    "evidence": "mfr in evidence + unique productId in references",
@@ -100,7 +100,9 @@
     "https://www.zigbee2mqtt.io/devices/APRM-04-005.html"
    ],
    "why": "no sibling manufacturerName of the reference is on a specific driver with this productId",
-   "since": "2026-11-01"
+   "since": "2026-11-01",
+   "reason": "manufacturerName now on appartme_aprm04005",
+   "at": "2026-12-09"
   },
   {
    "mfr": "_TZE284_xr5yfele",
@@ -305,25 +307,29 @@
    "mfr": "_TZE284_fziifcxj",
    "pid": "TS0225",
    "host": "universal_zigbee",
-   "status": "provisional",
+   "status": "demoted",
    "confidence": 0.4,
    "item": "dlnraja-issue:557",
    "evidence": "github-issue https://github.com/dlnraja/com.tuya.zigbee/issues/557 (multi-pid, confirmed pairing)",
    "refs": [],
    "why": "ids from evidence, no reference confirms the pairing yet",
-   "since": "2026-12-09"
+   "since": "2026-12-09",
+   "reason": "manufacturerName now on appartme_aprm04005; TS0225 pairing unconfirmed (bot entry, confidence 0.4, no reference)",
+   "at": "2026-12-10"
   },
   {
    "mfr": "_TZE284_fziifcxj",
    "pid": "TS0042",
    "host": "universal_zigbee",
-   "status": "provisional",
+   "status": "demoted",
    "confidence": 0.4,
    "item": "dlnraja-issue:557",
    "evidence": "github-issue https://github.com/dlnraja/com.tuya.zigbee/issues/557 (multi-pid, confirmed pairing)",
    "refs": [],
    "why": "ids from evidence, no reference confirms the pairing yet",
-   "since": "2026-12-09"
+   "since": "2026-12-09",
+   "reason": "manufacturerName now on appartme_aprm04005; TS0042 pairing unconfirmed (bot entry, confidence 0.4, no reference)",
+   "at": "2026-12-10"
   }
  ]
 }
