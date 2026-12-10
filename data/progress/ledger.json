@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-10T21:44:54.094Z",
+ "updated": "2026-12-10T23:24:20.095Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -276,8 +276,8 @@
   },
   "autopilot-issue:632": {
    "status": "deferred",
-   "date": "2026-12-02",
-   "hash": "85b223d2d1709d14",
+   "date": "2026-12-10",
+   "hash": "a15ee18e54aa7d8b",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -295,7 +295,7 @@
    "counts": {
     "dps": 1,
     "diag": 3,
-    "fixCommits": 3
+    "fixCommits": 5
    }
   },
   "autopilot-issue:674": {
@@ -360,16 +360,20 @@
   },
   "autopilot-issue:682": {
    "status": "deferred",
-   "date": "2026-12-08",
-   "hash": "86f7a26e92fdc845",
-   "note": "already-supported: referenced by fix commit(s); no couple in the text; owner replies (draft in autopilot report), never auto-closed",
+   "date": "2026-12-10",
+   "hash": "a8a00088fbd3b94b",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
    "author": "john1v",
    "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/682",
-   "mfrs": [],
+   "mfrs": [
+    "_TZE204_f91miyhj"
+   ],
    "pids": [],
-   "drivers": [],
+   "drivers": [
+    "plug_energy_monitor"
+   ],
    "counts": {
     "dps": 0,
     "diag": 0,
@@ -54298,19 +54302,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-09",
-   "hash": "fd5692af993e21a2",
+   "date": "2026-12-10",
+   "hash": "f17b1e847c2366eb",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
     "branchesDeleted": 0,
-    "issues": 8,
+    "issues": 7,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "48410274582"
+   "lastChangeRun": "48671413557"
   }
  }
 }
