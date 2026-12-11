@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-11T20:05:12.450Z",
+ "updated": "2026-12-11T23:53:14.013Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -474,6 +474,28 @@
     "dps": 5,
     "diag": 3,
     "fixCommits": 3
+   }
+  },
+  "autopilot-issue:767": {
+   "status": "pending",
+   "date": "2026-12-11",
+   "hash": "3ee12bcd94de357a",
+   "note": "fix-in-code: supported, symptom(s): unknown-device, battery, commands-fail; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "fix-in-code",
+   "author": "jocke-sve-62",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/767",
+   "mfrs": [
+    "_TZ3000_7y90pany"
+   ],
+   "pids": [],
+   "drivers": [
+    "illuminance_sensor"
+   ],
+   "counts": {
+    "dps": 4,
+    "diag": 2,
+    "fixCommits": 0
    }
   },
   "autopilot-pr:579": {
@@ -54481,19 +54503,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-10",
-   "hash": "f17b1e847c2366eb",
+   "date": "2026-12-11",
+   "hash": "f3baaadd87decae5",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
-    "branchesDeleted": 0,
-    "issues": 7,
+    "branchesDeleted": 1,
+    "issues": 8,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "48671413557"
+   "lastChangeRun": "48901106407"
   }
  }
 }
