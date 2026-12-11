@@ -2,7 +2,11 @@
   {
     "id": "radar_sensitivity",
     "type": "number",
-    "label": { "en": "Radar sensitivity", "fr": "Sensibilité radar", "nl": "Radargevoeligheid" },
+    "label": {
+      "en": "Radar sensitivity",
+      "fr": "Sensibilité radar",
+      "nl": "Radargevoeligheid"
+    },
     "hint": {
       "en": "0–9. Default 7–9 often causes ghost presence (fan/towel/micro-move never clears). Bathroom: try 2–4.",
       "fr": "0–9. Défaut 7–9 → fausses présences (VMC/serviette). Salle de bain: essayer 2–4.",
@@ -15,7 +19,11 @@
   {
     "id": "detection_range",
     "type": "number",
-    "label": { "en": "Detection range", "fr": "Portée de détection", "nl": "Detectiebereik" },
+    "label": {
+      "en": "Detection range",
+      "fr": "Portée de détection",
+      "nl": "Detectiebereik"
+    },
     "hint": {
       "en": "Meters. Avoid too high (sees through drywall into hallway). 24G MTG075/MTG235: avoid below ~2.5m (unstable).",
       "fr": "Mètres. Trop haut = voit à travers le placo/couloir. 24G MTG075/MTG235: éviter <~2,5 m (instable).",
@@ -29,7 +37,11 @@
   {
     "id": "departure_delay",
     "type": "number",
-    "label": { "en": "Departure delay", "fr": "Délai de départ", "nl": "Vertrekvertraging" },
+    "label": {
+      "en": "Departure delay",
+      "fr": "Délai de départ",
+      "nl": "Vertrekvertraging"
+    },
     "hint": {
       "en": "Seconds after leave before clear. Too high looks frozen. Ghost presence: try 5–15s for test, then 15–45s. Also lower Radar sensitivity.",
       "fr": "Secondes après départ avant clear. Trop haut = gelé. Fausse présence: tester 5–15s puis 15–45s. Baisser aussi la sensibilité radar.",
@@ -43,7 +55,11 @@
   {
     "id": "entry_sensitivity",
     "type": "number",
-    "label": { "en": "Entry sensitivity", "fr": "Sensibilité d'entrée", "nl": "Toegangsgevoeligheid" },
+    "label": {
+      "en": "Entry sensitivity",
+      "fr": "Sensibilité d'entrée",
+      "nl": "Toegangsgevoeligheid"
+    },
     "value": 7,
     "min": 0,
     "max": 9
@@ -51,7 +67,11 @@
   {
     "id": "illuminance_threshold",
     "type": "number",
-    "label": { "en": "Illuminance threshold", "fr": "Seuil d'éclairement", "nl": "Verlichtingsdrempel" },
+    "label": {
+      "en": "Illuminance threshold",
+      "fr": "Seuil d'éclairement",
+      "nl": "Verlichtingsdrempel"
+    },
     "value": 50,
     "min": 0,
     "max": 420,
@@ -60,7 +80,11 @@
   {
     "id": "sensor_mode",
     "type": "dropdown",
-    "label": { "en": "Sensor mode", "fr": "Mode capteur", "nl": "Sensormodus" },
+    "label": {
+      "en": "Sensor mode",
+      "fr": "Mode capteur",
+      "nl": "Sensormodus"
+    },
     "hint": {
       "en": "On = normal radar. Occupied forces firmware presence ON forever — with Smart presence under Occupied, Homey still tracks real presence from distance/lux. Unoccupied forces clear. Bathroom freeze with lux/distance still moving is usually sticky presence (VMC/fan) or long Departure delay — not the Homey Curtain type bug.",
       "fr": "Marche = radar normal. Occupé force la présence firmware à ON — avec Présence smart sous Occupé, Homey suit encore la vraie présence via distance/lux. Inoccupé force l’absence. Gel salle de bain avec lux/distance qui bougent = souvent présence collante (VMC) ou délai de départ trop long — pas le bug Homey « Rideau ».",
@@ -68,10 +92,38 @@
     },
     "value": "on",
     "values": [
-      { "id": "on", "label": { "en": "On (normal)", "fr": "Marche (normal)", "nl": "Aan (normaal)" } },
-      { "id": "off", "label": { "en": "Off", "fr": "Arrêt", "nl": "Uit" } },
-      { "id": "occupied", "label": { "en": "Occupied (firmware force — smart overlay OK)", "fr": "Occupé (force firmware — overlay smart OK)", "nl": "Bezet (firmware-force — slimme overlay OK)" } },
-      { "id": "unoccupied", "label": { "en": "Unoccupied (force clear)", "fr": "Inoccupé (force absent)", "nl": "Onbezet (forceert afwezig)" } }
+      {
+        "id": "on",
+        "label": {
+          "en": "On (normal)",
+          "fr": "Marche (normal)",
+          "nl": "Aan (normaal)"
+        }
+      },
+      {
+        "id": "off",
+        "label": {
+          "en": "Off",
+          "fr": "Arrêt",
+          "nl": "Uit"
+        }
+      },
+      {
+        "id": "occupied",
+        "label": {
+          "en": "Occupied (firmware force — smart overlay OK)",
+          "fr": "Occupé (force firmware — overlay smart OK)",
+          "nl": "Bezet (firmware-force — slimme overlay OK)"
+        }
+      },
+      {
+        "id": "unoccupied",
+        "label": {
+          "en": "Unoccupied (force clear)",
+          "fr": "Inoccupé (force absent)",
+          "nl": "Onbezet (forceert afwezig)"
+        }
+      }
     ]
   },
   {
@@ -199,7 +251,8 @@
       "en": "If Homey shows Curtain/Rideau: update Test (≥9.0.995), restart the app 2–3 min. If still Curtain → remove device and re-pair as Presence Sensor Radar. Separate from sticky bathroom presence (VMC / Departure delay).",
       "fr": "Si Homey affiche Rideau: Test (≥9.0.995), redémarrer l’app 2–3 min. Si toujours Rideau → supprimer et ré-associer en Presence Sensor Radar. Distinct du gel salle de bain (VMC / délai de départ).",
       "nl": "Als Homey Gordijn toont: Test (≥9.0.995), app 2–3 min herstarten. Nog steeds Gordijn → verwijderen en opnieuw koppelen als Presence Sensor Radar. Los van sticky badkamer-presence (ventilator / vertrekvertraging)."
-    }
+    },
+    "value": "Info"
   },
   {
     "id": "mtg_mcu_freeze_help",
@@ -208,7 +261,8 @@
       "en": "If lux/distance still update but presence never changes: try unplug mains 2–3 min (MCU partial freeze). Also lower sensitivity 2–4 — default 7–9 often never clears in bathrooms.",
       "fr": "Si lux/distance bougent mais la présence ne change plus: couper le 220V 2–3 min (MCU partiellement figé). Baisser aussi sensibilité 2–4 — défaut 7–9 ne clear souvent jamais en salle de bain.",
       "nl": "Als lux/afstand nog updaten maar presence vastzit: 2–3 min stekker eruit (MCU freeze). Verlaag ook gevoeligheid naar 2–4."
-    }
+    },
+    "value": "Info"
   },
   {
     "id": "clear_presence_now",
