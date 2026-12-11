@@ -2587,6 +2587,18 @@
       "pid": "TS0601",
       "driverId": "device_radiator_valve",
       "note": "2026-12-10 cross-audit GH#632 rocosol (TRV601Z/TRV602Z): pin on all 3 branches to match master."
+    },
+    {
+      "mfr": "_TZE200_bjawzodf",
+      "pid": "TS0601",
+      "driverId": "climate_sensor",
+      "note": "P3561 / forum 26439#5540 Satoer TS0601 climate sensor; pin so publish compaction never drops it."
+    },
+    {
+      "mfr": "_TZ3000_ja5osu5g",
+      "pid": "TS004F",
+      "driverId": "smart_knob",
+      "note": "P3561 / forum 26439#5541 Vitalii TS004F smart knob; pin so publish compaction never drops it."
     }
   ]
 }
