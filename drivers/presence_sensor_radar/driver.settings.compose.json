@@ -252,7 +252,7 @@
       "fr": "Si Homey affiche Rideau: Test (≥9.0.995), redémarrer l’app 2–3 min. Si toujours Rideau → supprimer et ré-associer en Presence Sensor Radar. Distinct du gel salle de bain (VMC / délai de départ).",
       "nl": "Als Homey Gordijn toont: Test (≥9.0.995), app 2–3 min herstarten. Nog steeds Gordijn → verwijderen en opnieuw koppelen als Presence Sensor Radar. Los van sticky badkamer-presence (ventilator / vertrekvertraging)."
     },
-    "value": "Update Test (>=9.0.995) and restart app 2-3 min; if still Curtain, remove and re-pair as Presence Sensor Radar."
+    "value": "Info"
   },
   {
     "id": "mtg_mcu_freeze_help",
@@ -262,7 +262,7 @@
       "fr": "Si lux/distance bougent mais la présence ne change plus: couper le 220V 2–3 min (MCU partiellement figé). Baisser aussi sensibilité 2–4 — défaut 7–9 ne clear souvent jamais en salle de bain.",
       "nl": "Als lux/afstand nog updaten maar presence vastzit: 2–3 min stekker eruit (MCU freeze). Verlaag ook gevoeligheid naar 2–4."
     },
-    "value": "If lux/distance update but presence stays stuck, power-cycle 2-3 min and lower sensitivity to 2-4."
+    "value": "Info"
   },
   {
     "id": "clear_presence_now",
