@@ -3,68 +3,19 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "5d3b393781",
+    "sha": "d79d83616c",
     "by": "github-actions[bot]",
-    "at": "2026-12-10T21:04:28.000Z",
-    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+    "at": "2026-12-11T00:35:06.000Z",
+    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
    },
-   "workflows_seen": 30,
+   "workflows_seen": 50,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 4,
-    "non_automation": [
-     {
-      "sha": "5d3b393781",
-      "by": "github-actions[bot]",
-      "at": "2026-12-10T21:04:28.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
-     },
-     {
-      "sha": "10134000ae",
-      "by": "github-actions[bot]",
-      "at": "2026-12-10T19:25:14.000Z",
-      "subject": "v9.0.1691: 479 drivers, 4413 FPs [skip ci]"
-     },
-     {
-      "sha": "ed4cc91165",
-      "by": "github-actions[bot]",
-      "at": "2026-12-10T17:19:11.000Z",
-      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
-     },
-     {
-      "sha": "a08582e433",
-      "by": "github-actions[bot]",
-      "at": "2026-12-10T16:55:33.000Z",
-      "subject": "v9.0.1690: 479 drivers, 4413 FPs [skip ci]"
-     },
-     {
-      "sha": "768a531c15",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:39:37.000Z",
-      "subject": "Merge PR #754: fix(master): cross-audit pin forum #2135/#2302 & GH#632 couples for publish"
-     },
-     {
-      "sha": "04ba8107a2",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:34:01.000Z",
-      "subject": "fix(master): cross-audit pin missing recent forum/issue couples for publish compaction"
-     },
-     {
-      "sha": "b56b39bf2b",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:25:50.000Z",
-      "subject": "Merge PR #751: fix(master): pin HOBEIAN / ZG-204Z for publish compaction (diag ca8bfdd8, #2299)"
-     },
-     {
-      "sha": "f5a824dc5f",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:24:53.000Z",
-      "subject": "fix(master): pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (diag ca8bfdd8, forum #2~"
-     }
-    ],
-    "fresh_2h": true
+    "noise_automation_commits": 3,
+    "non_automation": [],
+    "fresh_2h": false
    }
   },
   "stable-v5": {
@@ -79,33 +30,8 @@
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 2,
-    "non_automation": [
-     {
-      "sha": "ba577a1d15",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:40:27.000Z",
-      "subject": "Merge PR #755: fix(stable): cross-audit pin forum #2135/#2302 & GH#632 couples for publish"
-     },
-     {
-      "sha": "c72bce134e",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:34:07.000Z",
-      "subject": "fix(stable): cross-audit pin missing recent forum/issue couples for publish compaction"
-     },
-     {
-      "sha": "2677e20245",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:28:26.000Z",
-      "subject": "Merge PR #752: fix(stable): pin HOBEIAN / ZG-204Z for publish compaction (diag ca8bfdd8, #2299)"
-     },
-     {
-      "sha": "0e908b9b69",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:24:58.000Z",
-      "subject": "fix(stable): pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (diag ca8bfdd8, forum #2~"
-     }
-    ],
+    "noise_automation_commits": 0,
+    "non_automation": [],
     "fresh_2h": false
    }
   },
@@ -133,45 +59,8 @@
    ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
-    "non_automation": [
-     {
-      "sha": "eef907ffce",
-      "by": "dlnraja",
-      "at": "2026-12-10T17:36:31.000Z",
-      "subject": "chore(P3560): cap Bastien upstream sourcing to <=1x/week and require master availability (#758)"
-     },
-     {
-      "sha": "eb80d7a2d0",
-      "by": "dlnraja",
-      "at": "2026-12-10T17:26:21.000Z",
-      "subject": "feat(P3560): Bastien intelligent upstream sourcing from master & stable-v5 (#757)"
-     },
-     {
-      "sha": "be465a5710",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:37:52.000Z",
-      "subject": "Merge PR #756: fix(bastien): cross-audit pin forum #2135/#2302 & GH#632 couples for publish"
-     },
-     {
-      "sha": "4ece6ada90",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:34:14.000Z",
-      "subject": "fix(bastien): cross-audit pin missing recent forum/issue couples for publish compaction"
-     },
-     {
-      "sha": "02d3451443",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:27:21.000Z",
-      "subject": "Merge PR #753: fix(bastien): pin HOBEIAN / ZG-204Z for publish compaction (diag ca8bfdd8, #2299)"
-     },
-     {
-      "sha": "bd83c33f98",
-      "by": "dlnraja",
-      "at": "2026-12-10T16:25:04.000Z",
-      "subject": "fix(bastien): pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (diag ca8bfdd8, forum #~"
-     }
-    ],
+    "noise_automation_commits": 0,
+    "non_automation": [],
     "fresh_2h": false
    }
   }
@@ -421,9 +310,9 @@
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 7,
+   "auto_publish_runs_24h": 6,
    "auto_publish_success_24h": 6,
-   "other_master_publish_runs_24h": 7,
+   "other_master_publish_runs_24h": 6,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -432,498 +321,27 @@
   }
  },
  "github": {
-  "since": "2026-12-10T04:22:35.349Z",
+  "since": "2026-12-10T21:07:56.113Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 758,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "chore(P3560): cap Bastien upstream sourcing to <=1x/week + master availability gate",
-    "comments": 1
-   },
-   {
-    "number": 757,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "feat(P3560): Bastien intelligent upstream sourcing from master & stable-v5",
-    "comments": 6
-   },
-   {
-    "number": 755,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(stable): cross-audit pin forum #2135/#2302 & GH#632 couples for publish",
-    "comments": 1
-   },
-   {
-    "number": 754,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(master): cross-audit pin forum #2135/#2302 & GH#632 couples for publish",
-    "comments": 1
-   },
-   {
-    "number": 756,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(bastien): cross-audit pin forum #2135/#2302 & GH#632 couples for publish",
-    "comments": 1
-   },
-   {
-    "number": 752,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(stable): pin HOBEIAN / ZG-204Z for publish compaction (diag ca8bfdd8, #2299)",
-    "comments": 1
-   },
-   {
-    "number": 753,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(bastien): pin HOBEIAN / ZG-204Z for publish compaction (diag ca8bfdd8, #2299)",
-    "comments": 1
-   },
-   {
-    "number": 751,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(master): pin HOBEIAN / ZG-204Z for publish compaction (diag ca8bfdd8, #2299)",
-    "comments": 1
-   },
-   {
-    "number": 682,
+    "number": 759,
     "pr": false,
-    "new": false,
+    "new": true,
     "state": "open",
-    "by": "john1v",
-    "title": "Bug: duplicate entries in manufacturer_name",
-    "comments": 5
-   },
-   {
-    "number": 750,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "chore(drivers): sort plug_energy_monitor manufacturerName + sort script (GH#682)",
-    "comments": 1
-   },
-   {
-    "number": 686,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "JohnHomey",
-    "title": "TS0042 / _TZ3000_kt7obmnn falls back to generic Zigbee device with button_wireless_2",
-    "comments": 3
-   },
-   {
-    "number": 550,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "HiepSVG",
-    "title": "Bug report - [Short description]",
-    "comments": 57
-   },
-   {
-    "number": 584,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "stephanmaastricht",
-    "title": "Bug report - [Short description_TZE284_awepdiwi / TS0601 soil sensor still \"Unknown Zigbe~",
-    "comments": 3
-   },
-   {
-    "number": 683,
-    "pr": false,
-    "new": false,
-    "state": "open",
-    "by": "ericnobel",
-    "title": "TS0601 _TZE200_rhgsbacq 4-in-1 sensor pairs as unknown Zigbee device in 9.0.1658",
-    "comments": 2
-   },
-   {
-    "number": 693,
-    "pr": false,
-    "new": false,
-    "state": "open",
-    "by": "ips219",
-    "title": "Device not recognized: _TZE204_vw5ufrvc / TS0601 (Tuya 5-in-1 Air Quality Sensor) pairs a~",
-    "comments": 1
-   },
-   {
-    "number": 745,
-    "pr": false,
-    "new": false,
-    "state": "closed",
     "by": "github-actions[bot]",
     "title": "[crash] a8994dc2f3 (review)",
-    "comments": 2
-   },
-   {
-    "number": 749,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(bastien): port P3556/P3557 runtime fixes + fix PR Labeler",
-    "comments": 2
-   },
-   {
-    "number": 748,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(stable): unblock 343-driver trial + port P3556/P3557 + fix PR Labeler",
-    "comments": 2
-   },
-   {
-    "number": 747,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): switch PR Labeler from pull_request_target to pull_request",
-    "comments": 1
-   },
-   {
-    "number": 719,
-    "pr": true,
-    "new": false,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3547: exact driver presence_sensor_radar_zg205za for TS0225 _TZD200_sjq0qok6/_TZD200_1a9~",
-    "comments": 1
-   },
-   {
-    "number": 722,
-    "pr": true,
-    "new": false,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3548: exact driver appartme_aprm04005 for TS0601 _TZE284_fziifcxj (DP15 window_open, DP6~",
-    "comments": 1
-   },
-   {
-    "number": 734,
-    "pr": true,
-    "new": false,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3548: exact driver appartme_aprm04005 for TS0601 _TZE284_fziifcxj (DP15 window_open, DP6~",
-    "comments": 1
-   },
-   {
-    "number": 738,
-    "pr": true,
-    "new": false,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3548: exact driver appartme_aprm04005 for TS0601 _TZE284_fziifcxj (DP15 window_open, DP6~",
-    "comments": 1
-   },
-   {
-    "number": 743,
-    "pr": true,
-    "new": false,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3548: exact driver appartme_aprm04005 for TS0601 _TZE284_fziifcxj (DP15 window_open, DP6~",
-    "comments": 1
-   },
-   {
-    "number": 746,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "P3548: exact driver appartme_aprm04005 for _TZE284_fziifcxj (r6, replaces #738/#743)",
-    "comments": 1
+    "comments": 0
    }
   ],
-  "new_comments": [
-   {
-    "number": 758,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T17:28:43.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 757,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T17:13:42.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 757,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T17:01:46.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 757,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:55:51.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 757,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:53:29.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 757,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:50:50.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 757,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:48:17.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 755,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:40:31.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 754,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:39:40.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 756,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:37:55.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 752,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:28:30.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 753,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:27:25.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 751,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T16:25:54.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 682,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T15:09:47.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 682,
-    "by": "john1v",
-    "own": false,
-    "at": "2026-12-10T15:04:25.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 682,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T14:03:57.000Z",
-    "mfrs": [
-     "_TZE204_f91miyhj"
-    ],
-    "pids": []
-   },
-   {
-    "number": 750,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T13:45:55.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 550,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T13:38:57.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 584,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T13:38:55.000Z",
-    "mfrs": [
-     "_TZE284_awepdiwi"
-    ],
-    "pids": [
-     "TS0601"
-    ]
-   },
-   {
-    "number": 682,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T13:37:11.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 686,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T13:37:09.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 745,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T13:29:01.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 686,
-    "by": "JohnHomey",
-    "own": false,
-    "at": "2026-12-10T12:36:58.000Z",
-    "mfrs": [
-     "_TZ3000_kt7obmnn"
-    ],
-    "pids": [
-     "TS0042"
-    ]
-   },
-   {
-    "number": 682,
-    "by": "john1v",
-    "own": false,
-    "at": "2026-12-10T11:26:39.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 748,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-10T07:09:14.000Z",
-    "mfrs": [],
-    "pids": []
-   }
-  ]
+  "new_comments": []
  },
  "forum": {
   "topic": 140352,
   "highest_post": 2306,
   "last_posted_at": "2026-12-10T16:31:17.486Z",
-  "prev_highest": 2303,
-  "new_since_prev": [
-   {
-    "n": 2304,
-    "by": "DomLAJO",
-    "at": "2026-12-10T15:59:21.650Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [
-     "ZG-204Z"
-    ],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2305,
-    "by": "DomLAJO",
-    "at": "2026-12-10T16:13:39.357Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": true
-   },
-   {
-    "n": 2306,
-    "by": "dlnraja",
-    "at": "2026-12-10T16:31:17.486Z",
-    "reply_to": 2305,
-    "mfrs": [],
-    "pids": [],
-    "models": [
-     "ZG-204Z"
-    ],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
+  "prev_highest": 2306,
+  "new_since_prev": [],
   "recent": [
    {
     "n": 2299,
@@ -1063,7 +481,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-10T21:07:56.113Z"
+  "checked_before": "2026-12-11T04:36:27.179Z"
  },
  "athom": {
   "available": true,
@@ -1152,13 +570,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-10T21:07:56.113Z",
+ "generated_at": "2026-12-11T04:36:27.179Z",
  "source": {
-  "run_id": "48647527698",
+  "run_id": "48714245529",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "5d3b393781",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48647527698",
+  "workflow_sha": "d79d83616c",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48714245529",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -1166,5 +584,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "6eef221405bf"
+ "content_hash": "41c6ebc4dcd8"
 }
