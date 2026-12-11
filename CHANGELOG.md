@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1690] - 2026-12-10
+## [9.0.1691] - 2026-12-11
+
+Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
+---
+
+ [9.0.1690] - 2026-12-10
 
 Fixed: general reliability (ZG-204Z): pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299).
 ---

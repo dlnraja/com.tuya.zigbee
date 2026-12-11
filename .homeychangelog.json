@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1692": {
+    "en": "Fixed: Flow cards. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : cartes Flow. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1691": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1690": {
     "en": "Fixed: general reliability (ZG-204Z): pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299)."
@@ -966,8 +969,5 @@
   },
   "9.0.1673": {
     "en": "Changed: reported Unknown couples kept through publish compaction."
-  },
-  "9.0.1672": {
-    "en": "New: door and window sensors & pairing and device recognition (TS0603). Fixed: general reliability (TS0002, TS004F). Behind the scenes: tests and publishing checks."
   }
 }
