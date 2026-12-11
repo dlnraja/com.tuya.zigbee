@@ -1648,8 +1648,10 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
       const clusters = [
         'iasZone', 'ssIasZone', 'genPowerCfg', 'powerConfiguration',
-        'msIlluminanceMeasurement', 'msOccupancySensing',
-        'msTemperatureMeasurement', 'msRelativeHumidity'
+        'occupancySensing', 'msOccupancySensing',
+        'illuminanceMeasurement', 'msIlluminanceMeasurement',
+        'temperatureMeasurement', 'msTemperatureMeasurement',
+        'relativeHumidity', 'msRelativeHumidity'
       ];
       let bound = 0;
       for (const cName of clusters) {
@@ -1657,6 +1659,36 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         if (cl?.bind) {
           cl.bind().catch((e) => this.log(`[RADAR] bind ${cName} failed: ${e.message}`));
           bound++;
+        }
+      }
+      // P3562 (forum 140352 #2307 HOBEIAN ZG-204Z): pure-ZCL PIR (iasZone + occupancySensing, no EF00)
+      // Ensure both property callback and EventEmitter receive IAS zone notifications + occupancy reports.
+      const cfg = this._getRadarConfig ? (this._getRadarConfig() || {}) : {};
+      if (cfg.useIasZone === true && cfg.useTuyaDP === false && !this._p3562ZclMotionWired) {
+        this._p3562ZclMotionWired = true;
+        const iasCl = ep1.clusters?.iasZone || ep1.clusters?.ssIasZone;
+        if (iasCl && typeof this._handleIASZoneStatus === 'function') {
+          const prevCb = iasCl.onZoneStatusChangeNotification;
+          iasCl.onZoneStatusChangeNotification = (payload) => {
+            if (typeof prevCb === 'function') {
+              try { prevCb(payload); } catch (_e) { /* soft */ }
+            }
+            const status = payload?.zoneStatus ?? payload?.payload?.zoneStatus ?? payload;
+            this._handleIASZoneStatus(status);
+          };
+        }
+        const occCl = ep1.clusters?.occupancySensing || ep1.clusters?.msOccupancySensing;
+        if (occCl && typeof occCl.on === 'function') {
+          occCl.on('attr.occupancy', (val) => {
+            const occupied = typeof val === 'object' && val !== null
+              ? Boolean(val.occupied ?? val.value ?? val.bitmap)
+              : Boolean(val);
+            if (typeof this._handleMotionWithHoldoff === 'function') {
+              this._handleMotionWithHoldoff(occupied);
+            } else {
+              this.safeSetCapabilityValue('alarm_motion', occupied).catch(() => {});
+            }
+          });
         }
       }
       this.log(`[RADAR] Cluster binding initiated (${bound} clusters)`);
