@@ -3,17 +3,17 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "d79d83616c",
+    "sha": "8c827e1964",
     "by": "github-actions[bot]",
-    "at": "2026-12-11T00:35:06.000Z",
-    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
+    "at": "2026-12-11T04:39:36.000Z",
+    "subject": "chore(feed): routine feed (no AI) [auto:routine-feed] [skip ci]"
    },
-   "workflows_seen": 50,
+   "workflows_seen": 52,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 3,
+    "noise_automation_commits": 1,
     "non_automation": [],
     "fresh_2h": false
    }
@@ -321,19 +321,9 @@
   }
  },
  "github": {
-  "since": "2026-12-10T21:07:56.113Z",
+  "since": "2026-12-11T04:36:27.179Z",
   "open_prs": [],
-  "changed_issues": [
-   {
-    "number": 759,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "[crash] a8994dc2f3 (review)",
-    "comments": 0
-   }
-  ],
+  "changed_issues": [],
   "new_comments": []
  },
  "forum": {
@@ -481,7 +471,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-11T04:36:27.179Z"
+  "checked_before": "2026-12-11T06:42:47.062Z"
  },
  "athom": {
   "available": true,
@@ -570,13 +560,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-11T04:36:27.179Z",
+ "generated_at": "2026-12-11T06:42:47.062Z",
  "source": {
-  "run_id": "48714245529",
+  "run_id": "48730245049",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "d79d83616c",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48714245529",
+  "workflow_sha": "8c827e1964",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48730245049",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -584,5 +574,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "41c6ebc4dcd8"
+ "content_hash": "f8fc79520254"
 }

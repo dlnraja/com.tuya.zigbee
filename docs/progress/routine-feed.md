@@ -1,8 +1,8 @@
-# Routine feed (generated 2026-12-11T04:36:27.179Z, run 48714245529, hash 41c6ebc4dcd8)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48714245529
+# Routine feed (generated 2026-12-11T06:42:47.062Z, run 48730245049, hash f8fc79520254)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48730245049
 
 ## CI (latest run per workflow; red only)
-- master: tip d79d83616c by github-actions[bot] at 2026-12-11T00:35:06.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
+- master: tip 8c827e1964 by github-actions[bot] at 2026-12-11T04:39:36.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
 - stable-v5: tip fc442fce16 by github-actions[bot] at 2026-12-10T20:01:38.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 - bastien-home: tip eef907ffce by dlnraja at 2026-12-10T17:36:31.000Z; in progress 0; red 1; fresh non-automation commit <2h: no
   - RED Node 22 runtime tests run 48606252769 @eef907ffce (tip)
@@ -19,9 +19,8 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - 2026-12-10T16:39:40.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 48595503607)
 - 2026-12-10T16:37:55.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 48595145427)
 
-## GitHub (since 2026-12-10T21:07:56.113Z)
+## GitHub (since 2026-12-11T04:36:27.179Z)
 - open PRs 0: none
-- issue #759 NEW open by github-actions[bot]: [crash] a8994dc2f3 (review)
 
 ## Forum 140352: highest #2306, previous feed #2306, new 0; last 8 below (NEW = past the previous feed)
 - #2299 DomLAJO 2026-12-04T09:42:16.265Z ids ZG-204Z
