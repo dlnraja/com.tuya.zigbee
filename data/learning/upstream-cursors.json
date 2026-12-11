@@ -4,35 +4,35 @@
  "sources": {
   "zhc": {
    "last": "3602110c7ac87dcf74a3b5091403547c3434f935",
-   "checkedAt": "2026-12-10T20:46:20.848Z",
+   "checkedAt": "2026-12-11T21:53:37.601Z",
    "kind": "commits",
    "what": "Koenkk/zigbee-herdsman-converters",
    "changedAt": "2026-12-10T20:46:20.848Z"
   },
   "zhc-rel": {
    "last": "v26.141.0",
-   "checkedAt": "2026-12-10T20:46:20.848Z",
+   "checkedAt": "2026-12-11T21:53:37.601Z",
    "kind": "releases",
    "what": "Koenkk/zigbee-herdsman-converters",
    "changedAt": "2026-12-10T20:46:20.848Z"
   },
   "zha-quirks": {
    "last": "0365b800f36201230e610abf53bb5c6340f48d26",
-   "checkedAt": "2026-12-10T20:46:20.848Z",
+   "checkedAt": "2026-12-11T21:53:37.601Z",
    "kind": "commits",
    "what": "zigpy/zha-device-handlers",
    "changedAt": "2026-12-09T18:52:08.913Z"
   },
   "deconz": {
    "last": "497fe7876f3e0891529b0a7a670611f75bd5115d",
-   "checkedAt": "2026-12-09T18:52:08.913Z",
+   "checkedAt": "2026-12-11T21:53:37.601Z",
    "kind": "commits",
    "what": "dresden-elektronik/deconz-rest-plugin",
    "changedAt": "2026-12-03T04:51:27.186Z"
   },
   "johan": {
    "last": "67c25a6d3ff14fa33bad951218ecc909333724da",
-   "checkedAt": "2026-12-10T20:46:20.848Z",
+   "checkedAt": "2026-12-11T21:53:37.601Z",
    "kind": "commits",
    "what": "JohanBendz/com.tuya.zigbee",
    "changedAt": "2026-12-04T05:52:10.100Z"
@@ -63,11 +63,11 @@
    "what": "athombv/homey-apps-sdk-issues"
   },
   "tuya-local": {
-   "last": "114d1bf447adcc31cb30634512f9adee94ec51a4",
-   "checkedAt": "2026-12-09T18:52:08.913Z",
+   "last": "c4162abda4217cf864b72b884688883f8c46f7ac",
+   "checkedAt": "2026-12-11T21:53:37.601Z",
    "kind": "commits",
    "what": "make-all/tuya-local",
-   "changedAt": "2026-12-09T18:52:08.913Z"
+   "changedAt": "2026-12-11T21:53:37.601Z"
   },
   "localtuya": {
    "last": "59c95cd06c2696afc98f6bc52d5fa060f3c517da",
@@ -104,11 +104,11 @@
    "changedAt": "2026-12-10T20:46:20.848Z"
   },
   "r-homey": {
-   "checkedAt": "2026-12-04T05:52:10.100Z",
+   "checkedAt": "2026-12-11T21:53:37.601Z",
    "kind": "reddit",
    "what": "r/homey",
    "lastError": "403",
-   "backoffUntil": "2026-12-11T05:52:10.100Z"
+   "backoffUntil": "2026-12-18T21:53:37.601Z"
   },
   "r-homeassistant": {
    "checkedAt": "2026-12-05T14:13:39.601Z",
@@ -217,5 +217,5 @@
    }
   }
  },
- "updatedAt": "2026-12-10T20:46:20.848Z"
+ "updatedAt": "2026-12-11T21:53:37.601Z"
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T20:48:14.791Z",
+  "generated": "2026-12-11T21:55:18.818Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,18 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 61
+    "issues": 63
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 766,
+      "reason": "pull request"
+    },
+    {
+      "issue": 760,
+      "reason": "pull request"
+    },
     {
       "issue": 754,
       "reason": "pull request"
@@ -180,14 +188,6 @@
     },
     {
       "issue": 705,
-      "reason": "pull request"
-    },
-    {
-      "issue": 674,
-      "reason": "closed"
-    },
-    {
-      "issue": 704,
       "reason": "pull request"
     }
   ]

@@ -1713,6 +1713,22 @@
    "ref": "2026.12.1",
    "title": "2026.12.1",
    "url": "https://github.com/home-assistant/core/releases/tag/2026.12.1"
+  },
+  {
+   "at": "2026-12-11T21:53:37.601Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "c4162abda4",
+   "title": "fix(lock): revert to preferring code over simple lock dp for unlocking.",
+   "url": "https://github.com/make-all/tuya-local/commit/c4162abda4217cf864b72b884688883f8c46f7ac"
+  },
+  {
+   "at": "2026-12-11T21:53:37.601Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "6a7db456a5",
+   "title": "feat(avatto_wt20r_thermostat): add schedule (v2 also)",
+   "url": "https://github.com/make-all/tuya-local/commit/6a7db456a5573aa6dcb7a3e1b9a694e2e87b17f3"
   }
  ]
 }
