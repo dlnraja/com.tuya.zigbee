@@ -23,7 +23,7 @@ async onInit() {
     this._flowCardsRegistered = true;
 
     this.log('SceneSwitch4Driver v5.5.696 initialized');
-    this._registerFlowCards();
+    // P3561: registerButtonFlowCards already registers all scene_switch_4 triggers once
     registerButtonFlowCards(this, 'scene_switch_4', 4);
   }
 
