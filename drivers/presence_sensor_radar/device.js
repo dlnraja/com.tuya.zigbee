@@ -1512,27 +1512,42 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         }
       }
       // P3562 (forum 140352 #2307 HOBEIAN ZG-204Z): pure-ZCL PIR (iasZone + occupancySensing, no EF00)
-      // Ensure both property callback and EventEmitter receive IAS zone notifications + occupancy reports.
-      const cfg = this._getRadarConfig ? (this._getRadarConfig() || {}) : {};
+      const cfg = typeof this._getRadarConfig === 'function' ? this._getRadarConfig() || {} : {};
       if (cfg.useIasZone === true && cfg.useTuyaDP === false && !this._p3562ZclMotionWired) {
         this._p3562ZclMotionWired = true;
-        const iasCl = ep1.clusters?.iasZone || ep1.clusters?.ssIasZone;
+        const iasCl = ep1.clusters && (ep1.clusters.iasZone || ep1.clusters.ssIasZone);
         if (iasCl && typeof this._handleIASZoneStatus === 'function') {
           const prevCb = iasCl.onZoneStatusChangeNotification;
           iasCl.onZoneStatusChangeNotification = (payload) => {
             if (typeof prevCb === 'function') {
-              try { prevCb(payload); } catch (_e) { /* soft */ }
+              try {
+                prevCb(payload);
+              } catch (err) {
+                this.log('[RADAR] prev IAS cb:', err.message);
+              }
             }
-            const status = payload?.zoneStatus ?? payload?.payload?.zoneStatus ?? payload;
+            let status = payload;
+            if (payload && payload.zoneStatus !== undefined) {
+              status = payload.zoneStatus;
+            } else if (payload && payload.payload && payload.payload.zoneStatus !== undefined) {
+              status = payload.payload.zoneStatus;
+            }
             this._handleIASZoneStatus(status);
           };
         }
-        const occCl = ep1.clusters?.occupancySensing || ep1.clusters?.msOccupancySensing;
+        const occCl = ep1.clusters && (ep1.clusters.occupancySensing || ep1.clusters.msOccupancySensing);
         if (occCl && typeof occCl.on === 'function') {
           occCl.on('attr.occupancy', (val) => {
-            const occupied = typeof val === 'object' && val !== null
-              ? Boolean(val.occupied ?? val.value ?? val.bitmap)
-              : Boolean(val);
+            let occupied = Boolean(val);
+            if (typeof val === 'object' && val !== null) {
+              if (val.occupied !== undefined) {
+                occupied = Boolean(val.occupied);
+              } else if (val.value !== undefined) {
+                occupied = Boolean(val.value);
+              } else {
+                occupied = Boolean(val.bitmap);
+              }
+            }
             if (typeof this._handleMotionWithHoldoff === 'function') {
               this._handleMotionWithHoldoff(occupied);
             } else {
