@@ -32936,6 +32936,11 @@
           "source": "z2m",
           "model": "SV60_TVR",
           "vendor": "Tesla"
+        },
+        {
+          "source": "z2m",
+          "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L2791",
+          "patch": "P3532"
         }
       ],
       "drivers": [
@@ -40230,6 +40235,11 @@
           "source": "z2m",
           "model": "WZS2",
           "vendor": "Skydance"
+        },
+        {
+          "source": "z2m",
+          "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L8943",
+          "patch": "P3532"
         }
       ],
       "drivers": [
@@ -41567,6 +41577,11 @@
         {
           "source": "z2m-issue",
           "url": "https://github.com/Koenkk/zigbee2mqtt/issues/33861"
+        },
+        {
+          "source": "z2m",
+          "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L13911",
+          "patch": "P3532"
         }
       ],
       "drivers": [
@@ -50457,6 +50472,11 @@
           "source": "z2m",
           "model": "227A",
           "vendor": "Lightpro"
+        },
+        {
+          "source": "z2m",
+          "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L6273",
+          "patch": "P3532"
         }
       ],
       "drivers": [
@@ -78062,6 +78082,11 @@
           "source": "z2m",
           "model": "TS0601_switch_4_gang_1",
           "vendor": "Tuya"
+        },
+        {
+          "source": "z2m",
+          "url": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/da28bc1efe4e2db249364b79e35a71a13d676ead/src/devices/tuya.ts#L7834",
+          "patch": "P3532"
         }
       ],
       "drivers": [
