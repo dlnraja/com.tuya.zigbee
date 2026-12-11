@@ -55,6 +55,13 @@ concurrency:
   group: bastien-source-upstream
   cancel-in-progress: false
 
+env:
+  AI_PLAN_MODE: forfait
+  AI_FORCE_LOCAL: 'true'
+  AI_ALLOW_REMOTE: 'false'
+  AI_ALLOW_PAID: 'false'
+  GMAIL_DIAG_AI_MAX: '0'
+
 defaults:
   run:
     shell: bash
@@ -173,6 +180,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BR"
           git add drivers/ config/ lib/
+          bash scripts/ci/bot-commit-guard.sh
           git commit -m "feat(bastien): surgically source missing drivers/couples from master/stable-v5"
           bash .github/scripts/git-push-retry.sh origin "$BR"
           gh pr create \
