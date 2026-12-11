@@ -1,48 +1,74 @@
-# Routine feed (generated 2026-12-11T06:42:47.062Z, run 48730245049, hash f8fc79520254)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48730245049
+# Routine feed (generated 2026-12-11T22:13:33.395Z, run 48886636055, hash ca60fe966cd0)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/48886636055
 
 ## CI (latest run per workflow; red only)
-- master: tip 8c827e1964 by github-actions[bot] at 2026-12-11T04:39:36.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
-- stable-v5: tip fc442fce16 by github-actions[bot] at 2026-12-10T20:01:38.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
-- bastien-home: tip eef907ffce by dlnraja at 2026-12-10T17:36:31.000Z; in progress 0; red 1; fresh non-automation commit <2h: no
-  - RED Node 22 runtime tests run 48606252769 @eef907ffce (tip)
+- master: tip 6244681bbc by github-actions[bot] at 2026-12-11T22:11:01.000Z; in progress 2; red 0; fresh non-automation commit <2h: YES
+  - commit 6244681bbc github-actions[bot] 2026-12-11T22:11:01.000Z: chore(resilience): inventory + critical-first audit [skip ci]
+  - commit e44eb0b2a1 github-actions[bot] 2026-12-11T18:41:49.000Z: chore(sources): registry ingestion cursors + proposals [skip ci]
+- stable-v5: tip 0eafd32705 by dlnraja at 2026-12-11T11:14:57.000Z; in progress 0; red 1; fresh non-automation commit <2h: no
+  - RED Node 22 runtime tests run 48771295125 @0eafd32705 (tip)
+- bastien-home: tip 609e89c556 by dlnraja at 2026-12-11T11:15:02.000Z; in progress 0; red 1; fresh non-automation commit <2h: no
+  - RED Node 22 runtime tests run 48771310617 @609e89c556 (tip)
 
-## Publish: master Auto-Publish runs 24h 6 (success 6, other publish runs 6), Test write-backs 24h 0, in progress 0, slot free
-- 2026-12-10T19:12:54.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by github-actions[bot]: success (run 48625442542)
-- 2026-12-10T19:12:52.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by github-actions[bot]: success (run 48625436365)
-- 2026-12-10T19:12:50.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 48625430043)
-- 2026-12-10T17:36:35.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 48606252878)
-- 2026-12-10T17:26:25.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 48604157935)
-- 2026-12-10T16:40:31.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 48595683668)
-- 2026-12-10T16:40:31.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 48595683624)
-- 2026-12-10T16:39:40.000Z Auto-Publish on Push master push by dlnraja: success (run 48595503853)
-- 2026-12-10T16:39:40.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 48595503607)
-- 2026-12-10T16:37:55.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 48595145427)
+## Publish: master Auto-Publish runs 24h 2 (success 2, other publish runs 3), Test write-backs 24h 0, in progress 0, slot free
+- 2026-12-11T11:19:40.000Z Auto-Publish on Push master push by dlnraja: success (run 48772014107)
+- 2026-12-11T11:19:40.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 48772014104)
+- 2026-12-11T11:15:06.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 48771310586)
+- 2026-12-11T11:15:01.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 48771295047)
+- 2026-12-11T11:15:01.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 48771295518)
+- 2026-12-11T10:47:18.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 48766974287)
+- 2026-12-11T10:45:50.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 48766741803)
+- 2026-12-11T10:45:49.000Z Auto-Publish on Push master push by dlnraja: success (run 48766741763)
+- 2026-12-11T10:35:46.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 48765144499)
+- 2026-12-11T10:35:46.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 48765144299)
 
-## GitHub (since 2026-12-11T04:36:27.179Z)
+## GitHub (since 2026-12-11T06:42:47.062Z)
 - open PRs 0: none
+- issue #768 NEW open by github-actions[bot]: [crash] a8994dc2f3 (review)
+- issue #767 NEW open by jocke-sve-62: [DEVICE]
+- PR #766 NEW closed by dlnraja: fix(P3562): fix presence_sensor_radar Invalid_setting_type + HOBEIAN ZG-204Z ZCL detectio~
+- issue #682 upd open by john1v: Bug: duplicate entries in manufacturer_name
+- PR #763 NEW closed by dlnraja: fix(P3562): fix presence_sensor_radar Invalid_setting_type + HOBEIAN ZG-204Z ZCL detectio~
+- PR #765 NEW closed by dlnraja: fix(P3562): fix presence_sensor_radar Invalid_setting_type + HOBEIAN ZG-204Z ZCL detectio~
+- PR #764 NEW closed by dlnraja: fix(P3562): fix presence_sensor_radar Invalid_setting_type + HOBEIAN ZG-204Z ZCL detectio~
+- PR #762 NEW closed by dlnraja: fix(P3561): silence FlowCardHelper boot Invalid Flow Card ID spam + dedup scene_switch_4 ~
+- PR #760 NEW closed by dlnraja: fix(P3561): silence FlowCardHelper boot Invalid Flow Card ID spam + dedup scene_switch_4 ~
+- PR #761 NEW closed by dlnraja: fix(P3561): silence FlowCardHelper boot Invalid Flow Card ID spam + dedup scene_switch_4 ~
+- issue #759 upd closed by github-actions[bot]: [crash] a8994dc2f3 (review)
+- comment on #682 by dlnraja (owner) 2026-12-11T11:20:37.000Z
+- comment on #764 by dlnraja (owner) 2026-12-11T11:03:23.000Z
+- comment on #765 by dlnraja (owner) 2026-12-11T11:02:25.000Z
+- comment on #763 by dlnraja (owner) 2026-12-11T11:02:17.000Z
+- comment on #682 by john1v 2026-12-11T11:00:30.000Z
+- comment on #765 by dlnraja (owner) 2026-12-11T10:58:48.000Z
+- comment on #763 by dlnraja (owner) 2026-12-11T10:52:33.000Z
+- comment on #762 by dlnraja (owner) 2026-12-11T10:41:18.000Z
+- comment on #760 by dlnraja (owner) 2026-12-11T10:32:45.000Z
+- comment on #761 by dlnraja (owner) 2026-12-11T10:28:34.000Z
+- comment on #762 by dlnraja (owner) 2026-12-11T10:28:04.000Z
+- comment on #760 by dlnraja (owner) 2026-12-11T10:23:26.000Z
 
-## Forum 140352: highest #2306, previous feed #2306, new 0; last 8 below (NEW = past the previous feed)
-- #2299 DomLAJO 2026-12-04T09:42:16.265Z ids ZG-204Z
-- #2300 dlnraja 2026-12-05T17:18:37.574Z
-- #2301 dlnraja 2026-12-05T17:19:21.006Z ids _TZE284_z7a2jmyy _TZE284_gnpflcoq _TZE284_9ern5sfh _TZ3000_nrfkrgf4 _TZ3000_7y90pany _TZE200_fl8cuafl TS020C TS0046 ZG-204ZK ZG-204Z ZS-301Z ZG-106Z
-- #2302 Wille_Engelbrektsson 2026-12-08T15:46:25.888Z ids _TZE284_aao3yzhs TS0601 answered
-- #2303 dlnraja 2026-12-08T20:31:03.520Z ids _TZE284_aao3yzhs _TZE284_fodv6bkr _TZE200_icka1clh TS0601 ZG-204Z
+## Forum 140352: highest #2311, previous feed #2306, new 5; last 8 below (NEW = past the previous feed)
 - #2304 DomLAJO 2026-12-10T15:59:21.650Z ids ZG-204Z
 - #2305 DomLAJO 2026-12-10T16:13:39.357Z answered
 - #2306 dlnraja 2026-12-10T16:31:17.486Z ids ZG-204Z
+- #2307 NEW DomLAJO 2026-12-11T10:19:21.750Z img1 answered
+- #2308 NEW dlnraja 2026-12-11T11:18:40.800Z ids ZG-204Z ZG-204ZM ZG-204ZK
+- #2309 NEW Carole_C 2026-12-11T11:35:02.173Z answered
+- #2310 NEW dlnraja 2026-12-11T11:49:32.551Z
+- #2311 NEW Anders_Nilsson2 2026-12-11T18:14:34.953Z ids _TZE284_s4sa1mcx TS0601
 
 ## Athom builds
 - com.dlnraja.tuya.zigbee.bastien: latest 1.0.300 test ; failed in list 0
-- com.dlnraja.tuya.zigbee: latest 9.0.1691 test ; failed in list 0
+- com.dlnraja.tuya.zigbee: latest 9.0.1692 test ; failed in list 0
 - com.dlnraja.tuya.zigbee.stable: latest 5.12.616 test ; failed in list 0
 
 ## Automation watchdog
-- file written 2026-12-10T20:47:44.011Z; findings 20
-- stale diag-autoreply-bastien.yml: no scheduled run for 24 h (expected <= 18 h)
-- stale gmail-diagnostics.yml: no scheduled run for 19 h (expected <= 18 h)
-- stale promote-live.yml: no scheduled run for 16 h (expected <= 8 h)
-- repeated-failure node22-tests.yml: 7 failures in 72 h: Node 22 runtime tests failed on p3548-aprm04005-r4 (strict / node:test strict (P3057-3): code-or-te~
-- repeated-failure ci-self-check.yml: 5 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on feat/bastien-upstr~
-- repeated-failure autonomous-review.yml: 3 failures in 72 h: Autonomous review failed on feat/bastien-upstream-source (critical tests / Full critical suite: cod~
-- personal-data guard (autonomy-watchdog run 48643904158 at 2026-12-10T20:47:06.000Z): stable-v5=success, bastien-home=success, master=success
+- file written 2026-12-11T21:54:55.514Z; findings 15
+- stale diag-autoreply-bastien.yml: no scheduled run for 23 h (expected <= 18 h)
+- stale promote-live.yml: no scheduled run for 11 h (expected <= 8 h)
+- stale publish-hold-bisect.yml: no scheduled run for 11 h (expected <= 8 h)
+- repeated-failure node22-tests.yml: 4 failures in 72 h: Node 22 runtime tests failed on fix/p3562-zg204z-settings-zcl-master (test / Full suite on Node 22:~
+- repeated-failure node22-tests.yml: 5 failures in 72 h: Node 22 runtime tests failed on p3548-aprm04005-r4 (strict / node:test strict (P3057-3): code-or-te~
+- repeated-failure node22-tests.yml: 8 failures in 72 h: Node 22 runtime tests failed on fix/p3561-flowguard-and-pins-bastien (test / Full suite on Node 22:~
+- personal-data guard (autonomy-watchdog run 48883830495 at 2026-12-11T21:54:15.000Z): bastien-home=success, stable-v5=success, master=success
