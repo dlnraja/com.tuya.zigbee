@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.301": {
+    "en": "Fixed: general reliability (ZG-204Z) and Flow cards. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : fiabilité générale (ZG-204Z) et cartes Flow. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "1.0.300": {
     "en": "Fixed: general reliability (ZG-204Z): cross-audit pin missing recent forum/issue couples for publish compaction; pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299).",
     "fr": "Corrigé : fiabilité générale (ZG-204Z) : cross-audit pin missing recent forum/issue couples for publish compaction; pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299)."
