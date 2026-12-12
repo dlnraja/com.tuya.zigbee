@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1694": {
+    "en": "Changed: keep SDM-GT extra DPs unmapped; SDM01V1-GT/SDM02V1-GT DP29 total power in plain W, DP102/103 report interval no longer ....",
+    "fr": "Modifié : keep SDM-GT extra DPs unmapped; SDM01V1-GT/SDM02V1-GT DP29 total power in plain W, DP102/103 report interval no longer ...."
+  },
   "9.0.1693": {
-    "en": "Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : fiabilité générale (ZG-204Z). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks."
   },
   "9.0.1692": {
     "en": "Fixed: Flow cards. Behind the scenes: tests and publishing checks."
@@ -965,9 +968,5 @@
   },
   "9.0.1675": {
     "en": "Fixed: pairing and device recognition (TS011F). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1674": {
-    "en": "Fixed: buttons and remotes & wall switches and valves & battery reporting (TS0601). Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : boutons et télécommandes & interrupteurs et vannes & niveau de batterie (TS0601). Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
   }
 }
