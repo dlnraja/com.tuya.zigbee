@@ -1,12 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-11T21:53:37.504Z",
+ "watermark": "2026-12-12T20:37:58.161Z",
  "seen": [
-  "ci-fail:43493916733:1",
-  "ci-fail:43493916677:1",
-  "ci-fail:43493916684:1",
-  "ci-fail:43493916666:1",
-  "ci-fail:43493583646:1",
   "ci-fail:43493583602:1",
   "ci-fail:43493581580:1",
   "ci-fail:43493583574:1",
@@ -601,15 +596,20 @@
   "ci-fail:48763100983:1",
   "ci-fail:48763083837:1",
   "ci-fail:48763080048:1",
-  "ci-fail:48763058766:1"
+  "ci-fail:48763058766:1",
+  "watch:cf8d8a652784",
+  "watch:ci-4b363edeecc7",
+  "watchdog-run:2026-12-11",
+  "automation-loop:2026-12-11",
+  "self-maintain:2026-12-12"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 46,
+   "ok": 47,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 46,
+   "okStreak": 47,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-11T21:53:12.719Z",
+   "lastAt": "2026-12-12T20:37:58.161Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -674,11 +674,10 @@
    "ok": 0,
    "fail": 247,
    "transient": 22,
-   "warn": 12,
+   "warn": 13,
    "okStreak": 0,
    "failStreak": 247,
    "last": [
-    "fail",
     "fail",
     "transient",
     "fail",
@@ -687,9 +686,10 @@
     "fail",
     "fail",
     "fail",
-    "fail"
+    "fail",
+    "warn"
    ],
-   "lastAt": "2026-12-11T21:53:37.504Z",
+   "lastAt": "2026-12-11T21:54:55.508Z",
    "hint": "backoff"
   },
   "syntax-check.yml": {
@@ -820,7 +820,7 @@
    "ok": 10,
    "fail": 0,
    "transient": 0,
-   "warn": 35,
+   "warn": 36,
    "okStreak": 10,
    "failStreak": 0,
    "last": [
@@ -828,22 +828,22 @@
     "warn",
     "warn",
     "warn",
+    "ok",
+    "ok",
     "warn",
-    "ok",
-    "ok",
     "warn",
     "warn",
     "warn"
    ],
-   "lastAt": "2026-12-10T20:47:44.008Z",
+   "lastAt": "2026-12-11T21:54:55.511Z",
    "hint": "relax"
   },
   "automation-loop": {
-   "ok": 45,
+   "ok": 46,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 45,
+   "okStreak": 46,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-10T20:48:16.124Z",
+   "lastAt": "2026-12-11T21:55:21.656Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
@@ -1048,13 +1048,14 @@
    "ok": 0,
    "fail": 0,
    "transient": 0,
-   "warn": 1,
+   "warn": 2,
    "okStreak": 0,
    "failStreak": 0,
    "last": [
+    "warn",
     "warn"
    ],
-   "lastAt": "2026-11-09T13:50:03.641Z",
+   "lastAt": "2026-12-11T21:54:55.431Z",
    "hint": "normal"
   },
   "autonomous-review.yml": {
