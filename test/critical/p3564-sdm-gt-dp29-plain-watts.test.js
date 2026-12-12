@@ -27,7 +27,7 @@ describe('P3564 SDM-GT DP29 plain watts', () => {
     const m = mappingsFor('_TZE284_s4sa1mcx');
     assert.equal(m[29].capability, 'measure_power');
     assert.equal(m[29].divisor, 1);
-    assert.equal(m[103].capability, null);
+    assert.ok(!m[103] || !m[103].capability, 'DP103 must not write a capability');
     assert.equal(m[1].capability, 'meter_power');
     assert.equal(m[1].divisor, 100);
     assert.equal(m[23].capability, 'meter_power.exported');
