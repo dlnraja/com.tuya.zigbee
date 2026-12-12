@@ -1,5 +1,5 @@
 'use strict';
-// P3537 (diag 8e224a69, SGS01Z _TZE284_aao3yzhs): soil moisture jumped DP3
+// P3537 (diag redacted, SGS01Z _TZE284_aao3yzhs): soil moisture jumped DP3
 // 18 % -> 97 % in 66 s (21:59:46 -> 22:00:52) while temperature only moved
 // 22.7 -> 23.1 C. Frame bytes verified: DP3 raw 0x12 = 18 then 0x61 = 97,
 // DP5 raw 0xe3 = 227 then 0xe7 = 231 — the device itself sent 97, so this is
@@ -59,7 +59,7 @@ function soilSets(device) {
   return device._capabilitySets.filter(([cap]) => cap === 'measure_humidity.soil').map(([, v]) => v);
 }
 
-describe('P3537 SGS01Z moisture jump is smoothed (diag 8e224a69)', () => {
+describe('P3537 SGS01Z moisture jump is smoothed (diag redacted)', () => {
   it('replays the diag: DP3 18 -> 97 in 66 s becomes 28, never 97', () => {
     const device = fakeSoilDevice('_TZE284_aao3yzhs');
     device._handleDP(5, 227); // temp 22.7 C, as in the 21:59:46 frame

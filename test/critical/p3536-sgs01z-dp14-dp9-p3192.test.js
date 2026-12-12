@@ -1,5 +1,5 @@
 'use strict';
-// P3536 (diag 8e224a69, SGS01Z _TZE284_aao3yzhs): DP14 battery state must be
+// P3536 (diag redacted, SGS01Z _TZE284_aao3yzhs): DP14 battery state must be
 // recorded even when the P3021c guard skips it, so the P3192 workaround (ignore
 // a bogus DP15 = 0 % while DP14 says "not low") can still fire; DP9 is the
 // temperature_unit enum and must never be mapped to target_distance.
@@ -109,7 +109,7 @@ describe('P3536 SGS01Z DP9 declared as known temperature_unit auxiliary', () => 
     assert.strictEqual(deviceOwnsDp(device.dpMappings, 9), true);
     // The generic table still maps DP9 -> target_distance, so without the
     // reservation above the "[TUYA] [WARN] Device missing capability
-    // target_distance for DP 9" warning would fire (diag 8e224a69).
+    // target_distance for DP 9" warning would fire (diag redacted).
     const ef00 = fs.readFileSync(
       path.join(__dirname, '..', '..', 'lib', 'tuya', 'TuyaEF00Manager.js'), 'utf8',
     );
