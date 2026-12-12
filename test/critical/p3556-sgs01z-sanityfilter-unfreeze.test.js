@@ -1,5 +1,5 @@
 'use strict';
-// P3556 (diag 8e224a69, SGS01Z _TZE284_aao3yzhs, forum #2302): the soil
+// P3556 (diag redacted, SGS01Z _TZE284_aao3yzhs, forum #2302): the soil
 // moisture tile froze at 22 % (v9.0.1677: 24 %, v9.0.1682: 32 %) while
 // temperature and battery kept moving. Mechanism, confirmed by replay
 // (/tmp/sgs01z-replay.js): lib/filter/SanityFilter.js rejects any value

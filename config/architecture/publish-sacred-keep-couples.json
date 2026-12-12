@@ -2580,7 +2580,7 @@
       "mfr": "HOBEIAN",
       "pid": "ZG-204Z",
       "driverId": "presence_sensor_radar",
-      "note": "2026-12-10 forum #2299 DomLAJO + diag ca8bfdd8 (v9.0.1689): HOBEIAN ZG-204Z PIR motion sensor paired as Unknown because ZG-204Z was missing from publish-sacred-keep-couples.json (all other ZG-204Z* siblings were pinned). zhc hobeian.ts ZG-204Z."
+      "note": "2026-12-10 forum #2299 DomLAJO + diag redacted (v9.0.1689): HOBEIAN ZG-204Z PIR motion sensor paired as Unknown because ZG-204Z was missing from publish-sacred-keep-couples.json (all other ZG-204Z* siblings were pinned). zhc hobeian.ts ZG-204Z."
     },
     {
       "mfr": "_TZE28C1000000_jtbgusdc",
@@ -2598,7 +2598,7 @@
       "mfr": "_TZE284_aao3yzhs",
       "pid": "TS0601",
       "driverId": "soil_sensor",
-      "note": "2026-12-10 cross-audit forum #2302 Wille_Engelbrektsson (SGS01Z soil sensor, diag 8e224a69): soil_sensor has >1500 combos; pin on all 3 branches."
+      "note": "2026-12-10 cross-audit forum #2302 Wille_Engelbrektsson (SGS01Z soil sensor, diag redacted): soil_sensor has >1500 combos; pin on all 3 branches."
     },
     {
       "mfr": "_TZE204_ltwbm23f",
