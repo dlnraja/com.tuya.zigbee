@@ -184,7 +184,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
           return num;
         }
       },
-      // P3536 (diag 8e224a69): DP9 = temperature_unit enum (Z2M TS0601_soil). Known
+      // P3536 (diag redacted): DP9 = temperature_unit enum (Z2M TS0601_soil). Known
       // auxiliary, driver-owned: keeps the generic TuyaEF00Manager table from mapping
       // it to target_distance (a capability the soil driver does not have) and silences
       // the "[TUYA] [WARN] Device missing capability target_distance for DP 9" warning.
@@ -371,7 +371,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       return;
     }
 
-    // WHY(P3556 / diag 8e224a69, scenario D): one EF00 frame can reach
+    // WHY(P3556 / diag redacted, scenario D): one EF00 frame can reach
     // _handleDP several times (P0/P1/P3/P4 paths, no shared dedupe). The
     // inference ratchets +10 per duplicate delivery of the same DP3 value
     // while the tile stays put. Ignore an identical moisture DP < 1000 ms
@@ -391,7 +391,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       const st = this._soilGuardState();
       const g = this._soilGuards.guardAux(dp, parsedValue, st);
       if (g && g.action === 'skip') {
-        // WHY(P3536 / diag 8e224a69): P3021c skips DP14 while DP15 is live, but the
+        // WHY(P3536 / diag redacted): P3021c skips DP14 while DP15 is live, but the
         // P3192 workaround reads _aaoBattState, which is written only by the DP14
         // transform. Record the state here so P3192 can still ignore a bogus DP15
         // = 0 % later; measure_battery itself is untouched, DP15 % keeps winning
@@ -493,7 +493,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       const normalizedMoisture = this._normalizeSoilMoisture(moisture, dp);
       if (normalizedMoisture === null) {return;}
 
-      // WHY(P3537 / diag 8e224a69): the device itself sent DP3 = 97 % only 66 s
+      // WHY(P3537 / diag redacted): the device itself sent DP3 = 97 % only 66 s
       // after DP3 = 18 % (frame bytes verified: 0x61 vs 0x12, temp 22.7 -> 23.1 C),
       // a jump no soil makes without watering. The SoilMoistureInference engine
       // (maxMoistureJump 25, created in onNodeInit) exists exactly for this, but
