@@ -51,27 +51,13 @@ class EnergyMeter3PhaseDevice extends UnifiedPlugBase {
     // WHY(P3564): SDM01V1-GT (_s4sa1mcx) / SDM02V1-GT (_x8diwkqb) send DP29 total power in plain W
     // (zhc tuya.ts tuyaDatapoints [29, "power", raw]; forum 140352#2311 verified 682 -> 682 W), not W/10.
     // Their DP101 locate / DP102-103 report interval / DP108,117,126 per-phase PF must never land on the
-    // generic 103-114 scalar slots (DP103 = report interval was read as phase A voltage).
+    // generic 103-114 scalar slots (DP103 = report interval was read as phase A voltage): left unmapped here.
     if (/_(s4sa1mcx|x8diwkqb)$/.test(mfr)) {
       return {
         ...rest,
         1: { capability: 'meter_power', divisor: 100 },
         23: { capability: 'meter_power.exported', divisor: 100 },
         29: { capability: 'measure_power', divisor: 1 },
-        32: { capability: null, internal: 'ac_frequency', divisor: 100 },
-        50: { capability: null, internal: 'power_factor' },
-        53: { capability: null, internal: 'energy_a', divisor: 100 },
-        54: { capability: null, internal: 'energy_b', divisor: 100 },
-        55: { capability: null, internal: 'energy_c', divisor: 100 },
-        57: { capability: null, internal: 'energy_produced_a', divisor: 100 },
-        58: { capability: null, internal: 'energy_produced_b', divisor: 100 },
-        59: { capability: null, internal: 'energy_produced_c', divisor: 100 },
-        101: { capability: null, internal: 'device_locating' },
-        102: { capability: null, internal: 'update_frequency' },
-        103: { capability: null, internal: 'update_frequency_alt' },
-        108: { capability: null, internal: 'power_factor_a' },
-        117: { capability: null, internal: 'power_factor_b' },
-        126: { capability: null, internal: 'power_factor_c' },
       };
     }
     if (spmVariant(mfr) === 'spm02') {
