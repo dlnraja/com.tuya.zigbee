@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1691] - 2026-12-11
+## [9.0.1692] - 2026-12-12
+
+Fixed: Flow cards. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1691] - 2026-12-11
 
 Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
 ---

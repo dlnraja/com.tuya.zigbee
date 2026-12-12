@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1693": {
+    "en": "Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : fiabilité générale (ZG-204Z). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1692": {
-    "en": "Fixed: Flow cards. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : cartes Flow. En coulisses : tests et contrôles de publication."
+    "en": "Fixed: Flow cards. Behind the scenes: tests and publishing checks."
   },
   "9.0.1691": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
@@ -966,8 +969,5 @@
   "9.0.1674": {
     "en": "Fixed: buttons and remotes & wall switches and valves & battery reporting (TS0601). Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "Corrigé : boutons et télécommandes & interrupteurs et vannes & niveau de batterie (TS0601). Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
-  },
-  "9.0.1673": {
-    "en": "Changed: reported Unknown couples kept through publish compaction."
   }
 }
