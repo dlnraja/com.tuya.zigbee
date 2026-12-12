@@ -170,7 +170,7 @@ jobs:
           echo "OK Bastien App ID=$AID"
 
       - name: Open surgical PR onto bastien-home
-        if: steps.gate.outputs.go == 'true' && steps.source.outputs.changed != '0' && github.event_name == 'workflow_dispatch' && github.event.inputs.apply == 'true'
+        if: ${{ vars.BOT_PUBLIC == '1' && (steps.gate.outputs.go == 'true' && steps.source.outputs.changed != '0' && github.event_name == 'workflow_dispatch' && github.event.inputs.apply == 'true') }}  # P3255 bot-silence (P3565)
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
         run: |
