@@ -29,6 +29,15 @@ for i in 1 2 3; do
     if (fs.existsSync(".homeychangelog.json")) { let c=JSON.parse(fs.readFileSync(".homeychangelog.json","utf8"));
       try { const ce=require(require("path").resolve("scripts/automation/changelog-entry.js")); c=ce.updateChangelog(c,V,ce.subjectsSinceLastPublish()).obj; }
       catch (_) { if(!c[V]) c[V]={en:"Device database and reliability updates.",fr:"Mises à jour de la base d’appareils et de la fiabilité."}; }
+      // WHY(P3563): stable keeps a pending entry for the next patch (P3057-3/P3075 contract, seeded by stable-version-bump.js).
+      // The write-back only wrote V, so after every Test write-back the next patch had no entry and Node 22 went red,
+      // which made the P3036 gate skip the stable publish. Replace a pending seed sitting on V, then seed V+1.
+      try { const sb=require(require("path").resolve(".github/scripts/stable-version-bump.js"));
+        if (/\.stable$/.test(String(JSON.parse(fs.readFileSync("app.json","utf8")).id||""))) {
+          if (sb.isPendingSeed(c[V])) { delete c[V]; try { const ce=require(require("path").resolve("scripts/automation/changelog-entry.js")); c=ce.updateChangelog(c,V,ce.subjectsSinceLastPublish()).obj; } catch (_) { c[V]={en:"Device database and reliability updates.",fr:"Mises à jour de la base des appareils et de la fiabilité."}; } }
+          const nx=sb.nextPatch(V); if (!c[nx] || !String(c[nx].en||"").trim()) { c[nx]={...sb.PENDING_SEED}; }
+          try { c=require(require("path").resolve("scripts/automation/changelog-entry.js")).orderChangelog(c); } catch (_) { /* order is cosmetic */ }
+        } } catch (_) { /* not the stable tree */ }
       fs.writeFileSync(".homeychangelog.json", JSON.stringify(c,null,2)+"\n"); }
     fs.writeFileSync(".github/homey-version-floor", V+"\n");'
   for f in app.json .homeycompose/app.json package.json package-lock.json .homeychangelog.json .github/homey-version-floor; do [ -f "$f" ] && git add "$f"; done
