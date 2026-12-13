@@ -82,6 +82,15 @@ describe('P3581 IoT AI v2', () => {
       assert.ok(real.idx.length > 100);
       const t0 = Date.now(); real.match(stats([[1, 215], [2, 55], [4, 90]])); assert.ok(Date.now() - t0 < 500);
     });
+    it('P3586: an engine builds no matcher at construction and the catalogue never sits in require.cache', () => {
+      // P2915 load-heap gate went red (kept 10.5 MB) when every engine constructor built the shared matcher.
+      const e = new IotInferenceEngine(makeDevice({ caps: ['measure_temperature'] }));
+      assert.equal(e._matcher, undefined, 'no eager matcher');
+      assert.ok(e.matcher && e.matcher.idx.length > 100, 'built lazily on first use');
+      assert.equal(Object.keys(require.cache).some((k) => k.endsWith('unknown-dp-catalog.json')), false);
+      const off = new IotInferenceEngine(makeDevice({ caps: ['measure_temperature'] }), { matcher: null });
+      assert.equal(off.matcher, null, 'injected null still disables sibling matching');
+    });
   });
 
   describe('Bayesian evidence fusion', () => {
