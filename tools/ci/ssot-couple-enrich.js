@@ -161,6 +161,17 @@ function addRemovalTombstones(couples, evidence) {
   return n;
 }
 
+// P3571: evidence identity = source + url/ref. Same identity -> the fresh entry wins; a distinct
+// url/ref under the same source is kept (additive ledger, nothing recorded is dropped).
+function evidenceKey(s) { return `${s && s.source}|${(s && (s.url || s.ref)) || ''}`; }
+function mergeEvidence(oldSources, fresh) {
+  const ev = new Map((oldSources || []).filter(Boolean).map((s) => [evidenceKey(s), s]));
+  for (const s of fresh || []) {
+    if (s) { ev.set(evidenceKey(s), s); }
+  }
+  return ev;
+}
+
 function main() {
   const z2m = parseZ2M(arg('z2m') && fs.existsSync(arg('z2m')) ? fs.readFileSync(arg('z2m'), 'utf8') : null);
   const zha = parseZHA(arg('zha'));
@@ -182,16 +193,17 @@ function main() {
     const lk = `${c.mfr.toLowerCase()}|${String(c.pid).toUpperCase()}`;
     const old = prev.couples?.[`${c.mfr.toLowerCase()}|${String(c.pid).toUpperCase()}`] || {};
     // Additive: keep previously recorded evidence even if a source is unreachable this run.
-    const ev = new Map((old.sources || []).map((s) => [s.source, s]));
-    for (const m of [z2m, zha, johan]) if (m.has(lk)) ev.set(m.get(lk).source, m.get(lk));
+    // P3571: keyed by source + url/ref so a commit-pinned URL entry (e.g. P3532 'z2m' + url) is never
+    // collapsed by the fresh model-only entry of the same source on the next nightly refresh.
+    const ev = mergeEvidence(old.sources, [z2m, zha, johan].filter((m) => m.has(lk)).map((m) => m.get(lk)));
     const kn = knowLc.get(lk.toLowerCase());
     if (kn?.sources?.length) {
       const refs = kn.sources.slice(0, 12);
       // Internal seeds (registry / auto-seed) are not external evidence.
       const external = refs.some((r) => /z2m|zha|zigpy|deconz|blakadder|hubitat|forum|diag|issue|#\d|github|johan|iobroker|tasmota/i.test(String(r)));
-      ev.set('repo-knowledge', { source: 'repo-knowledge', refs, external });
+      ev.set('repo-knowledge|', { source: 'repo-knowledge', refs, external });
     }
-    if (curated.has(lk)) { const f = curated.get(lk); ev.set('curated', { source: 'curated', refs: f.refs, external: true, buttons: f.buttons, events: f.events, battery: f.battery }); }
+    if (curated.has(lk)) { const f = curated.get(lk); ev.set('curated|', { source: 'curated', refs: f.refs, external: true, buttons: f.buttons, events: f.events, battery: f.battery }); }
     const sources = [...ev.values()].map((s) => Object.fromEntries(Object.entries(s).filter(([, v]) => v != null)));
     for (const d of c.drivers) if (!driverInfo[d.id]) {
       const nonNative = d.capabilities.filter((x) => !HK_NATIVE.has(x.split('.')[0]));
@@ -232,4 +244,4 @@ function main() {
   console.log(JSON.stringify(doc._meta.counts));
 }
 if (require.main === module) main();
-module.exports = { parseZ2M, parseZHA, parseJohan, ID_RE, addRemovalTombstones };
+module.exports = { parseZ2M, parseZHA, parseJohan, ID_RE, addRemovalTombstones, evidenceKey, mergeEvidence };
