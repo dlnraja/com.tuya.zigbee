@@ -261,6 +261,27 @@
       }
     },
     {
+      "id": "est_load_w",
+      "type": "number",
+      "label": {
+        "en": "Est. load W (0=auto,-1=off)",
+        "fr": "Charge est. W (0=auto,-1=off)",
+        "de": "Last W (0=auto,-1=aus)",
+        "nl": "Last W (0=auto,-1=uit)"
+      },
+      "value": 0,
+      "min": -1
+    },
+    {
+      "id": "tuya_energy_source",
+      "type": "label",
+      "value": "default",
+      "label": {
+        "en": "Power value source",
+        "fr": "Origine de la puissance"
+      }
+    },
+    {
       "id": "power_scale",
       "type": "dropdown",
       "label": {
