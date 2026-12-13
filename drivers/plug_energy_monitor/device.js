@@ -266,7 +266,9 @@ class EnergyMonitorPlugDevice extends PhysicalButtonMixin(VirtualButtonMixin(Uni
       // v5.13.1: Initialize physical and virtual buttons
       // P3400 (#559): exact-couple ZCL scale authority (TS011F reports plain V/W/mA, 1/100 kWh) - after identity is filled
       try {
-        if (_includesCI(['_TZ3210_xzhnra8x', '_TZ3210_w0qqde0g'], mfr) && !this._zclAuthority) {
+        let authMfr = mfr;
+        if (!authMfr && typeof this.getManufacturerName === 'function') { authMfr = this.getManufacturerName() || ''; } // P3574
+        if (_includesCI(['_TZ3210_xzhnra8x', '_TZ3210_w0qqde0g'], authMfr) && !this._zclAuthority) {
           const { ZclScaleAuthority } = require('../../lib/energy/ZclScaleAuthority');
           this._zclAuthority = new ZclScaleAuthority(this);
           this._zclAuthority.attach(zclNode || this.zclNode);
@@ -279,7 +281,27 @@ class EnergyMonitorPlugDevice extends PhysicalButtonMixin(VirtualButtonMixin(Uni
   }
 
   // P3400 (#559): every energy write passes the scale authority (no-op for other couples)
+  // WHY(P3574 #559): the P3400 authority was only created in onNodeInit when zb_manufacturer_name was
+  // already filled; when identity lands later it was never attached and /10 voltage writes stayed visible.
+  // Attach it on the first energy write instead (one try per minute, exact couples only, no re-pair).
+  _p3574LazyAuthority(capability) {
+    if (this._zclAuthority || !/^(measure_power|measure_voltage|measure_current|meter_power)$/.test(String(capability))) { return; }
+    const t = Date.now();
+    if (this._p3574LastTry && t - this._p3574LastTry < 60000) { return; }
+    this._p3574LastTry = t;
+    try {
+      let mfr = this.getSetting?.('zb_manufacturer_name') || '';
+      if (!mfr && typeof this.getManufacturerName === 'function') { mfr = this.getManufacturerName() || ''; }
+      if (!_includesCI(['_TZ3210_xzhnra8x', '_TZ3210_w0qqde0g'], mfr) || !this.zclNode) { return; }
+      const { ZclScaleAuthority } = require('../../lib/energy/ZclScaleAuthority');
+      this._zclAuthority = new ZclScaleAuthority(this);
+      this._zclAuthority.attach(this.zclNode);
+      this.log('[ENERGY] P3574 scale authority attached late');
+    } catch (_e) { /* soft */ }
+  }
+
   async safeSetCapabilityValue(capability, value) {
+    if (!this._zclAuthority) { this._p3574LazyAuthority(capability); }
     const a = this._zclAuthority;
     return super.safeSetCapabilityValue(capability, a ? a.correct(capability, value) : value);
   }
