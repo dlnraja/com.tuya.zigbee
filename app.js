@@ -391,6 +391,10 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
       this.error('[ERR] Failed to register custom clusters:', err);
     }
 
+    // P3585: optional ZCL frame trace (OFF by default; setting zcl_debug_trace or env ZCL_DEBUG) + diag ring of recent ZCL writes.
+    // Inspired by gpmachado setupZclDebug (MIT). Observation only, never touches detection.
+    try { require('./lib/diagnostics/ZclFrameTrace').install(this); } catch (_e) { /* best-effort */ }
+
     try {
       this.flowCardManager = new FlowCardManager(this.homey);
       this.flowCardManager.registerAll();
