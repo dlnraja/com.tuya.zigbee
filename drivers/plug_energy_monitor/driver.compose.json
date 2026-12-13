@@ -745,6 +745,39 @@
         "de": "Herkunft des Leistungswerts",
         "nl": "Bron van de vermogenswaarde"
       }
+    },
+    {
+      "id": "measurement_poll_interval",
+      "type": "number",
+      "label": {
+        "en": "Measurement refresh (s)",
+        "fr": "Rafraichissement mesures (s)",
+        "de": "Messwert-Abfrage (s)",
+        "nl": "Meetwaarde vernieuwen (s)"
+      },
+      "value": 60,
+      "min": 0,
+      "max": 3600,
+      "step": 1,
+      "hint": {
+        "en": "How often W, A and V are read from the plug (10-3600 s, 0 = off). Lower = fresher values, more Zigbee traffic.",
+        "fr": "Frequence de lecture W, A et V (10-3600 s, 0 = arret). Plus bas = valeurs plus fraiches, plus de trafic Zigbee."
+      }
+    },
+    {
+      "id": "calc_power_from_current",
+      "type": "checkbox",
+      "label": {
+        "en": "Calculate W from V x A",
+        "fr": "Calculer W depuis V x A",
+        "de": "W aus V x A berechnen",
+        "nl": "W berekenen uit V x A"
+      },
+      "value": true,
+      "hint": {
+        "en": "When the plug reports 0 W but a current is flowing, show V x A (x power factor if reported) instead.",
+        "fr": "Si la prise indique 0 W alors qu'un courant circule, afficher V x A (x facteur de puissance si connu)."
+      }
     }
   ],
   "images": {
