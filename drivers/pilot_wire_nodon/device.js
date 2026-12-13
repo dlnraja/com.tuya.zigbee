@@ -38,11 +38,18 @@ class NodOnPilotWireCluster extends Cluster {
 try { Cluster.addCluster(NodOnPilotWireCluster); } catch (_e) { /* registry merge-by-id (P2931) */ }
 
 class PilotWireNodOnDevice extends ZigBeeDevice {
+  // P3594(a): 0xFC00 is not a required manifest cluster (spec 002 native-matrix gate, like P3591 ensureClusters): the
+  // instance is found on EP1, or created there at runtime (manufacturer cluster bound to the endpoint, frames routed by NAME).
   _pw() {
     const ep = this.zclNode && this.zclNode.endpoints && this.zclNode.endpoints[1];
-    if (!ep || !ep.clusters) {return null;}
-    return ep.clusters.nodonPilotWire
+    if (!ep) {return null;}
+    if (!ep.clusters) {ep.clusters = {};}
+    let pw = ep.clusters.nodonPilotWire
       || Object.values(ep.clusters).find((c) => c && c.constructor && c.constructor.ID === 0xFC00) || null;
+    if (!pw) {
+      try { pw = new NodOnPilotWireCluster(ep); ep.clusters.nodonPilotWire = pw; } catch (_e) { pw = null; }
+    }
+    return pw;
   }
 
   _meterFactor() {

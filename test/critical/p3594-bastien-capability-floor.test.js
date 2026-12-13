@@ -65,11 +65,16 @@ describe('P3594 NodOn SIN-4-FP-21 pilot-wire driver (best-evidence, unconfirmed 
       assert.ok(x.title.en && x.title.fr);
     }
   });
-  it('zigbee manifest: exact couple, cluster 0xFC00 + metering + onOff on EP1, reset meter is a maintenance action', () => {
+  it('zigbee manifest: exact couple, metering + onOff on EP1, 0xFC00 bound but not required (runtime), reset meter is a maintenance action', () => {
     const c = readJson('drivers/pilot_wire_nodon/driver.compose.json');
     assert.deepStrictEqual(c.zigbee.manufacturerName, ['NodOn']);
     assert.deepStrictEqual(c.zigbee.productId, ['SIN-4-FP-21']);
-    for (const id of [6, 1794, 64512]) { assert.ok(c.zigbee.endpoints['1'].clusters.includes(id), String(id)); }
+    for (const id of [6, 1794]) { assert.ok(c.zigbee.endpoints['1'].clusters.includes(id), String(id)); }
+    const a = readJson('app.json').drivers.find((d) => d.id === 'pilot_wire_nodon');
+    for (const z of [c.zigbee, a.zigbee]) {
+      assert.ok(!z.endpoints['1'].clusters.includes(64512), 'non-native 0xFC00 must not be a required pairing cluster');
+      assert.ok(z.endpoints['1'].bindings.includes(64512));
+    }
     assert.strictEqual(c.capabilitiesOptions['button.reset_meter'].maintenanceAction, true);
   });
   it('flow cards: mode changed trigger, mode is condition, set mode + reset meter actions', () => {
@@ -100,6 +105,27 @@ describe('P3594 NodOn SIN-4-FP-21 pilot-wire driver (best-evidence, unconfirmed 
     for (const k of ['_pw', '_meterFactor', 'setPilotWireMode', 'resetMeter', '_onMode', '_onEnergy', '_onPower']) { d[k] = proto[k]; }
     return d;
   }
+  it('0xFC00 runtime access: found on EP1 when exposed, created on an EP1 without it, mode still sent through it', async () => {
+    const shown = fake();
+    const pre = shown.zclNode.endpoints[1].clusters.nodonPilotWire;
+    assert.strictEqual(shown._pw(), pre);
+    const ep = { clusters: {} };
+    const d = fake(); d.zclNode = { endpoints: { 1: ep } };
+    const pw = d._pw();
+    assert.ok(pw instanceof Dev.NodOnPilotWireCluster);
+    assert.strictEqual(pw.constructor.ID, 0xFC00);
+    assert.strictEqual(ep.clusters.nodonPilotWire, pw);
+    assert.strictEqual(d._pw(), pw, 'created once, then reused');
+    assert.strictEqual(typeof pw.setMode, 'function');
+    assert.strictEqual(typeof pw.readAttributes, 'function');
+    const sent = [];
+    Object.defineProperty(pw, 'setMode', { value: async (x) => { sent.push(x.mode); }, configurable: true });
+    await d.setPilotWireMode('comfort');
+    assert.deepStrictEqual(sent, [1]);
+    assert.strictEqual(d.caps.pilot_wire_mode, 'comfort');
+    const none = fake(); none.zclNode = { endpoints: {} };
+    assert.strictEqual(none._pw(), null);
+  });
   it('mode codec matches zhc / ZHA exactly (off 0 .. comfort_-2 5), unknown codes ignored', () => {
     MODES.forEach((m, i) => { assert.strictEqual(Dev.modeToCode(m), i); assert.strictEqual(Dev.codeToMode(i), m); });
     assert.strictEqual(Dev.codeToMode(6), null); assert.strictEqual(Dev.modeToCode('boost'), null);
