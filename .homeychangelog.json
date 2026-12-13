@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.305": {
+    "en": "Changed: pure-ZCL switches - no false 0xEF00, one verified power-on method.",
+    "fr": "Modifié : pure-ZCL switches - no false 0xEF00, one verified power-on method."
+  },
   "1.0.304": {
     "en": "Fixed: general reliability (TS0003, TS011F).",
     "fr": "Corrigé : fiabilité générale (TS0003, TS011F)."
