@@ -1,7 +1,7 @@
 # Weekly Sovereign Loop
 
-Generated: 2026-12-06T15:50:30.177Z
-Version: **9.0.1673** · Branch: `master`
+Generated: 2026-12-13T21:56:03.101Z
+Version: **9.0.1699** · Branch: `master`
 
 ## Quota policy
 - Cursor Automation = thin weekly brain (read report → bounded reliability fixes)
@@ -40,44 +40,37 @@ Version: **9.0.1673** · Branch: `master`
 - ❌ `self-improve.yml` — workflow not found
 
 ## Recent workflow runs
-- [in_progress] Weekly Sovereign Loop (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668972473
-- [success] Homey App Validate (all levels) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668851885
-- [in_progress] Node 22 runtime tests (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668849469
-- [success] 🛡️ Unified CI/CD Orchestrator (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668847274
-- [success] 🔍 Syntax Check & SDK3 Validation (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668844797
-- [success] Bastien Promote Upstream (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668380226
-- [in_progress] Auto-Publish on Push (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668283561
-- [success] Bastien diag auto-reply (P3110) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668283398
-- [skipped] CI autofix (P3048, no AI) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47667480419
-- [skipped] CI autofix (P3048, no AI) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47666556297
+- [skipped] CI autofix (P3048, no AI) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49169200159
+- [skipped] CI autofix (P3048, no AI) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49169086553
+- [in_progress] code-quality (`stable-v5`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973581
+- [in_progress] Autonomous review (`stable-v5`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973539
+- [in_progress] Node 22 runtime tests (`stable-v5`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973537
+- [success] CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) (`stable-v5`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973529
+- [in_progress] 🤖 Auto-Fix + Publish Pipeline (`stable-v5`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973520
+- [in_progress] 🚀 Publish Stable to Test (`stable-v5`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973511
+- [success] Doc Coverage (P3032) (`stable-v5`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973510
+- [success] Capability coherence audit (P3136) (`stable-v5`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973507
 
 ## Publish / validate related
-- [success] Homey App Validate (all levels) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668851885
-- [in_progress] Auto-Publish on Push — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/47668283561
+- [in_progress] 🤖 Auto-Fix + Publish Pipeline — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973520
+- [in_progress] 🚀 Publish Stable to Test — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973511
+- [success] Homey App Validate (all levels) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49168973488
 
 ## Open issues
-- [#694](https://github.com/dlnraja/com.tuya.zigbee/issues/694) — about: thermostat — `_TZE284_agcxaw3f` `TS0601`
-- [#693](https://github.com/dlnraja/com.tuya.zigbee/issues/693) — about: pairing — `_TZE204_vw5ufrvc` `TS0601`
-- [#692](https://github.com/dlnraja/com.tuya.zigbee/issues/692) — about: error
-- [#686](https://github.com/dlnraja/com.tuya.zigbee/issues/686) — about: button — `_TZ3000_kt7obmnn` `TS0042`
+- [#771](https://github.com/dlnraja/com.tuya.zigbee/issues/771) — about: switch, energy, request — `_TZ3000_lvhy15ix` `TS0003`
+- [#767](https://github.com/dlnraja/com.tuya.zigbee/issues/767) — about: unclassified
 - [#683](https://github.com/dlnraja/com.tuya.zigbee/issues/683) — about: pairing — `_TZE200_rhgsbacq` `TS0601`
 - [#682](https://github.com/dlnraja/com.tuya.zigbee/issues/682) — about: unclassified
-- [#681](https://github.com/dlnraja/com.tuya.zigbee/issues/681) — about: plug, button, energy
-- [#680](https://github.com/dlnraja/com.tuya.zigbee/issues/680) — about: plug
-- [#674](https://github.com/dlnraja/com.tuya.zigbee/issues/674) — about: climate sensor, request
 - [#632](https://github.com/dlnraja/com.tuya.zigbee/issues/632) — about: thermostat — `_TZE204_ltwbm23f` `TS0601`
-- [#584](https://github.com/dlnraja/com.tuya.zigbee/issues/584) — about: `TS0601`
-- [#581](https://github.com/dlnraja/com.tuya.zigbee/issues/581) — about: unclassified
 - [#559](https://github.com/dlnraja/com.tuya.zigbee/issues/559) — about: unclassified
 - [#557](https://github.com/dlnraja/com.tuya.zigbee/issues/557) — about: unclassified
-- [#550](https://github.com/dlnraja/com.tuya.zigbee/issues/550) — about: unclassified
 
 ## Open PRs
 - none
 
 ## Cursor brain — do this week (max)
 - **P1**: Human issues remain open — verify FP/runtime fixes silently; do not mass-close needs-maintainer.
-  - [#694](https://github.com/dlnraja/com.tuya.zigbee/issues/694) — about: thermostat — `_TZE284_agcxaw3f` `TS0601` · [#693](https://github.com/dlnraja/com.tuya.zigbee/issues/693) — about: pairing — `_TZE204_vw5ufrvc` `TS0601` · [#692](https://github.com/dlnraja/com.tuya.zigbee/issues/692) — about: error · [#686](https://github.com/dlnraja/com.tuya.zigbee/issues/686) — about: button — `_TZ3000_kt7obmnn` `TS0042` · [#683](https://github.com/dlnraja/com.tuya.zigbee/issues/683) — about: pairing — `_TZE200_rhgsbacq` `TS0601` · [#682](https://github.com/dlnraja/com.tuya.zigbee/issues/682) — about: unclassified · [#681](https://github.com/dlnraja/com.tuya.zigbee/issues/681) — about: plug, button, energy · [#680](https://github.com/dlnraja/com.tuya.zigbee/issues/680) — about: plug · [#674](https://github.com/dlnraja/com.tuya.zigbee/issues/674) — about: climate sensor, request · [#632](https://github.com/dlnraja/com.tuya.zigbee/issues/632) — about: thermostat — `_TZE204_ltwbm23f` `TS0601`
+  - [#771](https://github.com/dlnraja/com.tuya.zigbee/issues/771) — about: switch, energy, request — `_TZ3000_lvhy15ix` `TS0003` · [#767](https://github.com/dlnraja/com.tuya.zigbee/issues/767) — about: unclassified · [#683](https://github.com/dlnraja/com.tuya.zigbee/issues/683) — about: pairing — `_TZE200_rhgsbacq` `TS0601` · [#682](https://github.com/dlnraja/com.tuya.zigbee/issues/682) — about: unclassified · [#632](https://github.com/dlnraja/com.tuya.zigbee/issues/632) — about: thermostat — `_TZE204_ltwbm23f` `TS0601`
 - **P0**: Local gates failing: dualClaim — fix before any publish.
 - **P1**: Some workflow dispatches failed (check GH_PAT / workflow names): mega-crawl.yml, gmail-diagnostics.yml, forum-poll.yml, auto-bot-issue-triage.yml, publish-diagnose.yml, safe-sync-stable.yml, self-improve.yml
 
