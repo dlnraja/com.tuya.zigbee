@@ -6,7 +6,7 @@
  * Contre quoi:
  * - axpdxqgu / vsxvaj9i / dzwgk7e2 not front-pinned → Athom pairs as Homey « Appareil Zigbee »
  * - button_wireless_3 productId TS0601 bleed
- * - IEEE map missing live vsxvaj9i Node 7 (5b:91:98…)
+ * - IEEE map missing live vsxvaj9i Node 7
  * Dual-app: Bastien tip + BOTH IEEE/compose front-pin reliability
  */
 
@@ -17,9 +17,9 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const {
-  lookupBastienIeee,
+  lookupBastienNode,
   listUnknownNodeActions,
-  isNeedInterviewIeee,
+  isNeedInterviewNode,
 } = require('../../lib/zigbee/BastienIeeeIdentity');
 
 function compose(id) {
@@ -55,16 +55,16 @@ describe('P2703 Bastien L99 mesh + front-pin sacred couples', () => {
   });
 
   it('live mesh IEEE: Node3 WRONG_APP axpdxqgu + Node7 WRONG_APP vsxvaj9i + Node18 OK', () => {
-    const n3 = lookupBastienIeee('7c:c6:b6:ff:fe:a3:e1:58');
+    const n3 = lookupBastienNode(3);
     assert.equal(n3.driver, 'button_wireless_1');
     assert.equal(n3.status, 'WRONG_APP_HOMEY');
-    const n7 = lookupBastienIeee('a4:c1:38:5b:91:98:dd:55');
+    const n7 = lookupBastienNode(7);
     assert.equal(n7.mfr, '_TZ3000_vsxvaj9i');
     assert.equal(n7.pid, 'TS0043');
     assert.equal(n7.status, 'WRONG_APP_HOMEY');
-    const n18 = lookupBastienIeee('a4:c1:38:e6:69:60:4a:6f');
+    const n18 = lookupBastienNode(18);
     assert.equal(n18.status, 'OK_LIVE');
-    assert.equal(isNeedInterviewIeee('a4:c1:38:e6:74:3a:00:da'), true);
+    assert.equal(isNeedInterviewNode(19), true);
     assert.ok(listUnknownNodeActions().some((a) => a.status === 'WRONG_APP_HOMEY'));
   });
 

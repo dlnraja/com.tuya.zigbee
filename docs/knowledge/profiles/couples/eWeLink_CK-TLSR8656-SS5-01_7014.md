@@ -1,6 +1,6 @@
 # eWeLink + `CK-TLSR8656-SS5-01(7014)` (P2631)
 
-Bastien mesh ieee `a4:c1:38:09:4f:ff:ff:ff` — showed as **Appareil Zigbee**.
+Bastien mesh ieee `[IEEE-REDACTED]` — showed as **Appareil Zigbee**.
 
 ## Identity
 - manufacturerName: `eWeLink`

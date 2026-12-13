@@ -156,7 +156,6 @@
       "status": "live-house",
       "enrichedAt": "2026-09-20",
       "note": "P2630 interview lock ? update tip then remove+re-pair",
-      "ieee": "7c:c6:b6:ff:fe:a3:e1:58",
       "interview": {
         "ep1Clusters": [
           0,
@@ -536,7 +535,6 @@
       "source": "live-interview-2026-09-20",
       "status": "live-house",
       "note": "Was virtualdriverzigbee socket ? re-pair to 3-Button Wireless Controller",
-      "ieee": "a4:c1:38:f6:3d:2d:c9:79",
       "enrichedAt": "2026-09-20",
       "interview": {
         "deviceType": "enddevice",
@@ -595,7 +593,6 @@
       "source": "live-mesh-P2631",
       "status": "live-house",
       "note": "TH sensor Z2M ? re-pair from Appareil Zigbee; never button 7000",
-      "ieee": "a4:c1:38:09:4f:ff:ff:ff",
       "enrichedAt": "2026-09-20",
       "protocol": "zcl_th",
       "noEf00": true
@@ -633,7 +630,6 @@
       {
         "nwk": 0,
         "name": "Homey Pro de Bastien",
-        "ieee": "b0:c7:de:ff:fe:56:51:0b",
         "role": "coordinator",
         "mfr": "Athom B.V.",
         "pid": "Homey Pro",
@@ -642,7 +638,6 @@
       {
         "nwk": 1,
         "name": "Radiateur Salon",
-        "ieee": "0c:2a:6f:ff:fe:dd:4e:5b",
         "role": "router",
         "mfr": "NodOn",
         "pid": "SIN-4-FP-21",
@@ -651,7 +646,6 @@
       {
         "nwk": 2,
         "name": "Radiateur Cuisine",
-        "ieee": "0c:2a:6f:ff:fe:dd:4e:9f",
         "role": "router",
         "mfr": "NodOn",
         "pid": "SIN-4-FP-21",
@@ -660,7 +654,6 @@
       {
         "nwk": 3,
         "name": "Bouton mural 3ch",
-        "ieee": "7c:c6:b6:ff:fe:a3:e1:58",
         "role": "enddevice",
         "mfr": "_TZ3000_axpdxqgu",
         "pid": "TS0041",
@@ -671,7 +664,6 @@
       {
         "nwk": 4,
         "name": "salon/cuisine",
-        "ieee": "a4:c1:38:09:4f:ff:ff:ff",
         "role": "enddevice",
         "mfr": "eWeLink",
         "pid": "CK-TLSR8656-SS5-01(7014)",
@@ -682,7 +674,6 @@
       {
         "nwk": 5,
         "name": "Eclairage salle de bain",
-        "ieee": "a4:c1:38:36:fc:67:c7:fd",
         "role": "router",
         "mfr": "HOBEIAN",
         "pid": "ZG-301Z",
@@ -693,7 +684,6 @@
       {
         "nwk": 6,
         "name": "Eclairage cuisine",
-        "ieee": "a4:c1:38:4a:7d:ee:5a:50",
         "role": "router",
         "mfr": "HOBEIAN",
         "pid": "ZG-301Z",
@@ -703,7 +693,6 @@
       {
         "nwk": 7,
         "name": "Dressing",
-        "ieee": "a4:c1:38:5d:32:e1:74:f9",
         "role": "router",
         "mfr": "HOBEIAN",
         "pid": "ZG-301Z",
@@ -713,7 +702,6 @@
       {
         "nwk": 8,
         "name": "Interrupteur table cuisine",
-        "ieee": "a4:c1:38:75:40:80:00:b7",
         "role": "router",
         "mfr": "HOBEIAN",
         "pid": "ZG-301Z",
@@ -723,7 +711,6 @@
       {
         "nwk": 9,
         "name": "Sous sol",
-        "ieee": "a4:c1:38:a0:cf:8c:0f:7a",
         "role": "enddevice",
         "mfr": "_TZ3000_fllyghyj",
         "pid": "SNZB-02",
@@ -733,7 +720,6 @@
       {
         "nwk": 10,
         "name": "Unknown Node",
-        "ieee": "a4:c1:38:ac:ed:30:d7:a5",
         "role": "enddevice",
         "mfr": "_TZE284_vvmbj46n",
         "pid": "TS0601",
@@ -745,7 +731,6 @@
       {
         "nwk": 11,
         "name": "Chambre principal",
-        "ieee": "a4:c1:38:ae:80:88:4c:e2",
         "role": "router",
         "mfr": "HOBEIAN",
         "pid": "ZG-301Z",
@@ -755,7 +740,6 @@
       {
         "nwk": 12,
         "name": "chambre principal",
-        "ieee": "a4:c1:38:b2:2c:24:81:b1",
         "role": "enddevice",
         "mfr": "_TZ3000_fllyghyj",
         "pid": "SNZB-02",
@@ -765,7 +749,6 @@
       {
         "nwk": 13,
         "name": "couloir haut",
-        "ieee": "a4:c1:38:b9:0f:aa:b7:f2",
         "role": "router",
         "mfr": "HOBEIAN",
         "pid": "ZG-301Z",
@@ -775,7 +758,6 @@
       {
         "nwk": 14,
         "name": "Appareil Zigbee",
-        "ieee": "a4:c1:38:bb:8f:37:ee:17",
         "role": "enddevice",
         "mfr": "_TZ3000_dzwgk7e2",
         "pid": "TS0042",
@@ -786,7 +768,6 @@
       {
         "nwk": 15,
         "name": "Salle de bain",
-        "ieee": "a4:c1:38:c1:17:76:42:f4",
         "role": "enddevice",
         "mfr": "_TZ3000_fllyghyj",
         "pid": "SNZB-02",
@@ -796,7 +777,6 @@
       {
         "nwk": 16,
         "name": "Eclairage bas couloir",
-        "ieee": "a4:c1:38:df:c0:e6:90:2a",
         "role": "router",
         "mfr": "HOBEIAN",
         "pid": "ZG-301Z",
@@ -806,7 +786,6 @@
       {
         "nwk": 17,
         "name": "Chambre Ami",
-        "ieee": "a4:c1:38:e1:01:b7:f1:a4",
         "role": "router",
         "mfr": "HOBEIAN",
         "pid": "ZG-301Z",
@@ -816,7 +795,6 @@
       {
         "nwk": 18,
         "name": "Unknown Node",
-        "ieee": "a4:c1:38:f6:3d:2d:c9:79",
         "role": "enddevice",
         "mfr": null,
         "pid": null,
@@ -831,7 +809,6 @@
       {
         "nwk": 19,
         "name": "Eclairage salon",
-        "ieee": "a4:c1:38:f7:14:92:cb:c8",
         "role": "router",
         "mfr": "_TZ3000_ltt60asa",
         "pid": "TS0004",

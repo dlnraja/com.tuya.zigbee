@@ -767,7 +767,7 @@
       "user": "meter91",
       "created": "2026-08-31T10:04:11.453Z",
       "deleted": false,
-      "text": "switch still comes on as unknown device driver missing. Interview is timing out Diagnostic report ID: 2b0b4e4f-971e-4e1f-8d32-09d255e232d0 Device State: { “availability”: undefined , “zigbee_error”: undefined , “zigbee_ready”: booltrue , “zigbee_state”: { “currentCommand”: string\"IDLE\" } , 1 item “controllerState”: { “channel”: int11 , “panId”: string\"3F3D\" , “extPanId”: string\"\" , “ieeeAddr”: string\"\" , “extendedPanId”: string\"c7:09:c9:7a:32:a8:8e:e8\" , “IEEEAddress”: string\"00:12:4b:00:1b:44:e9:73\" , “networkKey”: xxx , “currentCommand”: string\"IDLE\" , “softwareVersion”: string\"2.6.3-2023112",
+      "text": "switch still comes on as unknown device driver missing. Interview is timing out Diagnostic report ID: 2b0b4e4f-971e-4e1f-8d32-09d255e232d0 Device State: { “availability”: undefined , “zigbee_error”: undefined , “zigbee_ready”: booltrue , “zigbee_state”: { “currentCommand”: string\"IDLE\" } , 1 item “controllerState”: { “channel”: int11 , “panId”: string\"3F3D\" , “extPanId”: string\"\" , “ieeeAddr”: string\"\" , “extendedPanId”: string\"[IEEE-REDACTED]\" , “IEEEAddress”: string\"[IEEE-REDACTED]\" , “networkKey”: xxx , “currentCommand”: string\"IDLE\" , “softwareVersion”: string\"2.6.3-2023112",
       "imgs": [],
       "uuids": [
         "2b0b4e4f-971e-4e1f-8d32-09d255e232d0"

@@ -529,7 +529,7 @@
       "issues": [
         "unknown"
       ],
-      "excerpt": "Hi followin Databfrom the Settings Page unknown device: Manufacturer ID: _TZ300_kalzta4 Produkt ID: TS004F enddevice Device ID: a4:c1:38:4b:26:a7:cc:c0 br manfr",
+      "excerpt": "Hi followin Databfrom the Settings Page unknown device: Manufacturer ID: _TZ300_kalzta4 Produkt ID: TS004F enddevice Device ID: [IEEE-REDACTED] br manfr",
       "dualApp": {
         "track": "REVIEW",
         "reason": "Manual classification — see DUAL_APP_VISION.md"
@@ -4125,7 +4125,7 @@
       "issues": [
         "gang"
       ],
-      "excerpt": "Here is a 2 gang wall switch : \"ids\": { \"modelId\": \"TS0002\", \"manufacturerName\": \"_TZ3000_ruxexjfz\" }, \"endpoints\": { \"ieeeAddress\": \"a4:c1:38:7c:56:44:45:d7\", ",
+      "excerpt": "Here is a 2 gang wall switch : \"ids\": { \"modelId\": \"TS0002\", \"manufacturerName\": \"_TZ3000_ruxexjfz\" }, \"endpoints\": { \"ieeeAddress\": \"[IEEE-REDACTED]\", ",
       "dualApp": {
         "track": "BOTH",
         "reason": "Reliability / pairing / sacred couple — master soak then stable backport"

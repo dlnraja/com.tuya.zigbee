@@ -11,9 +11,10 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const {
-  lookupBastienIeee,
+  lookupBastienNode,
+  lookupBastienPrior,
   listUnknownNodeActions,
-  isNeedInterviewIeee,
+  isNeedInterviewNode,
 } = require('../../lib/zigbee/BastienIeeeIdentity');
 
 function compose(id) {
@@ -29,8 +30,8 @@ function hasMfr(j, mfr) {
 }
 
 describe('P2667 Bastien Unknown recognize + HOBEIAN light class', () => {
-  it('IEEE 7c:c6:b6… → axpdxqgu+TS0041 → button_wireless_1', () => {
-    const hit = lookupBastienIeee('7c:c6:b6:ff:fe:a3:e1:58');
+  it('Node → axpdxqgu+TS0041 → button_wireless_1', () => {
+    const hit = lookupBastienNode(3);
     assert.ok(hit);
     assert.equal(hit.driver, 'button_wireless_1');
     assert.equal(hit.pid, 'TS0041');
@@ -39,8 +40,8 @@ describe('P2667 Bastien Unknown recognize + HOBEIAN light class', () => {
     assert.ok([].concat(j.zigbee.productId || []).includes('TS0041'));
   });
 
-  it('IEEE a4:c1:38:bb:8f… → dzwgk7e2+TS0042 → button_wireless_2', () => {
-    const hit = lookupBastienIeee('a4:c1:38:bb:8f:37:ee:17');
+  it('Node → dzwgk7e2+TS0042 → button_wireless_2', () => {
+    const hit = lookupBastienNode(14);
     assert.ok(hit);
     assert.equal(hit.driver, 'button_wireless_2');
     const j = compose('button_wireless_2');
@@ -68,20 +69,20 @@ describe('P2667 Bastien Unknown recognize + HOBEIAN light class', () => {
 
   // WHY(P2694 / Bastien DevTools 2026-09-23): live TS0042 IEEE moved; 3-btn may be OFF_MESH or Homey Appareil Zigbee
   it('P2694/P2703 live mesh IEEE: TS0042 e6:69 OK + vsxvaj9i map + Node19 NEED_INTERVIEW', () => {
-    const liveTs0042 = lookupBastienIeee('a4:c1:38:e6:69:60:4a:6f');
+    const liveTs0042 = lookupBastienNode(18);
     assert.equal(liveTs0042.mfr, '_TZ3000_dzwgk7e2');
     assert.equal(liveTs0042.pid, 'TS0042');
     assert.equal(liveTs0042.status, 'OK_LIVE');
-    const stale = lookupBastienIeee('a4:c1:38:bb:8f:37:ee:17');
+    const stale = lookupBastienNode(14);
     assert.equal(stale.status, 'STALE_GHOST');
-    const th = lookupBastienIeee('a4:c1:38:c1:17:76:42:f4');
+    const th = lookupBastienNode(15);
     assert.equal(th.driver, 'climate_sensor');
     assert.equal(th.status, 'UNKNOWN_LIVE');
-    const ts0043Prior = lookupBastienIeee('a4:c1:38:f6:3d:2d:c9:79');
+    const ts0043Prior = lookupBastienPrior('ts0043');
     assert.equal(ts0043Prior.driver, 'button_wireless_3');
-    const ts0043Live = lookupBastienIeee('a4:c1:38:5b:91:98:dd:55');
+    const ts0043Live = lookupBastienNode(7);
     assert.equal(ts0043Live.status, 'WRONG_APP_HOMEY');
-    assert.equal(lookupBastienIeee('a4:c1:38:e6:74:3a:00:da'), null);
-    assert.equal(isNeedInterviewIeee('a4:c1:38:e6:74:3a:00:da'), true);
+    assert.equal(lookupBastienNode(19), null);
+    assert.equal(isNeedInterviewNode(19), true);
   });
 });

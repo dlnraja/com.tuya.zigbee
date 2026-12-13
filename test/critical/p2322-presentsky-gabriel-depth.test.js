@@ -48,11 +48,11 @@ describe('P2322 PresentSky dimmer + Gabriel 4gang', () => {
 
   it('heal accepts colon IEEE from PresentSky interview', () => {
     const { _looksLikeIeee, healZigbeeNodeIdentity } = require('../../lib/io/healZigbeeNodeIdentity');
-    assert.ok(_looksLikeIeee('a4:c1:38:d8:d7:89:0d:43'));
+    assert.ok(_looksLikeIeee('00:11:22:33:44:55:66:77'));
     const zclNode = {};
     const device = {
       zclNode,
-      node: { ieeeAddress: 'a4:c1:38:d8:d7:89:0d:43' },
+      node: { ieeeAddress: '00:11:22:33:44:55:66:77' },
       getData: () => ({}),
       getSetting: () => null,
       getStoreValue: () => null,

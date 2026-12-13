@@ -113,7 +113,6 @@ class Button1GangDevice extends ButtonDevice {
           clustersEp1: [0, 1, 6],
           noEf00: true,
           noE000: true,
-          ieeeHint: '7c:c6:b6:ff:fe:a3:e1:58',
         };
         this.log('[P2630] TS0041 sticky interview profile (0xFD only, battery EP1, no EF00/E000)');
       }
@@ -304,7 +303,7 @@ function enrichDocs() {
   fs.mkdirSync(path.dirname(couplePath), { recursive: true });
   fs.writeFileSync(couplePath, `# \`_TZ3000_axpdxqgu\` + \`TS0041\` (P2630)
 
-Bastien live Homey interview (ieee \`7c:c6:b6:ff:fe:a3:e1:58\`).
+Bastien live Homey interview (ieee \`[IEEE-REDACTED]\`).
 
 ## Identity
 - manufacturerName: \`_TZ3000_axpdxqgu\`
@@ -365,7 +364,7 @@ function enrichSsotRegistry() {
       source: 'live-homey-interview-P2630',
       status: 'live-house',
       enrichedAt: '2026-09-20',
-      ieee: '7c:c6:b6:ff:fe:a3:e1:58',
+      ieee: '[IEEE-REDACTED]',
       interview: {
         ep1Clusters: [0, 1, 6],
         ep1Out: [25, 10],

@@ -7,7 +7,7 @@
 
 | Item | Status |
 |------|--------|
-| `_TZ3000_vsxvaj9i`+TS0043 (3-btn) | **OFF MESH** — IEEE `a4:c1:38:f6:3d:2d:c9:79` absent |
+| `_TZ3000_vsxvaj9i`+TS0043 (3-btn) | **OFF MESH** — IEEE `[IEEE-REDACTED]` absent |
 | `_TZ3000_dzwgk7e2`+TS0042 (2-btn) | **ON MESH** Node 17 — last seen **3h**, LQI 80, route via NodOn |
 | Unknown Nodes | 4 — 3 mapped, 1 NEED_INTERVIEW |
 | HOBEIAN ZG-301Z fleet | Healthy routers (lights) |
@@ -19,7 +19,7 @@ The 3-button remote is **not on the Zigbee network** right now (no IEEE match). 
 
 ## Why TS0042 slow / ghost other lamp
 
-Node 17 (`a4:c1:38:e6:69:60:4a:6f`):
+Node 17 (`[IEEE-REDACTED]`):
 - Sleepy enddevice, **last seen 3 hours** → presses must wake + climb path `0→NodOn→remote`
 - Weak LQI (80) via **Radiateur Cuisine** (NodOn), not a nearby HOBEIAN ZG-301Z
 - Tip **≥1.0.69** (P2693) kills phantom-gang + LevelControl invent; mesh path still needs re-pair closer to a light router
@@ -28,10 +28,10 @@ Node 17 (`a4:c1:38:e6:69:60:4a:6f`):
 
 | Nwk | IEEE | Couple | Driver | Action |
 |-----|------|--------|--------|--------|
-| 3 | `7c:c6:b6:ff:fe:a3:e1:58` | `_TZ3000_axpdxqgu`+TS0041 | `button_wireless_1` | Remove → re-pair Bastien 1-btn |
-| 13 | `a4:c1:38:bb:8f:37:ee:17` | stale ghost of old TS0042 | — | **Remove orphan only** (live remote = Node 17) |
-| 14 | `a4:c1:38:c1:17:76:42:f4` | `_TZ3000_fllyghyj`+SNZB-02 | `climate_sensor` | Remove → re-pair Climate |
-| 18 | `a4:c1:38:e6:74:3a:00:da` | **NEED_INTERVIEW** | — | Do not invent — open node → copy mfr+pid after wake |
+| 3 | `[IEEE-REDACTED]` | `_TZ3000_axpdxqgu`+TS0041 | `button_wireless_1` | Remove → re-pair Bastien 1-btn |
+| 13 | `[IEEE-REDACTED]` | stale ghost of old TS0042 | — | **Remove orphan only** (live remote = Node 17) |
+| 14 | `[IEEE-REDACTED]` | `_TZ3000_fllyghyj`+SNZB-02 | `climate_sensor` | Remove → re-pair Climate |
+| 18 | `[IEEE-REDACTED]` | **NEED_INTERVIEW** | — | Do not invent — open node → copy mfr+pid after wake |
 
 ## Healthy (no action)
 
