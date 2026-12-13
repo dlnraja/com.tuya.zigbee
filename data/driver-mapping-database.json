@@ -31798,6 +31798,17 @@
         "measure_radio_stability",
         "measure_maintenance_score"
       ]
+    },
+    "pilot_wire_nodon": {
+      "name": "NodOn pilot wire heating module",
+      "class": "heater",
+      "capabilities": [
+        "pilot_wire_mode",
+        "onoff",
+        "measure_power",
+        "meter_power",
+        "button.reset_meter"
+      ]
     }
   },
   "parsers": {

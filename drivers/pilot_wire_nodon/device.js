@@ -23,7 +23,7 @@ const NODON_MFR = 0x128B;
 const METER_DEFAULTS = { multiplier: 1, divisor: 1000 };
 const MODES = ['off', 'comfort', 'eco', 'frost_protection', 'comfort_-1', 'comfort_-2'];
 const modeToCode = (m) => { const i = MODES.indexOf(String(m)); return i < 0 ? null : i; };
-const codeToMode = (c) => (Number.isInteger(c) && c >= 0 && c < MODES.length ? MODES[c] : null);
+const codeToMode = (c) => Number.isInteger(c) && c >= 0 && c < MODES.length ? MODES[c] : null;
 
 class NodOnPilotWireCluster extends Cluster {
   static get ID() { return 0xFC00; }
