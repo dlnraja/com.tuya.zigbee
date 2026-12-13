@@ -635,7 +635,7 @@
       <code>[{"dp":18,"capability":"measure_temperature","datatype":"value","divisor":10,"min":-20,"max":60}]</code>
       (keys: dp, capability, datatype raw/bool/value/string/enum/bitmap, divisor, multiplier, offset, min, max, step, decimals, units, invert, map, disabled). min/max/step/decimals/units also change the slider / tile range of measure_*, meter_* and target_* capabilities in the Homey app.</p>
     <button type="button" id="iotRefresh">Refresh</button>
-    <button type="button" id="iotExport">Export feedback (anonymized)</button>
+    <button type="button" id="iotExport">Export Community Profile (anonymized)</button>
     <pre id="iotList" style="max-height:320px;overflow:auto;white-space:pre-wrap;font-size:11px"></pre>
     <label>Scope <select id="iotScope"><option value="device">This device</option><option value="model">Model (manufacturerName|productId)</option></select></label>
     <input id="iotTarget" placeholder="deviceId or MFR|PID" style="width:100%">
@@ -645,6 +645,13 @@
       <input id="iotFbDevice" placeholder="deviceId" style="width:40%"> <input id="iotFbDp" placeholder="DP" style="width:12%"> <input id="iotFbCap" placeholder="capability" style="width:30%">
       <button type="button" data-verdict="confirm" class="iotFb">Confirm</button>
       <button type="button" data-verdict="reject" class="iotFb">Wrong</button>
+      <label><input type="checkbox" id="iotFbProvision"> add the capability if missing (read-only measure/meter/alarm)</label>
+    </div>
+    <div>
+      <input id="iotQDevice" placeholder="deviceId" style="width:40%"> <input id="iotQChannel" placeholder="dp:18 or cap:measure_temperature@ef00:18" style="width:40%">
+      <button type="button" data-action="mask" class="iotQ">Mask</button>
+      <button type="button" data-action="unmask" class="iotQ">Unmask</button>
+      <button type="button" data-action="auto" class="iotQ">Auto</button>
     </div>
     <textarea id="iotOut" rows="6" style="width:100%" readonly></textarea>
   </div>
@@ -1207,6 +1214,9 @@
               lines.push('   DP' + p.dp + ' ' + p.datatype + ' n=' + p.n + ' min=' + p.min + ' max=' + p.max + (p.applied ? ' APPLIED ' + p.applied.capability + '/' + p.applied.divisor + ' (' + p.applied.src + ')' : '') + (top ? ' | ' + top : ''));
             });
             (s.overrides || []).forEach(function (o) { lines.push('   override DP' + o.dp + ' -> ' + (o.capability || 'disabled') + ' (' + o.source + ')'); });
+            (s.quarantine || []).forEach(function (q) { lines.push('   ' + (q.quarantined ? 'QUARANTINED ' : 'watch ') + q.channel + ' - ' + (q.reason || '') + (q.user ? ' [user ' + q.user + ']' : '') + (q.phantom ? ' [phantom EF00]' : '')); });
+            (s.siblings || []).forEach(function (g) { lines.push('   sibling profile #' + g.profile + ' similarity ' + g.similarity + ' (' + g.sharedDps + ' DPs)'); });
+            if (s.passive) lines.push('   (passive observation window - nothing auto-applied yet)');
           });
           $('iotList').textContent = lines.length ? lines.join('\n') : 'Nothing learned yet.';
         });
@@ -1223,11 +1233,16 @@
         };
         Array.prototype.forEach.call(document.querySelectorAll('.iotFb'), function (b) {
           b.onclick = function () {
-            api('POST', '/iot-inference/feedback', { deviceId: $('iotFbDevice').value.trim(), dp: Number($('iotFbDp').value), capability: $('iotFbCap').value.trim() || undefined, verdict: b.getAttribute('data-verdict') }, function (res) { out(res); refresh(); });
+            api('POST', '/iot-inference/feedback', { deviceId: $('iotFbDevice').value.trim(), dp: Number($('iotFbDp').value), capability: $('iotFbCap').value.trim() || undefined, verdict: b.getAttribute('data-verdict'), provision: !!($('iotFbProvision') && $('iotFbProvision').checked) }, function (res) { out(res); refresh(); });
           };
         });
       }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+      function bindQ() {
+        Array.prototype.forEach.call(document.querySelectorAll('.iotQ'), function (b) {
+          b.onclick = function () { api('POST', '/iot-inference/quarantine', { deviceId: $('iotQDevice').value.trim(), channel: $('iotQChannel').value.trim(), action: b.getAttribute('data-action') }, function (res) { out(res); refresh(); }); };
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', bind); document.addEventListener('DOMContentLoaded', bindQ); } else { bind(); bindQ(); }
     })();
   <\/script>
 </body>

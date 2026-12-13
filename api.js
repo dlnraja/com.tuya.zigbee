@@ -254,6 +254,10 @@ module.exports = {
     return require('./lib/intelligence/InferenceApi').feedback(homey, body || {});
   },
 
+  async postIotInferenceQuarantine({ homey, body }) {
+    return require('./lib/intelligence/InferenceApi').quarantine(homey, body || {});
+  },
+
   async getIotInferenceExport({ homey }) {
     let v = null;
     try { v = homey.manifest && homey.manifest.version; } catch (_e) { v = null; }

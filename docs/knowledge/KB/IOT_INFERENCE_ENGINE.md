@@ -104,3 +104,50 @@ declare a text setting iot_dp_overrides (default "") and it is parsed automatica
 ## Tests
 
 test/critical/p3578-iot-inference-engine.test.js (dual runner).
+
+
+## v2 - P3581 Local IoT AI / self-learning inference (t1168u)
+
+New modules (lib/intelligence/, still a leaf layer; extra require only of the shipped data file
+../zigbee/data/unknown-dp-catalog.json):
+
+| File | Role |
+|------|------|
+| CatalogSimilarityMatcher.js | weighted-Jaccard + type/range match of the observed DP signature against the 603 catalogue profiles (1304 couples); sibling vote per DP (cap, scale, p) |
+| BayesianEvidenceFuser.js | naive-Bayes log-odds fusion: classifier posterior x catalogue LR x physics LR x model-level user LR, softmax-calibrated, reasons[] + evidenceSources[] |
+| IncoherenceGuard.js | 60 s passive window after a real attach, sentinel/NaN/out-of-physics quarantine (2 bad -> masked, 3 good -> auto-unmask), ZCL vs EF00 cross-source check (non-ZCL source masked), phantom-EF00 (raw EF00 on a node without EF00 in its interview -> threshold 0.90), sticky user mask/unmask |
+
+Decision (engine observeDp): user rule > learned (masked if quarantined, revoked if contradicting,
+user_confirmed never revoked) > fused hypothesis. Apply when the capability is declared and empty,
+n >= 3 (n >= 2 when siblings or a model-level user prior agree), fused capability mass x
+min(1, n/minN) >= 0.80 read-only / 0.90 controllable or phantom, chosen scale >= 75 % of its
+capability, candidate within physics, and outside the passive window.
+Model-level priors: confirm / reject feedback is stored in app setting iot_inference_model_priors_v1
+keyed "manufacturerName|productId" (<= 200 models, <= 32 DPs, <= 8 entries) and used as LR x20 / x0.02
+for every device of the same model. Matching is never keyed on manufacturerName alone.
+New API: POST /iot-inference/quarantine { deviceId, channel, action mask|unmask|auto }. Feedback accepts
+provision:true (user-initiated addCapability, measure_/meter_/alarm_ only). Export is now an anonymized
+"iot-community-profile" v2 (snapshots, model priors, feedback; no IEEE / MAC / IP / key / email / ids).
+Settings page: quarantined channels, sibling profiles, passive flag, mask/unmask buttons, provision box.
+Existing IAS / ZCL / DP detection paths are untouched: the guard only gates the inference writes.
+
+### v2 research matrix
+
+| Source (URL, author) | Mechanism | Adopted / rejected |
+|---|---|---|
+| https://github.com/make-all/tuya-local custom_components/tuya_local/helpers/device_config.py (Jason Rumney / make-all) | match_quality() = % of device DPs explained by a config; _typematch() rejects type mismatch; util/best_match.py ranks configs | ADOPTED as weighted Jaccard + type/range compatibility; REJECTED product-id short-cut (we never trust ids alone) |
+| https://github.com/rospogrigio/localtuya (rospogrigio) + wiki HOWTO get a DPs dump; https://xzetsubou.github.io/hass-localtuya/auto_configure/ (xZetsubou fork) | DP dump then user maps entities; fork auto-configures from cloud templates | ADOPTED user mapping per DP (override rules); REJECTED cloud auto-import (100 % local) |
+| https://github.com/Koenkk/zigbee-herdsman-converters src/lib/generateDefinition.ts (Koen Kanters) | cluster list -> ExtendGenerator (msTemperatureMeasurement -> m.temperature ...) for unsupported devices | ADOPTED cluster -> capability routes for injected clusters (P3578) |
+| https://github.com/Koenkk/zigbee-herdsman-converters src/lib/tuya.ts + commit 4717a6c (Koenkk) | unknown DP logged ("NOT RECOGNIZED DP"), never guessed | ADOPTED below-threshold hypotheses are logged, not written |
+| https://github.com/zigpy/zha-device-handlers zhaquirks/tuya/builder (TuyaQuirkBuilder, PR #3417 prairiesnpr) | declarative tuya_dp(dp, attribute, converter), adds(cluster) | ADOPTED rule = dp + converter; REJECTED code generation |
+| https://github.com/zigpy/zha/pull/1103 and https://github.com/home-assistant/core/pull/42282 (zigpy / HA contributors) | send IAS Zone Enroll Response even when the CIE write fails; pro-active enroll response | ADOPTED in P3578 enroll probe (CIE write failure does not stop the enroll response) |
+| https://dresden-elektronik.github.io/deconz-dev-doc/modules/ddf/ + DDF cheat sheet wiki (dresden-elektronik) | per item read/parse/write functions with defaults and fallbacks | ADOPTED per-DP parse model (divisor/offset/map); REJECTED JS eval expressions |
+| https://github.com/w35l3y/EdgeDrivers personal-tuya-devices (w35l3y) README "configure for similarity" | pick the closest predefined profile, then per-DP settings (type, rate, range) without re-pair | ADOPTED sibling profile matching + per-device/model rules without re-pair |
+| https://github.com/kkossev/Hubitat (Krassimir Kossev) Tuya Multi Sensor 4 In 1 / T-H-I LCD drivers | device profiles, implausible-value filtering, user reports refine profiles | ADOPTED passive window + out-of-physics quarantine + feedback -> model priors |
+| https://apps-sdk-v3.developer.homey.app/Device.html (Athom) | addCapability / removeCapability are "expensive"; setCapabilityOptions per device | ADOPTED provisioning only on explicit user confirm, read-only caps only; never removeCapability |
+| Naive Bayes / log-odds evidence fusion (standard method, e.g. Pearl, Probabilistic Reasoning in Intelligent Systems, 1988) | independent channels add log-likelihood ratios | ADOPTED with capped LRs (0.02..20) |
+
+### v2 tests
+test/critical/p3581-iot-ai-v2.test.js (18 dual-runner tests) + p3578 (32). Two p3578 fixtures were
+adapted: the raw-EF00 replay passes passiveMs 0, and the energy-plug fixture uses physically coherent
+fed values (P = V x I) because the fuser now checks it.

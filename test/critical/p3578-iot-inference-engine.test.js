@@ -176,7 +176,8 @@ describe('P3578 IoT inference engine', () => {
 
     it('parses raw EF00 frames when the interview has no Tuya cluster and feeds the classifier', () => {
       const dev = makeDevice({ caps: ['measure_battery', 'alarm_motion'] });
-      const { e, node } = attachAll(dev, { 1: { clusters: { basic: {} } } });
+      // P3581: real attaches start with a 60 s passive window; this replay skips it (passiveMs 0).
+      const { e, node } = attachAll(dev, { 1: { clusters: { basic: {} } } }, { passiveMs: 0 });
       const f = Buffer.from([0x09, 0x10, 0x02, 0x00, 0x01, 0x04, 0x02, 0x00, 0x04, 0x00, 0x00, 0x00, 0x57]);
       assert.deepEqual(parseTuyaFrame(f), [{ dp: 4, type: 2, value: 87 }]);
       for (let i = 0; i < 3; i++) { node.handleFrame(1, 0xEF00, f); }
@@ -209,12 +210,13 @@ describe('P3578 IoT inference engine', () => {
     });
 
     it('energy plug: voltage /10, current mA, monotonic energy /100 (other meters already fed)', () => {
+      // P3581: fed meter values are physically coherent (P = V x I) because the fuser now checks it.
       const caps = ['onoff', 'measure_power', 'measure_voltage', 'measure_current', 'meter_power'];
-      const v = new IotInferenceEngine(makeDevice({ caps, values: { onoff: true, measure_power: 10, measure_current: 0.1, meter_power: 1 } }));
+      const v = new IotInferenceEngine(makeDevice({ caps, values: { onoff: true, measure_power: 23, measure_current: 0.1, meter_power: 1 } }));
       feed(v, 20, [2301, 2298, 2305]);
       assert.deepEqual([v.profile.dps[20].capability, v.profile.dps[20].divisor], ['measure_voltage', 10]);
       assert.equal(v.device.values.measure_voltage, 230.5);
-      const c = new IotInferenceEngine(makeDevice({ caps, values: { onoff: true, measure_power: 10, measure_voltage: 230, meter_power: 1 } }));
+      const c = new IotInferenceEngine(makeDevice({ caps, values: { onoff: true, measure_power: 69, measure_voltage: 230, meter_power: 1 } }));
       feed(c, 18, [120, 450, 300]);
       assert.deepEqual([c.profile.dps[18].capability, c.profile.dps[18].divisor], ['measure_current', 1000]);
       const m = new IotInferenceEngine(makeDevice({ caps, values: { onoff: true, measure_power: 10, measure_voltage: 230, measure_current: 1 } }));
@@ -435,7 +437,7 @@ describe('P3578 IoT inference engine', () => {
         const src = fs.readFileSync(path.join(dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
         for (const m of src.matchAll(/require\('([^']+)'\)/g)) {
           const spec = m[1];
-          assert.ok(spec.startsWith('./') || spec === 'zigbee-clusters' || spec === '../utils/BidirectionalButtonState', `${f  } requires ${  spec}`);
+          assert.ok(spec.startsWith('./') || spec === 'zigbee-clusters' || spec === '../utils/BidirectionalButtonState' || spec === '../zigbee/data/unknown-dp-catalog.json', `${f  } requires ${  spec}`);
         }
       }
     });

@@ -137,6 +137,10 @@
       "method": "GET",
       "path": "/iot-inference/export"
     },
+    "postIotInferenceQuarantine": {
+      "method": "POST",
+      "path": "/iot-inference/quarantine"
+    },
     "getFlowRecoveryCandidates": {
       "method": "GET",
       "path": "/flow-remap/candidates"
