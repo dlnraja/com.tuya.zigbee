@@ -16,6 +16,8 @@ try { require('./lib/zigbee/cluster/ClusterRegistry').install(); } catch (_) { /
 // Time cluster attributes, finite transition durations and the dim read-back fix from newer
 // Athom libraries, applied before any driver creates a ZCL node (see lib/zigbee/ZigbeeLibBackports).
 try { require('./lib/zigbee/ZigbeeLibBackports').apply(); } catch (_) { /* best-effort */ }
+// P3593: estimated metering fallback for drivers extending the bare ZigBeeDevice (e.g. P3594 pilot_wire_nodon)
+try { require('./lib/metering/EstimatedMeteringFleet').installZigBeePrototypeHook(); } catch (_) { /* best-effort */ }
 // P3011: per-device memory of unsupported ZCL ops + unknown incoming frames -> Flows (see file).
 try { require('./lib/zigbee/ZclUnsupportedGuard').install(); } catch (_) { /* best-effort */ }
 // P3029: one ZCL TSN per device, continued across restarts (Aqara topic 156, makleso6/Jan_Z/TedTolboom)
