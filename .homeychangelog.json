@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1697": {
+    "en": "Fixed: general reliability (TS0003, TS011F).",
+    "fr": "Corrigé : fiabilité générale (TS0003, TS011F)."
+  },
   "9.0.1696": {
-    "en": "Fixed: motion sensors & pairing and device recognition (ZG-204Z). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : détecteurs de mouvement & appairage et reconnaissance des appareils (ZG-204Z). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: motion sensors & pairing and device recognition (ZG-204Z). Behind the scenes: tests and publishing checks."
   },
   "9.0.1695": {
     "en": "New: wall switches & Flow cards. Fixed: pairing and device recognition, crash fixes and energy meters (TS011F). Behind the scenes: tests and publishing checks."
@@ -965,8 +968,5 @@
   },
   "9.0.1678": {
     "en": "Reliability: 1 small fix in the app core. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1677": {
-    "en": "New: smart plugs & pairing and device recognition (TS0601, TS011F, TS0202). Behind the scenes: tests and publishing checks."
   }
 }
