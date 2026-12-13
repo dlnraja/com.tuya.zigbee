@@ -1,0 +1,66 @@
+{
+  "id": "capability_title_set",
+  "title": {
+    "en": "Rename a capability",
+    "fr": "Renommer une capacité",
+    "nl": "Een capaciteit hernoemen",
+    "de": "Eine Fähigkeit umbenennen"
+  },
+  "titleFormatted": {
+    "en": "Rename [[capability]] of [[device]] to [[new_title]]",
+    "fr": "Renommer [[capability]] de [[device]] en [[new_title]]",
+    "nl": "Hernoem [[capability]] van [[device]] naar [[new_title]]",
+    "de": "Benenne [[capability]] von [[device]] in [[new_title]] um"
+  },
+  "hint": {
+    "en": "Changes only the name shown on this device (per gang, channel or phase too). Leave the name empty to restore the original. Flows, Insights and Apple Home keep working.",
+    "fr": "Change seulement le nom affiché sur cet appareil (aussi par voie, canal ou phase). Laisser le nom vide pour revenir à l'original. Les Flows, Insights et Apple Home continuent de fonctionner.",
+    "nl": "Wijzigt alleen de getoonde naam op dit apparaat (ook per kanaal of fase). Laat de naam leeg om het origineel terug te zetten. Flows, Insights en Apple Home blijven werken.",
+    "de": "Ändert nur den angezeigten Namen auf diesem Gerät (auch pro Kanal oder Phase). Namen leer lassen, um das Original wiederherzustellen. Flows, Insights und Apple Home funktionieren weiter."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "capability",
+      "title": {
+        "en": "Capability",
+        "fr": "Capacité",
+        "nl": "Capaciteit",
+        "de": "Fähigkeit"
+      },
+      "placeholder": {
+        "en": "Search, e.g. onoff.gang2",
+        "fr": "Rechercher, ex. onoff.gang2",
+        "nl": "Zoeken, bijv. onoff.gang2",
+        "de": "Suchen, z. B. onoff.gang2"
+      }
+    },
+    {
+      "type": "text",
+      "name": "new_title",
+      "required": false,
+      "title": {
+        "en": "New name",
+        "fr": "Nouveau nom",
+        "nl": "Nieuwe naam",
+        "de": "Neuer Name"
+      },
+      "placeholder": {
+        "en": "e.g. Kitchen light (empty = original)",
+        "fr": "ex. Lumière cuisine (vide = original)",
+        "nl": "bijv. Keukenlamp (leeg = origineel)",
+        "de": "z. B. Küchenlicht (leer = Original)"
+      }
+    }
+  ]
+}
