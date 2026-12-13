@@ -42,18 +42,19 @@ describe('P3575 #771 TS0003 _TZ3000_lvhy15ix power-on behavior on ZCL-only modul
     assert.ok(r.via.includes('0x8002'));
   });
 
-  it('a successful 0xE001 write no longer skips 0x8002, and no DP14 is sent to a node without EF00', async () => {
+  it('P3579: 0x8002 is tried FIRST and, once confirmed, nothing else is sprayed (no E001, no 0x4003, no DP14)', async () => {
     const d = fake({ e001: true, stored: 2 });
     const r = await apply(d, 'previous');
-    assert.ok(d.calls.some((c) => c[0] === 'E001' && c[2] === 2));
     assert.ok(d.calls.some((c) => c[0] === '0x8002' && c[2] === 2));
+    assert.ok(!d.calls.some((c) => c[0] === 'E001'));
     assert.ok(!d.calls.some((c) => c[0] === 'DP'));
     assert.ok(!d.calls.some((c) => c[0] === '0x4003'));
     assert.strictEqual(r.readBack, 'memory');
   });
 
-  it('EF00 nodes still get DP14', async () => {
+  it('pure Tuya DP nodes (TS0601 / EF00 only) still get DP14', async () => {
     const d = fake({ e001: true, ef00: true });
+    d._protocolInfo = { protocol: 'TUYA_DP', isPureTuyaDP: true, preferDpTx: true };
     await apply(d, 'on');
     assert.ok(d.calls.some((c) => c[0] === 'DP' && c[1] === 14 && c[2] === 1));
   });
