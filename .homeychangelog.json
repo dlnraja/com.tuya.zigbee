@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.624": {
+  "5.12.625": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.624": {
+    "en": "Changed: push blockers - compose<->app.json key-order parity + lint ratchet.",
+    "fr": "Modifié : push blockers - compose<->app.json key-order parity + lint ratchet."
   },
   "5.12.623": {
     "en": "Changed: pure-ZCL switches - no false 0xEF00, one verified power-on method.",
