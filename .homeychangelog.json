@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.307": {
+    "en": "Changed: gitleaks generic-api-key false positive on PowerOnMethodSelector MASK_KEY.",
+    "fr": "Modifié : gitleaks generic-api-key false positive on PowerOnMethodSelector MASK_KEY."
+  },
   "1.0.306": {
     "en": "Fixed: motion sensors & device settings (ZG-204Z). Plus 1 other change in the app core.",
     "fr": "Corrigé : détecteurs de mouvement & réglages des appareils (ZG-204Z). Et 1 autre changement dans le cœur de l'app."
