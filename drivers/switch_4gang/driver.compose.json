@@ -61,9 +61,7 @@
           0,
           4,
           5,
-          6,
-          1794,
-          2820
+          6
         ],
         "bindings": [
           6
@@ -1006,7 +1004,9 @@
       "type": "number",
       "label": {
         "en": "Estimated load gang 1 (W)",
-        "fr": "Charge estimee voie 1 (W)"
+        "fr": "Charge estimee voie 1 (W)",
+        "nl": "Geschatte belasting groep 1 (W)",
+        "de": "Geschatzte Last Gruppe 1 (W)"
       },
       "value": 10,
       "min": 0,
@@ -1018,7 +1018,9 @@
       "type": "number",
       "label": {
         "en": "Estimated load gang 2 (W)",
-        "fr": "Charge estimee voie 2 (W)"
+        "fr": "Charge estimee voie 2 (W)",
+        "nl": "Geschatte belasting groep 2 (W)",
+        "de": "Geschatzte Last Gruppe 2 (W)"
       },
       "value": 10,
       "min": 0,
@@ -1030,7 +1032,9 @@
       "type": "number",
       "label": {
         "en": "Estimated load gang 3 (W)",
-        "fr": "Charge estimee voie 3 (W)"
+        "fr": "Charge estimee voie 3 (W)",
+        "nl": "Geschatte belasting groep 3 (W)",
+        "de": "Geschatzte Last Gruppe 3 (W)"
       },
       "value": 10,
       "min": 0,
@@ -1042,7 +1046,9 @@
       "type": "number",
       "label": {
         "en": "Estimated load gang 4 (W)",
-        "fr": "Charge estimee voie 4 (W)"
+        "fr": "Charge estimee voie 4 (W)",
+        "nl": "Geschatte belasting groep 4 (W)",
+        "de": "Geschatzte Last Gruppe 4 (W)"
       },
       "value": 10,
       "min": 0,
@@ -1054,7 +1060,9 @@
       "type": "number",
       "label": {
         "en": "Nominal mains voltage (V)",
-        "fr": "Tension secteur nominale (V)"
+        "fr": "Tension secteur nominale (V)",
+        "nl": "Nominale netspanning (V)",
+        "de": "Nennspannung Netz (V)"
       },
       "value": 230,
       "min": 100,
