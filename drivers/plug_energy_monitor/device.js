@@ -277,10 +277,26 @@ class EnergyMonitorPlugDevice extends PhysicalButtonMixin(VirtualButtonMixin(Uni
       const config = this._getEnergyConfig();
       this.log(`[ENERGY] Specialized Config: ${config.configName || 'TUYA_DP_STANDARD'}`);
       // v5.13.1: Initialize physical and virtual buttons
+      // P3567 port of P3400 (#559): exact-couple ZCL scale authority (TS011F reports plain V/W/mA, 1/100 kWh),
+      // also marks real reports measured and covers 0 W / 0 A under load (energy-derived average)
+      try {
+        const { includesCI } = require('../../lib/utils/TuyaNormalizer');
+        if (includesCI(['_TZ3210_xzhnra8x', '_TZ3210_w0qqde0g'], mfr) && !this._zclAuthority) {
+          const { ZclScaleAuthority } = require('../../lib/energy/ZclScaleAuthority');
+          this._zclAuthority = new ZclScaleAuthority(this);
+          this._zclAuthority.attach(zclNode || this.zclNode);
+        }
+      } catch (e) { this.log('[ENERGY] P3567 authority skipped:', e && e.message); }
       await this.initPhysicalButtonDetection(zclNode);
       await this.initVirtualButtons();
       this.log('[ENERGY] [OK] v9.7.3 Energy monitor plug ready');
     }, 'onNodeInit');
+  }
+
+  // P3567 (port of P3400, #559): every energy write passes the scale authority (no-op for other couples)
+  async safeSetCapabilityValue(capability, value) {
+    const a = this._zclAuthority;
+    return super.safeSetCapabilityValue(capability, a ? a.correct(capability, value) : value);
   }
 
   onDeleted() {
