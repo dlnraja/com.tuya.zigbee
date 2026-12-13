@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T21:26:24.480Z",
+  "updated": "2026-12-13T22:00:53.404Z",
   "threads": {
     "21313": {
       "lastPost": 2825,
@@ -17118,11 +17118,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -27863,12 +27863,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 31
       }
     },
@@ -29035,12 +29033,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 32
       }
     },
@@ -30734,7 +30730,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-204ZL-z.html",
           "https://zigbee.blakadder.com/Tuya_ZG-204ZL.html"
         ],
-        "sources": 31
+        "sources": 32
       }
     },
     {
@@ -31004,7 +31000,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31075,7 +31071,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31097,7 +31093,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31118,7 +31114,7 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31139,7 +31135,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31160,7 +31156,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31188,7 +31184,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31261,7 +31257,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31297,7 +31293,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31319,7 +31315,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31367,7 +31363,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31388,7 +31384,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31435,7 +31431,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31454,7 +31450,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31534,7 +31530,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -31596,7 +31592,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31641,7 +31637,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31684,7 +31680,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -31693,7 +31689,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
           "https://www.zigbee2mqtt.io/devices/ZG-204ZV1-z.html"
         ],
-        "sources": 32
+        "sources": 31
       }
     },
     {
@@ -31709,7 +31705,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31774,7 +31770,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31791,7 +31787,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31808,7 +31804,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31825,7 +31821,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31866,11 +31862,14 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/929002398602.html",
+          "https://zigbee.blakadder.com/Philips_RWL022.html"
+        ],
         "sources": 32
       }
     },
@@ -31884,7 +31883,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31912,7 +31911,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -31955,7 +31954,7 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -31972,7 +31971,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -32495,7 +32494,7 @@
       "closedAt": "2026-09-30T22:15:10Z",
       "comments": 2,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -32916,7 +32915,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -32934,7 +32933,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -32951,7 +32950,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -32968,7 +32967,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -32986,7 +32985,7 @@
       "images": 8,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -32995,7 +32994,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/hobeian/hobeian_presence_temperature_humidity_lightlevel_sensor.json"
         ],
-        "sources": 37
+        "sources": 36
       }
     },
     {
@@ -33007,7 +33006,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33028,7 +33027,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33059,7 +33058,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -33096,7 +33095,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33136,7 +33135,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33153,7 +33152,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33193,7 +33192,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -33254,7 +33253,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33292,7 +33291,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33332,7 +33331,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33409,7 +33408,7 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33428,7 +33427,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33459,7 +33458,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33468,7 +33467,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-204ZL-z.html",
           "https://zigbee.blakadder.com/Tuya_ZG-204ZL.html"
         ],
-        "sources": 31
+        "sources": 32
       }
     },
     {
@@ -33480,7 +33479,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33499,7 +33498,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33516,7 +33515,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33544,7 +33543,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33575,7 +33574,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33605,7 +33604,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33658,7 +33657,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33687,7 +33686,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33717,7 +33716,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33749,7 +33748,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33781,7 +33780,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33800,7 +33799,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -33898,7 +33897,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -33915,7 +33914,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33946,7 +33945,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -33980,7 +33979,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -34048,7 +34047,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -34065,7 +34064,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -34095,7 +34094,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -34129,7 +34128,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -34190,7 +34189,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -34211,7 +34210,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -34431,7 +34430,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -34470,7 +34469,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -34487,7 +34486,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -34504,7 +34503,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -34531,7 +34530,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -34628,13 +34627,11 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "at": "2026-12-13",
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
-        ],
+        "candidates": [],
         "sources": 33
       }
     },
@@ -34667,7 +34664,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -34744,7 +34741,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -34775,13 +34772,11 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "at": "2026-12-13",
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
-        ],
+        "candidates": [],
         "sources": 33
       }
     },
@@ -34834,7 +34829,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -34851,7 +34846,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -35011,7 +35006,7 @@
       "closedAt": "2024-09-12T06:02:08Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -35353,7 +35348,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -35425,7 +35420,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -35465,7 +35460,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -35486,7 +35481,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -35520,7 +35515,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -35571,7 +35566,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -35699,7 +35694,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -35716,7 +35711,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -35746,7 +35741,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -35820,12 +35815,12 @@
       "images": 3,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 36
       }
     },
     {
@@ -35860,12 +35855,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -35879,12 +35874,12 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 12
+        "sources": 13
       }
     },
     {
@@ -35914,12 +35909,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 35
       }
     },
     {
@@ -35943,12 +35938,12 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 35
       }
     },
     {
@@ -35984,12 +35979,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 36
       }
     },
     {
@@ -36093,12 +36088,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 3
+        "sources": 33
       }
     },
     {
@@ -36110,12 +36105,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -36127,12 +36122,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -36174,7 +36169,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -36211,12 +36206,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 11
       }
     },
     {
@@ -36228,12 +36223,16 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://github.com/make-all/tuya-local/blob/main/custom_components/tuya_local/devices/zym100_presence_sensor.yaml",
+          "https://github.com/make-all/tuya-local/blob/main/custom_components/tuya_local/devices/zym100w_presence_sensor.yaml",
+          "https://github.com/make-all/tuya-local/blob/main/custom_components/tuya_local/devices/zym100w_v2_presence_sensor.yaml"
+        ],
+        "sources": 9
       }
     },
     {
@@ -36316,12 +36315,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 34
       }
     },
     {
@@ -36353,7 +36352,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -36421,12 +36420,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -36499,12 +36498,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -36704,7 +36703,7 @@
       "closedAt": "2024-09-02T21:07:19Z",
       "comments": 3,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -36734,7 +36733,7 @@
       "closedAt": "2024-02-04T15:04:33Z",
       "comments": 7,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37039,7 +37038,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -37074,12 +37073,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 28
       }
     },
     {
@@ -37104,12 +37103,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -37121,7 +37120,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -37141,7 +37140,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37158,12 +37157,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -37175,7 +37174,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -37217,7 +37216,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -37235,7 +37234,7 @@
       "images": 6,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37252,7 +37251,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -37282,7 +37281,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -37300,7 +37299,7 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37317,7 +37316,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37346,7 +37345,7 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -37363,7 +37362,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37380,7 +37379,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37397,7 +37396,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -37415,7 +37414,7 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37433,12 +37432,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 32
+        "sources": 34
       }
     },
     {
@@ -37461,12 +37460,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 2
       }
     },
     {
@@ -37479,12 +37478,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -37496,7 +37495,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37513,7 +37512,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37541,12 +37540,12 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 31
+        "sources": 35
       }
     },
     {
@@ -37558,7 +37557,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -37589,12 +37588,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 32
+        "sources": 35
       }
     },
     {
@@ -37709,12 +37708,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 31
+        "sources": 33
       }
     },
     {
@@ -37813,12 +37812,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 16
+        "sources": 17
       }
     },
     {
@@ -37843,7 +37842,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37900,7 +37899,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -37928,12 +37927,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -38135,12 +38134,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 33
+        "sources": 34
       }
     },
     {
@@ -38272,12 +38271,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 32
       }
     },
     {
@@ -38409,12 +38408,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -38726,7 +38725,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -38783,12 +38782,12 @@
       "closedAt": "2025-12-26T14:25:07Z",
       "comments": 2,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 3
+        "sources": 4
       }
     },
     {
@@ -38805,7 +38804,7 @@
         "TS0202"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -38814,7 +38813,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-227ZL.html",
           "https://www.zigbee2mqtt.io/devices/ZG-227Z-z.html"
         ],
-        "sources": 5
+        "sources": 8
       }
     },
     {
@@ -38891,7 +38890,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -39008,12 +39007,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -39026,12 +39025,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -39053,12 +39052,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 16
       }
     },
     {
@@ -39071,12 +39070,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -39088,12 +39087,14 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://zigbee.blakadder.com/Yieryi_THE01840.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -39105,12 +39106,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39123,12 +39124,16 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZBMINIL2.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/sonoff/zbmini-l_relay.json",
+          "https://zigbee.blakadder.com/Sonoff_ZBMINIL2.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -39140,12 +39145,16 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZL.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZL-z.html",
+          "https://zigbee.blakadder.com/Tuya_ZG-204ZL.html"
+        ],
+        "sources": 33
       }
     },
     {
@@ -39167,12 +39176,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -39184,12 +39193,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -39213,12 +39222,12 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 16
       }
     },
     {
@@ -39251,12 +39260,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -39281,12 +39290,12 @@
       "images": 2,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -39357,12 +39366,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -39374,12 +39383,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 4
       }
     },
     {
@@ -39439,12 +39448,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39456,12 +39465,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -39473,12 +39482,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 9
       }
     },
     {
@@ -39513,12 +39522,14 @@
       ],
       "why": "couple-missing",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "lead",
-        "confidence": 0,
-        "couples": [],
+        "at": "2026-12-13",
+        "verdict": "provisional",
+        "confidence": 0.4,
+        "couples": [
+          "_TZE200_9xfjixap|TS0041"
+        ],
         "candidates": [],
-        "sources": 10
+        "sources": 40
       }
     },
     {
@@ -39541,12 +39552,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39569,12 +39580,12 @@
       "images": 3,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -39587,12 +39598,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -39618,12 +39629,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -39662,12 +39673,12 @@
       "images": 5,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39702,12 +39713,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 9
       }
     },
     {
@@ -39720,12 +39731,12 @@
       "images": 6,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39737,12 +39748,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39778,12 +39789,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39796,12 +39807,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -39814,12 +39825,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39904,12 +39915,16 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZE.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZM.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZQ.html"
+        ],
+        "sources": 21
       }
     },
     {
@@ -39922,12 +39937,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -39952,12 +39967,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -39969,12 +39984,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -39986,7 +40001,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -40016,12 +40031,16 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZBMINIL2.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/sonoff/zbmini-l_relay.json",
+          "https://zigbee.blakadder.com/Sonoff_ZBMINIL2.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -40094,12 +40113,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -40142,12 +40161,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 26
       }
     },
     {
@@ -40170,12 +40189,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 14
       }
     },
     {
@@ -40307,12 +40326,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -40334,12 +40353,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -40471,12 +40490,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -40778,7 +40797,7 @@
         "TS0201"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -41000,7 +41019,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -41021,7 +41040,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -41038,7 +41057,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41055,7 +41074,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41072,7 +41091,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -41093,7 +41112,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41123,7 +41142,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41141,7 +41160,7 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41168,7 +41187,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -41186,7 +41205,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41217,7 +41236,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41235,7 +41254,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41266,7 +41285,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41298,7 +41317,7 @@
       "images": 10,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41328,7 +41347,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41399,7 +41418,7 @@
       "images": 8,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41417,7 +41436,7 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41458,7 +41477,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41490,7 +41509,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41544,7 +41563,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41562,7 +41581,7 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41580,7 +41599,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41634,7 +41653,7 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41664,7 +41683,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41693,7 +41712,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41711,7 +41730,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -41752,12 +41771,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 6
       }
     },
     {
@@ -41780,12 +41799,16 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZL.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZL-z.html",
+          "https://zigbee.blakadder.com/Tuya_ZG-204ZL.html"
+        ],
+        "sources": 33
       }
     },
     {
@@ -41810,12 +41833,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -41828,12 +41851,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -41845,12 +41868,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -41887,12 +41910,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 30
       }
     },
     {
@@ -41932,12 +41955,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -41950,12 +41973,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -41968,12 +41991,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -41986,12 +42009,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -42004,12 +42027,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -42022,12 +42045,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -42040,12 +42063,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -42058,12 +42081,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 30
       }
     },
     {
@@ -42090,12 +42113,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 3
       }
     },
     {
@@ -42108,12 +42131,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 29
       }
     },
     {
@@ -42148,12 +42171,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 30
       }
     },
     {
@@ -42165,12 +42188,16 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/CS-201Z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-303Z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-303Z-z.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -42183,12 +42210,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -42224,12 +42251,12 @@
       "images": 2,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 3
       }
     },
     {
@@ -42294,12 +42321,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 23
       }
     },
     {
@@ -42322,12 +42349,12 @@
       "images": 4,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -42389,12 +42416,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -42436,12 +42463,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 23
       }
     },
     {
@@ -42463,12 +42490,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -42480,12 +42507,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -42497,12 +42524,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 23
       }
     },
     {
@@ -42554,12 +42581,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 7
       }
     },
     {
@@ -42571,12 +42598,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -42588,7 +42615,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -42740,7 +42767,7 @@
       "closedAt": "2024-02-11T17:31:05Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -43035,7 +43062,7 @@
         "_TZ3000_fllyghyj|TS0041"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -43207,7 +43234,7 @@
         "_TZ3000_xxxxxxxx|TS0042/TS0041/TS0601/TS0726"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -43592,7 +43619,7 @@
         "_TZE20X_xxxxxxxx|?"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -43617,7 +43644,7 @@
         "_TZE20X_xxxxxxxx|?"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -43646,7 +43673,7 @@
         "_TZE20X_xxxxxxxx|?"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -43748,7 +43775,7 @@
       "closedAt": "2026-03-02T02:24:21Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -43785,7 +43812,7 @@
       "closedAt": "2026-03-02T20:06:00Z",
       "comments": 2,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -43807,7 +43834,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -44024,7 +44051,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -44252,7 +44279,7 @@
       "closedAt": "2026-05-13T16:37:13Z",
       "comments": 7,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -44500,7 +44527,7 @@
       "closedAt": "2024-10-12T19:52:46Z",
       "comments": 6,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -44613,7 +44640,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -44686,7 +44713,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -44705,7 +44732,7 @@
       "closedAt": "2026-03-29T08:54:51Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -44754,7 +44781,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -45210,7 +45237,7 @@
       "closedAt": "2026-04-04T20:18:07Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -45332,7 +45359,7 @@
       "closedAt": "2026-04-28T14:24:30Z",
       "comments": 6,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -45466,7 +45493,7 @@
       "closedAt": "2026-09-30T22:11:12Z",
       "comments": 6,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -45616,7 +45643,7 @@
         "from": "pending"
       },
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "provisional",
         "confidence": 0.6,
         "couples": [
@@ -45684,7 +45711,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -46273,11 +46300,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -50095,7 +50122,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -50143,11 +50170,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -50935,12 +50962,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 31
       }
     },
@@ -51443,12 +51468,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 32
       }
     },
@@ -51871,7 +51894,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-204ZL-z.html",
           "https://zigbee.blakadder.com/Tuya_ZG-204ZL.html"
         ],
-        "sources": 31
+        "sources": 32
       }
     },
     {
@@ -52042,7 +52065,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52064,7 +52087,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52086,7 +52109,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52107,7 +52130,7 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52128,7 +52151,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52149,7 +52172,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52167,7 +52190,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52191,7 +52214,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52210,7 +52233,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52232,7 +52255,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52256,7 +52279,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52277,7 +52300,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52297,7 +52320,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52316,7 +52339,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52338,7 +52361,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52359,7 +52382,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52380,7 +52403,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52397,7 +52420,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52406,7 +52429,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-204ZV-z.html",
           "https://www.zigbee2mqtt.io/devices/ZG-204ZV1-z.html"
         ],
-        "sources": 32
+        "sources": 31
       }
     },
     {
@@ -52422,7 +52445,7 @@
       "triagedAt": "2026-10-21T09:16:37.391Z",
       "triagedVia": "gmail-homey-diag",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52439,7 +52462,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52456,7 +52479,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52473,7 +52496,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52490,7 +52513,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52507,11 +52530,14 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/929002398602.html",
+          "https://zigbee.blakadder.com/Philips_RWL022.html"
+        ],
         "sources": 32
       }
     },
@@ -52525,7 +52551,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52543,7 +52569,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52562,7 +52588,7 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52579,7 +52605,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52760,7 +52786,7 @@
       "closedAt": "2026-09-30T22:15:10Z",
       "comments": 2,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52777,7 +52803,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52795,7 +52821,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52812,7 +52838,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52829,7 +52855,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52847,7 +52873,7 @@
       "images": 8,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52856,7 +52882,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-204ZV2-TH-z.html",
           "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/hobeian/hobeian_presence_temperature_humidity_lightlevel_sensor.json"
         ],
-        "sources": 37
+        "sources": 36
       }
     },
     {
@@ -52868,7 +52894,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -52889,7 +52915,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52907,7 +52933,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -52924,7 +52950,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52941,7 +52967,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52958,7 +52984,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -52975,7 +53001,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53012,7 +53038,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53029,7 +53055,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53046,7 +53072,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53084,7 +53110,7 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53103,7 +53129,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53124,7 +53150,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53133,7 +53159,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-204ZL-z.html",
           "https://zigbee.blakadder.com/Tuya_ZG-204ZL.html"
         ],
-        "sources": 31
+        "sources": 32
       }
     },
     {
@@ -53145,7 +53171,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53164,7 +53190,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53181,7 +53207,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53198,7 +53224,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53215,7 +53241,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53232,7 +53258,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53249,7 +53275,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53268,7 +53294,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53285,7 +53311,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53304,7 +53330,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53324,7 +53350,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53343,7 +53369,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53381,7 +53407,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53398,7 +53424,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53419,7 +53445,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53438,7 +53464,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53459,7 +53485,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53476,7 +53502,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53493,7 +53519,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53514,7 +53540,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53535,7 +53561,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53556,7 +53582,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53618,7 +53644,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53637,7 +53663,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53654,7 +53680,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53671,7 +53697,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53688,7 +53714,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53705,13 +53731,11 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "at": "2026-12-13",
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
-        ],
+        "candidates": [],
         "sources": 33
       }
     },
@@ -53724,7 +53748,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53741,7 +53765,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53762,13 +53786,11 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "at": "2026-12-13",
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://zigbee.blakadder.com/Sonoff_ZBDongle-P.html"
-        ],
+        "candidates": [],
         "sources": 33
       }
     },
@@ -53781,7 +53803,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53798,7 +53820,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53817,7 +53839,7 @@
       "closedAt": "2024-09-12T06:02:08Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53834,7 +53856,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53855,7 +53877,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53872,7 +53894,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53893,7 +53915,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -53914,7 +53936,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53931,7 +53953,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53948,7 +53970,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -53965,7 +53987,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -53982,7 +54004,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -54004,12 +54026,12 @@
       "images": 3,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 36
       }
     },
     {
@@ -54021,12 +54043,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -54040,12 +54062,12 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 12
+        "sources": 13
       }
     },
     {
@@ -54058,12 +54080,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 35
       }
     },
     {
@@ -54076,12 +54098,12 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 35
       }
     },
     {
@@ -54094,12 +54116,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 36
       }
     },
     {
@@ -54111,12 +54133,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 3
+        "sources": 33
       }
     },
     {
@@ -54128,12 +54150,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -54145,12 +54167,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -54162,7 +54184,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54179,12 +54201,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 11
       }
     },
     {
@@ -54196,12 +54218,16 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://github.com/make-all/tuya-local/blob/main/custom_components/tuya_local/devices/zym100_presence_sensor.yaml",
+          "https://github.com/make-all/tuya-local/blob/main/custom_components/tuya_local/devices/zym100w_presence_sensor.yaml",
+          "https://github.com/make-all/tuya-local/blob/main/custom_components/tuya_local/devices/zym100w_v2_presence_sensor.yaml"
+        ],
+        "sources": 9
       }
     },
     {
@@ -54214,12 +54240,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 34
       }
     },
     {
@@ -54231,7 +54257,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54249,12 +54275,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -54267,12 +54293,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -54286,7 +54312,7 @@
       "closedAt": "2024-09-02T21:07:19Z",
       "comments": 3,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54305,7 +54331,7 @@
       "closedAt": "2024-02-04T15:04:33Z",
       "comments": 7,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54323,7 +54349,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -54344,12 +54370,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 28
       }
     },
     {
@@ -54361,12 +54387,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -54378,7 +54404,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -54398,7 +54424,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54415,12 +54441,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 33
       }
     },
     {
@@ -54432,7 +54458,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -54452,7 +54478,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -54470,7 +54496,7 @@
       "images": 6,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54487,7 +54513,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -54507,7 +54533,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -54525,7 +54551,7 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54542,7 +54568,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54561,7 +54587,7 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -54578,7 +54604,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54595,7 +54621,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54612,7 +54638,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -54630,7 +54656,7 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54648,12 +54674,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 32
+        "sources": 34
       }
     },
     {
@@ -54666,12 +54692,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 2
       }
     },
     {
@@ -54684,12 +54710,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -54701,7 +54727,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54718,7 +54744,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54736,12 +54762,12 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 31
+        "sources": 35
       }
     },
     {
@@ -54753,7 +54779,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -54771,12 +54797,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 32
+        "sources": 35
       }
     },
     {
@@ -54789,12 +54815,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 31
+        "sources": 33
       }
     },
     {
@@ -54807,12 +54833,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 16
+        "sources": 17
       }
     },
     {
@@ -54824,7 +54850,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54841,7 +54867,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -54859,12 +54885,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 32
+        "sources": 33
       }
     },
     {
@@ -54876,12 +54902,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 33
+        "sources": 34
       }
     },
     {
@@ -54893,12 +54919,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 1
+        "sources": 32
       }
     },
     {
@@ -54910,12 +54936,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -54933,7 +54959,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -54954,12 +54980,12 @@
       "closedAt": "2025-12-26T14:25:07Z",
       "comments": 2,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 3
+        "sources": 4
       }
     },
     {
@@ -54976,7 +55002,7 @@
         "TS0202"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -54985,7 +55011,7 @@
           "https://www.zigbee2mqtt.io/devices/ZG-227ZL.html",
           "https://www.zigbee2mqtt.io/devices/ZG-227Z-z.html"
         ],
-        "sources": 5
+        "sources": 8
       }
     },
     {
@@ -55002,7 +55028,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -55023,12 +55049,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55041,12 +55067,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55058,12 +55084,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 16
       }
     },
     {
@@ -55076,12 +55102,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -55093,12 +55119,14 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://zigbee.blakadder.com/Yieryi_THE01840.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -55110,12 +55138,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55128,12 +55156,16 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZBMINIL2.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/sonoff/zbmini-l_relay.json",
+          "https://zigbee.blakadder.com/Sonoff_ZBMINIL2.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -55145,12 +55177,16 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZL.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZL-z.html",
+          "https://zigbee.blakadder.com/Tuya_ZG-204ZL.html"
+        ],
+        "sources": 33
       }
     },
     {
@@ -55162,12 +55198,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 5
       }
     },
     {
@@ -55179,12 +55215,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -55198,12 +55234,12 @@
       ],
       "why": "pid-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 16
       }
     },
     {
@@ -55215,12 +55251,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -55233,12 +55269,12 @@
       "images": 2,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 33
       }
     },
     {
@@ -55251,12 +55287,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55268,12 +55304,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 4
       }
     },
     {
@@ -55286,12 +55322,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55303,12 +55339,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55320,12 +55356,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 9
       }
     },
     {
@@ -55350,12 +55386,14 @@
       ],
       "why": "couple-missing",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "lead",
-        "confidence": 0,
-        "couples": [],
+        "at": "2026-12-13",
+        "verdict": "provisional",
+        "confidence": 0.4,
+        "couples": [
+          "_TZE200_9xfjixap|TS0041"
+        ],
         "candidates": [],
-        "sources": 10
+        "sources": 40
       }
     },
     {
@@ -55368,12 +55406,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55386,12 +55424,12 @@
       "images": 3,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55404,12 +55442,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55422,12 +55460,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55440,12 +55478,12 @@
       "images": 5,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55457,12 +55495,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 9
       }
     },
     {
@@ -55475,12 +55513,12 @@
       "images": 6,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55492,12 +55530,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55510,12 +55548,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55528,12 +55566,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 1
       }
     },
     {
@@ -55546,12 +55584,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55563,12 +55601,16 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZE.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZM.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZQ.html"
+        ],
+        "sources": 21
       }
     },
     {
@@ -55581,12 +55623,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55598,12 +55640,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -55615,12 +55657,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55632,7 +55674,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -55649,12 +55691,16 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZBMINIL2.html",
+          "https://github.com/dresden-elektronik/deconz-rest-plugin/blob/master/devices/sonoff/zbmini-l_relay.json",
+          "https://zigbee.blakadder.com/Sonoff_ZBMINIL2.html"
+        ],
+        "sources": 32
       }
     },
     {
@@ -55667,12 +55713,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55685,12 +55731,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 26
       }
     },
     {
@@ -55703,12 +55749,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 14
       }
     },
     {
@@ -55720,12 +55766,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55737,12 +55783,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -55754,12 +55800,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -55776,7 +55822,7 @@
         "TS0201"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -55828,7 +55874,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -55849,7 +55895,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -55866,7 +55912,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -55883,7 +55929,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -55900,7 +55946,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0.2,
         "couples": [],
@@ -55921,7 +55967,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -55938,7 +55984,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -55956,7 +56002,7 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -55973,7 +56019,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -55991,7 +56037,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56009,7 +56055,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56027,7 +56073,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56045,7 +56091,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56063,7 +56109,7 @@
       "images": 10,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56081,7 +56127,7 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56099,7 +56145,7 @@
       "images": 8,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56117,7 +56163,7 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56135,7 +56181,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56153,7 +56199,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56170,7 +56216,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56188,7 +56234,7 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56206,7 +56252,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56224,7 +56270,7 @@
       "images": 4,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56241,7 +56287,7 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56259,7 +56305,7 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56277,7 +56323,7 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56294,12 +56340,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 6
       }
     },
     {
@@ -56311,12 +56357,16 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZL.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-204ZL-z.html",
+          "https://zigbee.blakadder.com/Tuya_ZG-204ZL.html"
+        ],
+        "sources": 33
       }
     },
     {
@@ -56328,12 +56378,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56346,12 +56396,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56363,12 +56413,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -56381,12 +56431,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 30
       }
     },
     {
@@ -56399,12 +56449,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56417,12 +56467,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56435,12 +56485,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56453,12 +56503,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56471,12 +56521,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56489,12 +56539,12 @@
       "images": 2,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56507,12 +56557,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56525,12 +56575,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 30
       }
     },
     {
@@ -56543,12 +56593,12 @@
       "images": 1,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 3
       }
     },
     {
@@ -56561,12 +56611,12 @@
       "images": 3,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 29
       }
     },
     {
@@ -56578,12 +56628,12 @@
       "pids": [],
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
+        "at": "2026-12-13",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 30
       }
     },
     {
@@ -56595,12 +56645,16 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
-        "verdict": "no-action",
-        "confidence": 0,
+        "at": "2026-12-13",
+        "verdict": "lead",
+        "confidence": 0.2,
         "couples": [],
-        "candidates": [],
-        "sources": 0
+        "candidates": [
+          "https://www.zigbee2mqtt.io/devices/CS-201Z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-303Z.html",
+          "https://www.zigbee2mqtt.io/devices/ZG-303Z-z.html"
+        ],
+        "sources": 31
       }
     },
     {
@@ -56613,12 +56667,12 @@
       "images": 1,
       "why": "diag-only",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -56631,12 +56685,12 @@
       "images": 2,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 3
       }
     },
     {
@@ -56648,12 +56702,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 23
       }
     },
     {
@@ -56666,12 +56720,12 @@
       "images": 4,
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 2
       }
     },
     {
@@ -56683,12 +56737,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -56700,12 +56754,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 23
       }
     },
     {
@@ -56717,12 +56771,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 32
       }
     },
     {
@@ -56734,12 +56788,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56751,12 +56805,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 23
       }
     },
     {
@@ -56768,12 +56822,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 7
       }
     },
     {
@@ -56785,12 +56839,12 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 0
+        "sources": 31
       }
     },
     {
@@ -56802,7 +56856,7 @@
       "pids": [],
       "why": "request-no-identity",
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56821,7 +56875,7 @@
       "closedAt": "2024-02-11T17:31:05Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56850,7 +56904,7 @@
         "_TZ3000_fllyghyj|TS0041"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56885,7 +56939,7 @@
         "_TZ3000_xxxxxxxx|TS0042/TS0041/TS0601/TS0726"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -56912,7 +56966,7 @@
         "_TZE20X_xxxxxxxx|?"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56937,7 +56991,7 @@
         "_TZE20X_xxxxxxxx|?"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56966,7 +57020,7 @@
         "_TZE20X_xxxxxxxx|?"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -56985,7 +57039,7 @@
       "closedAt": "2026-03-02T02:24:21Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -57004,7 +57058,7 @@
       "closedAt": "2026-03-02T20:06:00Z",
       "comments": 2,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -57026,7 +57080,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "lead",
         "confidence": 0,
         "couples": [],
@@ -57048,7 +57102,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57067,7 +57121,7 @@
       "closedAt": "2026-05-13T16:37:13Z",
       "comments": 7,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57086,7 +57140,7 @@
       "closedAt": "2024-10-12T19:52:46Z",
       "comments": 6,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57109,7 +57163,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57131,7 +57185,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57150,7 +57204,7 @@
       "closedAt": "2026-03-29T08:54:51Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57172,7 +57226,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57191,7 +57245,7 @@
       "closedAt": "2026-04-04T20:18:07Z",
       "comments": 1,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57210,7 +57264,7 @@
       "closedAt": "2026-04-28T14:24:30Z",
       "comments": 6,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57229,7 +57283,7 @@
       "closedAt": "2026-09-30T22:11:12Z",
       "comments": 6,
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57263,7 +57317,7 @@
         "from": "pending"
       },
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "provisional",
         "confidence": 0.6,
         "couples": [
@@ -57287,7 +57341,7 @@
         "TS0601"
       ],
       "crossResearch": {
-        "at": "2026-12-06",
+        "at": "2026-12-13",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -57576,11 +57630,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -60039,11 +60093,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -62524,11 +62578,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -64987,11 +65041,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -67450,11 +67504,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -69913,11 +69967,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -77492,11 +77546,11 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-13",
-        "verdict": "no-action",
+        "verdict": "lead",
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
