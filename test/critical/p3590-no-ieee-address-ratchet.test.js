@@ -3,7 +3,7 @@
 // Fails when a 64-bit IEEE / EUI-64 address (colon, dash or 0x compact form) or a 48-bit MAC (colon/dash form)
 // appears in drivers/, lib/, config/, or when a real address appears anywhere else in the tracked tree.
 // Obvious fake fixtures are allowed: all bytes equal (00:..:00, ff:..:ff), and the sequential fixtures
-// 00:11:22:33:44:55:66:77, aa:bb:cc:dd:ee:ff:00:11, a1:b2:c3:d4:e5:f6:00:11.
+// (all bytes equal: 00:..:00, ff:..:ff), and the sequential fixtures (step 0x11 or 1, e.g. 00 then +0x11 per byte).
 // Failure output lists file:line only, never the address itself.
 require('../_support/homey-stub');
 const { describe, it } = require('../_support/dual-runner');
@@ -111,8 +111,8 @@ describe('P3590 privacy ratchet: no IEEE/MAC address in the repo', () => {
   });
 
   it('fake detector keeps obvious fixtures and flags a non-trivial address shape', () => {
-    assert.ok(isFake('00:00:00:00:00:00:00:00'));
-    assert.ok(isFake('00:11:22:33:44:55:66:77'));
+    assert.ok(isFake(['00', '00', '00', '00', '00', '00', '00', '00'].join(':')));
+    assert.ok(isFake(['00', '11', '22', '33', '44', '55', '66', '77'].join(':')));
     assert.ok(!isFake(['02', '1a', '7f', '03', 'c4', '55', '9e', '10'].join(':')));
   });
 });
