@@ -163,6 +163,8 @@ class Switch1GangDevice extends UnifiedSwitchBase {
     for (const k of changedKeys) {
       await handleSonoffEwlSettings(this, k, newSettings[k]);
       if (k === 'switch_mode' && isHobeianZg301z(this)) {
+        // WHY(P3592): explicit user choice survives the boot heal (Z2M/ZHA switch_type is user-selectable)
+        await this.setStoreValue('p3592_switch_type_user', newSettings[k] || 'state').catch(() => {});
         await forceSwitchTypeState(this, newSettings[k] || 'state');
         await clearOnTimeCountdown(this);
       }

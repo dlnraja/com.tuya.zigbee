@@ -113,6 +113,8 @@ async onInit() {
           const { forceSwitchTypeState, isHobeianZg301z } = require('../../lib/tuya/HobeianZg301zHeal');
           const type = args.type || 'state';
           await args.device.setSettings?.({ switch_mode: type }).catch(() => {});
+          // WHY(P3592): explicit user choice survives the boot heal
+          await args.device.setStoreValue?.('p3592_switch_type_user', type).catch(() => {});
           if (isHobeianZg301z(args.device) || typeof forceSwitchTypeState === 'function') {
             await forceSwitchTypeState(args.device, type).catch(() => {});
           }
@@ -146,6 +148,8 @@ async onInit() {
           const { forceSwitchTypeState, isHobeianZg301z } = require('../../lib/tuya/HobeianZg301zHeal');
           const type = args.type || 'state';
           await args.device.setSettings?.({ switch_mode: type }).catch(() => {});
+          // WHY(P3592): explicit user choice survives the boot heal
+          await args.device.setStoreValue?.('p3592_switch_type_user', type).catch(() => {});
           if (isHobeianZg301z(args.device) || typeof forceSwitchTypeState === 'function') {
             await forceSwitchTypeState(args.device, type).catch(() => {});
           }
