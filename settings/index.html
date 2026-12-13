@@ -600,6 +600,17 @@
     </div>
     <div class="tr">
       <div>
+        <b>ZCL frame trace</b><br>
+        <span style="font-size:11px;color:#666">Writes the Zigbee frames to the app log for troubleshooting. Rate limited, ids hidden, switches itself off after 72 h (turn it off and on to restart the 72 h).</span><br>
+        <span id="zcltr-until" style="font-size:11px;color:#64748b"></span>
+      </div>
+      <label class="sw">
+        <input type="checkbox" id="zcltr" onchange="setToggle('zcl_debug_trace',this.checked); setTimeout(refreshZclTraceUntil, 800)">
+        <span class="sl"></span>
+      </label>
+    </div>
+    <div class="tr">
+      <div>
         <b>Experimental Smart-Adapt</b><br>
         <span style="font-size:11px;color:#666">Auto-modify capabilities (use with caution)</span>
       </div>
@@ -862,6 +873,16 @@
       });
     }
 
+    var ZCL_TRACE_DEFAULT = false;
+    function refreshZclTraceUntil() {
+      if (!Homey) return;
+      Homey.get('zcl_debug_trace_until', function(e, u) {
+        var t = el('zcltr-until'); var c = el('zcltr');
+        if (!t) return;
+        t.textContent = (c && c.checked && Number(u) > 0) ? ('Switches itself off on ' + new Date(Number(u)).toLocaleString()) : '';
+      });
+    }
+
     function setToggle(key, val) {
       if (!Homey) return;
       Homey.set(key, val, function(e) {
@@ -1106,6 +1127,7 @@
         Homey.get('smartthings_client_secret', function(e, v) { updateSTSecretStatus(!!v); });
         Homey.get('adaptive_lighting_global', function(e, v) { if (el('alg')) el('alg').checked = v !== false; });
         Homey.get('developer_debug_mode', function(e, v) { if (el('dbg')) el('dbg').checked = !!v; });
+        Homey.get('zcl_debug_trace', function(e, v) { var z = el('zcltr'); if (z) z.checked = (v === undefined || v === null || v === '') ? ZCL_TRACE_DEFAULT : (v === true || v === 'true' || v === 1); refreshZclTraceUntil(); });
         Homey.get('derived_estimates', function(e, v) { if (el('dre')) el('dre').checked = v !== false; });
         Homey.get('issue_report_endpoint', function(e, v) { if (v && el('ire')) el('ire').value = v; });
         Homey.get('availability_trigger_grace_s', function(e, v) { if (v !== undefined && v !== null && v !== '' && el('avg')) el('avg').value = v; });
