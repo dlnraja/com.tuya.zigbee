@@ -74,10 +74,62 @@ describe('P3591 capability parity with Homey generic driver', () => {
       assert.ok(caps.includes(c), 'switch_4gang missing ' + c);
     }
   });
-  it('switch_4gang endpoint 1 exposes metering 0x0702 and electrical measurement 0x0B04', () => {
-    const cl = driver('switch_4gang').zigbee.endpoints['1'].clusters;
-    assert.ok(cl.includes(1794), '0x0702');
-    assert.ok(cl.includes(2820), '0x0B04');
+  // P3596 (dlnraja approved 13/12 22:50): the P3591 manifest check required 0x0702/0x0B04 on EP1, which
+  // breaks Homey pairing of plain TS0004 (P2652, p2435/p2436/p2438/p2634). Same intent, checked on behaviour:
+  // EP1 stays ZCL-safe AND the runtime creates the metering instances and real values still flow from them.
+  it('switch_4gang EP1 stays ZCL-safe (no required 0x0702/0x0B04) and runtime-created metering instances feed measure_power/meter_power', async () => {
+    const compose = JSON.parse(fs.readFileSync(path.join(ROOT, 'drivers', 'switch_4gang', 'driver.compose.json'), 'utf8'));
+    for (const [where, eps] of [['driver.compose.json', compose.zigbee.endpoints], ['app.json', driver('switch_4gang').zigbee.endpoints]]) {
+      const cl = eps['1'].clusters.map(Number);
+      assert.ok(!cl.includes(1794), where + ': EP1 must not require 0x0702 (P2652)');
+      assert.ok(!cl.includes(2820), where + ': EP1 must not require 0x0B04 (P2652)');
+      assert.ok(cl.includes(6), where + ': EP1 keeps OnOff');
+    }
+    const M = require(path.join(ROOT, 'lib', 'energy', 'Switch4GangOptionalMetering.js'));
+    const z = { endpoints: { 1: { clusters: {} } } };
+    const c = M.ensureClusters(z);
+    assert.ok(c.elec, 'electrical measurement instance created');
+    assert.ok(c.meter, 'metering instance created');
+    assert.strictEqual(c.elec.constructor.ID, 2820, '0x0B04');
+    assert.strictEqual(c.meter.constructor.ID, 1794, '0x0702');
+    assert.strictEqual(z.endpoints[1].clusters.electricalMeasurement, c.elec);
+    assert.strictEqual(z.endpoints[1].clusters.metering, c.meter);
+
+    const d = fakeDevice({ values: { onoff: true } });
+    d.getSetting = (k) => ({ zb_manufacturer_name: '_TZ3000_ltt60asa', zb_model_id: 'TS0004' })[k];
+    d.getData = () => ({});
+    const z2 = { endpoints: { 1: { clusters: {} } } };
+    const ctx = await M.start(d, z2);
+    try {
+      assert.ok(ctx, 'metering started for the TS0004 switch-module family');
+      assert.strictEqual(ctx.clusters.elec && ctx.clusters.elec.constructor.ID, 2820, 'start() created 0x0B04 on EP1');
+      assert.strictEqual(ctx.clusters.meter && ctx.clusters.meter.constructor.ID, 1794, 'start() created 0x0702 on EP1');
+      const reads = { elec: 0, meter: 0 };
+      ctx.clusters.elec.readAttributes = async (names) => {
+        reads.elec += 1;
+        const all = { acPowerMultiplier: 1, acPowerDivisor: 1, acVoltageMultiplier: 1, acVoltageDivisor: 1,
+          acCurrentMultiplier: 1, acCurrentDivisor: 1000, activePower: 42, rmsVoltage: 231, rmsCurrent: 180 };
+        const out = {};
+        for (const n of names) { if (n in all) { out[n] = all[n]; } }
+        return out;
+      };
+      ctx.clusters.meter.readAttributes = async (names) => {
+        reads.meter += 1;
+        const all = { multiplier: 1, divisor: 1000, currentSummationDelivered: 2500 };
+        const out = {};
+        for (const n of names) { if (n in all) { out[n] = all[n]; } }
+        return out;
+      };
+      ctx.scale = { p: null, v: null, i: null, m: null };
+      await M.pollReal(d);
+      assert.ok(reads.elec > 0 && reads.meter > 0, 'runtime instances were read');
+      assert.strictEqual(d.values.measure_power, 42, 'measure_power from runtime 0x0B04');
+      assert.strictEqual(d.values.measure_voltage, 231, 'measure_voltage from runtime 0x0B04');
+      assert.strictEqual(d.values.measure_current, 0.18, 'measure_current from runtime 0x0B04');
+      assert.strictEqual(d.values.meter_power, 2.5, 'meter_power from runtime 0x0702');
+    } finally {
+      await M.stop(d);
+    }
   });
   it('switch_4gang declares the per-gang estimate settings', () => {
     const ids = [];
