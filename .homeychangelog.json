@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1698": {
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
+    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+  },
   "9.0.1697": {
-    "en": "Fixed: general reliability (TS0003, TS011F).",
-    "fr": "Corrigé : fiabilité générale (TS0003, TS011F)."
+    "en": "Fixed: general reliability (TS0003, TS011F)."
   },
   "9.0.1696": {
     "en": "Fixed: motion sensors & pairing and device recognition (ZG-204Z). Behind the scenes: tests and publishing checks."
@@ -965,8 +968,5 @@
   },
   "9.0.1679": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1678": {
-    "en": "Reliability: 1 small fix in the app core. Behind the scenes: tests and publishing checks."
   }
 }
