@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1697] - 2026-12-13
+## [9.0.1698] - 2026-12-13
+
+Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
+---
+
+ [9.0.1697] - 2026-12-13
 
 Fixed: general reliability (TS0003, TS011F).
 ---

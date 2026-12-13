@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1699": {
+    "en": "Fixed: motion sensors & device settings (ZG-204Z) and memory and timers. Plus 7 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : détecteurs de mouvement & réglages des appareils (ZG-204Z) et mémoire et minuteries. Et 7 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1698": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1697": {
     "en": "Fixed: general reliability (TS0003, TS011F)."
@@ -965,8 +968,5 @@
   },
   "9.0.1680": {
     "en": "v9.0.1680: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1679": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
