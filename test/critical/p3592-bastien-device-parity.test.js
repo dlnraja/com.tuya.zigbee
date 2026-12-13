@@ -126,14 +126,17 @@ describe('P3592 TS0043 _TZ3000_vsxvaj9i parity (Z2M battery + 9 actions, ZHA sho
   });
 });
 
-describe('P3592 NodOn SIN-4-FP-21 (pilot wire, official NodOn app) - no invented couple', () => {
-  it('no driver claims SIN-4-FP-21 (KB-only research, NodOn app keeps the devices)', function () {
-    const dirs = fs.readdirSync(path.join(ROOT, 'drivers'));
-    for (const d of dirs) {
+// P3594 supersedes the P3592 KB-only decision (dlnraja 13/12 21:57: cover the NodOn modules too): exactly one driver.
+describe('P3592/P3594 NodOn SIN-4-FP-21 - exactly one driver, no invented couple', () => {
+  it('only pilot_wire_nodon claims SIN-4-FP-21, with the exact NodOn couple', function () {
+    const owners = [];
+    for (const d of fs.readdirSync(path.join(ROOT, 'drivers'))) {
       const p = path.join(ROOT, 'drivers', d, 'driver.compose.json');
       if (!fs.existsSync(p)) { continue; }
-      assert.ok(!fs.readFileSync(p, 'utf8').includes('SIN-4-FP-21'), d);
+      const z = JSON.parse(fs.readFileSync(p, 'utf8')).zigbee || {};
+      if ((z.productId || []).includes('SIN-4-FP-21')) { owners.push(d); assert.deepStrictEqual(z.manufacturerName, ['NodOn'], d); }
     }
+    assert.deepStrictEqual(owners, ['pilot_wire_nodon']);
   });
 });
 

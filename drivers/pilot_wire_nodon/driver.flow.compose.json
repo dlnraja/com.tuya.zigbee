@@ -1,0 +1,214 @@
+{
+  "triggers": [
+    {
+      "id": "pilot_wire_nodon_mode_changed",
+      "title": {
+        "en": "Pilot wire mode changed",
+        "fr": "Le mode fil pilote a changé",
+        "nl": "Stuurdraadmodus gewijzigd",
+        "de": "Steuerdrahtmodus geändert"
+      },
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "Mode",
+            "fr": "Mode"
+          },
+          "example": "comfort"
+        },
+        {
+          "name": "previous",
+          "type": "string",
+          "title": {
+            "en": "Previous mode",
+            "fr": "Mode précédent"
+          },
+          "example": "eco"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "conditions": [
+    {
+      "id": "pilot_wire_nodon_mode_is",
+      "title": {
+        "en": "Pilot wire mode !{{is|is not}}",
+        "fr": "Le mode fil pilote !{{est|n'est pas}}",
+        "nl": "Stuurdraadmodus !{{is|is niet}}",
+        "de": "Steuerdrahtmodus !{{ist|ist nicht}}"
+      },
+      "titleFormatted": {
+        "en": "Pilot wire mode !{{is|is not}} [[mode]]",
+        "fr": "Le mode fil pilote !{{est|n'est pas}} [[mode]]",
+        "nl": "Stuurdraadmodus !{{is|is niet}} [[mode]]",
+        "de": "Steuerdrahtmodus !{{ist|ist nicht}} [[mode]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "title": {
+            "en": "Mode",
+            "fr": "Mode",
+            "nl": "Modus",
+            "de": "Modus"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "nl": "Off",
+                "de": "Off"
+              }
+            },
+            {
+              "id": "comfort",
+              "label": {
+                "en": "Comfort",
+                "fr": "Confort",
+                "nl": "Comfort",
+                "de": "Comfort"
+              }
+            },
+            {
+              "id": "eco",
+              "label": {
+                "en": "Eco",
+                "fr": "Éco",
+                "nl": "Eco",
+                "de": "Eco"
+              }
+            },
+            {
+              "id": "frost_protection",
+              "label": {
+                "en": "Frost protection",
+                "fr": "Hors-gel",
+                "nl": "Frost protection",
+                "de": "Frost protection"
+              }
+            },
+            {
+              "id": "comfort_-1",
+              "label": {
+                "en": "Comfort -1",
+                "fr": "Confort -1",
+                "nl": "Comfort -1",
+                "de": "Comfort -1"
+              }
+            },
+            {
+              "id": "comfort_-2",
+              "label": {
+                "en": "Comfort -2",
+                "fr": "Confort -2",
+                "nl": "Comfort -2",
+                "de": "Comfort -2"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "pilot_wire_nodon_set_mode",
+      "title": {
+        "en": "Set pilot wire mode",
+        "fr": "Régler le mode fil pilote",
+        "nl": "Stuurdraadmodus instellen",
+        "de": "Steuerdrahtmodus einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set pilot wire mode to [[mode]]",
+        "fr": "Régler le mode fil pilote sur [[mode]]",
+        "nl": "Stuurdraadmodus instellen op [[mode]]",
+        "de": "Steuerdrahtmodus auf [[mode]] setzen"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "title": {
+            "en": "Mode",
+            "fr": "Mode",
+            "nl": "Modus",
+            "de": "Modus"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "nl": "Off",
+                "de": "Off"
+              }
+            },
+            {
+              "id": "comfort",
+              "label": {
+                "en": "Comfort",
+                "fr": "Confort",
+                "nl": "Comfort",
+                "de": "Comfort"
+              }
+            },
+            {
+              "id": "eco",
+              "label": {
+                "en": "Eco",
+                "fr": "Éco",
+                "nl": "Eco",
+                "de": "Eco"
+              }
+            },
+            {
+              "id": "frost_protection",
+              "label": {
+                "en": "Frost protection",
+                "fr": "Hors-gel",
+                "nl": "Frost protection",
+                "de": "Frost protection"
+              }
+            },
+            {
+              "id": "comfort_-1",
+              "label": {
+                "en": "Comfort -1",
+                "fr": "Confort -1",
+                "nl": "Comfort -1",
+                "de": "Comfort -1"
+              }
+            },
+            {
+              "id": "comfort_-2",
+              "label": {
+                "en": "Comfort -2",
+                "fr": "Confort -2",
+                "nl": "Comfort -2",
+                "de": "Comfort -2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pilot_wire_nodon_reset_meter",
+      "title": {
+        "en": "Reset energy meter",
+        "fr": "Remettre le compteur à zéro",
+        "nl": "Energiemeter resetten",
+        "de": "Energiezähler zurücksetzen"
+      },
+      "args": []
+    }
+  ]
+}

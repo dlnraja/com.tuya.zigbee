@@ -2599,6 +2599,12 @@
       "pid": "TS004F",
       "driverId": "smart_knob",
       "note": "P3561 / forum 26439#5541 Vitalii TS004F smart knob; pin so publish compaction never drops it."
+    },
+    {
+      "mfr": "NodOn",
+      "pid": "SIN-4-FP-21",
+      "driverId": "pilot_wire_nodon",
+      "note": "P3594 zhc src/lib/nodon.ts + src/devices/nodon.ts (Koenkk) + ZHA zhaquirks/nodon/pilot_wire.py (zigpy) + Bastien Homey interview 13/12/2026"
     }
   ]
 }

@@ -1,0 +1,85 @@
+{
+  "name": {
+    "en": "NodOn pilot wire heating module",
+    "fr": "Module chauffage fil pilote NodOn",
+    "nl": "NodOn stuurdraadmodule",
+    "de": "NodOn Steuerdraht-Heizmodul"
+  },
+  "class": "heater",
+  "capabilities": [
+    "pilot_wire_mode",
+    "onoff",
+    "measure_power",
+    "meter_power",
+    "button.reset_meter"
+  ],
+  "capabilitiesOptions": {
+    "onoff": {
+      "title": {
+        "en": "Relay",
+        "fr": "Relais",
+        "nl": "Relais",
+        "de": "Relais"
+      }
+    },
+    "measure_power": {
+      "units": "W"
+    },
+    "meter_power": {
+      "units": "kWh"
+    },
+    "button.reset_meter": {
+      "maintenanceAction": true,
+      "getable": false,
+      "setable": false,
+      "title": {
+        "en": "Reset energy meter",
+        "fr": "Remettre le compteur à zéro",
+        "nl": "Energiemeter resetten",
+        "de": "Energiezähler zurücksetzen"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "zigbee"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  },
+  "zigbee": {
+    "manufacturerName": [
+      "NodOn"
+    ],
+    "productId": [
+      "SIN-4-FP-21"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          3,
+          6,
+          1794,
+          64512
+        ],
+        "bindings": [
+          6,
+          1794,
+          64512
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "en": "Unconfirmed best-evidence driver (Z2M / ZHA). Hold the module button > 5 s until the LED blinks orange, short press to confirm the reset; the LED blinks orange while it looks for a network.",
+        "fr": "Pilote best-evidence non confirmé (Z2M / ZHA). Appuyez > 5 s sur le bouton du module jusqu'au clignotement orange, appui bref pour valider la remise à zéro ; la LED clignote orange pendant la recherche du réseau."
+      }
+    }
+  },
+  "settings": []
+}

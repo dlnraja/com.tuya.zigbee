@@ -1,0 +1,61 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Pilot wire mode",
+    "fr": "Mode fil pilote",
+    "nl": "Stuurdraadmodus",
+    "de": "Steuerdrahtmodus"
+  },
+  "desc": {
+    "en": "Heating order sent on the pilot wire (NodOn 0xFC00)",
+    "fr": "Ordre de chauffe envoyé sur le fil pilote (NodOn 0xFC00)"
+  },
+  "values": [
+    {
+      "id": "off",
+      "title": {
+        "en": "Off",
+        "fr": "Arrêt"
+      }
+    },
+    {
+      "id": "comfort",
+      "title": {
+        "en": "Comfort",
+        "fr": "Confort"
+      }
+    },
+    {
+      "id": "eco",
+      "title": {
+        "en": "Eco",
+        "fr": "Éco"
+      }
+    },
+    {
+      "id": "frost_protection",
+      "title": {
+        "en": "Frost protection",
+        "fr": "Hors-gel"
+      }
+    },
+    {
+      "id": "comfort_-1",
+      "title": {
+        "en": "Comfort -1",
+        "fr": "Confort -1"
+      }
+    },
+    {
+      "id": "comfort_-2",
+      "title": {
+        "en": "Comfort -2",
+        "fr": "Confort -2"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "insights": true
+}
