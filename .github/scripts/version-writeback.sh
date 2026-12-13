@@ -6,7 +6,9 @@
 # Skips when the branch is already >= version. Rebase + 3 bounded tries; never dispatches a run (no loop).
 set -u
 BR="$1"; APP="$2"
-V=$(timeout 90 node scripts/ci/homey-build-status.js "$APP" 2>/dev/null | node -e '
+# P3584: keep the build list to record the confirmed Test build in the outcomes ledger (was never auto-recorded).
+ROWS=$(timeout 90 node scripts/ci/homey-build-status.js "$APP" 2>/dev/null)
+V=$(printf '%s\n' "$ROWS" | node -e '
   let v=""; const cmp=(a,b)=>{const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]-y[i];}return 0;};
   for (const l of require("fs").readFileSync(0,"utf8").split("\n")) { try { const r=JSON.parse(l); if (String(r.state).toLowerCase()==="test" && r.version && (!v||cmp(r.version,v)>0)) v=r.version; } catch {} }
   process.stdout.write(v);')
@@ -18,7 +20,18 @@ for i in 1 2 3; do
   timeout 60 git fetch -q origin "$BR" || { echo "::warning::write-back fetch attempt $i failed or timed out"; sleep $((i*10)); continue; }
   git reset -q --hard "origin/$BR"
   CUR=$(node -p "require('./app.json').version")
-  if [ "$(printf '%s\n%s\n' "$CUR" "$V" | sort -V | tail -1)" = "$CUR" ]; then echo "branch at $CUR >= $V: nothing to write back"; exit 0; fi
+  # P3584: idempotent ledger row (app_id + version) for the confirmed Test build; exit 3 = already recorded.
+  LEDGER_ROW=0
+  if [ -f .github/scripts/record-publish-outcome.js ] && printf '%s\n' "$ROWS" | node .github/scripts/record-publish-outcome.js "$BR" "$APP" "$V"; then
+    LEDGER_ROW=1; git add docs/knowledge/athom-publish-outcomes.jsonl
+  fi
+  if [ "$(printf '%s\n%s\n' "$CUR" "$V" | sort -V | tail -1)" = "$CUR" ]; then
+    echo "branch at $CUR >= $V: nothing to write back"
+    [ "$LEDGER_ROW" = 1 ] || exit 0
+    git commit -q -m "chore(ledger): Athom Test v$V recorded [skip ci]" || { echo "::warning::ledger commit failed"; exit 0; }
+    HOOKS_SKIP_FULL_SUITE=1 timeout 120 git push -q origin "HEAD:$BR" && { echo "recorded v$V in the outcomes ledger"; exit 0; }
+    echo "::warning::ledger push attempt $i failed; retrying"; sleep $((i*10)); continue
+  fi
   V="$V" node -e '
     const fs=require("fs"); const V=process.env.V;
     for (const f of ["app.json",".homeycompose/app.json","package.json"]) { if(!fs.existsSync(f)) continue;

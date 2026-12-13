@@ -6,28 +6,44 @@
       "since": "2026-10-27",
       "addedBy": "84a704fdda feat(P3039d): one couple one ",
       "reason": "P3085 (27/10/2026): #3684 v9.0.1602 and #3685 v9.0.1603 (run 40471022857) both failed AggregateError; offline diff of the 1603 payload vs Test #3682 v9.0.1599 found no structural defect (settings, flow cards, custom capabilities, i18n, assets, repair views, requires all clean) and these 6 never-published pairable ids are the only driver-set change common to both failures (historic 8/8 pattern). Held; its couples that 9.0.1599 shipped on another driver are re-pinned there by compaction (P3085 hold-aware baseline pins), so no paired device loses its driver and P3024b stays green.",
-      "sacredCouplesOwnedElsewhere": true
+      "sacredCouplesOwnedElsewhere": true,
+      "disposition": "covered_by_existing_driver",
+      "coveredBy": "smart_air_detection_box",
+      "auditedAt": "2026-12-13",
+      "auditEvidence": "P3584 audit 13/12/2026 (Paris) on origin/master 562747a8a8: every (manufacturerName, productId) couple of this id is carried in the last Test baseline (9.0.1574 pins) by the published host smart_air_detection_box and mapped there via onMapDeviceClass (lib/drivers/published-host-class-maps.json, P3360); in source app.json the couples live only on this held id, so no couple sits on two drivers. Releasing the hold would ship each couple on two driver ids (duplicate couple, Athom conflict): the hold is the intended final state, not a pending item. Re-open only if Athom drops the host or a diag shows the host mapping fails."
     },
     {
       "id": "fan_light_tuya_5_levels",
       "since": "2026-10-27",
       "addedBy": "b95a82fd54 fix(P3068): one couple, one d",
       "reason": "P3085 (27/10/2026): #3684 v9.0.1602 and #3685 v9.0.1603 (run 40471022857) both failed AggregateError; offline diff of the 1603 payload vs Test #3682 v9.0.1599 found no structural defect (settings, flow cards, custom capabilities, i18n, assets, repair views, requires all clean) and these 6 never-published pairable ids are the only driver-set change common to both failures (historic 8/8 pattern). Held; its couples that 9.0.1599 shipped on another driver are re-pinned there by compaction (P3085 hold-aware baseline pins), so no paired device loses its driver and P3024b stays green.",
-      "sacredCouplesOwnedElsewhere": true
+      "sacredCouplesOwnedElsewhere": true,
+      "disposition": "covered_by_existing_driver",
+      "coveredBy": "humidifier",
+      "auditedAt": "2026-12-13",
+      "auditEvidence": "P3584 audit 13/12/2026 (Paris) on origin/master 562747a8a8: every (manufacturerName, productId) couple of this id is carried in the last Test baseline (9.0.1574 pins) by the published host humidifier and mapped there via onMapDeviceClass (lib/drivers/published-host-class-maps.json, P3360); in source app.json the couples live only on this held id, so no couple sits on two drivers. Releasing the hold would ship each couple on two driver ids (duplicate couple, Athom conflict): the hold is the intended final state, not a pending item. Re-open only if Athom drops the host or a diag shows the host mapping fails."
     },
     {
       "id": "motion_sensor_excellux_zg104plv",
       "since": "2026-10-27",
       "addedBy": "b61ac99b21 feat(P3039d lot B): one coupl",
       "reason": "P3085 (27/10/2026): #3684 v9.0.1602 and #3685 v9.0.1603 (run 40471022857) both failed AggregateError; offline diff of the 1603 payload vs Test #3682 v9.0.1599 found no structural defect (settings, flow cards, custom capabilities, i18n, assets, repair views, requires all clean) and these 6 never-published pairable ids are the only driver-set change common to both failures (historic 8/8 pattern). Held; its couples that 9.0.1599 shipped on another driver are re-pinned there by compaction (P3085 hold-aware baseline pins), so no paired device loses its driver and P3024b stays green.",
-      "sacredCouplesOwnedElsewhere": true
+      "sacredCouplesOwnedElsewhere": true,
+      "disposition": "covered_by_existing_driver",
+      "coveredBy": "motion_sensor_switch",
+      "auditedAt": "2026-12-13",
+      "auditEvidence": "P3584 audit 13/12/2026 (Paris) on origin/master 562747a8a8: every (manufacturerName, productId) couple of this id is carried in the last Test baseline (9.0.1574 pins) by the published host motion_sensor_switch and mapped there via onMapDeviceClass (lib/drivers/published-host-class-maps.json, P3360); in source app.json the couples live only on this held id, so no couple sits on two drivers. Releasing the hold would ship each couple on two driver ids (duplicate couple, Athom conflict): the hold is the intended final state, not a pending item. Re-open only if Athom drops the host or a diag shows the host mapping fails."
     },
     {
       "id": "vibration_sensor_excellux_zg103v",
       "since": "2026-10-27",
       "addedBy": "b95a82fd54 fix(P3068): one couple, one d",
       "reason": "P3085 (27/10/2026): #3684 v9.0.1602 and #3685 v9.0.1603 (run 40471022857) both failed AggregateError; offline diff of the 1603 payload vs Test #3682 v9.0.1599 found no structural defect (settings, flow cards, custom capabilities, i18n, assets, repair views, requires all clean) and these 6 never-published pairable ids are the only driver-set change common to both failures (historic 8/8 pattern). Held; its couples that 9.0.1599 shipped on another driver are re-pinned there by compaction (P3085 hold-aware baseline pins), so no paired device loses its driver and P3024b stays green.",
-      "sacredCouplesOwnedElsewhere": true
+      "sacredCouplesOwnedElsewhere": true,
+      "disposition": "covered_by_existing_driver",
+      "coveredBy": "motion_sensor_switch",
+      "auditedAt": "2026-12-13",
+      "auditEvidence": "P3584 audit 13/12/2026 (Paris) on origin/master 562747a8a8: every (manufacturerName, productId) couple of this id is carried in the last Test baseline (9.0.1574 pins) by the published host motion_sensor_switch and mapped there via onMapDeviceClass (lib/drivers/published-host-class-maps.json, P3360); in source app.json the couples live only on this held id, so no couple sits on two drivers. Releasing the hold would ship each couple on two driver ids (duplicate couple, Athom conflict): the hold is the intended final state, not a pending item. Re-open only if Athom drops the host or a diag shows the host mapping fails."
     }
   ],
   "_graduated": {
