@@ -320,10 +320,56 @@ class EnergyMonitorPlugDevice extends PhysicalButtonMixin(VirtualButtonMixin(Uni
   async safeSetCapabilityValue(capability, value) {
     if (!this._zclAuthority) { this._p3574LazyAuthority(capability); }
     const a = this._zclAuthority;
+    if (capability === 'onoff') { // P3595: calculated W is only valid while ON; poll again right after an on/off change
+      try {
+        if (a && typeof a.noteOnOff === 'function') { a.noteOnOff(value); }
+        if (this._p3595Poll) { this._p3595Poll.kick(); }
+      } catch (_e) { /* soft */ }
+    }
     return super.safeSetCapabilityValue(capability, a ? a.correct(capability, value) : value);
   }
 
+  // P3595 (#559): active, settable poll of haElectricalMeasurement (Z2M electricityMeasurementPoll equivalent).
+  // Only when the driver declares measurement_poll_interval (or the exact couple) and the node has the cluster; otherwise the
+  // legacy 120 s poll of UnifiedPlugBase stays in charge (unchanged behaviour for every other plug).
+  _startEnergyPoll(zclNode) {
+    try {
+      const ep = zclNode && zclNode.endpoints && zclNode.endpoints[1];
+      const c = (ep && ep.clusters) || {};
+      const elec = c.haElectricalMeasurement || c.electricalMeasurement || c[0x0B04];
+      const declared = typeof this.getSetting === 'function' && this.getSetting('measurement_poll_interval') !== undefined;
+      // stable-v5 has no manifest budget left for new settings: the exact couples still get the default 60 s poll
+      let mfr = (typeof this.getSetting === 'function' && this.getSetting('zb_manufacturer_name')) || '';
+      if (!mfr && typeof this.getManufacturerName === 'function') { mfr = this.getManufacturerName() || ''; }
+      const couple = _includesCI(['_TZ3210_xzhnra8x', '_TZ3210_w0qqde0g'], mfr);
+      if ((declared || couple) && elec && typeof elec.readAttributes === 'function') {
+        if (!this._p3595Poll) {
+          const { MeasurementPoll } = require('../../lib/energy/MeasurementPoll');
+          this._p3595Poll = new MeasurementPoll(this);
+        }
+        this._p3595Poll.start(zclNode);
+        return;
+      }
+    } catch (e) { this.log('[POLL][P3595] skipped:', e && e.message); }
+    return super._startEnergyPoll(zclNode);
+  }
+
+  async onSettings(ev) {
+    const r = await super.onSettings(ev);
+    try {
+      const keys = (ev && ev.changedKeys) || [];
+      if (this._p3595Poll && keys.includes('measurement_poll_interval')) { this._p3595Poll.reconfigure(ev.newSettings); }
+    } catch (_e) { /* soft */ }
+    return r;
+  }
+
+  async onUninit() {
+    if (this._p3595Poll) { this._p3595Poll.stop(); }
+    return super.onUninit();
+  }
+
   onDeleted() {
+    if (this._p3595Poll) { this._p3595Poll.stop(); }
     super.onDeleted();
     this.log('Device deleted, cleaning up');
   }
