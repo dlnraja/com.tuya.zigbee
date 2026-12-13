@@ -41,7 +41,9 @@ describe('#100 source proposals', () => {
     // Read as text: requiring the cluster here would load zigbee-clusters under other suites' mocks.
     assert.ok(/startUpOnOff: \{ id: 0x4003, type: ZCLDataTypes\.enum8\(\{ off: 0, on: 1, toggle: 2, previous: 255 \}\) \}/.test(read('lib/clusters/TuyaOnOffCluster.js')));
     const base = read('lib/devices/UnifiedSwitchBase.js');
-    assert.ok(/await this\._writeStartUpOnOff\(newSettings\[key\]\);\s*await this\._sendTuyaDP\(14/.test(base));
+    // P3575: settings/capability/boot now share _p3575ApplyPowerOn - 0x4003 is still attempted before DP14
+    assert.ok(/await this\._writeStartUpOnOff\(key\)[\s\S]{0,400}this\._sendTuyaDP\(14/.test(base));
+    assert.ok(/case 'power_on_behavior':\s*await this\._p3575ApplyPowerOn\(newSettings\[key\]/.test(base));
   });
 
   for (const d of ['light_bulb_rgb_rgbw', 'light_bulb_rgb', 'light_bulb_rgb_led']) {
