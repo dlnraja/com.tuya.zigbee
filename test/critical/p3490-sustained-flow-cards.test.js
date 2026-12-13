@@ -7,7 +7,11 @@
  * Flow removal, app unload, guards. Static parts pin the two manifest cards.
  */
 
-const { describe, it, beforeEach, afterEach } = require('node:test');
+// P3587: dual-runner (P3020). As a node:test-only file, mocha (pre-push full suite / Node 22 CI) loaded it and
+// node:test ran it CONCURRENTLY in the same event loop: beforeEach installs Date.now = () => 1000000 and keeps it
+// across awaits, so a mocha test starting meanwhile read a 1970 clock (DeviceTelemetryEstimator 'decays a stored
+// battery value': last_battery_time 30789 days old -> 1 %, red at 19:37 13/12). Under mocha it now runs serially.
+const { describe, it, beforeEach, afterEach } = require('../_support/dual-runner');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
