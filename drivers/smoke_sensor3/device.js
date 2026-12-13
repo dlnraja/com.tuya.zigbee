@@ -461,7 +461,7 @@ module.exports = smoke_sensor;
                 ],
                 "id": 16,
                 "name": "iasCIEAddress",
-                "value": "3c:2e:f5:ff:fe:5c:6d:d1",
+                "value": "[IEEE-REDACTED]",
                 "reportingConfiguration": {
                   "status": "NOT_FOUND",
                   "direction": "reported"

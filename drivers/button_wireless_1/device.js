@@ -79,7 +79,6 @@ class Button1GangDevice extends ButtonDevice {
           noEf00: true,
           noE000: !phantomClass,
           phantomEpFirmware: true,
-          ieeeHint: containsCI(mfr, 'axpdxqgu') ? '7c:c6:b6:ff:fe:a3:e1:58' : undefined,
         };
         this.log(`[P2630/P2633/P2639] TS0041 sticky (${lockedMfr}; 0xFD; collapse phantom EPs; no EF00)`);
       }
