@@ -166,6 +166,8 @@ describe('P3593 estimated metering fleet fallback', () => {
 
   it('coverage: every metering driver with a switchable mains channel reaches a hooked base and has the settings', () => {
     const HOOKED = ['lib/tuya/TuyaZigbeeDevice.js', 'lib/UniversalZigbeeDevice.js', 'lib/tuya-local/TuyaLocalDevice.js', 'lib/ewelink-local/EweLinkLocalDevice.js'];
+    // P3593b: bare ZigBeeDevice drivers are covered by the app.js prototype hook (ZigBeeDevice.onInit)
+    const protoHook = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').includes("EstimatedMeteringFleet').installZigBeePrototypeHook()");
     for (const h of HOOKED) {
       const s = fs.readFileSync(path.join(ROOT, h), 'utf8');
       assert.ok(s.includes("EstimatedMeteringFleet').installLater(this)"), h + ' installs the fallback');
@@ -179,6 +181,7 @@ describe('P3593 estimated metering fleet fallback', () => {
       seen.add(file);
       const rel = path.relative(ROOT, file).split(path.sep).join('/');
       if (HOOKED.includes(rel)) { return true; }
+      if (protoHook && rel === 'node_modules/homey-zigbeedriver/lib/ZigBeeDevice.js') { return true; }
       const src = fs.readFileSync(file, 'utf8');
       const re = /require\(\s*'(\.{1,2}\/[^']+)'\s*\)/g;
       let mm;
@@ -206,5 +209,13 @@ describe('P3593 estimated metering fleet fallback', () => {
       covered++;
     }
     assert.ok(covered >= 40, 'covered ' + covered);
+  });
+});
+
+describe('P3593b bare ZigBeeDevice prototype hook', () => {
+  it('installZigBeePrototypeHook is exported and app.js installs it', () => {
+    assert.strictEqual(typeof F.installZigBeePrototypeHook, 'function');
+    const src = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+    assert.ok(src.includes("EstimatedMeteringFleet').installZigBeePrototypeHook()"));
   });
 });
