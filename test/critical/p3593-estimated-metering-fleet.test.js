@@ -202,7 +202,11 @@ describe('P3593 estimated metering fleet fallback', () => {
       // P3080: Wi-Fi TuyaLocalDevice settings come only from the shared localtuya template (defaults apply)
       if (/\bTuyaLocalDevice\)*\s*\{/.test(fs.readFileSync(path.join(ROOT, 'drivers', id, 'device.js'), 'utf8'))) { covered++; continue; }
       const ids = flat((byId.get(id) || {}).settings);
-      assert.ok(ids.includes('est_load_w') || ids.includes('est_load_gang1'), id + ' has a load setting');
+      // stable-v5 (manifest budget 2648768, no slack): no settings UI added; defaults +
+      // enable_power_estimation where it already exists. Other branches keep the load setting.
+      const stable = app.id === 'com.dlnraja.tuya.zigbee.stable';
+      if (!stable) { assert.ok(ids.includes('est_load_w') || ids.includes('est_load_gang1'), id + ' has a load setting'); }
+      else { assert.ok(!ids.includes('est_load_w'), id + ' stable: no est_load_w added (budget)'); }
       covered++;
     }
     assert.ok(covered >= 40, 'covered ' + covered);
