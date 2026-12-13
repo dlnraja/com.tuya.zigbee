@@ -6,6 +6,8 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const UnifiedPlugBase = require('../../lib/devices/UnifiedPlugBase');
 const { getDeviceConfig, transformDpValue, ENERGY_CONFIGS } = require('../../lib/configs/IntelligentDeviceConfig');
 const { setupSonoffEnergy } = require('../../lib/mixins/SonoffEnergyMixin');
+// P3580: module-level helper for _p3574LazyAuthority (the onNodeInit const was block-scoped -> ReferenceError swallowed, authority never attached lazily)
+const { includesCI: _includesCI } = require('../../lib/utils/TuyaNormalizer');
 const VirtualButtonMixin = require('../../lib/mixins/VirtualButtonMixin');
 const PhysicalButtonMixin = require('../../lib/mixins/PhysicalButtonMixin');
 
@@ -307,7 +309,7 @@ class EnergyMonitorPlugDevice extends PhysicalButtonMixin(VirtualButtonMixin(Uni
     try {
       let mfr = this.getSetting?.('zb_manufacturer_name') || '';
       if (!mfr && typeof this.getManufacturerName === 'function') { mfr = this.getManufacturerName() || ''; }
-      if (!includesCI(['_TZ3210_xzhnra8x', '_TZ3210_w0qqde0g'], mfr) || !this.zclNode) { return; }
+      if (!_includesCI(['_TZ3210_xzhnra8x', '_TZ3210_w0qqde0g'], mfr) || !this.zclNode) { return; }
       const { ZclScaleAuthority } = require('../../lib/energy/ZclScaleAuthority');
       this._zclAuthority = new ZclScaleAuthority(this);
       this._zclAuthority.attach(this.zclNode);
