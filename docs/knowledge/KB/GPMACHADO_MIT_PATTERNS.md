@@ -89,3 +89,10 @@ ZHA behaviour for the same fingerprint, without any hardware on our side.
 Limits: the ring records writes sent through zigbee-clusters writeAttributes (the guard layer); raw 0xEF00 DP
 frames keep their own `raw=` field in the main `[DIAG-DEV]` line. A sniffer sees the radio, the ring only what
 the app asked for.
+
+## ZCL trace toggle and bounds (P3589)
+
+- Where: app Settings page > Developer Settings > "ZCL frame trace" (setting key `zcl_debug_trace`). Live: no restart, the app listens to the settings 'set' event.
+- Default: ON only in the Bastien app (manifest id ends with `.bastien`, branch `bastien-home`) so his Homey can be debugged remotely; OFF in the main app (`master`) and the Stable app (`stable-v5`), still toggleable. The effective default is written to the setting at start so the page shows the real state. A deliberate OFF survives restarts.
+- Bounds (a default-on trace must not hurt a Homey): only the `zigbee-clusters` debug namespace; rate limited sink (100 lines per 10 s, 400 chars per line, one "dropped N" summary per window, a storm of 2000 dropped lines switches it off); IEEE / MAC / 128-bit keys / IPv4 replaced before logging; auto-off after 72 h (`zcl_debug_trace_until`), toggle off and on to re-arm; no sink = no trace. Developer env `ZCL_DEBUG=1` has no auto-off.
+- Not touched: IAS / ZCL / DP detection, the P3011 memorisation, the [DIAG-ZCLW] ring.
