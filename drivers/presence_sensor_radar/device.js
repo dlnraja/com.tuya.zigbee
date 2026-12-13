@@ -563,6 +563,18 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // the device sends reports to its previous parent (the Zigbee
     // coordinator it was last paired to) and Homey never sees them.
     // Forum reference: #2045 (Kringloper: "no bindings").
+    // WHY(P3577 / forum 140352 #2307 #2313 ZG-204Z): the manifest EP1 is [0, 61184] (must stay a subset of
+    // every TS0601 radar interview), so zigbee-clusters had no iasZone/occupancySensing/powerConfiguration and
+    // NACKed every motion frame (Endpoint 'cluster_unavailable'). Inject the standard cluster instances for the
+    // exact ZG-204Z config BEFORE P3562 wires its callbacks (lib/zigbee/Zg204zClusterInject.js).
+    try {
+      const p3577 = require('../../lib/zigbee/Zg204zClusterInject');
+      const cfgP3577 = this._getRadarConfig() || {};
+      p3577.injectZg204zClusters(this, zclNode, cfgP3577);
+      p3577.wireZg204zClusters(this, zclNode, cfgP3577);
+    } catch (eP3577) {
+      this.log('[RADAR] P3577 ZG-204Z cluster injection skipped:', eP3577.message);
+    }
     this._setupRadarClusterBinding(zclNode);
     // WHY(P3573 / Diagnostics Report 2026-12-13 ZG-204Z): Homey interview lists only basic+tuya, so the
     // P3562 zigbee-clusters wiring above binds 0 clusters. Raw handleFrame RX for 0x0500/0x0406/0x0001/0x0400

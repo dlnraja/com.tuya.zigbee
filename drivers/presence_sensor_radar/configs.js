@@ -793,6 +793,8 @@ const SENSOR_CONFIGS = {
   // So: IAS (+ occupancySensing 0x0406 RX fallback in the base) primary, battery from 0x0001, no EF00 TX.
   'HOBEIAN_ZG204Z': {
     configName: 'HOBEIAN_ZG204Z',
+    // P3577: plain PIR - no radar distance, no lux (Z2M hobeian.ts ZG-204Z, deCONZ hobeian_ZG-204Z)
+    pirOnly: true,
     // exact modelId only (routed in getSensorConfig); no manufacturer ids: HOBEIAN is a brand, not a couple
     sensors: [],
     modelId: 'ZG-204Z',
