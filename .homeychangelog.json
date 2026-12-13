@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1701": {
+    "en": "Changed: master Publish blocked by the archive ceiling - review the PostRestartPressDedup require.",
+    "fr": "Modifié : master Publish blocked by the archive ceiling - review the PostRestartPressDedup require."
+  },
   "9.0.1700": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1699": {
     "en": "Fixed: motion sensors & device settings (ZG-204Z) and memory and timers. Plus 7 other changes in the app core. Behind the scenes: tests and publishing checks."
@@ -964,9 +967,5 @@
   },
   "9.0.1682": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1681": {
-    "en": "Diagnostic report export: remove redundant parentheses in DiagnosticReportExport (P3554 lint cleanup, no behaviour change).",
-    "fr": "Export des rapports de diagnostic : suppression des parenthèses redondantes dans DiagnosticReportExport (nettoyage lint P3554, aucun changement de comportement)."
   }
 }
