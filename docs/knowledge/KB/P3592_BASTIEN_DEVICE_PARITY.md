@@ -71,3 +71,16 @@ Homey, cluster 0xFC00 mfr 4747, onOff + standard startUpOnOff (ZCL 0x4003) + met
 ## Tests
 test/critical/p3592-bastien-device-parity.test.js (dual-runner): ZG-301Z switch type order and fallbacks, user
 choice kept, countdown seconds, 0xE001 re-force order, Z2M expose parity; TS0043 parity; NodOn no-couple guard.
+
+## 4. Wildcard ambiguity at pairing (P3592b, from the P3591 finding)
+A driver with an EMPTY manufacturerName is a wildcard for every productId it lists (P3038 / #576). On bastien-home
+(radar_sensor_2, radar_sensor_ceiling, remote_button_wireless, wall_remote_4_gang) and stable-v5 (radar_sensor_ceiling,
+remote_button_wireless, wall_remote_4_gang), TS0004 and TS0043 were listed, so pairing TS0004 _TZ3000_ltt60asa could
+propose two radar drivers, and TS0043 _TZ3000_vsxvaj9i two extra remote drivers. Same idea as P2905 (only class-correct
+pid wildcards): TS0004 is the Tuya 4-gang switch module (Z2M TS0004_switch_module; no radar on Z2M / ZHA uses it) and is
+removed from the radar wildcards; TS0043 is removed from the remote wildcards because its 89 (86 on stable) exact
+couples live on button_wireless_3 and wall_remote_4_gang is a 4-gang driver. Real radar pids (TS0225, TS0601, ZP-301Z,
+CK-BL702-MWS-01...) stay. master was already clean (placeholder manufacturer lists). Coverage note: a TS0043 with a
+manufacturerName known by no driver no longer pairs through the remote wildcards on bastien-home / stable-v5 (same as
+master). Left as is (P2905 policy, test-locked): TS0201 on the sensor_lcdtemphumidsensor wildcard - only matters if a
+fllyghyj unit reports TS0201 instead of SNZB-02. Test: P3592b block in the parity test (compose AND app.json).

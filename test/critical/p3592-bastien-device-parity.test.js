@@ -136,3 +136,46 @@ describe('P3592 NodOn SIN-4-FP-21 (pilot wire, official NodOn app) - no invented
     }
   });
 });
+
+// P3592b (P3591 finding): empty-manufacturer drivers are wildcards for every productId they list. TS0004 (Tuya 4-gang
+// switch module, Z2M TS0004_switch_module) on the radar fallbacks and TS0043 (3-button remote, exact couples live on
+// button_wireless_3) on the remote fallbacks made Bastien's couples propose 2-3 drivers at pairing. master already has no
+// such wildcard (placeholder manufacturer lists). Bastien couples must resolve to exactly one driver, wildcards included.
+describe('P3592b Bastien couples resolve to exactly one driver (wildcard drivers included)', () => {
+  const BASTIEN = [
+    ['_TZ3000_ltt60asa', 'TS0004', 'switch_4gang'],
+    ['HOBEIAN', 'ZG-301Z', 'switch_1gang'],
+    ['_TZ3000_vsxvaj9i', 'TS0043', 'button_wireless_3'],
+    ['_TZ3000_fllyghyj', 'SNZB-02', 'climate_sensor'],
+    ['eWeLink', 'CK-TLSR8656-SS5-01(7014)', 'climate_sensor'],
+  ];
+  const fromCompose = () => fs.readdirSync(path.join(ROOT, 'drivers')).map((id) => {
+    const f = path.join(ROOT, 'drivers', id, 'driver.compose.json');
+    if (!fs.existsSync(f)) { return null; }
+    const z = JSON.parse(fs.readFileSync(f, 'utf8')).zigbee;
+    return z ? { id, mfr: z.manufacturerName || [], pid: z.productId || [] } : null;
+  }).filter(Boolean);
+  const fromApp = () => (readJson('app.json').drivers || []).filter((d) => d.zigbee)
+    .map((d) => ({ id: d.id, mfr: d.zigbee.manufacturerName || [], pid: d.zigbee.productId || [] }));
+  const cands = (list, m, p) => list.filter((d) => d.pid.includes(p)
+    && (d.mfr.length === 0 || d.mfr.map((x) => String(x).toLowerCase()).includes(m.toLowerCase()))).map((d) => d.id).sort();
+  for (const [label, load] of [['compose', fromCompose], ['app.json', fromApp]]) {
+    it(label + ': each Bastien couple has exactly its driver', () => {
+      const list = load();
+      for (const [m, p, want] of BASTIEN) { assert.deepStrictEqual(cands(list, m, p), [want], m + '|' + p); }
+    });
+    it(label + ': no empty-mfr driver lists TS0004 or TS0043 (non-radar / exact-owned pids)', () => {
+      const bad = load().filter((d) => d.mfr.length === 0 && (d.pid.includes('TS0004') || d.pid.includes('TS0043'))).map((d) => d.id);
+      assert.deepStrictEqual(bad, []);
+    });
+  }
+  it('radar fallbacks keep their real radar productIds (no coverage loss for radars)', () => {
+    for (const id of ['radar_sensor_2', 'radar_sensor_ceiling']) {
+      const f = path.join(ROOT, 'drivers', id, 'driver.compose.json');
+      if (!fs.existsSync(f)) { continue; }
+      const z = JSON.parse(fs.readFileSync(f, 'utf8')).zigbee;
+      for (const p of ['TS0225', 'TS0601']) { assert.ok(z.productId.includes(p), id + ':' + p); }
+    }
+  });
+});
+
