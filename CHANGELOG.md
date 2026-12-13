@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1693] - 2026-12-12
+## [9.0.1694] - 2026-12-13
+
+Changed: keep SDM-GT extra DPs unmapped; SDM01V1-GT/SDM02V1-GT DP29 total power in plain W, DP102/103 report interval no longer ....
+---
+
+ [9.0.1693] - 2026-12-12
 
 Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks.
 ---
