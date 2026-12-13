@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-13T18:25:36.675Z",
+ "updated": "2026-12-13T22:08:58.402Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -138,8 +138,8 @@
   },
   "autopilot-issue:559": {
    "status": "deferred",
-   "date": "2026-12-12",
-   "hash": "2019caea195e48d5",
+   "date": "2026-12-13",
+   "hash": "4bb2ac4c6669d6a3",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -157,7 +157,7 @@
    "counts": {
     "dps": 0,
     "diag": 3,
-    "fixCommits": 4
+    "fixCommits": 5
    }
   },
   "autopilot-issue:560": {
@@ -496,6 +496,30 @@
     "dps": 4,
     "diag": 2,
     "fixCommits": 0
+   }
+  },
+  "autopilot-issue:771": {
+   "status": "deferred",
+   "date": "2026-12-13",
+   "hash": "cca93c4bdf8c58e6",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "already-supported",
+   "author": "JohnHomey",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/771",
+   "mfrs": [
+    "_TZ3000_lvhy15ix"
+   ],
+   "pids": [
+    "TS0003"
+   ],
+   "drivers": [
+    "switch_3gang"
+   ],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 1
    }
   },
   "autopilot-pr:579": {
@@ -54918,19 +54942,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-12",
-   "hash": "c441f24913b7573f",
+   "date": "2026-12-13",
+   "hash": "f17b1e847c2366eb",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
     "branchesDeleted": 0,
-    "issues": 6,
+    "issues": 7,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "49035349410"
+   "lastChangeRun": "49170201880"
   }
  }
 }
