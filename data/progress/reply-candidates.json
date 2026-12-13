@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T20:39:33.419Z",
+  "generated": "2026-12-13T19:53:21.356Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,36 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 60
+    "issues": 58
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 771,
+      "about": "interrupteur, énergie, demande — `_TZ3000_lvhy15ix` `TS0003`",
+      "author": "JohnHomey",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/771",
+      "commit": "128d3634fd",
+      "commitAt": "2026-12-13T14:17:53Z",
+      "ci": "green",
+      "lastAuthor": "dlnraja",
+      "reason": "last message is from the owner"
+    },
+    {
+      "issue": 100,
+      "reason": "not found"
+    },
+    {
+      "issue": 559,
+      "about": "non classé",
+      "author": "Lalla80111",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/559",
+      "commit": "f9d1f8210d",
+      "commitAt": "2026-12-13T14:17:53Z",
+      "ci": "pending",
+      "lastAuthor": "dlnraja",
+      "reason": "CI pending"
+    },
     {
       "issue": 766,
       "reason": "pull request"
@@ -176,18 +202,6 @@
     },
     {
       "issue": 708,
-      "reason": "pull request"
-    },
-    {
-      "issue": 707,
-      "reason": "pull request"
-    },
-    {
-      "issue": 706,
-      "reason": "pull request"
-    },
-    {
-      "issue": 705,
       "reason": "pull request"
     }
   ]

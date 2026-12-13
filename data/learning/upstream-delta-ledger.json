@@ -1729,6 +1729,62 @@
    "ref": "6a7db456a5",
    "title": "feat(avatto_wt20r_thermostat): add schedule (v2 also)",
    "url": "https://github.com/make-all/tuya-local/commit/6a7db456a5573aa6dcb7a3e1b9a694e2e87b17f3"
+  },
+  {
+   "at": "2026-12-13T19:51:46.738Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "a99fc93d5f",
+   "title": "fix(detect): Detect `_TZ3000_isw9u95y` as Tuya TH08Z (#14130)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/a99fc93d5fc58b8db159e7e2764c2300de52c90b"
+  },
+  {
+   "at": "2026-12-13T19:51:46.738Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "a0e0dcfa73",
+   "title": "fix: Tuya: fix devices flooding the network with repeated gateway connection status requests https:/",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/a0e0dcfa731cb6c22c1c572695ffead65e115348"
+  },
+  {
+   "at": "2026-12-13T19:51:46.738Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "845360b8a7",
+   "title": "feat: BSEED TS0003: expose inching control (#14138)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/845360b8a7071b32fccedd15c65513bb6d99d02a"
+  },
+  {
+   "at": "2026-12-13T19:51:46.738Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "e478f00c2c",
+   "title": "fix: ENGO EONE-230 and EONE-BAT: correctly report thermostat status and expose settings (#14119)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/e478f00c2c29caaee714f686f7817021f68f2161"
+  },
+  {
+   "at": "2026-12-13T19:51:46.738Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "e2273ed109",
+   "title": "fix: AVATTO ZWT100: fix incorrect time shown on the thermostat (#14123)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/e2273ed10999c52357b7f0bd4336d527dcb96acc"
+  },
+  {
+   "at": "2026-12-13T19:51:46.738Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "e7d25dd1a1",
+   "title": "fix(detect): Detect `_TZE28C1000000_uo8qcagc` as Tuya TS0601_gas_sensor_4 https://github.com/Koenkk/",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/e7d25dd1a1a17389a7b2adf1c5f0529f6fa373f3"
+  },
+  {
+   "at": "2026-12-13T19:51:46.738Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.142.0",
+   "title": "v26.142.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.142.0"
   }
  ]
 }
