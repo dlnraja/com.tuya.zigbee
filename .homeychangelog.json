@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1696": {
+    "en": "Fixed: motion sensors & pairing and device recognition (ZG-204Z). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : détecteurs de mouvement & appairage et reconnaissance des appareils (ZG-204Z). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1695": {
-    "en": "New: wall switches & Flow cards. Fixed: pairing and device recognition, crash fixes and energy meters (TS011F). Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : interrupteurs & cartes Flow. Corrigé : appairage et reconnaissance des appareils, plantages et compteurs d'énergie (TS011F). En coulisses : tests et contrôles de publication."
+    "en": "New: wall switches & Flow cards. Fixed: pairing and device recognition, crash fixes and energy meters (TS011F). Behind the scenes: tests and publishing checks."
   },
   "9.0.1694": {
     "en": "Changed: keep SDM-GT extra DPs unmapped; SDM01V1-GT/SDM02V1-GT DP29 total power in plain W, DP102/103 report interval no longer ."
@@ -965,8 +968,5 @@
   },
   "9.0.1677": {
     "en": "New: smart plugs & pairing and device recognition (TS0601, TS011F, TS0202). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1676": {
-    "en": "New: presence radars & motion sensors (ZG-205Z, TS0225, ZG-204ZM)."
   }
 }

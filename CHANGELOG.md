@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1694] - 2026-12-13
+## [9.0.1695] - 2026-12-13
+
+New: wall switches & Flow cards. Fixed: pairing and device recognition, crash fixes and energy meters (TS011F). Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1694] - 2026-12-13
 
 Changed: keep SDM-GT extra DPs unmapped; SDM01V1-GT/SDM02V1-GT DP29 total power in plain W, DP102/103 report interval no longer ....
 ---
