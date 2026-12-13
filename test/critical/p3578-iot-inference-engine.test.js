@@ -398,6 +398,36 @@ describe('P3578 IoT inference engine', () => {
     });
   });
 
+  describe('capability UI options follow user ranges (t1163u, SDK3 setCapabilityOptions)', () => {
+    function optDevice(rules) {
+      const dev = makeDevice({ caps: ['measure_temperature', 'dim'], store: { iot_dp_overrides: JSON.stringify(rules) } });
+      dev.opts = { measure_temperature: { decimals: 1, title: 'Temp' }, dim: {} };
+      dev.optCalls = [];
+      dev.getCapabilityOptions = (c) => Object.assign({}, dev.opts[c]);
+      dev.setCapabilityOptions = async (c, o) => { dev.optCalls.push([c, o]); dev.opts[c] = Object.assign({}, o); };
+      return dev;
+    }
+    it('validates step / decimals / units', () => {
+      assert.equal(U.validateRule({ dp: 1, capability: 'measure_temperature', step: 0.5, decimals: 2, units: 'C' }).ok, true);
+      for (const bad of [{ step: 0 }, { decimals: 7 }, { decimals: 1.5 }, { units: 'a very long unit label' }, { units: 3 }]) {
+        assert.equal(U.validateRule(Object.assign({ dp: 1, capability: 'measure_temperature' }, bad)).ok, false, JSON.stringify(bad));
+      }
+    });
+    it('merged write (title kept), diff-only, dim untouched, restore when the rule is removed', async () => {
+      const dev = optDevice([{ dp: 4, capability: 'measure_temperature', divisor: 10, min: -20, max: 60, step: 0.5, units: 'C' }, { dp: 2, capability: 'dim', min: 0, max: 1000 }]);
+      const e = new IotInferenceEngine(dev);
+      await e.syncOptions();
+      assert.deepEqual(dev.opts.measure_temperature, { decimals: 1, title: 'Temp', min: -20, max: 60, step: 0.5, units: 'C' });
+      assert.equal(dev.optCalls.length, 1, 'dim is 0..1 by SDK contract -> never touched');
+      await e.syncOptions();
+      assert.equal(dev.optCalls.length, 1, 'idempotent: no second expensive call');
+      dev.store.iot_dp_overrides = '[]';
+      await e.invalidateRules();
+      assert.deepEqual(dev.opts.measure_temperature, { decimals: 1, title: 'Temp' });
+      assert.deepEqual(dev.store.iot_cap_opts_orig, {});
+    });
+  });
+
   describe('repo guardrails', () => {
     it('lib/intelligence is a leaf layer (no drivers/, no upward lib requires except the frame chain helper)', () => {
       const dir = path.join(ROOT, 'lib', 'intelligence');

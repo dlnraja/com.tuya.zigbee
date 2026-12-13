@@ -15,6 +15,7 @@ Requested in chat t1161u (engine) and t1162u (user feedback / type and range ove
 | UserOverrides.js | override rules, precedence, validation, feedback, privacy-safe anonymizer |
 | IotInferenceEngine.js | per-device orchestrator, store profile, diagnostics snapshot |
 | InferenceApi.js | app API (settings page) |
+| CapabilityOptionsSync.js | user min/max/step/decimals/units -> setCapabilityOptions (merged, restored) |
 | index.js | attach / observeDp / applyUserOverride / onDeviceOverridesSetting |
 
 Requires: only ./*, zigbee-clusters (Cluster.getCluster) and ../utils/BidirectionalButtonState
@@ -87,6 +88,19 @@ iot_inference_overrides_v1, iot_inference_feedback_v1 (<= 200 entries). Export b
 No manifest setting was added to the 479 drivers (app.json budget 3,229,468 bytes); a driver may
 declare a text setting iot_dp_overrides (default "") and it is parsed automatically.
 
+## Cross-research (t1163u) - sources and what was taken
+
+| Source (URL, author) | Mechanism | Used in P3578 |
+|---|---|---|
+| https://apps.developer.homey.app/the-basics/devices/capabilities and https://apps-sdk-v3.developer.homey.app/Device.html (Athom) | capability options min/max/step/decimals/units/title are per device; Device#setCapabilityOptions / getCapabilityOptions change them at runtime; driver settings (min/max/type) are static manifest data | CapabilityOptionsSync: user min/max/step/decimals/units also update the capability slider/tile; merged, diff-only writes; originals restored |
+| https://community.homey.app/t/is-it-possible-to-set-the-custom-capability-max-value-dynamically-from-the-driver/74102 and https://community.homey.app/t/getcapabilityoptions-how-does-it-work/49400 (Homey developers forum, incl. Fredric_Georgsson) | runtime max of a capability via setCapabilityOptions; getCapabilityOptions read-back | read-back before write, re-apply at init |
+| Device Capabilities app, Arie J. Godschalk (github.com/Qluster-IT/nl.qluster-it.DeviceCapabilities, forum topic 43287), already reused clean-room by P3572 | per-device capability options edited by the user, compare-then-write, keep other options | same merge semantics; no code copied (GPL vs MIT) |
+| https://github.com/w35l3y/EdgeDrivers/tree/main/personal-tuya-devices (w35l3y, SmartThings Edge "Personal Tuya Devices - Generic EF00", community.smartthings.com/t/255270) | user enters DP number + data type + rate/divisor + range in device settings for unknown EF00 devices | override rule schema { dp, capability, datatype, divisor, multiplier, offset, min, max } editable per device or per model |
+| https://github.com/Koenkk/zigbee-herdsman-converters src/lib/generateDefinition.ts + src/lib/modernExtend.ts (Koen Kanters / Koenkk) | unsupported device -> definition generated from its ZCL input clusters (cluster -> feature extend) | ZCL_ROUTES cluster -> capability for injected clusters (temperature, humidity, illuminance, occupancy, battery, onOff, level, thermostat) |
+| https://github.com/zigpy/zha-device-handlers zhaquirks/tuya/builder (TuyaQuirkBuilder, PR #3417 by prairiesnpr) | declarative .tuya_dp(dp_id, attribute, converter) + .adds(cluster) for missing clusters | DP rule = dp + converter (divisor/multiplier/map); cluster injection idea (.adds) |
+| https://github.com/kkossev/Hubitat Tuya Multi Sensor 4 In 1 (Krassimir Kossev) | device profiles + "setPar" preference writes + users report results that update profiles | feedback confirm/reject/correct + anonymized export bundle for GitHub/forum |
+| deCONZ DDF (dresden-elektronik, github.com/dresden-elektronik/deconz-rest-plugin devices/*.json) | items bound by cluster id / Tuya DP with parse/write expressions | same per-DP parse expression model (divisor/offset/map) |
+
 ## Tests
 
-test/critical/p3578-iot-inference-engine.test.js (dual runner, 30 tests).
+test/critical/p3578-iot-inference-engine.test.js (dual runner).

@@ -633,7 +633,7 @@
     <h2>IoT inference (unknown clusters &amp; DPs)</h2>
     <p class="hint">The app learns missing Zigbee clusters and unknown Tuya DPs locally. Your overrides always win over the automatic guess. Override rule example:
       <code>[{"dp":18,"capability":"measure_temperature","datatype":"value","divisor":10,"min":-20,"max":60}]</code>
-      (keys: dp, capability, datatype raw/bool/value/string/enum/bitmap, divisor, multiplier, offset, min, max, invert, map, disabled).</p>
+      (keys: dp, capability, datatype raw/bool/value/string/enum/bitmap, divisor, multiplier, offset, min, max, step, decimals, units, invert, map, disabled). min/max/step/decimals/units also change the slider / tile range of measure_*, meter_* and target_* capabilities in the Homey app.</p>
     <button type="button" id="iotRefresh">Refresh</button>
     <button type="button" id="iotExport">Export feedback (anonymized)</button>
     <pre id="iotList" style="max-height:320px;overflow:auto;white-space:pre-wrap;font-size:11px"></pre>
