@@ -699,6 +699,14 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // coordinator it was last paired to) and Homey never sees them.
     // Forum reference: #2045 (Kringloper: "no bindings").
     this._setupRadarClusterBinding(zclNode);
+    // WHY(P3573 / Diagnostics Report 2026-12-13 ZG-204Z): Homey interview lists only basic+tuya, so the
+    // P3562 zigbee-clusters wiring above binds 0 clusters. Raw handleFrame RX for 0x0500/0x0406/0x0001/0x0400
+    // + EF00 DP1, raw IAS enrollment and raw settings writes on wake (lib/zigbee/Zg204zRawFallback.js).
+    try {
+      require('../../lib/zigbee/Zg204zRawFallback').installZg204zRawFallback(this, zclNode, this._getRadarConfig() || {});
+    } catch (eP3573) {
+      this.log('[RADAR] P3573 ZG-204Z raw fallback skipped:', eP3573.message);
+    }
 
     // Start polling/refresh cycle
     this._startInitializationCycle(zclNode);
@@ -1564,6 +1572,11 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     } catch (_e) { /* soft */ }
 
     const config = this._getRadarConfig() || {};
+    // WHY(P3573 ZG-204Z): dpMap is empty (Z2M: pure IAS PIR) - map the shared lookalike settings
+    // (radar/entry sensitivity, departure delay) onto raw IAS 0x0013 / 0xF001 + deCONZ DP2 / DP10 writes.
+    try {
+      require('../../lib/zigbee/Zg204zRawFallback').handleZg204zSettings(this, config, changedKeys, newSettings);
+    } catch (_eP3573s) { /* soft: settings save must never fail */ }
     if (config.dpMap) {
       const keys = changedKeys || [];
       const canonicalChanged = new Set(
