@@ -628,6 +628,26 @@
     <b>Tip:</b> If a device doesn't work, remove it, factory reset (hold button 5-10s), then re-pair close to Homey.
   </div>
 
+  <!-- P3578: IoT inference engine - inspect inferred clusters / DPs, override types and ranges, feedback -->
+  <div class="section" id="iot-inference">
+    <h2>IoT inference (unknown clusters &amp; DPs)</h2>
+    <p class="hint">The app learns missing Zigbee clusters and unknown Tuya DPs locally. Your overrides always win over the automatic guess. Override rule example:
+      <code>[{"dp":18,"capability":"measure_temperature","datatype":"value","divisor":10,"min":-20,"max":60}]</code>
+      (keys: dp, capability, datatype raw/bool/value/string/enum/bitmap, divisor, multiplier, offset, min, max, invert, map, disabled).</p>
+    <button type="button" id="iotRefresh">Refresh</button>
+    <button type="button" id="iotExport">Export feedback (anonymized)</button>
+    <pre id="iotList" style="max-height:320px;overflow:auto;white-space:pre-wrap;font-size:11px"></pre>
+    <label>Scope <select id="iotScope"><option value="device">This device</option><option value="model">Model (manufacturerName|productId)</option></select></label>
+    <input id="iotTarget" placeholder="deviceId or MFR|PID" style="width:100%">
+    <textarea id="iotRules" rows="5" style="width:100%" placeholder="[] removes the overrides"></textarea>
+    <button type="button" id="iotSave">Save overrides</button>
+    <div>
+      <input id="iotFbDevice" placeholder="deviceId" style="width:40%"> <input id="iotFbDp" placeholder="DP" style="width:12%"> <input id="iotFbCap" placeholder="capability" style="width:30%">
+      <button type="button" data-verdict="confirm" class="iotFb">Confirm</button>
+      <button type="button" data-verdict="reject" class="iotFb">Wrong</button>
+    </div>
+    <textarea id="iotOut" rows="6" style="width:100%" readonly></textarea>
+  </div>
   <script type="text/javascript">
     var Homey = null;
     var tuyaSecretConfigured = false;
@@ -1169,5 +1189,46 @@
     try { setTimeout(__trySettingsReadyFallback, 800); } catch (eSchedFb1) {}
     try { setTimeout(__trySettingsReadyFallback, 2500); } catch (eSchedFb2) {}
   </script>
+  <script type="text/javascript">
+    /* P3578: IoT inference settings (Latin-1 only, no external calls). */
+    (function () {
+      function $(id) { return document.getElementById(id); }
+      function out(x) { $('iotOut').value = typeof x === 'string' ? x : JSON.stringify(x, null, 2); }
+      function api(m, p, b, cb) { if (typeof Homey === 'undefined' || !Homey.api) { out('Homey API unavailable'); return; } Homey.api(m, p, b || {}, function (err, res) { if (err) { out('Error: ' + (err.message || err)); return; } cb(res); }); }
+      function refresh() {
+        api('GET', '/iot-inference', {}, function (res) {
+          var lines = [];
+          (res.devices || []).forEach(function (d) {
+            var s = d.snapshot || {};
+            lines.push(d.name + '  [' + d.deviceId + ']  ' + (s.model || ''));
+            (s.clusters || []).forEach(function (c) { lines.push('   cluster ' + c.cluster + ' ' + c.name + ' EP' + c.ep + ' injected, frames=' + c.frames); });
+            (s.dps || []).forEach(function (p) {
+              var top = (p.top || []).map(function (h) { return h.capability + '/' + h.divisor + '=' + h.confidence; }).join(', ');
+              lines.push('   DP' + p.dp + ' ' + p.datatype + ' n=' + p.n + ' min=' + p.min + ' max=' + p.max + (p.applied ? ' APPLIED ' + p.applied.capability + '/' + p.applied.divisor + ' (' + p.applied.src + ')' : '') + (top ? ' | ' + top : ''));
+            });
+            (s.overrides || []).forEach(function (o) { lines.push('   override DP' + o.dp + ' -> ' + (o.capability || 'disabled') + ' (' + o.source + ')'); });
+          });
+          $('iotList').textContent = lines.length ? lines.join('\n') : 'Nothing learned yet.';
+        });
+      }
+      function bind() {
+        if (!$('iotRefresh')) return;
+        $('iotRefresh').onclick = refresh;
+        $('iotExport').onclick = function () { api('GET', '/iot-inference/export', {}, out); };
+        $('iotSave').onclick = function () {
+          var rules; try { rules = JSON.parse($('iotRules').value || '[]'); } catch (e) { out('Invalid JSON'); return; }
+          var scope = $('iotScope').value; var body = { scope: scope, rules: rules };
+          if (scope === 'device') body.deviceId = $('iotTarget').value.trim(); else body.model = $('iotTarget').value.trim();
+          api('POST', '/iot-inference/overrides', body, function (res) { out(res); refresh(); });
+        };
+        Array.prototype.forEach.call(document.querySelectorAll('.iotFb'), function (b) {
+          b.onclick = function () {
+            api('POST', '/iot-inference/feedback', { deviceId: $('iotFbDevice').value.trim(), dp: Number($('iotFbDp').value), capability: $('iotFbCap').value.trim() || undefined, verdict: b.getAttribute('data-verdict') }, function (res) { out(res); refresh(); });
+          };
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+    })();
+  <\/script>
 </body>
 </html>

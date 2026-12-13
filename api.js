@@ -241,6 +241,25 @@ module.exports = {
     return flowRemap(homey, src, true);
   },
 
+  /** P3578: IoT inference engine - inspect, override types/ranges, feedback, privacy-safe export. */
+  async getIotInference({ homey }) {
+    return require('./lib/intelligence/InferenceApi').list(homey);
+  },
+
+  async setIotInferenceOverrides({ homey, body }) {
+    return require('./lib/intelligence/InferenceApi').setOverrides(homey, body || {});
+  },
+
+  async postIotInferenceFeedback({ homey, body }) {
+    return require('./lib/intelligence/InferenceApi').feedback(homey, body || {});
+  },
+
+  async getIotInferenceExport({ homey }) {
+    let v = null;
+    try { v = homey.manifest && homey.manifest.version; } catch (_e) { v = null; }
+    return require('./lib/intelligence/InferenceApi').exportBundle(homey, v);
+  },
+
   async getFlowRecoveryCandidates({ homey }) {
     const { findOrphanPairs } = require('./lib/flow-remap/OrphanDeviceMatcher');
     const { FLOW_CONVERTER } = require('./lib/flow-remap/constants');

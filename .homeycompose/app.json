@@ -121,6 +121,22 @@
       "method": "POST",
       "path": "/flow-remap/preview"
     },
+    "getIotInference": {
+      "method": "GET",
+      "path": "/iot-inference"
+    },
+    "setIotInferenceOverrides": {
+      "method": "POST",
+      "path": "/iot-inference/overrides"
+    },
+    "postIotInferenceFeedback": {
+      "method": "POST",
+      "path": "/iot-inference/feedback"
+    },
+    "getIotInferenceExport": {
+      "method": "GET",
+      "path": "/iot-inference/export"
+    },
     "getFlowRecoveryCandidates": {
       "method": "GET",
       "path": "/flow-remap/candidates"
