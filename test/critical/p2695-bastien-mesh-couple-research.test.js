@@ -12,8 +12,9 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const {
-  lookupBastienIeee,
-  isNeedInterviewIeee,
+  lookupBastienNode,
+  lookupBastienPrior,
+  isNeedInterviewNode,
 } = require('../../lib/zigbee/BastienIeeeIdentity');
 
 function compose(id) {
@@ -48,13 +49,13 @@ describe('P2695 Bastien mesh couple research locks', () => {
   });
 
   it('IEEE map matches live dump + Node18 NEED_INTERVIEW (no invent)', () => {
-    assert.equal(lookupBastienIeee('7c:c6:b6:ff:fe:a3:e1:58').driver, 'button_wireless_1');
-    assert.equal(lookupBastienIeee('a4:c1:38:e6:69:60:4a:6f').pid, 'TS0042');
-    assert.equal(lookupBastienIeee('a4:c1:38:f6:3d:2d:c9:79').status, 'OFF_MESH');
-    assert.equal(lookupBastienIeee('a4:c1:38:f7:14:92:cb:c8').driver, 'switch_4gang');
-    assert.equal(lookupBastienIeee('a4:c1:38:c1:17:76:42:f4').driver, 'climate_sensor');
-    assert.equal(lookupBastienIeee('a4:c1:38:e6:74:3a:00:da'), null);
-    assert.equal(isNeedInterviewIeee('a4:c1:38:e6:74:3a:00:da'), true);
+    assert.equal(lookupBastienPrior('ts0041-unknown-live').driver, 'button_wireless_1');
+    assert.equal(lookupBastienPrior('ts0042-ok-live').pid, 'TS0042');
+    assert.equal(lookupBastienPrior('ts0043-off-mesh').status, 'OFF_MESH');
+    assert.equal(lookupBastienPrior('ts0004-ok-live').driver, 'switch_4gang');
+    assert.equal(lookupBastienPrior('snzb02-unknown-live').driver, 'climate_sensor');
+    assert.equal(lookupBastienNode(18), null);
+    assert.equal(isNeedInterviewNode(18), true);
   });
 
   it('research report + couple profiles exist', () => {

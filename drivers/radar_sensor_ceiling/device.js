@@ -169,7 +169,7 @@ module.exports = radarSensorCeiling;
 //		"manufacturerName": "_TZE200_2aaelwxk"
 //	},
 //	"endpoints": {
-//		"ieeeAddress": "a4:c1:38:1a:95:ba:db:cf",
+//		"ieeeAddress": "[IEEE-REDACTED]",
 //		"networkAddress": 46965,
 //		"modelId": "TS0225",
 //		"manufacturerName": "_TZE200_2aaelwxk",
@@ -369,7 +369,7 @@ module.exports = radarSensorCeiling;
 //								],
 //								"id": 16,
 //								"name": "iasCIEAddress",
-//								"value": "5c:c7:c1:ff:fe:9b:69:09"
+//								"value": "[IEEE-REDACTED]"
 //							},
 //							{
 //								"acl": [

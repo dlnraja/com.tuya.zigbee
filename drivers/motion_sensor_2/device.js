@@ -305,7 +305,7 @@ module.exports = motion_sensor_2;
 				],
 				"id": 16,
 				"name": "iasCIEAddress",
-				"value": "00:12:4b:00:04:f8:9c:84"
+				"value": "[IEEE-REDACTED]"
 			  },
 			  {
 				"acl": [

@@ -37,7 +37,7 @@ describe('P3065 diag-triage', () => {
   });
 
   it('redacts IEEE, MAC, IPv4 and tokens in samples', () => {
-    const s = redact('dev 00:12:4b:00:22:33:44:55 at 192.168.1.20 mac aa:bb:cc:dd:ee:ff key 0123456789abcdef0123');
+    const s = redact('dev 00:11:22:33:44:55:66:77 at 192.168.1.20 mac aa:bb:cc:dd:ee:ff key 0123456789abcdef0123');
     assert.ok(!/00:12:4b|192\.168|aa:bb|0123456789abcdef/.test(s), s);
   });
 

@@ -9,7 +9,7 @@
    - `eWeLink` → `climate_sensor`
 4. **Supprimer** les **2 Unknown Nodes** → re-pair:
    - ieee `7c:c6:b6:…` → `button_wireless_1` (`_TZ3000_axpdxqgu`+TS0041)
-   - ieee `a4:c1:38:bb:8f:…` → `button_wireless_2` (`_TZ3000_dzwgk7e2`+TS0042)
+   - ieee `[IEEE-REDACTED]` → `button_wireless_2` (`_TZ3000_dzwgk7e2`+TS0042)
 5. **Refaire les Flows** : *Bouton appuyé* → lumières (pas Virtual onoff).
 
 Publish: Bastien Test **v1.0.44 #50** confirmé Athom. Master Universal Tip suit Auto-Publish P2668+.

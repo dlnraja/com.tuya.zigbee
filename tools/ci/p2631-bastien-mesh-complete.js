@@ -146,7 +146,7 @@ function enrichSsotRegistry() {
       {
         nwk: 0,
         name: 'Homey Pro de Bastien',
-        ieee: 'b0:c7:de:ff:fe:56:51:0b',
+        ieee: '[IEEE-REDACTED]',
         role: 'coordinator',
         mfr: 'Athom B.V.',
         pid: 'Homey Pro',
@@ -155,7 +155,7 @@ function enrichSsotRegistry() {
       {
         nwk: 1,
         name: 'Radiateur Salon',
-        ieee: '0c:2a:6f:ff:fe:dd:4e:5b',
+        ieee: '[IEEE-REDACTED]',
         role: 'router',
         mfr: 'NodOn',
         pid: 'SIN-4-FP-21',
@@ -165,7 +165,7 @@ function enrichSsotRegistry() {
       {
         nwk: 2,
         name: 'Radiateur Cuisine',
-        ieee: '0c:2a:6f:ff:fe:dd:4e:9f',
+        ieee: '[IEEE-REDACTED]',
         role: 'router',
         mfr: 'NodOn',
         pid: 'SIN-4-FP-21',
@@ -174,7 +174,7 @@ function enrichSsotRegistry() {
       {
         nwk: 3,
         name: 'Bouton mural sans fil à distance',
-        ieee: '7c:c6:b6:ff:fe:a3:e1:58',
+        ieee: '[IEEE-REDACTED]',
         role: 'enddevice',
         mfr: '_TZ3000_axpdxqgu',
         pid: 'TS0041',
@@ -186,7 +186,7 @@ function enrichSsotRegistry() {
       {
         nwk: 4,
         name: 'Appareil Zigbee',
-        ieee: 'a4:c1:38:09:4f:ff:ff:ff',
+        ieee: '[IEEE-REDACTED]',
         role: 'enddevice',
         mfr: 'eWeLink',
         pid: 'CK-TLSR8656-SS5-01(7014)',
@@ -199,7 +199,7 @@ function enrichSsotRegistry() {
       {
         nwk: 5,
         name: '3 bouton 1',
-        ieee: 'a4:c1:38:f6:3d:2d:c9:79',
+        ieee: '[IEEE-REDACTED]',
         role: 'enddevice',
         mfr: '_TZ3000_vsxvaj9i',
         pid: 'TS0043',
@@ -227,7 +227,7 @@ function enrichSsotRegistry() {
     driver: 'climate_sensor',
     source: 'live-mesh-P2631',
     status: 'live-house',
-    ieee: 'a4:c1:38:09:4f:ff:ff:ff',
+    ieee: '[IEEE-REDACTED]',
     enrichedAt: '2026-09-20',
     note: 'TH sensor Z2M — re-pair from Appareil Zigbee; never button 7000',
     protocol: 'zcl_th',
@@ -282,7 +282,7 @@ function enrichSsotRegistry() {
     couplePath,
     `# eWeLink + \`CK-TLSR8656-SS5-01(7014)\` (P2631)
 
-Bastien mesh ieee \`a4:c1:38:09:4f:ff:ff:ff\` — showed as **Appareil Zigbee**.
+Bastien mesh ieee \`[IEEE-REDACTED]\` — showed as **Appareil Zigbee**.
 
 ## Identity
 - manufacturerName: \`eWeLink\`

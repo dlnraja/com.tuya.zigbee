@@ -11,7 +11,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const {
-  lookupBastienIeee,
+  lookupBastienNode,
+  lookupBastienPrior,
   listUnknownNodeActions,
 } = require('../../lib/zigbee/BastienIeeeIdentity');
 
@@ -28,8 +29,8 @@ function hasMfr(j, mfr) {
 }
 
 describe('P2667 Bastien Unknown recognize + HOBEIAN light class', () => {
-  it('IEEE 7c:c6:b6… → axpdxqgu+TS0041 → button_wireless_1', () => {
-    const hit = lookupBastienIeee('7c:c6:b6:ff:fe:a3:e1:58');
+  it('Node → axpdxqgu+TS0041 → button_wireless_1', () => {
+    const hit = lookupBastienPrior('ts0041-unknown-live');
     assert.ok(hit);
     assert.equal(hit.driver, 'button_wireless_1');
     assert.equal(hit.pid, 'TS0041');
@@ -38,8 +39,8 @@ describe('P2667 Bastien Unknown recognize + HOBEIAN light class', () => {
     assert.ok([].concat(j.zigbee.productId || []).includes('TS0041'));
   });
 
-  it('IEEE a4:c1:38:bb:8f… → dzwgk7e2+TS0042 → button_wireless_2', () => {
-    const hit = lookupBastienIeee('a4:c1:38:bb:8f:37:ee:17');
+  it('Node → dzwgk7e2+TS0042 → button_wireless_2', () => {
+    const hit = lookupBastienPrior('ts0042-stale-ghost');
     assert.ok(hit);
     assert.equal(hit.driver, 'button_wireless_2');
     const j = compose('button_wireless_2');

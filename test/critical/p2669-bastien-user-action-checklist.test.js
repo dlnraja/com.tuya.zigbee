@@ -33,22 +33,22 @@ describe('P2669 Bastien user action checklist', () => {
   });
 
   it('Unknown Nodes map to button_wireless_1 / button_wireless_2', () => {
-    const { listUnknownNodeActions, lookupBastienIeee } = require('../../lib/zigbee/BastienIeeeIdentity');
+    const { listUnknownNodeActions, lookupBastienNode, lookupBastienPrior } = require('../../lib/zigbee/BastienIeeeIdentity');
     const acts = listUnknownNodeActions();
     assert.ok(acts.some((a) => a.driver === 'button_wireless_1' && /axpdxqgu/i.test(a.mfr)));
     assert.ok(acts.some((a) => a.driver === 'button_wireless_2' && /dzwgk7e2/i.test(a.mfr)));
-    const btn1 = lookupBastienIeee('7c:c6:b6:ff:fe:a3:e1:58');
+    const btn1 = lookupBastienPrior('ts0041-unknown-live');
     assert.strictEqual(btn1.driver, 'button_wireless_1');
-    const btn2 = lookupBastienIeee('a4:c1:38:bb:8f:37:ee:17');
+    const btn2 = lookupBastienPrior('ts0042-stale-ghost');
     assert.strictEqual(btn2.driver, 'button_wireless_2');
   });
 
   it('Virtual re-pair couples locked (climate / 4gang / 3btn / eWeLink)', () => {
-    const { lookupBastienIeee } = require('../../lib/zigbee/BastienIeeeIdentity');
-    assert.strictEqual(lookupBastienIeee('a4:c1:38:f6:3d:2d:c9:79').driver, 'button_wireless_3');
-    assert.strictEqual(lookupBastienIeee('a4:c1:38:f7:14:92:cb:c8').driver, 'switch_4gang');
-    assert.strictEqual(lookupBastienIeee('a4:c1:38:a0:cf:8c:0f:7a').driver, 'climate_sensor');
-    assert.strictEqual(lookupBastienIeee('a4:c1:38:09:4f:ff:ff:ff').driver, 'climate_sensor');
+    const { lookupBastienNode, lookupBastienPrior } = require('../../lib/zigbee/BastienIeeeIdentity');
+    assert.strictEqual(lookupBastienPrior('ts0043-off-mesh').driver, 'button_wireless_3');
+    assert.strictEqual(lookupBastienPrior('ts0004-ok-live').driver, 'switch_4gang');
+    assert.strictEqual(lookupBastienPrior('snzb02-ok-live').driver, 'climate_sensor');
+    assert.strictEqual(lookupBastienPrior('ewelink-ok-live').driver, 'climate_sensor');
   });
 
   it('hobeian consistency: 0 errors / 0 warnings at full fleet size', () => {

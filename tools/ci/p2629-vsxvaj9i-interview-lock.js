@@ -106,7 +106,6 @@ class Button3GangDevice extends ButtonDevice {
           pid: 'TS0043',
           clustersEp1: [0, 1, 6, 57344],
           noEf00: true,
-          ieeeHint: 'a4:c1:38:f6:3d:2d:c9:79',
         };
         this.log('[P2629] TS0043 sticky interview profile (0xFD/E000, battery EP1, no EF00)');
       }
@@ -150,7 +149,7 @@ function enrichDocs() {
 
 | Field | Value |
 |-------|--------|
-| IEEE | \`a4:c1:38:f6:3d:2d:c9:79\` |
+| IEEE | \`[IEEE-REDACTED]\` |
 | Type | enddevice, receiveWhenIdle=false (sleepy) |
 | EP1 in | basic(0), power(1), onOff(6), **E000(57344)** |
 | EP1 out | ota(25), time(10) |
@@ -180,7 +179,7 @@ function enrichDocs() {
 
 - **Driver:** \`button_wireless_3\`
 - **Protocol:** ZCL OnOff 0xFD + E000 (no EF00)
-- **Source:** Bastien Homey interview 2026-09-20 (IEEE a4:c1:38:f6:3d:2d:c9:79)
+- **Source:** Bastien Homey interview 2026-09-20 (IEEE [IEEE-REDACTED])
 - **Endpoints:** EP1 [0,1,6,57344]; EP2–4 [1,6]; sleepy enddevice
 - **Battery:** EP1 only; ZCL 0–200 (\`200\`→100%)
 - **Flows:** dropdown Button 1–3 same page (P2628)
@@ -202,7 +201,7 @@ function enrichSsot() {
     driver: 'button_wireless_3',
     source: 'live-interview-2026-09-20',
     status: 'live-house',
-    ieee: 'a4:c1:38:f6:3d:2d:c9:79',
+    ieee: '[IEEE-REDACTED]',
     interview: {
       deviceType: 'enddevice',
       receiveWhenIdle: false,
@@ -248,7 +247,7 @@ function enrichRegistry() {
     interview: {
       clustersEp1: [0, 1, 6, 57344],
       noEf00: true,
-      ieee: 'a4:c1:38:f6:3d:2d:c9:79',
+      ieee: '[IEEE-REDACTED]',
     },
     note: 'P2629 live interview — ZCL 0xFD/E000 sticky 3-btn, battery EP1',
     source: 'bastien-homey-interview',
