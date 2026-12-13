@@ -61,7 +61,9 @@
           0,
           4,
           5,
-          6
+          6,
+          1794,
+          2820
         ],
         "bindings": [
           6
@@ -997,6 +999,70 @@
       "hint": {
         "en": "Use if W/kWh readings are 10× too high or low.",
         "fr": "Si W/kWh sont ×10 trop hauts ou bas."
+      }
+    },
+    {
+      "id": "est_load_gang1",
+      "type": "number",
+      "label": {
+        "en": "Estimated load gang 1 (W)",
+        "fr": "Charge estimee voie 1 (W)"
+      },
+      "value": 10,
+      "min": 0,
+      "max": 5000,
+      "step": 1
+    },
+    {
+      "id": "est_load_gang2",
+      "type": "number",
+      "label": {
+        "en": "Estimated load gang 2 (W)",
+        "fr": "Charge estimee voie 2 (W)"
+      },
+      "value": 10,
+      "min": 0,
+      "max": 5000,
+      "step": 1
+    },
+    {
+      "id": "est_load_gang3",
+      "type": "number",
+      "label": {
+        "en": "Estimated load gang 3 (W)",
+        "fr": "Charge estimee voie 3 (W)"
+      },
+      "value": 10,
+      "min": 0,
+      "max": 5000,
+      "step": 1
+    },
+    {
+      "id": "est_load_gang4",
+      "type": "number",
+      "label": {
+        "en": "Estimated load gang 4 (W)",
+        "fr": "Charge estimee voie 4 (W)"
+      },
+      "value": 10,
+      "min": 0,
+      "max": 5000,
+      "step": 1
+    },
+    {
+      "id": "virtual_voltage",
+      "type": "number",
+      "label": {
+        "en": "Nominal mains voltage (V)",
+        "fr": "Tension secteur nominale (V)"
+      },
+      "value": 230,
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "hint": {
+        "en": "Used only for estimated [EST] power/current when the device reports no real metering. Estimation can be disabled with Enable Power Estimation.",
+        "fr": "Utilise seulement pour la puissance/courant estimes [EST] quand l'appareil ne mesure rien. L'estimation se desactive avec Activer Estimation Puissance."
       }
     },
     {

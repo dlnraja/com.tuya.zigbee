@@ -15,6 +15,8 @@ try {
 
 const { includesCI } = require('../../lib/utils/CaseInsensitiveMatcher');
 const { healTs0004SwitchModule } = require('../../lib/tuya/Ts0004SwitchModuleHeal');
+// P3591: optional 0x0B04/0x0702 metering + shared [EST] estimate fallback (TS0004 switch module)
+const Switch4GangOptionalMetering = require('../../lib/energy/Switch4GangOptionalMetering');
 
 /**
  * 4-GANG SWITCH - v5.9.23
@@ -160,6 +162,11 @@ class Switch4GangDevice extends BaseClass {
       // WHY(P2634): SML-04Z family - magic + EP1-4 bind + E001 switch_type + metering
       await healTs0004SwitchModule(this, zclNode).catch((e) => {
         this.log(`[P2634] heal soft-fail: ${e && e.message}`);
+      });
+      // P3591 (dlnraja 13/12/2026): generic driver showed power/voltage/current/energy tiles;
+      // read the optional metering clusters and estimate (marked [EST]) when they stay at 0.
+      await Switch4GangOptionalMetering.start(this, zclNode).catch((e) => {
+        this.log('[P3591] metering soft-fail: ' + (e && e.message));
       });
       // WHY(P2668 / Bastien Virtual->Bastien): salon 4-gang used as lighting (ZHA quirk family).
       // Prefer light class so Homey Energy does not treat it as a metered socket tile.
@@ -366,7 +373,17 @@ class Switch4GangDevice extends BaseClass {
         if (this._zclState.timeout[epNum]) {safeClearTimeout(this, this._zclState.timeout[epNum]);}
       }
     }
+    Switch4GangOptionalMetering.stop(this).catch(() => {});
     super.onDeleted?.();
+  }
+
+  /** P3591: a gang changed - refresh the [EST] estimate immediately. */
+  async safeSetCapabilityValue(capability, value, meta) {
+    const r = await super.safeSetCapabilityValue(capability, value, meta);
+    if (typeof capability === 'string' && /^onoff(\.|$)/.test(capability)) {
+      Switch4GangOptionalMetering.onGangChanged(this);
+    }
+    return r;
   }
 }
 
