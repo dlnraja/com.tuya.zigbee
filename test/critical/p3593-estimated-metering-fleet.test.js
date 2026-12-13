@@ -183,6 +183,8 @@ describe('P3593 estimated metering fleet fallback', () => {
       if (HOOKED.includes(rel)) { return true; }
       if (protoHook && rel === 'node_modules/homey-zigbeedriver/lib/ZigBeeDevice.js') { return true; }
       const src = fs.readFileSync(file, 'utf8');
+      // bare ZigBeeDevice / Homey.Device subclasses: covered when app.js installs the prototype hook
+      if (protoHook && /require\(\s*'homey-zigbeedriver'\s*\)/.test(src) && /extends\s+(ZigBeeDevice|ZigBeeLightDevice)\b/.test(src)) { return true; }
       const re = /require\(\s*'(\.{1,2}\/[^']+)'\s*\)/g;
       let mm;
       while ((mm = re.exec(src))) {
