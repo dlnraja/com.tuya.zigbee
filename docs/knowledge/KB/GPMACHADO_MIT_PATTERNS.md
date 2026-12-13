@@ -55,3 +55,37 @@ Trigger: his forum PM of 2026-12-13 (topic 163450): on his pure-ZCL 3-gang wall 
   covers all gangs.
 - Power-cut detection via 0xE000 inchingTime, TimeServer bound cluster, crosslink isolation: documented here
   for a later patch.
+
+## Sniffer capture vs Homey log (P3585, method by Gabriel Pedrosa Machado)
+
+Source: Gabriel's forum PM of 2026-12-13 (topic 163450, message 4) and his MIT apps (see links above).
+Credit: the method below is his; the Zigbee2MQTT page is the reference for the Wireshark setup.
+
+Method (his words, condensed):
+
+1. Sniffer: a CC2531 USB stick re-flashed with the ZBOSS sniffer firmware (DSR), captured in Wireshark.
+2. Wireshark keys: add the well-known default Trust Center key and the Touchlink key, then the network key taken
+   from the Transport Key frame seen while the device pairs.
+   Reference: https://www.zigbee2mqtt.io/advanced/zigbee/04_sniff_zigbee_traffic.html (Koenkk / Zigbee2MQTT docs).
+3. Capture the device under its ORIGINAL vendor hub (Tuya hub, Sonoff iHost), not under Homey: that shows, in
+   order, which clusters, attributes and DPs the vendor app reads and writes.
+4. Run the Homey app with `homey app run --remote` and ZCL_DEBUG on, pair the same device, and compare the two
+   sequences (cluster, attribute, status, order). A write the vendor hub sends that we never send (or send in
+   another order) is the lead; a write the device rejects shows as a non-SUCCESS status.
+
+What P3585 added so that the Homey side of this comparison also works from a user diagnostic:
+
+| Need | Where |
+|---|---|
+| Raw frame dump like his ZCL_DEBUG | lib/diagnostics/ZclFrameTrace.js: OFF by default; app setting `zcl_debug_trace` = true or env ZCL_DEBUG=1; calls zigbee-clusters debug(true) only then |
+| Clear line when a device rejects a write (zigbee-clusters resolves instead of throwing) | lib/zigbee/ZclUnsupportedGuard.js wrapWrite: `[ZCL-WRITE] Device REJECTED write to '<attr>' on ep<N> <cluster>: <STATUS>` (like his writeAttributesVerbose) |
+| Recent ZCL writes in a user diag | lib/diagnostics/DeviceDiagSnapshot.js: ring of 12, second log line `[DIAG-ZCLW]` with ep/cluster/attribute=status@age and the chosen power-on method (store key p3579_pob_method). No values, no IEEE, no keys, no device name |
+
+Why the diag ring matters: dlnraja no longer has his own Homey (the box was sold and now lives in a friend's
+house), so he cannot sniff or run `--remote` himself. A user diagnostic carrying the last ZCL writes can be
+compared with a sniffer capture made by someone who owns the device (Gabriel's method), or with Zigbee2MQTT /
+ZHA behaviour for the same fingerprint, without any hardware on our side.
+
+Limits: the ring records writes sent through zigbee-clusters writeAttributes (the guard layer); raw 0xEF00 DP
+frames keep their own `raw=` field in the main `[DIAG-DEV]` line. A sniffer sees the radio, the ring only what
+the app asked for.
