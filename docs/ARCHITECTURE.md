@@ -1,5 +1,7 @@
 # Architecture Overview
 
+> Current SSOT for layers, dependency rules and roadmap: `docs/architecture/ARCHITECTURE.md` (P3576). This page keeps the pipeline history.
+
 > Tuya Unified Zigbee for Homey Pro
 > Version: 9.0.464+ | Last Updated: 2026-08-11 (P109 historical enrich)
 

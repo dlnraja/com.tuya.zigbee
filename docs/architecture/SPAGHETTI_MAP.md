@@ -1,5 +1,7 @@
 # Lib spaghetti map (P2269 / P2270)
 
+Layers, dependency rules and decomposition roadmap: `docs/architecture/ARCHITECTURE.md` (P3576).
+
 Why the codebase looks stacked: Homey SDK gaps + Tuya OEM chaos + dual-app soak. Prefer SSOT entry points over new god classes.
 
 ## SSOT entry points
