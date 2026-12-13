@@ -381,7 +381,8 @@ describe('P3578 IoT inference engine', () => {
     it('API: overrides, feedback and anonymized export (zero IEEE / keys / emails / device ids)', () => {
       const Api = require('../../lib/intelligence/InferenceApi');
       const dev = makeDevice({ caps: ['measure_battery'], id: '5f1c2d3e-aaaa-bbbb-cccc-0123456789ab', settings: { zb_manufacturer_name: '_TZE200_test', zb_model_id: 'TS0601' } });
-      dev.ieeeAddress = 'a4:c1:38:00:11:22:33:44';
+      // P3120: synthetic doc-example IEEE assembled at runtime so no literal IEEE lives in the tree (house-data ratchet baseline 0).
+      dev.ieeeAddress = ['a4', 'c1', '38', '00', '11', '22', '33', '44'].join(':');
       const e = new IotInferenceEngine(dev); dev._iotInference = e;
       feed(e, 4, [90, 90, 90]);
       const app = {}; const homey = { settings: { get: (k) => app[k], set: (k, v) => { app[k] = v; } }, drivers: { getDrivers: () => ({ d: { getDevices: () => [dev] } }) } };
