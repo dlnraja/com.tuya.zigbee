@@ -1,6 +1,7 @@
 [
   {
     "id": "reverse",
+    "value": false,
     "type": "checkbox",
     "label": {
       "en": "Reverse mode",
@@ -57,6 +58,7 @@
   },
   {
     "id": "touch",
+    "value": false,
     "type": "checkbox",
     "label": {
       "en": "Touch control",

@@ -213,6 +213,12 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
   _radarStaleCapIsProvenPhantom(cap) {
     try {
+      // WHY(P3577 ZG-204Z PIR): Z2M hobeian.ts / deCONZ expose no distance and no lux on this PIR.
+      try {
+        const cfgPir = this._getRadarConfig() || {};
+        if (cfgPir.pirOnly === true && this._radarConfigKnown()
+          && require('../../lib/zigbee/Zg204zClusterInject').zg204zPhantomCap(cfgPir, cap, this.getCapabilityValue?.(cap))) {return true;}
+      } catch (_eP3577p) { /* soft */ }
       if (/^windowcoverings_/.test(cap) || cap === 'dim') {return true;}
       if (this._radarCapNeverFedRuntimeAdd(cap)) {return true;}
       const known = this._radarConfigKnown();
@@ -698,6 +704,18 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     // the device sends reports to its previous parent (the Zigbee
     // coordinator it was last paired to) and Homey never sees them.
     // Forum reference: #2045 (Kringloper: "no bindings").
+    // WHY(P3577 / forum 140352 #2307 #2313 ZG-204Z): the manifest EP1 is [0, 61184] (must stay a subset of
+    // every TS0601 radar interview), so zigbee-clusters had no iasZone/occupancySensing/powerConfiguration and
+    // NACKed every motion frame (Endpoint 'cluster_unavailable'). Inject the standard cluster instances for the
+    // exact ZG-204Z config BEFORE P3562 wires its callbacks (lib/zigbee/Zg204zClusterInject.js).
+    try {
+      const p3577 = require('../../lib/zigbee/Zg204zClusterInject');
+      const cfgP3577 = this._getRadarConfig() || {};
+      p3577.injectZg204zClusters(this, zclNode, cfgP3577);
+      p3577.wireZg204zClusters(this, zclNode, cfgP3577);
+    } catch (eP3577) {
+      this.log('[RADAR] P3577 ZG-204Z cluster injection skipped:', eP3577.message);
+    }
     this._setupRadarClusterBinding(zclNode);
     // WHY(P3573 / Diagnostics Report 2026-12-13 ZG-204Z): Homey interview lists only basic+tuya, so the
     // P3562 zigbee-clusters wiring above binds 0 clusters. Raw handleFrame RX for 0x0500/0x0406/0x0001/0x0400
@@ -1770,6 +1788,9 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       'measure_luminance.distance.zone2',
       'measure_luminance.distance.zone3',
       'measure_motion.classification',
+      // P3577: PIR-only phantoms (proven only for pirOnly configs in _radarStaleCapIsProvenPhantom)
+      'measure_luminance.distance',
+      'measure_luminance',
     ];
     // WHY(P2581 / VicHY #2247 8d9d0199): NEVER push onoff into staleCaps when mfr/config
     // is still empty after tip update - that race deleted the bathroom relay button.
