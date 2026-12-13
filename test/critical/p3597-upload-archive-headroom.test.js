@@ -59,7 +59,9 @@ const tarOf = (file) => A.headerBytes(file) + Math.ceil(fs.statSync(file).size /
 
 describe('P3597 upload archive headroom (P3356 ceiling) - lossless pruning stays enabled', () => {
   let dir, scan;
-  before(() => { dir = stage(); scan = S.scanUnreferenced(dir); });
+  // staging + whole-tree scan takes 10-30 s on a loaded runner: mocha's default 20 s hook timeout is not a verdict here
+  // (precedent p2252: this.timeout through the dual runner, a no-op under node --test)
+  before(function () { if (this && typeof this.timeout === 'function') { this.timeout(180000); } dir = stage(); scan = S.scanUnreferenced(dir); });
   after(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_e) { /* tmp */ } });
 
   it('the PostRestartPressDedup dynamic require site is reviewed and still resolves to one literal sibling', () => {
