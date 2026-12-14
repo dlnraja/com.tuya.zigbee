@@ -175,6 +175,16 @@
       "mfr": "_TZE204_ltwbm23f",
       "pid": "TS0601",
       "source": "GH#632 rocosol TRV601Z TS0601 / _TZE204_ltwbm23f (cross-audit parity with master)"
+    },
+    {
+      "mfr": "_TZ3210_f8dqbuze",
+      "pid": "TS0501B",
+      "source": "GH#773 gorper interview (exact wire string), 1-channel LED dimmer, pairs without its features. JohanBendz#1088 (P3603)"
+    },
+    {
+      "mfr": "_TZ3210_4zinq6io",
+      "pid": "TS0501B",
+      "source": "GH#773 gorper interview (exact wire string). ZHA ts0501bs.py DimmableLedController + Blakadder Tuya_TS0501B (P3603)"
     }
   ]
 }

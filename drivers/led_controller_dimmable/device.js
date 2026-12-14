@@ -86,6 +86,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
     const settings = this.getSettings() || {};
     const store = this.getStore() || {};
     this.log(`[LED] Model: ${settings.zb_model_id || settings.zb_model_id || store.modelId || 'unknown'}`);
+    this._ledModelId = String(settings.zb_model_id || store.modelId || '').toUpperCase();
     this.log(`[LED] Manufacturer: ${settings.zb_manufacturer_name || settings.zb_manufacturer_name || store.manufacturerName || 'unknown'}`);
 
     // Setup Tuya DP listener
@@ -193,17 +194,19 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
       this.log(`  DIM COMMAND: ${Math.round(value*100)}%`);
       this.log('');
 
-      const level = Math.max(1, Math.min(254, Math.round(value)));
-      const tuyaBrightness = Math.max(10, Math.min(1000, Math.round(value))); // Tuya uses 0-1000
+      // WHY(P3603): Homey dim is 0..1; the old Math.round(value) gave level 1 / DP 10 for every request.
+      const level = Math.max(1, Math.min(254, Math.round(value * 254)));
+      const tuyaBrightness = Math.max(10, Math.min(1000, Math.round(value * 1000))); // Tuya uses 0-1000
       this.log(`[LED] Target level: ${level} (ZCL 0-254) / ${tuyaBrightness} (Tuya 0-1000)`);
 
       // Build strategies array - TUYA DP FIRST since device has cluster CLUSTERS.TUYA_EF00
-      const strategies = [];
+      const tuyaStrategies = [];
+      const zclStrategies = [];
 
       // TUYA DP strategies (PRIORITY - device has CLUSTERS.TUYA_EF00 cluster!)
       if (this._tuyaCluster) {
         // Strategy 1: Tuya DP brightness (0-1000)
-        strategies.push({
+        tuyaStrategies.push({
           name: 'TUYA DP2 brightness (0-1000)',
           fn: async () => {
             await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, tuyaBrightness, 'value');
@@ -211,7 +214,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
         });
 
         // Strategy 2: Tuya DP brightness (0-255)
-        strategies.push({
+        tuyaStrategies.push({
           name: 'TUYA DP2 brightness (0-255)',
           fn: async () => {
             await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, level, 'value');
@@ -219,7 +222,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
         });
 
         // Strategy 3: Tuya DP on + brightness
-        strategies.push({
+        tuyaStrategies.push({
           name: 'TUYA DP1 on + DP2 brightness',
           fn: async () => {
             if (value > 0) {
@@ -234,7 +237,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
 
       // Standard ZCL strategies
       if (this._levelCluster) {
-        strategies.push(
+        zclStrategies.push(
           { name: 'moveToLevelWithOnOff (t=0)', fn: () => this._levelCluster.moveToLevelWithOnOff?.({ level, transitionTime: 0 }) },
           { name: 'moveToLevelWithOnOff (t=10)', fn: () => this._levelCluster.moveToLevelWithOnOff?.({ level, transitionTime: 10 }) },
           { name: 'moveToLevel (t=0)', fn: () => this._levelCluster.moveToLevel?.({ level, transitionTime: 0 }) },
@@ -253,6 +256,17 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
           }
         );
       }
+
+      // WHY(P3603, GH#773 TS0501B _TZ3210_f8dqbuze / _TZ3210_4zinq6io): TS05xx LED controllers are ZCL lights that
+      // also expose an inert 0xEF00 cluster. A Tuya DP2 write is accepted without error, so with Tuya first the
+      // ZCL levelControl path was never reached and the brightness did not change. Z2M (tuyaLight, zigbeeModel
+      // TS0501B) and ZHA (zhaquirks/tuya/ts0501bs.py, EF00 dropped from the replacement) both dim through
+      // genLevelCtrl only. ZCL first whenever levelControl exists and the model is not a pure TS0601 DP device;
+      // Tuya DP stays as the fallback (TS0601_led keeps DP first).
+      const modelId = String(this._ledModelId || '').toUpperCase();
+      const zclFirst = zclStrategies.length > 0 && !modelId.startsWith('TS0601');
+      const strategies = zclFirst ? zclStrategies.concat(tuyaStrategies) : tuyaStrategies.concat(zclStrategies);
+      this.log(`[LED] dim order: ${zclFirst ? 'ZCL first' : 'Tuya DP first'} (model=${modelId || 'unknown'})`);
 
       let successStrategy = null;
 

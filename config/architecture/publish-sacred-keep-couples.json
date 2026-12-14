@@ -2623,6 +2623,18 @@
       "pid": "TS0601",
       "driverId": "energy_meter_3phase",
       "note": "P3561 / forum 155212#26 Anders_Nilsson2 Zemismart 3-phase energy meter; pin so publish compaction never drops it."
+    },
+    {
+      "mfr": "_TZ3210_f8dqbuze",
+      "pid": "TS0501B",
+      "driverId": "led_controller_dimmable",
+      "note": "P3603 2026-12-14 GH#773: 1-channel LED dimmer TS0501B, user interview (EP1 0/3/4/5/6/8/768/4096/61184); couple is in the source driver but the publish compaction dropped it (reported-couples-publish-survival replay). JohanBendz/com.tuya.zigbee#1088 lists it as a TS0501B LED controller; zhc https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (zigbeeModel TS0501B, tuyaLight)"
+    },
+    {
+      "mfr": "_TZ3210_4zinq6io",
+      "pid": "TS0501B",
+      "driverId": "led_controller_dimmable",
+      "note": "P3603 2026-12-14 GH#773: 1-channel LED dimmer TS0501B, user interview identical to the ZHA signature. ZHA https://github.com/zigpy/zha-device-handlers/blob/dev/zhaquirks/tuya/ts0501bs.py DimmableLedController lists (_TZ3210_4zinq6io, TS0501B); Blakadder https://zigbee.blakadder.com/Tuya_TS0501B.html; zhc https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (zigbeeModel TS0501B, tuyaLight)"
     }
   ]
 }
