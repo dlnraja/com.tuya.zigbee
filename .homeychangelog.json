@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.308": {
+    "en": "New: device settings. Plus 2 other changes in the app core.",
+    "fr": "Nouveau : réglages des appareils. Et 2 autres changements dans le cœur de l'app."
+  },
   "1.0.307": {
     "en": "Changed: gitleaks generic-api-key false positive on PowerOnMethodSelector MASK_KEY.",
     "fr": "Modifié : gitleaks generic-api-key false positive on PowerOnMethodSelector MASK_KEY."
