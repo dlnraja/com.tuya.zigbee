@@ -63,3 +63,14 @@ Before the fix 4 of 6 fail (estimate 32811008 B vs 32400000); after, 6/6.
 
 ## Publish timing
 P3036 spaces Athom publishes 30 minutes apart; P3597 must land on master before P3590..P3595, whose growth is about 165-190 KB of tar.
+
+
+## P3598b (14/12/2026) - second dynamic site after P3585
+
+P3585 added lib/diagnostics/ZclFrameTrace.js _debugLib(): require(require.resolve('debug', { paths: [base] })) with
+base = dirname(require.resolve('zigbee-clusters')). The scanner saw a new unreviewed dynamic site and switched ALL
+unreferenced-JS pruning off again (master strict runner, p3597 test: estimate 32811008 B, saved 0 B). The site is bounded:
+a bare package name resolved from node_modules (the debug instance zigbee-clusters logs through), never a lib/ file, so it
+cannot point at anything prunable. A literal require('debug') was NOT used: debug is not a direct dependency (only
+zigbee-clusters needs it, ^4.1.1) and a hoisted copy could differ from the instance zigbee-clusters uses. Reviewed in
+REVIEWED_DYNAMIC, locked by a p3597 test. Estimate after fix: 65 droppable lib files, 593408 B saved, 32217600 B vs ceiling 32700000.

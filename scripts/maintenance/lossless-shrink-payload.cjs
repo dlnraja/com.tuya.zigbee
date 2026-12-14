@@ -45,6 +45,9 @@ const REVIEWED_DYNAMIC = new Set([
   'lib/zigbee/MethodCoverage.js|mod', // './X' names from a literal table in the same file
   // P3597 reviewed: abs = path.join(__dirname, 'PressActionDedup.js') (one literal sibling, existsSync-guarded, try/catch -> null).
   'lib/utils/PostRestartPressDedup.js|abs',
+  // P3598b reviewed: _debugLib() = require(require.resolve('debug', { paths: [dirname(zigbee-clusters)] })): a bare package
+  // name resolved from node_modules (the debug instance zigbee-clusters logs through), never a lib/ file -> nothing prunable.
+  "lib/diagnostics/ZclFrameTrace.js|require.resolve('debug', { paths: [base] }",
 ]);
 // P3356: unreferenced data files. Only these dirs/extensions; code, assets, locales, skills and legal
 // files are never candidates. Directories some code lists with readdirSync are kept whole.

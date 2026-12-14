@@ -73,6 +73,15 @@ describe('P3597 upload archive headroom (P3356 ceiling) - lossless pruning stays
     assert.ok(fs.existsSync(path.join(ROOT, 'lib/utils/PressActionDedup.js')), 'the sibling must ship');
   });
 
+  it('the ZclFrameTrace debug-lib site is reviewed and only resolves the bare "debug" package (node_modules, never pruned)', () => {
+    const site = "lib/diagnostics/ZclFrameTrace.js|require.resolve('debug', { paths: [base] }";
+    assert.ok(S.REVIEWED_DYNAMIC.has(site), site);
+    const src = fs.readFileSync(path.join(ROOT, 'lib/diagnostics/ZclFrameTrace.js'), 'utf8');
+    assert.strictEqual((src.match(/require\(require\.resolve\('debug', \{ paths: \[base\] \}\)\)/g) || []).length, 1, 'one literal debug site');
+    assert.ok(/const base = path\.dirname\(require\.resolve\('zigbee-clusters'\)\);/.test(src), 'base stays the zigbee-clusters package dir');
+    assert.ok(!scan.drop.some((f) => /ZclFrameTrace\.js$/.test(f)), 'ZclFrameTrace itself ships');
+  });
+
   it('no unreviewed dynamic require site is left (one of them disables ALL unreferenced-JS pruning)', () => {
     assert.deepStrictEqual(scan.unreviewed, []);
   });
