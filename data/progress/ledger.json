@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14T11:52:31.550Z",
+ "updated": "2026-12-14T14:36:51.510Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -19683,6 +19683,18 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-11-15T20:33:07.000Z"
+  },
+  "diag:eef7504ce77fbf74": {
+   "status": "pending",
+   "date": "2026-12-14",
+   "hash": "b2ebebe88cc1912f",
+   "note": "github mail; 1 in several drivers",
+   "by": "fetch-diags",
+   "kind": "github",
+   "mailDate": "2026-12-14T12:39:35.000Z",
+   "conflicts": [
+    "_TZ3210_f8dqbuze"
+   ]
   },
   "diag:ef0a2de6c87dc2e6": {
    "status": "done",
