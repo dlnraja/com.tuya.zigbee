@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.626": {
+  "5.12.627": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.626": {
+    "en": "Changed: CI red after - bound the write-observer registry.",
+    "fr": "Modifié : CI red after - bound the write-observer registry."
   },
   "5.12.625": {
     "en": "New: device settings. Plus 2 other changes in the app core.",
