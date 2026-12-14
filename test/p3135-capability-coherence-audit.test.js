@@ -11,7 +11,10 @@ const assert = require('assert');
 const path = require('path');
 const audit = require('../scripts/ci/capability-coherence-audit');
 // P3531 (2026-12-06): B 323 -> 325 = plug_energy_monitor_ckbl702 (exact-pair of plug_energy_monitor, same capability set) adds the same HomeKit-unmapped measure_voltage/measure_current entries plug_energy_monitor already has (net +2).
-const BASE = {"A":27,"B":325,"C":166};
+// P3594/P3604 (2026-12-14, owner-approved raise on 2026-12-14): B 325 -> 326 = pilot_wire_nodon:pilot_wire_mode (net +1).
+// pilot_wire_mode is the custom 6-order NodOn pilot-wire enum (off/comfort/eco/frost_protection/comfort_-1/comfort_-2);
+// no HomeKit bridge capability carries those orders (thermostat_mode lacks them), so it stays unmapped by design.
+const BASE = {"A":27,"B":326,"C":166};
 
 describe('P3135 capability coherence audit (ratchet)', () => {
   const r = audit.run(path.join(__dirname, '..'));
