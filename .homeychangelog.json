@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.310": {
+    "en": "Changed: lint ratchet on bastien-home - drop the unused legacy lookup parameters.",
+    "fr": "Modifié : lint ratchet on bastien-home - drop the unused legacy lookup parameters."
+  },
   "1.0.309": {
     "en": "Fixed: general reliability (ZG-301Z). Behind the scenes: tests and publishing checks.",
     "fr": "Corrigé : fiabilité générale (ZG-301Z). En coulisses : tests et contrôles de publication."
