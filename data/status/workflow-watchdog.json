@@ -1,60 +1,18 @@
 {
-  "at": "2026-12-13T19:52:54.933Z",
+  "at": "2026-12-14T22:22:21.725Z",
   "checked": 70,
   "findings": [
     {
       "kind": "stale",
+      "sig": "fdc18acb5c2b",
+      "wf": "auto-enrich-closed-loop.yml",
+      "detail": "no scheduled run for 19 h (expected <= 18 h)"
+    },
+    {
+      "kind": "stale",
       "sig": "cf8d8a652784",
       "wf": "diag-autoreply-bastien.yml",
-      "detail": "no scheduled run for 22 h (expected <= 18 h)"
-    },
-    {
-      "kind": "stale",
-      "sig": "51b1a88060ce",
-      "wf": "promote-live.yml",
-      "detail": "no scheduled run for 11 h (expected <= 8 h)"
-    },
-    {
-      "kind": "stale",
-      "sig": "7d65ac8624e8",
-      "wf": "publish-hold-bisect.yml",
-      "detail": "no scheduled run for 11 h (expected <= 8 h)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-b446e2740f9d",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "9 failures in 72 h: Node 22 runtime tests failed on fix/p3562-zg204z-settings-zcl-stable (test / Full suite on Node 22: code-or-test)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-c1e1722576a0",
-      "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "3 failures in 72 h: Autonomous review failed on fix/stable-p3556-p3557-ceiling-trial (critical tests / Tests that mention the touched drivers: unknown)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-6d2c80d14bb1",
-      "wf": ".github/workflows/ci-self-check.yml",
-      "detail": "5 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix/p3562-zg204z-settings-zcl-bastien (self-check / Lint ratchet (lib/ drivers/ — total may only go down, no file may get worse): code-or-test)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-b8b4d0a704a7",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "3 failures in 72 h: Node 22 runtime tests failed on stable-v5 (test / node:test strict (P3057-3): code-or-test)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-351d901e2c87",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "3 failures in 72 h: Node 22 runtime tests failed on fix/p3561-flowguard-and-pins-bastien (test / Full suite on Node 22: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-4b363edeecc7",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "3 failures in 72 h: Node 22 runtime tests failed on fix/p3561-flowguard-and-pins-stable (test / node:test strict (P3057-3): no-log)"
+      "detail": "no scheduled run for 25 h (expected <= 18 h)"
     }
   ]
 }

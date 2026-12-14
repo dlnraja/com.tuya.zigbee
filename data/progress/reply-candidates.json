@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T19:53:21.356Z",
+  "generated": "2026-12-14T22:22:46.066Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,22 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 58
+    "issues": 53
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 3756,
+      "reason": "not found"
+    },
+    {
+      "issue": 3755,
+      "reason": "not found"
+    },
+    {
+      "issue": 2307,
+      "reason": "not found"
+    },
     {
       "issue": 771,
       "about": "interrupteur, énergie, demande — `_TZ3000_lvhy15ix` `TS0003`",
@@ -53,7 +65,7 @@
       "commit": "f9d1f8210d",
       "commitAt": "2026-12-13T14:17:53Z",
       "ci": "pending",
-      "lastAuthor": "dlnraja",
+      "lastAuthor": "Lalla80111",
       "reason": "CI pending"
     },
     {
@@ -190,18 +202,6 @@
     },
     {
       "issue": 711,
-      "reason": "pull request"
-    },
-    {
-      "issue": 710,
-      "reason": "pull request"
-    },
-    {
-      "issue": 709,
-      "reason": "pull request"
-    },
-    {
-      "issue": 708,
       "reason": "pull request"
     }
   ]

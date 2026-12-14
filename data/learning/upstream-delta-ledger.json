@@ -1785,6 +1785,54 @@
    "ref": "v26.142.0",
    "title": "v26.142.0",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.142.0"
+  },
+  {
+   "at": "2026-12-14T22:21:08.449Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "6f242c9b9a",
+   "title": "fix(smartmcb_smt006_energymeterv2): missed character from new product id",
+   "url": "https://github.com/make-all/tuya-local/commit/6f242c9b9a0fe6c248f532cec5feac6624af8793"
+  },
+  {
+   "at": "2026-12-14T22:21:08.449Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "73b0dc8a3b",
+   "title": "feat(smartmcb_smt006_energymeterv2): support Nous D5Z meter",
+   "url": "https://github.com/make-all/tuya-local/commit/73b0dc8a3b41f68ff5428046578109bee285c3d5"
+  },
+  {
+   "at": "2026-12-14T22:21:08.449Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "7e50ac4ce0",
+   "title": "fix(rtitek_t2g_thermostat): disambiguate numeric strings",
+   "url": "https://github.com/make-all/tuya-local/commit/7e50ac4ce00fa5258111c0d343a16878ae81c982"
+  },
+  {
+   "at": "2026-12-14T22:21:08.449Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "9cf8134ded",
+   "title": "feat(devices): add RTI-Tek T2G thermostat",
+   "url": "https://github.com/make-all/tuya-local/commit/9cf8134dedfa2806a71d95f0500c771c3e7ef717"
+  },
+  {
+   "at": "2026-12-14T22:21:08.449Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "e77dc95801",
+   "title": "feat(devices): add Ourtops ATMS100115 energy meter",
+   "url": "https://github.com/make-all/tuya-local/commit/e77dc95801f1c1ed4cf2818e99cfe727a60ad6a9"
+  },
+  {
+   "at": "2026-12-14T22:21:08.449Z",
+   "source": "tinytuya",
+   "kind": "release",
+   "ref": "v1.22.0",
+   "title": "v1.22.0 - Clean Socket Shutdown & Preserved Spaces",
+   "url": "https://github.com/jasonacox/tinytuya/releases/tag/v1.22.0"
   }
  ]
 }
