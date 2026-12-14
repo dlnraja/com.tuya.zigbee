@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14T08:31:11.388Z",
+ "updated": "2026-12-14T11:52:31.550Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -18673,6 +18673,15 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-11-22T03:35:36.000Z"
+  },
+  "diag:dbe1f7331065bb49": {
+   "status": "done",
+   "date": "2026-12-14",
+   "hash": "48cdbc50b6aca7bd",
+   "note": "github mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "github",
+   "mailDate": "2026-12-14T10:05:38.000Z"
   },
   "diag:dc0dfa925cc466ea": {
    "status": "done",
