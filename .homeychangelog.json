@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.628": {
+  "5.12.629": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.628": {
+    "en": "Fixed: lights and dimmers (TS0501B): TS0501B LED dimmer [stable-v5 port] - pin _TZ3210_f8dqbuze/_4zinq6io, dim via ZCL first... (P3603, GH#773).",
+    "fr": "Corrigé : éclairages et variateurs (TS0501B) : TS0501B LED dimmer [stable-v5 port] - pin _TZ3210_f8dqbuze/_4zinq6io, dim via ZCL first... (P3603, GH#773)."
   },
   "5.12.627": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
