@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1702": {
+    "en": "Fixed: general reliability (ZG-301Z). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : fiabilité générale (ZG-301Z). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1701": {
-    "en": "Changed: master Publish blocked by the archive ceiling - review the PostRestartPressDedup require.",
-    "fr": "Modifié : master Publish blocked by the archive ceiling - review the PostRestartPressDedup require."
+    "en": "Changed: master Publish blocked by the archive ceiling - review the PostRestartPressDedup require."
   },
   "9.0.1700": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
@@ -964,8 +967,5 @@
   },
   "9.0.1683": {
     "en": "Fixed: pairing and device recognition & the Repair screen. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1682": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
