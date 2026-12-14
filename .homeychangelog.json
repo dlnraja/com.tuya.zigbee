@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1704": {
+    "en": "Fixed: lights and dimmers (TS0501B). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : éclairages et variateurs (TS0501B). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1703": {
-    "en": "New: device settings. Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : réglages des appareils. Et 3 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "New: device settings. Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1702": {
     "en": "Fixed: general reliability (ZG-301Z). Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1685": {
     "en": "Changed: release parsed driver-mapping database on memwarn."
-  },
-  "9.0.1684": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
