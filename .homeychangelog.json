@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.311": {
+    "en": "Fixed: memory and timers and general reliability (TS011F).",
+    "fr": "Corrigé : mémoire et minuteries et fiabilité générale (TS011F)."
+  },
   "1.0.310": {
     "en": "Changed: lint ratchet on bastien-home - drop the unused legacy lookup parameters.",
     "fr": "Modifié : lint ratchet on bastien-home - drop the unused legacy lookup parameters."
