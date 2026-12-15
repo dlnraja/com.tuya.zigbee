@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.318": {
+    "en": "Fixed: Flow cards and device settings. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : cartes Flow et réglages des appareils. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "1.0.317": {
     "en": "Fixed: presence radars: port UnifiedSensorBase IAS SDK3 cb & occupancy Bitmap coercion to bastien-home (P3613).",
     "fr": "Corrigé : radars de présence : port UnifiedSensorBase IAS SDK3 cb & occupancy Bitmap coercion to bastien-home (P3613)."
