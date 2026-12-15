@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1706": {
+    "en": "Fixed: crash fixes. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : plantages. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1705": {
-    "en": "Fixed: memory and timers and general reliability (TS011F). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : mémoire et minuteries et fiabilité générale (TS011F). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: memory and timers and general reliability (TS011F). Behind the scenes: tests and publishing checks."
   },
   "9.0.1704": {
     "en": "Fixed: lights and dimmers (TS0501B). Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1687": {
     "en": "Reliability: 2 small fixes in the app core. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1686": {
-    "en": "Reliability: 1 small fix in the app core."
   }
 }
