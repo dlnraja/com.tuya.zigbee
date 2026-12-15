@@ -46,6 +46,25 @@ describe('P3616 Bastien full-fleet support + mandatory house mesh protection', (
     assert.strictEqual(res.mode, 'full_fleet');
     assert.strictEqual(res.after, sample.length);
 
+    // Also verifies P3616b orphan flow card pruning (from compacted synthetic drivers) while keeping driver_id=*
+    const { findOrphanCards } = require(path.join(ROOT, 'scripts', 'maintenance', 'bastien-pruned-validate.js'));
+    fs.writeFileSync(appJson, JSON.stringify({
+      id: 'com.dlnraja.tuya.zigbee.bastien',
+      drivers: sample,
+      flow: {
+        triggers: [
+          { id: 'device_back_online', args: [{ type: 'device', filter: 'driver_id=*' }] },
+          { id: 'air_purifier_climate_turned_on', args: [{ type: 'device', filter: 'driver_id=air_purifier_climate' }] },
+        ],
+      },
+    }));
+    const res2 = pruneBastienPublishFleet(appJson);
+    assert.strictEqual(res2.orphansRemoved, 1);
+    const afterManifest = JSON.parse(fs.readFileSync(appJson, 'utf8'));
+    assert.strictEqual(afterManifest.flow.triggers.length, 1);
+    assert.strictEqual(afterManifest.flow.triggers[0].id, 'device_back_online');
+    assert.deepStrictEqual(findOrphanCards(afterManifest), []);
+
     // Must throw if a mandatory Bastien house driver was stripped upstream
     fs.writeFileSync(appJson, JSON.stringify({ id: 'com.dlnraja.tuya.zigbee.bastien', drivers: [{ id: 'air_purifier', zigbee: {} }] }));
     assert.throws(() => pruneBastienPublishFleet(appJson), /mandatory Bastien house driver missing/);

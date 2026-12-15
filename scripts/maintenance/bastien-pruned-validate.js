@@ -17,8 +17,9 @@ function findOrphanCards(manifest) {
   for (const s of ['triggers', 'conditions', 'actions']) {
     for (const c of (manifest.flow && manifest.flow[s]) || []) {
       for (const a of c.args || []) {
-        const m = a && a.type === 'device' && typeof a.filter === 'string' && a.filter.match(/driver_id=([^&]+)/);
-        if (m && !m[1].split('|').some((id) => ids.has(id))) out.push(`${s}.${c.id}`);
+        const m = a && a.type === 'device' && typeof a.filter === 'string' && a.filter.match(/(?:^|&)driver_id=([^&]+)/);
+        const named = m ? m[1].split('|').filter(Boolean) : null;
+        if (named && named.length && !named.includes('*') && !named.some((id) => ids.has(id))) { out.push(`${s}.${c.id}`); }
       }
     }
   }
