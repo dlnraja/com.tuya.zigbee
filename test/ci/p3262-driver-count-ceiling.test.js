@@ -34,17 +34,16 @@ describe('P3262 driver-count ceiling', () => {
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee', 348), cfg, 'master', 345).level, 'warn');
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.stable', 343), cfg, 'stable-v5', 341).level, 'fail');
   });
-  it('Bastien lastAccepted is 29 citing build #263; 30 drivers fail', () => {
+  it('Bastien keeps lastAccepted 29 and lifts trialAllow to 479 for P3616 full-fleet trial', () => {
     const e = cfg.apps['com.dlnraja.tuya.zigbee.bastien'];
     assert.strictEqual(e.lastAccepted, 29);
-    assert.strictEqual(e.trialAllow, undefined, 'trialAllow dropped after build #263');
-    assert.strictEqual(g.effectiveMax(e), 29);
-    assert.strictEqual(g.effectiveMax(e, 28), 29);
-    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 28), cfg, 'bastien-home').level, 'ok');
-    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 29), cfg, 'bastien-home').level, 'ok');
-    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 29), cfg, 'bastien-home', 28).level, 'ok');
-    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 30), cfg, 'bastien-home').level, 'fail');
-    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 30), cfg, 'bastien-home', 28).level, 'fail');
+    assert.strictEqual(e.trialAllow, 479);
+    assert.strictEqual(g.effectiveMax(e), 479);
+    assert.strictEqual(g.effectiveMax(e, 29), 479);
+    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 447), cfg, 'bastien-home').level, 'ok');
+    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 479), cfg, 'bastien-home', 29).level, 'ok');
+    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 480), cfg, 'bastien-home').level, 'fail');
+    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 480), cfg, 'bastien-home', 29).level, 'fail');
   });
   it('counts unique driver ids (one-for-one swap keeps the count)', () => {
     const a = app('com.dlnraja.tuya.zigbee', 347);

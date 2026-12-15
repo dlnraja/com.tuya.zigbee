@@ -656,6 +656,13 @@ try {
     console.error('FATAL: P2724 Bastien fleet prune failed:', e.message);
     process.exit(1);
   }
+  // P3616 / P3611: lossless inert-key/locale strip so full-fleet Bastien stays below Athom ceiling
+  try {
+    const si = require('./maintenance/strip-inert-manifest.cjs').stripFile(destAppJson);
+    console.log(`[P3616] inert-key/locale strip -${(si.bytes / 1024).toFixed(1)} KB (inert keys ${si.inertDropped}, locales ${si.localeDropped})`);
+  } catch (siErr) {
+    console.warn('[P3616] inert-key/locale strip skipped:', siErr.message);
+  }
 
   // 5a2) Athom hard limit — AFTER Zigbee matrix compact (whitespace-only can still be ~4.00MB)
   {
