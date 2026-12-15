@@ -40,7 +40,7 @@ describe('P3384 ZHT-S01 fingerprint move (Z2M moes.ts)', () => {
     assert.ok(ssot.keepDriverIds.includes('wall_thermostat'));
     assert.ok(ssot.keepDriverIds.includes('lcdtemphumidsensor'));
     assert.strictEqual(entry.lastAccepted, 29);
-    assert.ok(!entry.trialAllow);
+    assert.strictEqual(entry.trialAllow, 479);
     assert.match(String(ssot.p3262Trial || ''), /lastAccepted is 29/);
     assert.match(String(ssot.p3262Trial || ''), /#263/);
     assert.match(String(ssot.p3262Trial || ''), /lcdtemphumidsensor/);
