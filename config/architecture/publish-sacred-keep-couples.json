@@ -2605,6 +2605,12 @@
       "pid": "SIN-4-FP-21",
       "driverId": "pilot_wire_nodon",
       "note": "P3594 zhc src/lib/nodon.ts + src/devices/nodon.ts (Koenkk) + ZHA zhaquirks/nodon/pilot_wire.py (zigpy) + Bastien Homey interview 13/12/2026"
+    },
+    {
+      "mfr": "_TZE200_juzago6i",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3617 2026-12-15 Homey forum #2317 (@Thomas_Lautenbach): battery 24GHz PIR+mmWave presence sensor (Z2M PR #11141 TS0601-PIR-Sensor)"
     }
   ]
 }
