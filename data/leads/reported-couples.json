@@ -180,6 +180,11 @@
       "mfr": "_TZ3210_4zinq6io",
       "pid": "TS0501B",
       "source": "GH#773 gorper interview (exact wire string). ZHA ts0501bs.py DimmableLedController + Blakadder Tuya_TS0501B (P3603)"
+    },
+    {
+      "mfr": "_TZ3000_7y90pany",
+      "pid": "ZG-106Z",
+      "source": "GH#767 jocke-sve-62 interview (exact wire string), pure illuminance + battery sensor (P3608/P3609)"
     }
   ]
 }

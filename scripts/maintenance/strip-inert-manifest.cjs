@@ -119,10 +119,18 @@ function stripFlowCards(flow, stats) {
     for (const c of flow[kind] || []) {
       if (!c || typeof c !== 'object') { continue; }
       if (Array.isArray(c.args) && c.args.length === 0) { dropKey(c, 'args', stats); }
+      // P3611: strip optional tokens[].example on the upload copy only.
       // Keep tokens[].type even when it is the schema default "string". Homey validate
       // warns "type is missing, it defaults to string", and the publish gate treats that
       // warning as a hard stop, so the 22/11 23:09 Paris upload of v9.0.1638 never left
       // the runner (45075364135).
+      if (Array.isArray(c.tokens)) {
+        for (const t of c.tokens) {
+          if (t && typeof t === 'object' && 'example' in t) {
+            dropKey(t, 'example', stats);
+          }
+        }
+      }
     }
   }
 }
@@ -154,6 +162,59 @@ function stripEmptyDefaults(manifest, stats) {
   if (manifest.flow) { stripFlowCards(manifest.flow, stats); }
 }
 
+
+// P3611: normalize typographic punctuation to ASCII on the upload manifest copy only.
+const TYPO_MAP = [
+  [/[\u2013\u2014]/g, '-'],
+  [/[\u2018\u2019]/g, "'"],
+  [/[\u201c\u201d]/g, '"'],
+  [/\u2026/g, '...'],
+  [/\u00a0/g, ' '],
+  [/\u00d7/g, 'x'],
+];
+
+function normalizeTypographicString(str) {
+  let out = str;
+  for (const [re, rep] of TYPO_MAP) {
+    out = out.replace(re, rep);
+  }
+  return out;
+}
+
+function normalizeTypographicPunctuation(node, stats) {
+  if (Array.isArray(node)) {
+    for (let i = 0; i < node.length; i++) {
+      if (typeof node[i] === 'string') {
+        const next = normalizeTypographicString(node[i]);
+        if (next !== node[i]) {
+          const diff = Buffer.byteLength(node[i]) - Buffer.byteLength(next);
+          if (diff > 0) { stats.emptyBytes += diff; }
+          stats.emptyDropped += 1;
+          node[i] = next;
+        }
+      } else {
+        normalizeTypographicPunctuation(node[i], stats);
+      }
+    }
+    return;
+  }
+  if (!node || typeof node !== 'object') { return; }
+  for (const k of Object.keys(node)) {
+    const v = node[k];
+    if (typeof v === 'string') {
+      const next = normalizeTypographicString(v);
+      if (next !== v) {
+        const diff = Buffer.byteLength(v) - Buffer.byteLength(next);
+        if (diff > 0) { stats.emptyBytes += diff; }
+        stats.emptyDropped += 1;
+        node[k] = next;
+      }
+    } else {
+      normalizeTypographicPunctuation(v, stats);
+    }
+  }
+}
+
 function stripInertManifest(manifest, opts = {}) {
   const stats = { inertDropped: 0, inertBytes: 0, localeDropped: 0, localeBytes: 0, capOptDropped: 0, capOptBytes: 0, emptyDropped: 0, emptyBytes: 0, bytes: 0 };
   const sys = opts.systemCaps === undefined ? systemCaps() : opts.systemCaps;
@@ -172,6 +233,9 @@ function stripInertManifest(manifest, opts = {}) {
   if (manifest.flow) { stripExtraLocales(manifest.flow, stats); }
   if (manifest.capabilities) { stripExtraLocales(manifest.capabilities, stats); }
   stripEmptyDefaults(manifest, stats);
+  normalizeTypographicPunctuation(manifest.drivers, stats);
+  normalizeTypographicPunctuation(manifest.flow, stats);
+  normalizeTypographicPunctuation(manifest.capabilities, stats);
   stats.bytes = stats.inertBytes + stats.localeBytes + stats.capOptBytes + stats.emptyBytes;
   return stats;
 }
@@ -190,4 +254,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { stripInertManifest, stripDefaultCapOptions, stripEmptyDefaults, FLAG_DEFAULTS, STRIPPABLE_FLAGS, stripFile, INERT_DRIVER_KEYS, CORE_LOCALES, EXTRA_LOCALES, isLocaleObj };
+module.exports = { stripInertManifest, stripDefaultCapOptions, stripEmptyDefaults, normalizeTypographicPunctuation, FLAG_DEFAULTS, STRIPPABLE_FLAGS, stripFile, INERT_DRIVER_KEYS, CORE_LOCALES, EXTRA_LOCALES, isLocaleObj };
