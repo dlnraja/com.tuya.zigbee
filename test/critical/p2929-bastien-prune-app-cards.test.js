@@ -13,7 +13,7 @@ const prune = require('../../scripts/maintenance/bastien-publish-fleet-prune.js'
 function run(manifest, referenced) {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'p2926-')), 'app.json');
   fs.writeFileSync(f, JSON.stringify(manifest));
-  const r = prune.pruneBastienPublishFleet(f, { referencedCardIds: new Set(referenced) });
+  const r = prune.pruneBastienPublishFleet(f, { referencedCardIds: new Set(referenced), forcePrune: true });
   return { r, out: JSON.parse(fs.readFileSync(f, 'utf8')) };
 }
 
@@ -35,9 +35,10 @@ describe('P2929 app-level cards survive the Bastien prune', () => {
       conditions: [], actions: [{ id: 'tuya_dp_send' }],
     },
   };
-  const { out } = run(manifest, ['button_pressed', 'orphan_card', 'mixed_card', 'tuya_dp_send', 'zz_pruned_driver_fired']);
+  const { r, out } = run(manifest, ['button_pressed', 'orphan_card', 'mixed_card', 'tuya_dp_send', 'zz_pruned_driver_fired']);
   const ids = out.flow.triggers.map((c) => c.id);
   it('keeps referenced app-level cards', () => {
+    assert.strictEqual(r.skipped, false);
     assert.ok(ids.includes('button_pressed'));
     assert.ok(ids.includes('home_mode_changed'));
     assert.deepEqual(out.flow.actions.map((c) => c.id), ['tuya_dp_send']);
