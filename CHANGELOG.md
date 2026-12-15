@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1709] - 2026-12-15
+## [9.0.1710] - 2026-12-15
+
+New: energy meters & device settings. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1709] - 2026-12-15
 
 Changed: scale ZCL reporting minChange & log configureReporting failures.
 ---

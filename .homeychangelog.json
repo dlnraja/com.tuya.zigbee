@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1711": {
+    "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #804).",
+    "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #804)."
+  },
   "9.0.1710": {
-    "en": "New: energy meters & device settings. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : compteurs d'énergie & réglages des appareils. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "New: energy meters & device settings. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1709": {
     "en": "Changed: scale ZCL reporting minChange & log configureReporting failures."
@@ -965,8 +968,5 @@
   },
   "9.0.1692": {
     "en": "Fixed: Flow cards. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1691": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
