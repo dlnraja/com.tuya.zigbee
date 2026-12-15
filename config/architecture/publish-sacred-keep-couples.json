@@ -3223,6 +3223,24 @@
       "pid": "TS0501B",
       "driverId": "led_controller_dimmable",
       "note": "P3603 2026-12-14 GH#773: 1-channel LED dimmer TS0501B, user interview identical to the ZHA signature. ZHA https://github.com/zigpy/zha-device-handlers/blob/dev/zhaquirks/tuya/ts0501bs.py DimmableLedController lists (_TZ3210_4zinq6io, TS0501B); Blakadder https://zigbee.blakadder.com/Tuya_TS0501B.html; zhc https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (zigbeeModel TS0501B, tuyaLight)"
+    },
+    {
+      "mfr": "_TZ3210_gbyhz34u",
+      "pid": "TS0505B",
+      "driverId": "bulb_rgbw",
+      "note": "GH#778 isoerkan RGB+CCT bulb TS0505B (clusters 0,3,4,5,6,8,768,4096,61184)"
+    },
+    {
+      "mfr": "_TZ3210_xnhyqaot",
+      "pid": "TS0505B",
+      "driverId": "bulb_rgbw",
+      "note": "GH#778 isoerkan RGB+CCT bulb TS0505B (clusters 0,3,4,5,6,8,768,4096,61184)"
+    },
+    {
+      "mfr": "_TZ3210_6lan5i2r",
+      "pid": "TS0502B",
+      "driverId": "bulb_tunable_white",
+      "note": "GH#778 isoerkan CCT tunable white bulb TS0502B (clusters 0,3,4,5,6,8,768,4096,61184)"
     }
   ]
 }
