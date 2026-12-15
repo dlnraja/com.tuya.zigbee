@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.319": {
+    "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #806).",
+    "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #806)."
+  },
   "1.0.318": {
     "en": "Fixed: Flow cards and device settings. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "Corrigé : cartes Flow et réglages des appareils. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
