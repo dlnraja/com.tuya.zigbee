@@ -420,9 +420,31 @@ function comboCount(driver) {
   return manufacturers.length * products.length;
 }
 
+// Rank a manufacturer string variant independently of input order so sorting never drops wire forms (#682/#773).
+const TUYA_CANON_RE = /^_[A-Z0-9]+_[a-z0-9]+$/;
+function rankCaseVariant(v, isBrandPair) {
+  const isLower = v === v.toLowerCase();
+  const isUpper = v === v.toUpperCase();
+  if (String(v).startsWith('_')) {
+    if (TUYA_CANON_RE.test(v)) { return 0; }
+    if (!isLower && !isUpper) { return 1; }
+    if (isLower) { return 2; }
+    return 3;
+  }
+  if (isBrandPair) {
+    // WHY(P2671): brand interviews (HOBEIAN) report UPPERCASE - prefer upper then lower then mixed.
+    if (isUpper) { return 0; }
+    if (isLower) { return 1; }
+    return 2;
+  }
+  if (!isLower && !isUpper) { return 0; }
+  if (isLower) { return 1; }
+  return 2;
+}
+
 /**
- * Cap CASE variants per unique manufacturer key.
- * Prefer original first occurrence, then lowercase, then uppercase.
+ * Cap CASE variants per unique manufacturer key deterministically (order-independent).
+ * Canonical Tuya wire forms (_TZ..._abc) outrank synthetic uppercase variants regardless of input order.
  */
 function limitCaseForms(manufacturers, maxForms = DEFAULT_MAX_CASE_FORMS) {
   const limit = Math.max(1, Number(maxForms) || DEFAULT_MAX_CASE_FORMS);
@@ -435,21 +457,24 @@ function limitCaseForms(manufacturers, maxForms = DEFAULT_MAX_CASE_FORMS) {
     if (!list.includes(value)) list.push(value);
   }
   const out = [];
-  for (const [, variants] of groups) {
+  for (const [k, variants] of groups) {
     const preferred = [];
-    const lower = variants.find((v) => v === v.toLowerCase());
-    const upper = variants.find((v) => v === v.toUpperCase());
-    const first = variants[0];
-    // WHY(P2671): brand interviews (HOBEIAN) report UPPERCASE — prefer upper then lower.
-    const brandish = upper && lower && !String(first).startsWith('_');
-    const order = brandish ? [upper, lower, first, ...variants] : [first, lower, upper, ...variants];
-    for (const v of order) {
+    const hasLower = variants.some((v) => v === v.toLowerCase());
+    const hasUpper = variants.some((v) => v === v.toUpperCase());
+    const isBrandPair = !k.startsWith('_') && hasLower && hasUpper;
+    const sorted = [...variants].sort((a, b) => {
+      const ra = rankCaseVariant(a, isBrandPair);
+      const rb = rankCaseVariant(b, isBrandPair);
+      if (ra !== rb) { return ra - rb; }
+      return a < b ? -1 : a > b ? 1 : 0;
+    });
+    for (const v of sorted) {
       if (!v || preferred.includes(v)) continue;
       preferred.push(v);
       if (preferred.length >= limit) break;
     }
     // P2941: padded wire forms are extra exact strings, never cut by the case cap.
-    for (const v of variants) {
+    for (const v of sorted) {
       if (v !== v.trim() && !preferred.includes(v)) preferred.push(v);
     }
     out.push(...preferred);

@@ -11,18 +11,42 @@ const PHANTOM_CLIMATE_CAPS = Object.freeze([
 ]);
 
 class IlluminanceSensorDevice extends UnifiedSensorBase {
+  // P3608: never inherit climate capabilities (measure_temperature / measure_humidity) from UnifiedSensorBase
+  get sensorCapabilities() {
+    return ['measure_luminance', 'measure_battery'];
+  }
+
+  // P3609: DP2 is illuminance (not humidity) and no DP1 temperature polling on pure illuminance sensors
+  get dpMappings() {
+    return {
+      2: { capability: 'measure_luminance', divisor: 1 },
+      4: { capability: 'measure_battery', divisor: 1 },
+      15: { capability: 'measure_battery', divisor: 1 }
+    };
+  }
+
+  // P3609: disable UnifiedSensorBase 30-min Tuya dataQuery + mcuVersionRequest TX storm on sleepy ZCL sensors
+  _startPeriodicDataQuery() {}
+
+  async _sendTuyaDataQuery() {
+    return false;
+  }
+
   async onNodeInit({ zclNode }) {
     this.log('[ILLUMINANCE] Initializing illuminance sensor');
 
-    // P3609: sleepy battery ZCL illuminance sensors (e.g. _TZ3000_7y90pany / ZG-106Z) must not
-    // trigger aggressive Tuya DP polling or duplicate configureReporting TX storms on every boot.
-    if (!this.dpMappings || Object.keys(this.dpMappings).length === 0) {
+    if (!this.dpMappings || !this._hasTuyaEf00Cluster?.(zclNode)) {
       this.needsPolling = false;
     }
 
     await super.onNodeInit({ zclNode });
     await this._prunePhantomClimateCapabilities(zclNode);
     await this._setupIlluminanceCluster(zclNode);
+  }
+
+  _hasTuyaEf00Cluster(zclNode) {
+    const c = zclNode?.endpoints?.[1]?.clusters;
+    return Boolean(c && (c.tuya || c.manuSpecificTuya || c[61184] || c[0xEF00]));
   }
 
   async _prunePhantomClimateCapabilities(zclNode) {

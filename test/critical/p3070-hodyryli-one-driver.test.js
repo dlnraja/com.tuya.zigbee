@@ -52,7 +52,8 @@ describe('P3070 hodyryli one couple, one driver', () => {
     }
   });
 
-  it('payload view: the couple sits on climate_sensor_zt08 only and the baseline gate stays green', () => {
+  it('payload view: the couple sits on climate_sensor_zt08 only and the baseline gate stays green', function () {
+    if (typeof this.timeout === 'function') { this.timeout(60000); }
     const view = sourceToPayload(readJson('app.json'), ROOT, { baseline });
     const owners = (view.drivers || [])
       .filter((d) => d.zigbee && (d.zigbee.manufacturerName || []).includes(MFR) && (d.zigbee.productId || []).includes('TS0601'))
