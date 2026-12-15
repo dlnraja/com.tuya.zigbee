@@ -2635,6 +2635,12 @@
       "pid": "TS0501B",
       "driverId": "led_controller_dimmable",
       "note": "P3603 2026-12-14 GH#773: 1-channel LED dimmer TS0501B, user interview identical to the ZHA signature. ZHA https://github.com/zigpy/zha-device-handlers/blob/dev/zhaquirks/tuya/ts0501bs.py DimmableLedController lists (_TZ3210_4zinq6io, TS0501B); Blakadder https://zigbee.blakadder.com/Tuya_TS0501B.html; zhc https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (zigbeeModel TS0501B, tuyaLight)"
+    },
+    {
+      "mfr": "_TZE200_juzago6i",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3617 2026-12-15 Homey forum #2317 (@Thomas_Lautenbach): battery 24GHz PIR+mmWave presence sensor (Z2M PR #11141 TS0601-PIR-Sensor)"
     }
   ]
 }

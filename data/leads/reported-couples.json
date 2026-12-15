@@ -185,6 +185,11 @@
       "mfr": "_TZ3210_4zinq6io",
       "pid": "TS0501B",
       "source": "GH#773 gorper interview (exact wire string). ZHA ts0501bs.py DimmableLedController + Blakadder Tuya_TS0501B (P3603)"
+    },
+    {
+      "mfr": "_TZE200_juzago6i",
+      "pid": "TS0601",
+      "source": "Homey forum #2317 (@Thomas_Lautenbach) + Z2M PR #11141 TS0601-PIR-Sensor battery 24GHz PIR+mmWave presence sensor (P3617)"
     }
   ]
 }
