@@ -89,8 +89,25 @@ function pruneBastienPublishFleet(destAppJson, opts = {}) {
   if (manifest.id !== APP_ID) {
     return { before: (manifest.drivers || []).length, after: (manifest.drivers || []).length, removed: [], skipped: true };
   }
-  const { keep, prefixes } = loadKeepSet();
+  const { keep, prefixes, ssot } = loadKeepSet();
   const before = (manifest.drivers || []).length;
+  const driverIds = new Set((manifest.drivers || []).map((d) => d && d.id).filter(Boolean));
+  const liveMesh = ssot.liveMesh2026_09_24 || {};
+  const mandatoryHouse = new Set();
+  for (const group of [liveMesh.remotes, liveMesh.routers, liveMesh.sensors]) {
+    if (!Array.isArray(group)) { continue; }
+    for (const item of group) {
+      if (item && item.driver) { mandatoryHouse.add(item.driver); }
+    }
+  }
+  if (ssot.mode === 'full_fleet' && opts.forcePrune !== true) {
+    for (const reqId of mandatoryHouse) {
+      if (!driverIds.has(reqId)) {
+        throw new Error(`P3616: mandatory Bastien house driver missing from manifest: ${reqId}`);
+      }
+    }
+    return { before, after: before, removed: [], appLevelKept: [], mode: 'full_fleet', skipped: true };
+  }
   const removed = [];
   const keptDrivers = [];
   for (const d of manifest.drivers || []) {

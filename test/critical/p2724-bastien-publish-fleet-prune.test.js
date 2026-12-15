@@ -68,7 +68,7 @@ describe('P2724 Bastien house-fleet publish prune', () => {
       },
     };
     fs.writeFileSync(appJson, JSON.stringify(fat));
-    const r = pruneBastienPublishFleet(appJson);
+    const r = pruneBastienPublishFleet(appJson, { forcePrune: true });
     assert.strictEqual(r.skipped, false);
     assert.ok(r.after < r.before);
     assert.ok(r.removed.includes('air_purifier'));
@@ -84,6 +84,13 @@ describe('P2724 Bastien house-fleet publish prune', () => {
     fs.writeFileSync(appJson, JSON.stringify(fat));
     const u = pruneBastienPublishFleet(appJson);
     assert.strictEqual(u.skipped, true);
+    // P3616: default full_fleet mode skips pruning while enforcing mandatory house mesh
+    fat.id = 'com.dlnraja.tuya.zigbee.bastien';
+    fat.drivers.push({ id: 'lcdtemphumidsensor', zigbee: {} });
+    fs.writeFileSync(appJson, JSON.stringify(fat));
+    const fullRes = pruneBastienPublishFleet(appJson);
+    assert.strictEqual(fullRes.skipped, true);
+    assert.strictEqual(fullRes.mode, 'full_fleet');
   });
 
   it('P2726: rewrite orphan radar_sensor asset paths (Athom #107)', () => {
@@ -118,7 +125,7 @@ describe('P2724 Bastien house-fleet publish prune', () => {
       flow: { triggers: [] },
     };
     fs.writeFileSync(appJson, JSON.stringify(fat));
-    pruneBastienPublishFleet(appJson, { destDir: tmp });
+    pruneBastienPublishFleet(appJson, { destDir: tmp, forcePrune: true });
     const out = JSON.parse(fs.readFileSync(appJson, 'utf8'));
     assert.ok(!out.drivers.some((d) => d.id === 'radar_sensor'));
     assert.match(out.capabilities.target_distance.icon, /presence_sensor_radar/);
