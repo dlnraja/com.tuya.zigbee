@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.317": {
+    "en": "Fixed: presence radars: port UnifiedSensorBase IAS SDK3 cb & occupancy Bitmap coercion to bastien-home (P3613).",
+    "fr": "Corrigé : radars de présence : port UnifiedSensorBase IAS SDK3 cb & occupancy Bitmap coercion to bastien-home (P3613)."
+  },
   "1.0.316": {
     "en": "Changed: port minChange scaling & configureReporting logging to bastien-home.",
     "fr": "Modifié : port minChange scaling & configureReporting logging to bastien-home."
