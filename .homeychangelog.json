@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1710": {
+    "en": "New: energy meters & device settings. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : compteurs d'énergie & réglages des appareils. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1709": {
-    "en": "Changed: scale ZCL reporting minChange & log configureReporting failures.",
-    "fr": "Modifié : scale ZCL reporting minChange & log configureReporting failures."
+    "en": "Changed: scale ZCL reporting minChange & log configureReporting failures."
   },
   "9.0.1708": {
     "en": "Fixed: general reliability (ZG-106Z). Behind the scenes: tests and publishing checks."
@@ -965,8 +968,5 @@
   },
   "9.0.1691": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1690": {
-    "en": "Fixed: general reliability (ZG-204Z): pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299)."
   }
 }

@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1708] - 2026-12-15
+## [9.0.1709] - 2026-12-15
+
+Changed: scale ZCL reporting minChange & log configureReporting failures.
+---
+
+ [9.0.1708] - 2026-12-15
 
 Fixed: general reliability (ZG-106Z). Behind the scenes: tests and publishing checks.
 ---
