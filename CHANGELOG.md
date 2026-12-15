@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1705] - 2026-12-15
+## [9.0.1707] - 2026-12-15
+
+New: device support (TS0505B, TS0502B) and energy meters. Fixed: general reliability (ZG-106Z) and device settings. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1705] - 2026-12-15
 
 Fixed: memory and timers and general reliability (TS011F). Behind the scenes: tests and publishing checks.
 ---
