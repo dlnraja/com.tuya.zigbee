@@ -40,7 +40,9 @@ describe('P3262 driver-count ceiling', () => {
     assert.strictEqual(e.trialAllow, 479);
     assert.strictEqual(g.effectiveMax(e), 479);
     assert.strictEqual(g.effectiveMax(e, 29), 479);
+    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 29), cfg, 'bastien-home').level, 'ok');
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 447), cfg, 'bastien-home').level, 'ok');
+    assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 447), cfg, 'bastien-home', 29).level, 'ok');
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 479), cfg, 'bastien-home', 29).level, 'ok');
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 480), cfg, 'bastien-home').level, 'fail');
     assert.strictEqual(g.evaluate(app('com.dlnraja.tuya.zigbee.bastien', 480), cfg, 'bastien-home', 29).level, 'fail');

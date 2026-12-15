@@ -106,7 +106,21 @@ function pruneBastienPublishFleet(destAppJson, opts = {}) {
         throw new Error(`P3616: mandatory Bastien house driver missing from manifest: ${reqId}`);
       }
     }
-    return { before, after: before, removed: [], appLevelKept: [], mode: 'full_fleet', skipped: true };
+    const { pruneOrphanCards } = require('./prune-orphan-flow-cards.cjs');
+    const orphanRes = pruneOrphanCards(manifest);
+    rewriteCapabilityAssetPaths(manifest);
+    fs.writeFileSync(destAppJson, JSON.stringify(manifest));
+    if (opts.destDir) { ensurePresenceRadarDistanceSvg(opts.destDir); }
+    return {
+      before,
+      after: before,
+      removed: [],
+      appLevelKept: [],
+      orphansRemoved: orphanRes.removed,
+      filtersNarrowed: orphanRes.narrowed,
+      mode: 'full_fleet',
+      skipped: true,
+    };
   }
   const removed = [];
   const keptDrivers = [];
