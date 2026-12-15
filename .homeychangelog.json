@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.314": {
+    "en": "Fixed: general reliability (TS0501B, ZG-106Z). Plus 1 other change in the app core.",
+    "fr": "Corrigé : fiabilité générale (TS0501B, ZG-106Z). Et 1 autre changement dans le cœur de l'app."
+  },
   "1.0.313": {
     "en": "v1.0.313: New: energy meters & Wi-Fi devices (TS0004) and pairing and device recognition. Fixed: device settings and general reliability (ZG-204Z, ZG-301Z, TS0043). Plus 4 other changes in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "v1.0.313 : Nouveau : compteurs d'énergie & appareils Wi-Fi (TS0004) et appairage et reconnaissance des appareils. Corrigé : réglages des appareils et fiabilité générale (ZG-204Z, ZG-301Z, TS0043). Et 4 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
