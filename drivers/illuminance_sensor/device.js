@@ -4,43 +4,52 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 
 const { UnifiedSensorBase } = require('../../lib/devices/UnifiedSensorBase');
 
+// P3608: phantom capabilities that pure illuminance+battery sensors (e.g. _TZ3000_7y90pany / ZG-106Z) do not have
+const PHANTOM_CLIMATE_CAPS = Object.freeze([
+  { cap: 'measure_temperature', clusters: ['temperatureMeasurement', 'msTemperatureMeasurement', 1026] },
+  { cap: 'measure_humidity', clusters: ['relativeHumidityMeasurement', 'msRelativeHumidity', 1029] },
+]);
+
 class IlluminanceSensorDevice extends UnifiedSensorBase {
   async onNodeInit({ zclNode }) {
-    // --- Attribute Reporting Configuration (auto-generated) ---
-    try {
-      await this.configureAttributeReporting([
-        {
-          cluster: 'msIlluminanceMeasurement',
-          attributeName: 'measuredValue',
-          minInterval: 30,
-          maxInterval: 600,
-          minChange: 50,
-        },
-        {
-          cluster: 'genPowerCfg',
-          attributeName: 'batteryPercentageRemaining',
-          minInterval: 3600,
-          maxInterval: 43200,
-          minChange: 2,
-        }
-      ]);
-      this.log('Attribute reporting configured successfully');
-    } catch (err) {
-      this.log('Attribute reporting config failed (device may not support it):', err.message);
+    this.log('[ILLUMINANCE] Initializing illuminance sensor');
+
+    // P3609: sleepy battery ZCL illuminance sensors (e.g. _TZ3000_7y90pany / ZG-106Z) must not
+    // trigger aggressive Tuya DP polling or duplicate configureReporting TX storms on every boot.
+    if (!this.dpMappings || Object.keys(this.dpMappings).length === 0) {
+      this.needsPolling = false;
     }
 
-    this.log('[ILLUMINANCE] Initializing illuminance sensor');
     await super.onNodeInit({ zclNode });
+    await this._prunePhantomClimateCapabilities(zclNode);
     await this._setupIlluminanceCluster(zclNode);
+  }
+
+  async _prunePhantomClimateCapabilities(zclNode) {
+    try {
+      const clusters = zclNode?.endpoints?.[1]?.clusters || {};
+      for (const entry of PHANTOM_CLIMATE_CAPS) {
+        if (typeof this.hasCapability !== 'function' || !this.hasCapability(entry.cap)) {
+          continue;
+        }
+        const hasCluster = entry.clusters.some((k) => Boolean(clusters[k]));
+        if (!hasCluster && typeof this.removeCapability === 'function') {
+          await this.removeCapability(entry.cap).catch(() => {});
+          this.log(`[ILLUMINANCE] P3608 pruned phantom capability ${entry.cap} (no ZCL cluster)`);
+        }
+      }
+    } catch (err) {
+      this.log('[ILLUMINANCE] P3608 phantom capability prune skipped:', err.message);
+    }
   }
 
   async _setupIlluminanceCluster(zclNode) {
     try {
-      const endpoint = zclNode.endpoints[1];
+      const endpoint = zclNode?.endpoints?.[1];
       if (!endpoint) {return;}
 
       const illuminanceCluster = endpoint.clusters?.illuminanceMeasurement ||
-                                  endpoint.clusters?.['msIlluminanceMeasurement'] ||
+                                  endpoint.clusters?.msIlluminanceMeasurement ||
                                   endpoint.clusters?.[1024];
 
       if (illuminanceCluster) {
@@ -54,14 +63,27 @@ class IlluminanceSensorDevice extends UnifiedSensorBase {
           });
         }
 
-        if (typeof illuminanceCluster.configureReporting === 'function') {
+        // P3609: configure reporting at most once per pair/store state to avoid 54% TX errors on sleepy end-devices
+        const alreadyConfigured = Boolean(
+          this._illuminanceReportingConfigured
+          || (typeof this.getStoreValue === 'function' && this.getStoreValue('illuminance_reporting_configured'))
+        );
+        if (!alreadyConfigured && typeof illuminanceCluster.configureReporting === 'function') {
+          this._illuminanceReportingConfigured = true;
           await illuminanceCluster.configureReporting({
             measuredValue: {
-              minInterval: 10,
+              minInterval: 30,
               maxInterval: 3600,
               minChange: 100
             }
-          }).catch(e => this.log('[ILLUMINANCE] Reporting config failed:', e.message));
+          }).then(() => {
+            if (typeof this.setStoreValue === 'function') {
+              return this.setStoreValue('illuminance_reporting_configured', true).catch(() => {});
+            }
+            return null;
+          }).catch((e) => {
+            this.log('[ILLUMINANCE] Reporting config deferred (sleepy device):', e.message);
+          });
         }
       }
     } catch (err) {
@@ -73,7 +95,6 @@ class IlluminanceSensorDevice extends UnifiedSensorBase {
     if (value === 0 || value === 0xFFFF) {return 0;}
     return Math.round(Math.pow(10, (value - 1) / 10000));
   }
-
 
   async onDeleted() {
     this._destroyed = true;
