@@ -3241,6 +3241,12 @@
       "pid": "TS0502B",
       "driverId": "bulb_tunable_white",
       "note": "GH#778 isoerkan CCT tunable white bulb TS0502B (clusters 0,3,4,5,6,8,768,4096,61184)"
+    },
+    {
+      "mfr": "_TZE200_juzago6i",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3617 2026-12-15 Homey forum #2317 (@Thomas_Lautenbach): battery 24GHz PIR+mmWave presence sensor (Z2M PR #11141 TS0601-PIR-Sensor)"
     }
   ]
 }

@@ -426,7 +426,6 @@ const SENSOR_CONFIGS = {
       '_TZE204_bvfld3xc', '_TZE204_sbkgeilo',
       '_TZE200_f1pvdgoh', '_TZE200_hyhl5y36',
       '_TZE204_b8vxct9l', '_TZE204_hyt4iucb',
-      '_TZE200_juzago6i',
     ],
     battery: false,
     mainsPowered: true,
@@ -468,6 +467,37 @@ const SENSOR_CONFIGS = {
       102: { cap: null, setting: 'fading_time', divisor: 10, min: 5, max: 15000 },
       104: { cap: 'alarm_motion', type: 'presence_enum', enumMap: { 0: false, 1: true, 2: true } },
     }
+  },
+
+  // P3617 / Homey forum #2317 (@Thomas_Lautenbach) / Z2M PR #11141:
+  // Battery-powered 24GHz PIR + mmWave presence sensor (TS0601-PIR-Sensor).
+  // DP1 uses Z2M trueFalse0 (0 = present, 1 = clear) -> invertPresence: true.
+  'TUYA_PIR_24GHZ_JUZAGO6I': {
+    configName: 'TUYA_PIR_24GHZ_JUZAGO6I',
+    sensors: [
+      '_TZE200_juzago6i',
+    ],
+    modelId: 'TS0601-PIR-Sensor',
+    battery: true,
+    zclBattery: true,
+    mainsPowered: false,
+    noBatteryCapability: false,
+    hasIlluminance: true,
+    noTemperature: true,
+    noHumidity: true,
+    invertPresence: true,
+    useTuyaDP: true,
+    writableDPs: [101, 103, 105, 106],
+    dpMap: {
+      1: { cap: 'alarm_motion', type: 'presence_bool' },
+      4: { cap: 'measure_battery', type: 'battery' },
+      12: { cap: 'measure_luminance', type: 'lux_direct' },
+      101: { cap: null, setting: 'detection_range', min: 1, max: 6 },
+      103: { cap: null, setting: 'fading_time', min: 10, max: 180 },
+      104: { cap: null, internal: 'last_time' },
+      105: { cap: null, setting: 'static_detection_sensitivity', min: 1, max: 10 },
+      106: { cap: null, setting: 'motion_detection_sensitivity', min: 1, max: 10 },
+    },
   },
 
   // TYPE G: HOBEIAN_ZG204ZM (Hybrid) - Z2M herdsman tuya.ts canonical (P2421)
