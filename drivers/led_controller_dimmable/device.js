@@ -47,6 +47,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
     const settings = this.getSettings() || {};
     const store = this.getStore() || {};
     this.log(`[LED] Model: ${settings.zb_model_id || store.modelId || 'unknown'}`);
+    this._ledModelId = String(settings.zb_model_id || store.modelId || '').toUpperCase();
     this.log(`[LED] Manufacturer: ${settings.zb_manufacturer_name || store.manufacturerName || 'unknown'}`);
 
     await this._setupTuyaListener();
@@ -134,17 +135,18 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
       const tuyaBrightness = Math.max(10, Math.min(1000, Math.round(value * 1000)));
       this.log(`[LED] Target: ZCL=${level} Tuya=${tuyaBrightness}`);
 
-      const strategies = [];
+      const tuyaStrategies = [];
+      const zclStrategies = [];
       if (this._tuyaCluster) {
-        strategies.push({
+        tuyaStrategies.push({
           name: 'TUYA DP2 brightness (0-1000)',
           fn: async () => { await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, tuyaBrightness, 'value'); }
         });
-        strategies.push({
+        tuyaStrategies.push({
           name: 'TUYA DP2 brightness (0-255)',
           fn: async () => { await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, level, 'value'); }
         });
-        strategies.push({
+        tuyaStrategies.push({
           name: 'TUYA DP1 on + DP2 brightness',
           fn: async () => {
             if (value > 0) {
@@ -157,7 +159,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
         });
       }
       if (this._levelCluster) {
-        strategies.push(
+        zclStrategies.push(
           { name: 'moveToLevelWithOnOff (t=0)', fn: () => this._levelCluster.moveToLevelWithOnOff?.({ level, transitionTime: 0 }) },
           { name: 'moveToLevelWithOnOff (t=10)', fn: () => this._levelCluster.moveToLevelWithOnOff?.({ level, transitionTime: 10 }) },
           { name: 'moveToLevel (t=0)', fn: () => this._levelCluster.moveToLevel?.({ level, transitionTime: 0 }) },
@@ -176,6 +178,11 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
           }
         );
       }
+      // P3603 (GH#773 TS0501B): dim via ZCL levelControl first when not pure TS0601
+      const modelId = String(this._ledModelId || '').toUpperCase();
+      const zclFirst = zclStrategies.length > 0 && !modelId.startsWith('TS0601');
+      const strategies = zclFirst ? zclStrategies.concat(tuyaStrategies) : tuyaStrategies.concat(zclStrategies);
+      this.log(`[LED] dim order: ${zclFirst ? 'ZCL first' : 'Tuya DP first'} (model=${modelId || 'unknown'})`);
 
       let successStrategy = null;
       for (const strategy of strategies) {
