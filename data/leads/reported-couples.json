@@ -185,6 +185,21 @@
       "mfr": "_TZ3000_7y90pany",
       "pid": "ZG-106Z",
       "source": "GH#767 jocke-sve-62 interview (exact wire string), pure illuminance + battery sensor (P3608/P3609)"
+    },
+    {
+      "mfr": "_TZ3210_gbyhz34u",
+      "pid": "TS0505B",
+      "source": "GH#778 isoerkan RGB+CCT bulb TS0505B (clusters 0,3,4,5,6,8,768,4096,61184)"
+    },
+    {
+      "mfr": "_TZ3210_xnhyqaot",
+      "pid": "TS0505B",
+      "source": "GH#778 isoerkan RGB+CCT bulb TS0505B (clusters 0,3,4,5,6,8,768,4096,61184)"
+    },
+    {
+      "mfr": "_TZ3210_6lan5i2r",
+      "pid": "TS0502B",
+      "source": "GH#778 isoerkan CCT tunable white bulb TS0502B (clusters 0,3,4,5,6,8,768,4096,61184)"
     }
   ]
 }
