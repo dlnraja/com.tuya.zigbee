@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.316": {
+    "en": "Changed: port minChange scaling & configureReporting logging to bastien-home.",
+    "fr": "Modifié : port minChange scaling & configureReporting logging to bastien-home."
+  },
   "1.0.315": {
     "en": "Changed: port deep illuminance_sensor overrides & est_cfg parser to bastien-home.",
     "fr": "Modifié : port deep illuminance_sensor overrides & est_cfg parser to bastien-home."
