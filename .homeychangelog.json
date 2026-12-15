@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.315": {
+    "en": "Changed: port deep illuminance_sensor overrides & est_cfg parser to bastien-home.",
+    "fr": "Modifié : port deep illuminance_sensor overrides & est_cfg parser to bastien-home."
+  },
   "1.0.314": {
     "en": "Fixed: general reliability (TS0501B, ZG-106Z). Plus 1 other change in the app core.",
     "fr": "Corrigé : fiabilité générale (TS0501B, ZG-106Z). Et 1 autre changement dans le cœur de l'app."
