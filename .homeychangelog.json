@@ -907,6 +907,10 @@
       ]
     }
   ],
+  "9.0.1712": {
+    "en": "Fixed: general reliability (ZG-204Z), crash fixes (ZG-106Z), climate sensors & battery reporting (ZG-106Z) and lights and dimmers. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : fiabilité générale (ZG-204Z), plantages (ZG-106Z), capteurs d'ambiance & niveau de batterie (ZG-106Z) et éclairages et variateurs. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1711": {
     "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #804).",
     "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #804)."
