@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-16T01:06:55.252Z",
+ "updated": "2026-12-16T02:36:15.849Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -360,8 +360,8 @@
   },
   "autopilot-issue:682": {
    "status": "deferred",
-   "date": "2026-12-10",
-   "hash": "a8a00088fbd3b94b",
+   "date": "2026-12-16",
+   "hash": "0bb6d9cd765b6a9a",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -377,7 +377,7 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 1
+    "fixCommits": 2
    }
   },
   "autopilot-issue:683": {
@@ -478,9 +478,9 @@
   },
   "autopilot-issue:767": {
    "status": "pending",
-   "date": "2026-12-11",
-   "hash": "3ee12bcd94de357a",
-   "note": "fix-in-code: supported, symptom(s): unknown-device, battery, commands-fail; owner replies (draft in autopilot report), never auto-closed",
+   "date": "2026-12-16",
+   "hash": "1385944229f33d40",
+   "note": "fix-in-code: supported, symptom(s): unknown-device, no-reports, battery, commands-fail; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "fix-in-code",
    "author": "jocke-sve-62",
@@ -494,7 +494,7 @@
    ],
    "counts": {
     "dps": 4,
-    "diag": 2,
+    "diag": 4,
     "fixCommits": 0
    }
   },
@@ -544,6 +544,34 @@
     "dps": 0,
     "diag": 0,
     "fixCommits": 1
+   }
+  },
+  "autopilot-issue:778": {
+   "status": "deferred",
+   "date": "2026-12-16",
+   "hash": "488412cf1577f04d",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "already-supported",
+   "author": "isoerkan",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/778",
+   "mfrs": [
+    "_TZ3210_gbyhz34u",
+    "_TZ3210_xnhyqaot",
+    "_TZ3210_6lan5i2r"
+   ],
+   "pids": [
+    "TS0505B",
+    "TS0502B"
+   ],
+   "drivers": [
+    "bulb_rgbw",
+    "bulb_tunable_white"
+   ],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 2
    }
   },
   "autopilot-pr:579": {
@@ -56378,19 +56406,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-15",
-   "hash": "53d0f23168e27cfa",
+   "date": "2026-12-16",
+   "hash": "f7c83179614d9532",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
-    "branchesDeleted": 1,
+    "branchesDeleted": 0,
     "issues": 9,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "49447112962"
+   "lastChangeRun": "49702413451"
   }
  }
 }
