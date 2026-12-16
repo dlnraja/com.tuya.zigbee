@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "why": "Harvest leads parked by harvest-autointegrate (P3619): deterministic workflow could not integrate them; agent layer reviews. Token-free, no LLM in CI.",
+  "entries": [
+    {
+      "mfr": "_TZ3000_7y90pany",
+      "pid": "TS0046",
+      "level": "conflict",
+      "retry": false,
+      "reasons": [
+        "sources give this manufacturerName a different productId (zigbee2mqtt:TS0222, deconz:TS0222, deconz:ZG-106Z); lead pairing not confirmed"
+      ],
+      "evidence": [
+        {
+          "source": "zigbee2mqtt",
+          "pid": "TS0222",
+          "model": "TS0222",
+          "description": "Light intensity sensor",
+          "typeTags": [
+            "illuminance"
+          ],
+          "ref": "src/devices/tuya.ts#L16640"
+        },
+        {
+          "source": "deconz",
+          "pid": "TS0222",
+          "model": "TS0222",
+          "description": "$TYPE_LIGHT_LEVEL_SENSOR",
+          "typeTags": [
+            "illuminance"
+          ],
+          "ref": "devices/tuya/_TZ3000_8uxxzz4b_light_sensor.json"
+        },
+        {
+          "source": "deconz",
+          "pid": "ZG-106Z",
+          "model": "TS0222",
+          "description": "$TYPE_LIGHT_LEVEL_SENSOR",
+          "typeTags": [
+            "illuminance"
+          ],
+          "ref": "devices/tuya/_TZ3000_8uxxzz4b_light_sensor.json"
+        }
+      ],
+      "secondOpinion": null,
+      "lead": {
+        "topic": 140352,
+        "post": 2301,
+        "author": "dlnraja",
+        "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2301"
+      },
+      "firstSeen": "2026-12-16T06:54:29.919Z",
+      "lastSeen": "2026-12-16T06:54:29.919Z",
+      "count": 1
+    },
+    {
+      "mfr": "_TZE200_fl8cuafl",
+      "pid": "TS0046",
+      "level": "absent",
+      "retry": true,
+      "reasons": [
+        "couple absent from every public source (Zigbee2MQTT, ZHA, deCONZ, Blakadder)"
+      ],
+      "evidence": [],
+      "secondOpinion": null,
+      "lead": {
+        "topic": 140352,
+        "post": 2301,
+        "author": "dlnraja",
+        "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2301"
+      },
+      "firstSeen": "2026-12-16T06:54:29.919Z",
+      "lastSeen": "2026-12-16T06:54:29.919Z",
+      "count": 1
+    },
+    {
+      "mfr": "_TZE284_9ern5sfh",
+      "pid": "TS0046",
+      "level": "conflict",
+      "retry": false,
+      "reasons": [
+        "sources give this manufacturerName a different productId (zigbee2mqtt:TS0601, zha:TS0601); lead pairing not confirmed"
+      ],
+      "evidence": [
+        {
+          "source": "zigbee2mqtt",
+          "pid": "TS0601",
+          "model": "TS0601_temperature_humidity_sensor_4",
+          "description": "Temperature & humidity sensor",
+          "typeTags": [
+            "climate"
+          ],
+          "ref": "src/devices/tuya.ts#L4869"
+        },
+        {
+          "source": "zha",
+          "pid": "TS0601",
+          "model": null,
+          "description": "",
+          "typeTags": [],
+          "ref": "zhaquirks/tuya/tuya_sensor.py#L78"
+        }
+      ],
+      "secondOpinion": null,
+      "lead": {
+        "topic": 140352,
+        "post": 2301,
+        "author": "dlnraja",
+        "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2301"
+      },
+      "firstSeen": "2026-12-16T06:54:29.919Z",
+      "lastSeen": "2026-12-16T06:54:29.919Z",
+      "count": 1
+    },
+    {
+      "mfr": "_TZE284_gnpflcoq",
+      "pid": "TS0046",
+      "level": "conflict",
+      "retry": false,
+      "reasons": [
+        "sources give this manufacturerName a different productId (zigbee2mqtt:TS0601); lead pairing not confirmed"
+      ],
+      "evidence": [
+        {
+          "source": "zigbee2mqtt",
+          "pid": "TS0601",
+          "model": "TS0601_TZE284_gnpflcoq",
+          "description": "4-in-1 mmWave presence sensor",
+          "typeTags": [
+            "presence",
+            "climate",
+            "illuminance"
+          ],
+          "ref": "src/devices/tuya.ts#L4691"
+        }
+      ],
+      "secondOpinion": null,
+      "lead": {
+        "topic": 140352,
+        "post": 2301,
+        "author": "dlnraja",
+        "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2301"
+      },
+      "firstSeen": "2026-12-16T06:54:29.919Z",
+      "lastSeen": "2026-12-16T06:54:29.919Z",
+      "count": 1
+    },
+    {
+      "mfr": "_TZE284_z7a2jmyy",
+      "pid": "TS0046",
+      "level": "absent",
+      "retry": true,
+      "reasons": [
+        "couple absent from every public source (Zigbee2MQTT, ZHA, deCONZ, Blakadder)"
+      ],
+      "evidence": [],
+      "secondOpinion": null,
+      "lead": {
+        "topic": 140352,
+        "post": 2301,
+        "author": "dlnraja",
+        "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2301"
+      },
+      "firstSeen": "2026-12-16T06:54:29.919Z",
+      "lastSeen": "2026-12-16T06:54:29.919Z",
+      "count": 1
+    }
+  ],
+  "updatedAt": "2026-12-16T06:54:29.919Z"
+}
