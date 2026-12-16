@@ -236,12 +236,12 @@
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
   },
   "5.12.635": {
-    "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #805).",
-    "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #805)."
+    "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin.",
+    "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin."
   },
   "5.12.634": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Fixed: device settings: port Tuya TimeSync, custom GMT offset & Epoch 2000 parity to stable-v5.",
+    "fr": "Corrigé : réglages des appareils : port Tuya TimeSync, custom GMT offset & Epoch 2000 parity to stable-v5."
   },
   "5.12.633": {
     "en": "New: energy meters & device settings. Behind the scenes: tests and publishing checks.",
@@ -253,23 +253,23 @@
   },
   "5.12.631": {
     "en": "Fixed: general reliability (ZG-106Z). Plus 1 other change in the app core.",
-    "fr": "Corrigé : fiabilité générale (ZG-106Z). Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : fiabilité générale (ZG-106Z). Et 1 autre changement dans le coeur de l'app."
   },
   "5.12.630": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "New: energy meters. Fixed: device settings. Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : compteurs d'énergie. Corrigé : réglages des appareils. En coulisses : tests et contrôles de publication."
   },
   "5.12.629": {
-    "en": "Fixed: memory and timers: MeasurementPoll read-timeout guard through lib/utils/nativeTimer (P3595, P2416).",
-    "fr": "Corrigé : mémoire et minuteries : MeasurementPoll read-timeout guard through lib/utils/nativeTimer (P3595, P2416)."
+    "en": "Fixed: memory and timers: MeasurementPoll read-timeout guard through lib/utils/nativeTimer.",
+    "fr": "Corrigé : mémoire et minuteries : MeasurementPoll read-timeout guard through lib/utils/nativeTimer."
   },
   "5.12.628": {
-    "en": "Fixed: lights and dimmers (TS0501B): TS0501B LED dimmer [stable-v5 port] - pin _TZ3210_f8dqbuze/_4zinq6io, dim via ZCL first... (P3603, GH#773).",
-    "fr": "Corrigé : éclairages et variateurs (TS0501B) : TS0501B LED dimmer [stable-v5 port] - pin _TZ3210_f8dqbuze/_4zinq6io, dim via ZCL first... (P3603, GH#773)."
+    "en": "Fixed: lights and dimmers (TS0501B): TS0501B LED dimmer [stable-v5 port] - pin _TZ3210_f8dqbuze/_4zinq6io, dim via ZCL first....",
+    "fr": "Corrigé : éclairages et variateurs (TS0501B) : TS0501B LED dimmer [stable-v5 port] - pin _TZ3210_f8dqbuze/_4zinq6io, dim via ZCL first...."
   },
   "5.12.627": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Fixed: general reliability (ZG-301Z). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : fiabilité générale (ZG-301Z). En coulisses : tests et contrôles de publication."
   },
   "5.12.626": {
     "en": "Changed: CI red after - bound the write-observer registry.",
@@ -277,7 +277,7 @@
   },
   "5.12.625": {
     "en": "New: device settings. Plus 2 other changes in the app core.",
-    "fr": "Nouveau : réglages des appareils. Et 2 autres changements dans le cœur de l'app."
+    "fr": "Nouveau : réglages des appareils. Et 2 autres changements dans le coeur de l'app."
   },
   "5.12.624": {
     "en": "Changed: push blockers - compose<->app.json key-order parity + lint ratchet.",
