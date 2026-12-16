@@ -17,11 +17,36 @@ class IlluminanceSensorDevice extends UnifiedSensorBase {
   }
 
   // P3609: DP2 is illuminance (not humidity) and no DP1 temperature polling on pure illuminance sensors
+  // P3620 (#767, diag 32f64fe8): ZG-106Z also answers EF00 DP101/DP102 with small
+  // lux-like values (5 / 3 in a dim room). DP102 is lux; DP101 is undocumented
+  // (Z2M/deCONZ expose this couple ZCL-only) and must stay internal so the
+  // generic battery steal cannot write measure_battery=5 over the real 85-90%.
   get dpMappings() {
     return {
       2: { capability: 'measure_luminance', divisor: 1 },
       4: { capability: 'measure_battery', divisor: 1 },
-      15: { capability: 'measure_battery', divisor: 1 }
+      15: { capability: 'measure_battery', divisor: 1 },
+      101: { capability: null, internal: 'zg106z_dp101_undocumented' },
+      102: { capability: 'measure_luminance', divisor: 1 }
+    };
+  }
+
+  // P3620 (#767): TS0222/ZG-106Z measuredValue is spec log-encoded
+  // (lux = 10^((raw-1)/10000); raw 3011 = 2 lux, diag 32f64fe8). Declaring
+  // cluster handlers keeps UnifiedSensorBase generic ZCL setup (whose
+  // _decodeIlluminanceRaw linear-lux heuristic for other Tuya firmwares
+  // returns raw 3011 as 3011 lux) and the universal listener off this
+  // cluster; this driver converts with the ZCL formula only.
+  get clusterHandlers() {
+    const onIlluminance = (data) => {
+      if (data.measuredValue === undefined) {return;}
+      const lux = this._convertToLux(data.measuredValue);
+      this.log(`[ILLUMINANCE] Received: raw=${data.measuredValue}, lux=${lux}`);
+      this.safeSetCapabilityValue('measure_luminance', lux).catch(() => {});
+    };
+    return {
+      illuminanceMeasurement: { attributeReport: onIlluminance },
+      msIlluminanceMeasurement: { attributeReport: onIlluminance }
     };
   }
 
