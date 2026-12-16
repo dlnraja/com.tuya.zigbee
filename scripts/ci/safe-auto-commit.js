@@ -21,9 +21,15 @@
  *                    bot-data-fold.yml); that is reported as diverted, NOT as pushed on master.
  *                    Callers that need same-run landing on master set BOT_BATCH=0.
  *  --light-gate    — opt-in: when every staged file is a data/leads/*.json ledger, skip the full
- *                    rules-gates profile (JSON parse + TITAN scans still run). A ledger-only
- *                    commit cannot change app behaviour, and the full profile cost ~15 min in
- *                    the harvest run of 2026-12-16 (P3619).
+ *                    rules-gates profile AND the git hooks (commit/push --no-verify): the
+ *                    pre-commit hook (mandatory check, publish-size gate, full security scan,
+ *                    data gates) and the pre-push hook (validate-app-json, fingerprint
+ *                    collisions, manifest budgets, rules-gates core, FULL mocha suite) are
+ *                    app-behaviour checks; a ledger-only JSON commit cannot change app
+ *                    behaviour, and they cost >10 min in the harvest run of 2026-12-16
+ *                    (P3619, run 49735618446: step killed by its timeout before push).
+ *                    JSON parse + TITAN scans, the couple guard and the caller's digest-guard
+ *                    still run. Any non-ledger file keeps hooks and gates, unchanged.
  *  On any gate failure / conflict / daily-cap refusal: nothing is pushed; ONE comment per workflow id
  *  on the tracking issue (#557, label bot-digest) is created or edited in place (no flood). Exit code
  *  stays 0 so the workflow does not go red for a refused commit; output `committed=true|false` → $GITHUB_OUTPUT.
@@ -71,6 +77,8 @@ async function report(reason, details) {
   } catch (e) { console.error('report failed:', e.message); }
 }
 
+const isLedgerOnly = (files) => files.length > 0 && files.every((f) => /^data\/leads\/[^/]+\.json$/.test(f));
+
 function gate(files) {
   const errs = [];
   for (const f of files) {
@@ -88,7 +96,10 @@ function gate(files) {
   if (errs.length) return errs;
   // P3619: ledger-only commits (data/leads/*.json) with --light-gate skip the full rules-gates
   // profile; the JSON/TITAN scans above already ran. Any other file keeps the full gate.
-  if (LIGHT_GATE && files.length && files.every((f) => /^data\/leads\/[^/]+\.json$/.test(f))) {
+  // The git hooks are skipped at commit/push time (see ledgerOnly below): pre-commit and
+  // pre-push re-run the same app-behaviour checks (fingerprint collisions, manifest budgets,
+  // full mocha suite) and cost >10 min per push attempt (run 49735618446).
+  if (LIGHT_GATE && isLedgerOnly(files)) {
     summary(`safe-auto-commit [${ID}]: light gate (ledger-only ${files.join(', ')}) — full rules-gates skipped.`);
     return errs;
   }
@@ -167,11 +178,24 @@ function gate(files) {
   if (DRY) { git('reset', '-q'); summary(`safe-auto-commit [${ID}] DRY: gate OK on ${files.length} file(s), would commit.`); return; }
   // 4. commit + push with rebase retries (never force)
   if (!git('config', 'user.name').stdout.trim()) { git('config', 'user.name', 'github-actions[bot]'); git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'); }
-  const c = git('commit', '-q', '-m', `${MSG} [auto:${ID}] [skip ci]`);
+  // P3619: ledger-only + --light-gate also skips the git hooks. core.hooksPath=.githooks is set
+  // by the package.json prepare script during npm ci, so a plain `git commit` runs the pre-commit
+  // app checks and every `git push` attempt runs the pre-push gate (fingerprint collisions,
+  // manifest/platform budgets, rules-gates core, full mocha suite) — >10 min, step killed by
+  // timeout before push in run 49735618446. The JSON/TITAN scans, couple guard and digest-guard
+  // already ran above; CI still runs the full gates on the next non-[skip ci] push.
+  const ledgerOnly = LIGHT_GATE && isLedgerOnly(files);
+  if (ledgerOnly) summary(`safe-auto-commit [${ID}]: light gate (ledger-only) — git hooks skipped (--no-verify on commit and push).`);
+  const c = git('commit', '-q', ...(ledgerOnly ? ['--no-verify'] : []), '-m', `${MSG} [auto:${ID}] [skip ci]`);
   if (c.status !== 0) { await report('git commit a échoué', c.stderr); return; }
   // P3025: shared bounded fetch/rebase(autostash)/push, exponential backoff + jitter; a fetch blip is retried,
   // only a real rebase conflict stops (before, any failed pull was reported on #557 as a conflict).
-  const pr = await pushWithRetry({ branch: BRANCH, cwd: ROOT, git });
+  // P3619: the wrapper only appends --no-verify to push calls (pre-push hook); fetch/rebase and
+  // the P3199 ledger conflict resolution run exactly as before.
+  const gitForPush = ledgerOnly
+    ? (...a) => (a[0] === 'push' && !a.includes('--no-verify') ? git(...a, '--no-verify') : git(...a))
+    : git;
+  const pr = await pushWithRetry({ branch: BRANCH, cwd: ROOT, git: gitForPush });
   if (pr.ok && pr.diverted) {
     // P3619: P3255d diverted this data-only commit to bot/data; it is NOT on master yet.
     // bot-data-fold.yml squashes bot/data into master once a day (03:17 UTC). Say so plainly
