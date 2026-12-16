@@ -133,3 +133,32 @@ the `p3048-*` tests, so a manual `workflow_dispatch` on a branch uses the same c
 - Writer workflows (forum-poll, fetch-diags, upstream-thread-miner, fleet-intelligent-enrich)
   also call `build-referentials.js --enrich --from=...` and may commit the catalogue.
 - Forum request digest remains inside `forum-poll.yml` (no second poller).
+
+## P3623 — everything in free GitHub Actions (2026-12-16)
+
+Dylan: "Automatisé tout concernant homey via les workflows github action
+gratuit". Audit of master `cf438f8`: 112 workflows, 71 scheduled, 49 firing
+on weekends, 11 dispatch-only (all documented schedule-off: covered by
+another workflow or manual by design). One core gap: `daily-digest.yml`
+weekdays only; the forum harvest job inside `forum-poll.yml` also ran
+weekdays only (patch prepared, web-UI deploy).
+
+Added, token-free and deterministic (no LLM, no new secret):
+
+- `scripts/autonomy/coverage-audit.js` — daily proof layer: per-workflow
+  triggers, schedules, weekend coverage, secret inventory, core gaps.
+  Report-only; never writes, posts or closes (never #557).
+- `scripts/autonomy/coverage-helpers.js` — issue relance candidates
+  (drafts only, cap 5, never J+1, never #557; public replies stay in the
+  anti-flood queue), Test-publish confirmation (exact Test-channel version
+  match only; never announce before master + published Test), harvest-email
+  cleanup plan (digest notifications only, cap 50, dry-run by default;
+  execution gated by `vars.HARVEST_EMAIL_CLEANUP=1`, existing Gmail secrets
+  only, off by default).
+- `autonomy-coverage.yml` (web-UI deploy): daily 06:47 UTC incl. weekends,
+  artifact + step summary, `GITHUB_TOKEN` only.
+
+Stays outside CI on purpose: public forum/GitHub replies (judgement +
+anti-flood limits, candidates prepared by CI), closing issues, creating
+secrets/PATs, Gmail trash until Dylan enables the variable above (agent
+supervision deletes treated harvest mail meanwhile), new complex drivers.
