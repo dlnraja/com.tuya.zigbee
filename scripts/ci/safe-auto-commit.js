@@ -16,7 +16,14 @@
  *                    then the repo's own gates if present: auto-validation-gate, P2138 sacred-couple
  *                    matrix, regression-lessons, anti-bot regression.
  *  4. Push         — commit "<message> [auto:<id>] [skip ci]", fetch + rebase + push, 5 tries, exp. backoff + jitter (P3025),
- *                    never force. Rebase conflict → abort.
+ *                    never force. Rebase conflict → abort. P3255d may divert data-only [skip ci]
+ *                    commits to the rolling bot/data branch (folded into master once a day by
+ *                    bot-data-fold.yml); that is reported as diverted, NOT as pushed on master.
+ *                    Callers that need same-run landing on master set BOT_BATCH=0.
+ *  --light-gate    — opt-in: when every staged file is a data/leads/*.json ledger, skip the full
+ *                    rules-gates profile (JSON parse + TITAN scans still run). A ledger-only
+ *                    commit cannot change app behaviour, and the full profile cost ~15 min in
+ *                    the harvest run of 2026-12-16 (P3619).
  *  On any gate failure / conflict / daily-cap refusal: nothing is pushed; ONE comment per workflow id
  *  on the tracking issue (#557, label bot-digest) is created or edited in place (no flood). Exit code
  *  stays 0 so the workflow does not go red for a refused commit; output `committed=true|false` → $GITHUB_OUTPUT.
@@ -38,6 +45,7 @@ const PATHS = (arg('paths', '') || '').split(/\s+/).filter(Boolean);
 const BRANCH = arg('branch', 'master');
 const MAX = Number(arg('max-per-day', process.env.AUTO_COMMIT_MAX_PER_DAY || 1));
 const DRY = process.argv.includes('--dry');
+const LIGHT_GATE = process.argv.includes('--light-gate');
 const ROOT = process.cwd();
 if (!ID || !PATHS.length) { console.error('usage: --id=<workflow-id> --paths="<paths>" [--message=…]'); process.exit(2); }
 
@@ -78,6 +86,12 @@ function gate(files) {
     if (f.endsWith('.json') && /_TZE200_\*|_TZ3000_\*|_TZE204_\*/.test(fs.readFileSync(f, 'utf8'))) errs.push(`TITAN: wildcard mfr dans ${f}`);
   }
   if (errs.length) return errs;
+  // P3619: ledger-only commits (data/leads/*.json) with --light-gate skip the full rules-gates
+  // profile; the JSON/TITAN scans above already ran. Any other file keeps the full gate.
+  if (LIGHT_GATE && files.length && files.every((f) => /^data\/leads\/[^/]+\.json$/.test(f))) {
+    summary(`safe-auto-commit [${ID}]: light gate (ledger-only ${files.join(', ')}) — full rules-gates skipped.`);
+    return errs;
+  }
   const touchesApp = files.some((f) => /^(drivers|lib|app\.json|\.homeycompose|data)\//.test(f) || f === 'app.json');
   if (touchesApp) {
     // Gate list shared with the rules-gates composite action (scripts/ci/rules-gates.js, profile full).
@@ -101,6 +115,7 @@ function gate(files) {
 
 (async () => {
   out('committed', 'false');
+  out('diverted', 'false');
   // 1. loop guard
   const actor = process.env.GITHUB_ACTOR || '';
   if (process.env.GITHUB_EVENT_NAME === 'push' && /\[bot\]$/.test(actor)) { summary(`safe-auto-commit [${ID}]: push by ${actor} — loop guard, skip.`); return; }
@@ -157,6 +172,14 @@ function gate(files) {
   // P3025: shared bounded fetch/rebase(autostash)/push, exponential backoff + jitter; a fetch blip is retried,
   // only a real rebase conflict stops (before, any failed pull was reported on #557 as a conflict).
   const pr = await pushWithRetry({ branch: BRANCH, cwd: ROOT, git });
+  if (pr.ok && pr.diverted) {
+    // P3619: P3255d diverted this data-only commit to bot/data; it is NOT on master yet.
+    // bot-data-fold.yml squashes bot/data into master once a day (03:17 UTC). Say so plainly
+    // instead of the old misleading "pushed on master".
+    out('committed', 'false'); out('diverted', 'true');
+    summary(`📦 safe-auto-commit [${ID}]: ${files.length} file(s) diverted to bot/data (${pr.diverted}); NOT on ${BRANCH} yet — daily fold (bot-data-fold.yml, 03:17 UTC) lands it. Set BOT_BATCH=0 for same-run landing.`);
+    return;
+  }
   if (pr.ok) { out('committed', pr.reason === 'pushed' ? 'true' : 'false'); summary(`✅ safe-auto-commit [${ID}]: ${files.length} file(s) ${pr.reason === 'pushed' ? 'pushed' : 'already'} on ${BRANCH} (attempt ${pr.attempts}).`); return; }
   if (pr.reason === 'conflict') { await report('conflit de rebase (autre worker sur la même zone)', pr.details); return; }
   await report(`push refusé après ${pr.attempts} tentatives`, pr.details);
