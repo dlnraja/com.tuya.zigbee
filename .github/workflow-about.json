@@ -506,7 +506,7 @@
     },
     "harvest-leads-autointegrate.yml": {
       "group": "autopilot",
-      "what": "After the forum harvest, cross-checks new leads against public Zigbee2MQTT, ZHA, deCONZ and Blakadder data and integrates only unambiguous couples via a gated PR. Token-free deterministic main path; optional free second opinion is advisory only. Ambiguous leads are parked in a ledger with evidence.",
+      "what": "After the forum harvest, cross-checks leads against Zigbee2MQTT, ZHA, deCONZ and Blakadder and integrates only unambiguous couples via a gated PR; ambiguous leads are parked with evidence.",
       "also_thanks": [
         "Koen Kanters and the zigbee-herdsman-converters / Zigbee2MQTT contributors",
         "the zigpy / ZHA device handler authors",
