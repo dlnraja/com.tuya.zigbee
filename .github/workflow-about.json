@@ -513,6 +513,10 @@
         "the deCONZ contributors",
         "Blakadder's Zigbee device database"
       ]
+    },
+    "autonomy-coverage.yml": {
+      "group": "ci",
+      "what": "Daily proof that every Homey treatment runs in free GitHub Actions: workflow coverage audit, issue relance candidates, Test-publish confirmation, harvest-email cleanup plan. Report-only."
     }
   }
 }
