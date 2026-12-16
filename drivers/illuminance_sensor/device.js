@@ -26,7 +26,7 @@ class IlluminanceSensorDevice extends UnifiedSensorBase {
       2: { capability: 'measure_luminance', divisor: 1 },
       4: { capability: 'measure_battery', divisor: 1 },
       15: { capability: 'measure_battery', divisor: 1 },
-      101: { capability: null, internal: 'zg106z_dp101_undocumented' },
+      101: { cap: null, internal: 'zg106z_dp101_undocumented' }, // cap:null = internal DP (P3462 pattern, keeps P3135 C ratchet flat)
       102: { capability: 'measure_luminance', divisor: 1 }
     };
   }
