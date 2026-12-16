@@ -319,7 +319,7 @@ test('P3622 expanded absent couple integrates via sibling narrowing, covered sib
   const { candidates: expanded } = H.expandBarePidLeads(
     [{ mfr: null, pid: 'ZG-204ZL', status: 'missing' }], evidence);
   const decisions = expanded.map((l) => H.decide(l, index, evidence));
-  const byMfr = Object.fromEntries(decisions.map((d) => [d.mfr, d]));
+  const byMfr = Object.fromEntries(decisions.map((d) => [d.mfr.toLowerCase(), d]));
   assert.equal(byMfr._tze200_3towulqd.action, 'skip');
   assert.equal(byMfr._tzd200_gfng0whq.action, 'integrate');
   assert.equal(byMfr._tzd200_gfng0whq.driver, 'presence_sensor_radar');
