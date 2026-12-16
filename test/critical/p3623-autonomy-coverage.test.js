@@ -35,7 +35,9 @@ test('audit flags core weekend gap and undocumented dispatch-only', () => {
     { file: 'daily-digest.yml', text: 'name: D\non:\n  schedule:\n' +
       "    - cron: '23 8 * * 1-5'\n  workflow_dispatch:\n" },
     { file: 'harvest-leads-autointegrate.yml', text: 'name: H\non:\n' +
-      "  schedule:\n    - cron: '17 8 * * *'\n  workflow_dispatch:\n" },
+      "  schedule:\n    - cron: '17 8 * * *'\n  workflow_dispatch:\n" +
+      'permissions:\n  contents: read\nconcurrency:\n  group: h\n' +
+      'jobs:\n  x:\n    timeout-minutes: 5\n' },
     { file: 'mystery.yml', text: 'name: M\non:\n  workflow_dispatch:\n' },
     { file: 'mega-crawl.yml', text: 'name: C\non:\n  workflow_dispatch:\n' },
   ];
@@ -48,7 +50,8 @@ test('audit flags core weekend gap and undocumented dispatch-only', () => {
   assert.ok(!audit.gaps.some((g) => g.file === 'harvest-leads-autointegrate.yml'));
   assert.ok(audit.gaps.some((g) => g.file === 'mystery.yml' &&
     g.kind === 'dispatch-only-undocumented'));
-  assert.ok(!audit.gaps.some((g) => g.file === 'mega-crawl.yml'));
+  assert.ok(!audit.gaps.some((g) => g.file === 'mega-crawl.yml' &&
+    g.kind === 'dispatch-only-undocumented'));
   assert.match(A.renderReport(audit, '2026-12-16'), /#557 is never closed/);
 });
 
@@ -105,4 +108,27 @@ test('harvest email plan: digest notifications only, dry-run default, cap', () =
       subject: 'Forum harvest leads (auto, read-only)' })));
   assert.equal(capped.trashIds.length, 50);
   assert.equal(capped.capped, true);
+});
+
+test('security audit: write-all, unpinned, interpolation, echo secret flagged', () => {
+  const bad = 'name: B\non:\n  pull_request_target:\n' +
+    'permissions: write-all\njobs:\n  x:\n    runs-on: ubuntu-latest\n' +
+    '    steps:\n      - uses: actions/checkout@v5\n' +
+    '      - run: |\n          echo "${{ github.event.issue.title }}"\n' +
+    '          echo "${{ secrets.GH_PAT }}"\n';
+  const audit = A.auditWorkflows([{ file: 'bad.yml', text: bad }], null);
+  const kinds = audit.gaps.map((g) => g.kind);
+  for (const k of ['security-write-all', 'security-pull-request-target',
+    'security-unpinned-action', 'security-run-interpolation',
+    'confidentiality-echo-secret', 'security-no-timeout',
+    'security-no-concurrency']) assert.ok(kinds.includes(k), k);
+  const good = 'name: G\non:\n  schedule:\n' +
+    "    - cron: '17 8 * * *'\npermissions:\n  contents: read\n" +
+    'concurrency:\n  group: g\njobs:\n  x:\n    timeout-minutes: 5\n' +
+    '    steps:\n      - uses: actions/checkout@' +
+    'fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0\n';
+  const ok = A.auditWorkflows(
+    [{ file: 'harvest-leads-autointegrate.yml', text: good }],
+    { 'harvest-leads-autointegrate.yml': {} });
+  assert.deepEqual(ok.gaps, []);
 });

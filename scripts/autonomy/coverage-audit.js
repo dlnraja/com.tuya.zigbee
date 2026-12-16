@@ -50,7 +50,25 @@ function parseWorkflow(text) {
     .map((m) => m[1]);
   const secrets = [...new Set(
     [...text.matchAll(/secrets\.([A-Z0-9_]+)/g)].map((m) => m[1]))].sort();
-  return { name: name.trim(), triggers: [...triggers].sort(), crons, secrets };
+  // P3623 security/confidentiality checks (Dylan: securite, confidentialite,
+  // CI/CD). Deterministic text checks, no network.
+  const security = {
+    permissionsDeclared: /^permissions:/m.test(text),
+    writeAll: /\bwrite-all\b/.test(text),
+    // Real trigger only: a mention in a comment is not a trigger.
+    pullRequestTarget: /^\s{2,4}pull_request_target:/m.test(text),
+    unpinnedActions: [...text.matchAll(/^\s*-?\s*uses:\s*([^\s#]+)/gm)]
+      .map((m) => m[1])
+      .filter((u) => !u.startsWith('./') && !/@[0-9a-f]{40}$/.test(u)),
+    untrustedInterpolation: [...text.matchAll(/run:\s*\|?\n((?:[ ]{6,}.*\n)+)/g)]
+      .some((m) => /\$\{\{\s*github\.event\.(issue|comment|pull_request|discussion)\.(title|body)/
+        .test(m[1])),
+    echoSecret: /echo[^\n]*secrets\./.test(text),
+    timeout: /timeout-minutes:/.test(text),
+    concurrency: /^\s*concurrency:/m.test(text),
+  };
+  return { name: name.trim(), triggers: [...triggers].sort(), crons, secrets,
+    security };
 }
 
 // Does a 5-field cron fire on Saturday (6) or Sunday (0/7)?
@@ -99,6 +117,29 @@ function auditWorkflows(files, about) {
       gaps.push({ file: r.file, kind: 'missing-about-entry',
         detail: 'no .github/workflow-about.json entry (P3069)' });
     }
+    const s = r.security || {};
+    if (!s.permissionsDeclared) gaps.push({ file: r.file,
+      kind: 'security-no-permissions',
+      detail: 'no explicit top-level permissions (least privilege)' });
+    if (s.writeAll) gaps.push({ file: r.file, kind: 'security-write-all',
+      detail: 'write-all permissions are forbidden' });
+    if (s.pullRequestTarget) gaps.push({ file: r.file,
+      kind: 'security-pull-request-target',
+      detail: 'pull_request_target must never check out untrusted code' });
+    if (s.unpinnedActions && s.unpinnedActions.length) gaps.push({
+      file: r.file, kind: 'security-unpinned-action',
+      detail: `actions not pinned by SHA: ${s.unpinnedActions.join(', ')}` });
+    if (s.untrustedInterpolation) gaps.push({ file: r.file,
+      kind: 'security-run-interpolation',
+      detail: 'issue/comment title or body interpolated in run: (use env:)' });
+    if (s.echoSecret) gaps.push({ file: r.file,
+      kind: 'confidentiality-echo-secret',
+      detail: 'a step echoes a secret value into logs' });
+    if (!s.timeout) gaps.push({ file: r.file, kind: 'security-no-timeout',
+      detail: 'no timeout-minutes on jobs' });
+    if (!s.concurrency) gaps.push({ file: r.file,
+      kind: 'security-no-concurrency',
+      detail: 'no concurrency group (runs can collide)' });
   }
   const secretUse = {};
   for (const r of rows) for (const s of r.secrets) {
