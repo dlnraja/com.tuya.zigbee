@@ -1,7 +1,6 @@
 # >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
-# What it does: After the forum harvest, cross-checks new leads against public Zigbee2MQTT, ZHA, deCONZ and
-#   Blakadder data and integrates only unambiguous couples via a gated PR. Token-free deterministic main path;
-#   optional free second opinion is advisory only. Ambiguous leads are parked in a ledger with evidence.
+# What it does: After the forum harvest, cross-checks leads against Zigbee2MQTT, ZHA, deCONZ and Blakadder and
+#   integrates only unambiguous couples via a gated PR; ambiguous leads are parked with evidence.
 # Ideas from (thank you): Renovate and Dependabot for the merge-when-green pattern; the actions/stale and
 #   actions/labeler maintainers; Koen Kanters and the zigbee-herdsman-converters / Zigbee2MQTT contributors;
 #   the zigpy / ZHA device handler authors; the deCONZ contributors; Blakadder's Zigbee device database.
@@ -332,7 +331,7 @@ jobs:
                   data/leads/reported-couples.json data/leads/harvest-parked.json app.json
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           [ -f scripts/ci/bot-commit-guard.sh ] && { bash scripts/ci/bot-commit-guard.sh || exit 1; }
-          git commit -m "feat(drivers): harvest auto-integrate couples (P3619)"
+          git commit -m "feat(drivers): harvest auto-integrate couples (P3619) [skip ci]"
           bash .github/scripts/git-push-retry.sh --branch "$BRANCH"
           DRAFT="--draft"
           [ "${{ vars.HARVEST_AUTOINTEGRATE_AUTOMERGE }}" = "1" ] && DRAFT=""
