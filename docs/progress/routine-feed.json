@@ -3,65 +3,88 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "8c847cd93b",
-    "by": "github-actions[bot]",
-    "at": "2026-12-16T16:10:23.000Z",
-    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+    "sha": "28213d1c7d",
+    "by": "dlnraja",
+    "at": "2026-12-16T19:52:47.000Z",
+    "subject": "Merge PR #816: feat(autonomy): P3623 coverage audit, relance candidates, Test confirmation"
    },
-   "workflows_seen": 34,
-   "in_progress": 3,
-   "red": [],
+   "workflows_seen": 27,
+   "in_progress": 1,
+   "red": [
+    {
+     "workflow": "Node 22 runtime tests",
+     "run_id": 49889859371,
+     "sha": "28213d1c7d",
+     "on_tip": true,
+     "created_at": "2026-12-16T19:52:51.000Z",
+     "event": "push",
+     "actor": "dlnraja",
+     "failed_job": "test",
+     "failed_step": "Full suite on Node 22"
+    },
+    {
+     "workflow": "CI self-check (actionlint + YAML + hygiene + manifest/data/~",
+     "run_id": 49889859575,
+     "sha": "28213d1c7d",
+     "on_tip": true,
+     "created_at": "2026-12-16T19:52:51.000Z",
+     "event": "push",
+     "actor": "dlnraja",
+     "failed_job": "self-check",
+     "failed_step": "Manifest budget + parasite combos (P3243 ? Athom refuses an~"
+    }
+   ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 5,
+    "noise_automation_commits": 12,
     "non_automation": [
      {
-      "sha": "8c847cd93b",
-      "by": "github-actions[bot]",
-      "at": "2026-12-16T16:10:23.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
-     },
-     {
-      "sha": "02be3767b2",
+      "sha": "28213d1c7d",
       "by": "dlnraja",
-      "at": "2026-12-16T15:17:37.000Z",
-      "subject": "ci(harvest): restore [skip ci] on integration commit (P193) with BOT_PUBLIC gate (P3619)"
+      "at": "2026-12-16T19:52:47.000Z",
+      "subject": "Merge PR #816: feat(autonomy): P3623 coverage audit, relance candidates, Test confirmation"
      },
      {
-      "sha": "b4b9fa8938",
+      "sha": "3b4e8155ca",
       "by": "dlnraja",
-      "at": "2026-12-16T14:26:52.000Z",
-      "subject": "Merge pull request #813 from [longsecret]"
+      "at": "2026-12-16T19:51:46.000Z",
+      "subject": "feat(autonomy): P3623 security/confidentiality checks in coverage audit"
      },
      {
-      "sha": "c7be423b03",
+      "sha": "386615d6b6",
       "by": "dlnraja",
-      "at": "2026-12-16T14:05:19.000Z",
-      "subject": "Merge branch 'master' into fix/p3135-c-ratchet-zg106z-dp101"
+      "at": "2026-12-16T19:50:24.000Z",
+      "subject": "feat(autonomy): P3623 coverage audit, relance candidates, Test confirmation"
      },
      {
-      "sha": "d0617824ab",
+      "sha": "cf438f8007",
       "by": "dlnraja",
-      "at": "2026-12-16T13:59:21.000Z",
-      "subject": "ci(harvest): BOT_PUBLIC gate on PR step + forfait env for cron (P3619)"
+      "at": "2026-12-16T19:01:07.000Z",
+      "subject": "fix(harvest): fetch all zhc src/devices files P3621 [skip ci]"
      },
      {
-      "sha": "befcaa971b",
+      "sha": "31ff779599",
       "by": "dlnraja",
-      "at": "2026-12-16T13:53:26.000Z",
-      "subject": "fix(ci): skip-ci marker on harvest integration commit (P193 estate gate, P3619)"
+      "at": "2026-12-16T18:55:58.000Z",
+      "subject": "Merge PR #815: feat(harvest): P3622 bare productId expansion + integrate _TZD200_gfng0whq (ZG-204ZL)"
      },
      {
-      "sha": "bd95165334",
+      "sha": "7504178bf5",
       "by": "dlnraja",
-      "at": "2026-12-16T13:51:02.000Z",
-      "subject": "fix(illuminance): ZG-106Z DP101 as cap:null internal (P3620 follow-up, P3135 C ratchet)"
+      "at": "2026-12-16T18:51:46.000Z",
+      "subject": "feat(harvest): P3622 bare productId expansion, integrate _TZD200_gfng0whq ZG-204ZL"
      },
      {
-      "sha": "2dcd1bc743",
-      "by": "github-actions[bot]",
-      "at": "2026-12-16T13:45:32.000Z",
-      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
+      "sha": "bc5db5850a",
+      "by": "dlnraja",
+      "at": "2026-12-16T18:45:34.000Z",
+      "subject": "Merge PR #814: fix(harvest): P3621 scan all zhc src/devices/*.ts, resolve cross-product TS0046 leads"
+     },
+     {
+      "sha": "9aa6c02c5d",
+      "by": "dlnraja",
+      "at": "2026-12-16T18:38:30.000Z",
+      "subject": "fix(harvest): P3621 scan all zhc src/devices/*.ts, resolve cross-product TS0046 leads"
      }
     ],
     "fresh_2h": true
@@ -105,6 +128,76 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 49889859461,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T19:52:51.000Z"
+   },
+   {
+    "run_id": 49889859407,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T19:52:51.000Z"
+   },
+   {
+    "run_id": 49877960137,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T18:56:02.000Z"
+   },
+   {
+    "run_id": 49877960128,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T18:56:02.000Z"
+   },
+   {
+    "run_id": 49875780212,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T18:45:38.000Z"
+   },
+   {
+    "run_id": 49875780109,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T18:45:38.000Z"
+   },
+   {
+    "run_id": 49850804163,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T16:48:21.000Z"
+   },
    {
     "run_id": 49835484816,
     "workflow": "Auto-Publish on Push",
@@ -274,82 +367,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-16T06:51:23.000Z"
-   },
-   {
-    "run_id": 49738437149,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T06:50:58.000Z"
-   },
-   {
-    "run_id": 49738437283,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T06:50:58.000Z"
-   },
-   {
-    "run_id": 49735585751,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T06:31:25.000Z"
-   },
-   {
-    "run_id": 49735585489,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T06:31:25.000Z"
-   },
-   {
-    "run_id": 49735524751,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T06:31:01.000Z"
-   },
-   {
-    "run_id": 49735524687,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T06:31:01.000Z"
-   },
-   {
-    "run_id": 49728217958,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T05:39:26.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 24,
-   "auto_publish_success_24h": 21,
-   "other_master_publish_runs_24h": 22,
+   "auto_publish_runs_24h": 21,
+   "auto_publish_success_24h": 20,
+   "other_master_publish_runs_24h": 21,
    "in_progress": 0,
    "test_writebacks_24h": 1,
    "test_writebacks_48h": [
@@ -369,245 +392,91 @@
   }
  },
  "github": {
-  "since": "2026-12-16T06:42:40.673Z",
+  "since": "2026-12-16T16:12:40.524Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 813,
+    "number": 816,
     "pr": true,
     "new": true,
     "state": "closed",
     "by": "dlnraja",
-    "title": "fix(illuminance): ZG-106Z DP101 as cap:null internal (P3620 follow-up, P3135 C ratchet)",
-    "comments": 2
+    "title": "feat(autonomy): P3623 coverage audit, relance candidates, Test confirmation",
+    "comments": 1
    },
    {
-    "number": 812,
+    "number": 815,
     "pr": true,
     "new": true,
     "state": "closed",
     "by": "dlnraja",
-    "title": "fix(ci): [skip ci] on harvest integration commit (P193 estate gate, P3619)",
-    "comments": 0
+    "title": "feat(harvest): P3622 bare productId expansion + integrate _TZD200_gfng0whq (ZG-204ZL)",
+    "comments": 1
    },
    {
-    "number": 811,
+    "number": 814,
     "pr": true,
     "new": true,
     "state": "closed",
     "by": "dlnraja",
-    "title": "fix(ci): use git-push-retry for harvest integration branch (P3025 hygiene, P3619)",
-    "comments": 2
-   },
-   {
-    "number": 767,
-    "pr": false,
-    "new": false,
-    "state": "open",
-    "by": "jocke-sve-62",
-    "title": "[DEVICE]",
-    "comments": 8
-   },
-   {
-    "number": 810,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(illuminance): ZG-106Z log-encoded lux shown as 3011 + DP101 battery steal (P3620, #76~",
-    "comments": 3
-   },
-   {
-    "number": 682,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "john1v",
-    "title": "Bug: duplicate entries in manufacturer_name",
-    "comments": 10
-   },
-   {
-    "number": 559,
-    "pr": false,
-    "new": false,
-    "state": "open",
-    "by": "Lalla80111",
-    "title": "Smartplug",
-    "comments": 18
-   },
-   {
-    "number": 683,
-    "pr": false,
-    "new": false,
-    "state": "open",
-    "by": "ericnobel",
-    "title": "TS0601 _TZE200_rhgsbacq 4-in-1 sensor pairs as unknown Zigbee device in 9.0.1658",
-    "comments": 3
-   },
-   {
-    "number": 632,
-    "pr": false,
-    "new": false,
-    "state": "open",
-    "by": "rocosol",
-    "title": "TRV not recognized: TS0601 / _TZE204_ltwbm23f (TRV601Z) added as unknown",
-    "comments": 8
-   },
-   {
-    "number": 778,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "isoerkan",
-    "title": "[Device] TS0505B _TZ3210_gbyhz34u + _TZ3210_xnhyqaot (RGB+CCT bulbs) and TS0502B _TZ3210_~",
-    "comments": 2
+    "title": "fix(harvest): P3621 scan all zhc src/devices/*.ts, resolve cross-product TS0046 leads",
+    "comments": 1
    }
   ],
   "new_comments": [
    {
-    "number": 813,
+    "number": 816,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-16T14:06:05.000Z",
+    "at": "2026-12-16T19:52:51.000Z",
     "mfrs": [],
     "pids": []
    },
    {
-    "number": 813,
+    "number": 815,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-16T13:52:10.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 811,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T13:48:12.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 767,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T10:20:37.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 810,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T09:49:55.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 810,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T09:36:26.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 811,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T09:17:20.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 682,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T09:16:11.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 559,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T09:15:57.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 810,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T09:13:53.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 683,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T09:12:04.000Z",
+    "at": "2026-12-16T18:56:01.000Z",
     "mfrs": [
-     "_TZE200_rhgsbacq"
+     "_TZD200_gfng0whq"
     ],
+    "pids": []
+   },
+   {
+    "number": 814,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-16T18:45:38.000Z",
+    "mfrs": [],
     "pids": [
-     "TS0601"
+     "TS0046"
     ]
-   },
-   {
-    "number": 632,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T09:11:52.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 767,
-    "by": "jocke-sve-62",
-    "own": false,
-    "at": "2026-12-16T06:55:38.000Z",
-    "mfrs": [
-     "_TZ3000_7y90pany"
-    ],
-    "pids": []
-   },
-   {
-    "number": 778,
-    "by": "isoerkan",
-    "own": false,
-    "at": "2026-12-16T06:54:26.000Z",
-    "mfrs": [],
-    "pids": []
    }
   ]
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2318,
-  "last_posted_at": "2026-12-15T20:15:40.038Z",
+  "highest_post": 2319,
+  "last_posted_at": "2026-12-16T16:16:44.642Z",
   "prev_highest": 2318,
-  "new_since_prev": [],
-  "recent": [
+  "new_since_prev": [
    {
-    "n": 2311,
-    "by": "Anders_Nilsson2",
-    "at": "2026-12-11T18:14:34.953Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZE284_s4sa1mcx"
+    "n": 2319,
+    "by": "dlnraja",
+    "at": "2026-12-16T16:16:44.642Z",
+    "reply_to": 2315,
+    "mfrs": [],
+    "pids": [],
+    "models": [
+     "ZG-204Z"
     ],
-    "pids": [
-     "TS0601"
-    ],
-    "models": [],
     "images": 0,
-    "own": false,
+    "own": true,
     "skip_reply": false,
-    "answered_by_owner": true
-   },
+    "answered_by_owner": false
+   }
+  ],
+  "recent": [
    {
     "n": 2312,
     "by": "dlnraja",
@@ -714,9 +583,24 @@
     "own": true,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2319,
+    "by": "dlnraja",
+    "at": "2026-12-16T16:16:44.642Z",
+    "reply_to": 2315,
+    "mfrs": [],
+    "pids": [],
+    "models": [
+     "ZG-204Z"
+    ],
+    "images": 0,
+    "own": true,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-16T16:12:40.524Z"
+  "checked_before": "2026-12-16T20:24:59.582Z"
  },
  "athom": {
   "available": true,
@@ -805,13 +689,13 @@
    "bastien-home": "success"
   }
  },
- "generated_at": "2026-12-16T16:12:40.524Z",
+ "generated_at": "2026-12-16T20:24:59.582Z",
  "source": {
-  "run_id": "49842482965",
+  "run_id": "49896215729",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "3af01da371",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49842482965",
+  "workflow_sha": "28213d1c7d",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49896215729",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -819,5 +703,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "a848fbac1b47"
+ "content_hash": "0d47fe23ada6"
 }
