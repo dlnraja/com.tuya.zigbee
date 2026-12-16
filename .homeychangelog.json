@@ -1,16 +1,16 @@
 {
   "changelog": [],
   "1.0.319": {
-    "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #806).",
-    "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #806)."
+    "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin.",
+    "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin."
   },
   "1.0.318": {
     "en": "Fixed: Flow cards and device settings. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : cartes Flow et réglages des appareils. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Corrigé : cartes Flow et réglages des appareils. Et 1 autre changement dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.317": {
-    "en": "Fixed: presence radars: port UnifiedSensorBase IAS SDK3 cb & occupancy Bitmap coercion to bastien-home (P3613).",
-    "fr": "Corrigé : radars de présence : port UnifiedSensorBase IAS SDK3 cb & occupancy Bitmap coercion to bastien-home (P3613)."
+    "en": "Fixed: presence radars: port UnifiedSensorBase IAS SDK3 cb & occupancy Bitmap coercion to bastien-home.",
+    "fr": "Corrigé : radars de présence : port UnifiedSensorBase IAS SDK3 cb & occupancy Bitmap coercion to bastien-home."
   },
   "1.0.316": {
     "en": "Changed: port minChange scaling & configureReporting logging to bastien-home.",
@@ -22,15 +22,15 @@
   },
   "1.0.314": {
     "en": "Fixed: general reliability (TS0501B, ZG-106Z). Plus 1 other change in the app core.",
-    "fr": "Corrigé : fiabilité générale (TS0501B, ZG-106Z). Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : fiabilité générale (TS0501B, ZG-106Z). Et 1 autre changement dans le coeur de l'app."
   },
   "1.0.313": {
     "en": "v1.0.313: New: energy meters & Wi-Fi devices (TS0004) and pairing and device recognition. Fixed: device settings and general reliability (ZG-204Z, ZG-301Z, TS0043). Plus 4 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "v1.0.313 : Nouveau : compteurs d'énergie & appareils Wi-Fi (TS0004) et appairage et reconnaissance des appareils. Corrigé : réglages des appareils et fiabilité générale (ZG-204Z, ZG-301Z, TS0043). Et 4 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "v1.0.313 : Nouveau : compteurs d'énergie & appareils Wi-Fi (TS0004) et appairage et reconnaissance des appareils. Corrigé : réglages des appareils et fiabilité générale (ZG-204Z, ZG-301Z, TS0043). Et 4 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.312": {
     "en": "New: energy meters & Wi-Fi devices (TS0004) and pairing and device recognition. Fixed: device settings and general reliability (ZG-204Z, ZG-301Z, TS0043). Plus 4 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : compteurs d'énergie & appareils Wi-Fi (TS0004) et appairage et reconnaissance des appareils. Corrigé : réglages des appareils et fiabilité générale (ZG-204Z, ZG-301Z, TS0043). Et 4 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Nouveau : compteurs d'énergie & appareils Wi-Fi (TS0004) et appairage et reconnaissance des appareils. Corrigé : réglages des appareils et fiabilité générale (ZG-204Z, ZG-301Z, TS0043). Et 4 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.311": {
     "en": "Fixed: memory and timers and general reliability (TS011F).",
@@ -46,7 +46,7 @@
   },
   "1.0.308": {
     "en": "New: device settings. Plus 2 other changes in the app core.",
-    "fr": "Nouveau : réglages des appareils. Et 2 autres changements dans le cœur de l'app."
+    "fr": "Nouveau : réglages des appareils. Et 2 autres changements dans le coeur de l'app."
   },
   "1.0.307": {
     "en": "Changed: gitleaks generic-api-key false positive on PowerOnMethodSelector MASK_KEY.",
@@ -54,7 +54,7 @@
   },
   "1.0.306": {
     "en": "Fixed: motion sensors & device settings (ZG-204Z). Plus 1 other change in the app core.",
-    "fr": "Corrigé : détecteurs de mouvement & réglages des appareils (ZG-204Z). Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : détecteurs de mouvement & réglages des appareils (ZG-204Z). Et 1 autre changement dans le coeur de l'app."
   },
   "1.0.305": {
     "en": "Changed: pure-ZCL switches - no false 0xEF00, one verified power-on method.",
@@ -74,11 +74,11 @@
   },
   "1.0.301": {
     "en": "Fixed: general reliability (ZG-204Z) and Flow cards. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : fiabilité générale (ZG-204Z) et cartes Flow. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Corrigé : fiabilité générale (ZG-204Z) et cartes Flow. Et 1 autre changement dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.300": {
-    "en": "Fixed: general reliability (ZG-204Z): cross-audit pin missing recent forum/issue couples for publish compaction; pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299).",
-    "fr": "Corrigé : fiabilité générale (ZG-204Z) : cross-audit pin missing recent forum/issue couples for publish compaction; pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples (#2299)."
+    "en": "Fixed: general reliability (ZG-204Z): cross-audit pin missing recent forum/issue couples for publish compaction; pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples.",
+    "fr": "Corrigé : fiabilité générale (ZG-204Z) : cross-audit pin missing recent forum/issue couples for publish compaction; pin HOBEIAN / ZG-204Z in publish-sacred-keep-couples + reported-couples."
   },
   "1.0.299": {
     "en": "Changed: port this.timeout; port SGS01Z unfreeze + memwarn release + fix PR Labeler.",
