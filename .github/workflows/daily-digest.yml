@@ -23,8 +23,8 @@ on:
     # 10:23 Paris (offset from forum-poll's :15); tz-guard keeps the CEST/CET pair DST-safe. Fewer runs also
     # means market-couples-intake's "last 12 daily-digest runs" really covers ~6 weekdays of lead artifacts
     # (before, 10 of those 12 were empty slot runs, so the feedback loop read 0 records).
-    - cron: '23 8 * * 1-5'   # 10:23 Paris (CEST)
-    - cron: '23 9 * * 1-5'   # 10:23 Paris (CET)
+    - cron: '23 8 * * *'   # 10:23 Paris (CEST)
+    - cron: '23 9 * * *'   # 10:23 Paris (CET)
   workflow_dispatch:
     inputs:
       which:
