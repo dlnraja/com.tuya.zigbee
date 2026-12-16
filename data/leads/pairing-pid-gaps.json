@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "why": "Pairing productId audit baseline (P3627, Dylan 2026-12-17): Homey matches manufacturerName x productId at pairing; harvest pushes historically declared the fingerprint pid (e.g. TS0601) without the commercial modelId form (e.g. ZG-204ZL/HS204ZL) attested by zhc zigbeeModel/whiteLabel. scripts/autonomy/pairing-productid-audit.js recomputes gaps from zhc src/devices/*.ts; this ledger is the ratchet baseline for the autonomous loop, gaps may only shrink. Raw gaps include false positives (mfr declared in a neighbouring driver, whiteLabel window bleed) that the agent layer must judge before completing; never invent a couple.",
+ "generatedAt": "2026-12-17",
+ "zhcCommit": "b4e2767",
+ "gapCouples": 553,
+ "driversWithGaps": 107,
+ "topDrivers": [
+  [
+   "climate_sensor",
+   71
+  ],
+  [
+   "device_radiator_valve",
+   44
+  ],
+  [
+   "switch_1gang",
+   31
+  ],
+  [
+   "switch_2gang",
+   25
+  ],
+  [
+   "presence_sensor_radar",
+   23
+  ],
+  [
+   "switch_3gang",
+   22
+  ],
+  [
+   "curtain_motor",
+   21
+  ],
+  [
+   "thermostat_tuya_dp",
+   11
+  ],
+  [
+   "plug_energy_monitor",
+   10
+  ],
+  [
+   "switch_4gang",
+   10
+  ],
+  [
+   "tunable_bulb_E14",
+   10
+  ],
+  [
+   "button_wireless_1",
+   9
+  ],
+  [
+   "button_wireless_2",
+   9
+  ],
+  [
+   "soil_sensor",
+   9
+  ],
+  [
+   "water_valve_smart",
+   9
+  ],
+  [
+   "sensor_motion_presence",
+   8
+  ],
+  [
+   "bulb_dimmable",
+   7
+  ],
+  [
+   "smoke_sensor_ts0601_dp",
+   7
+  ],
+  [
+   "usb_outlet_advanced",
+   7
+  ],
+  [
+   "wall_dimmer_tuya",
+   7
+  ],
+  [
+   "wall_switch_3gang_1way",
+   7
+  ],
+  [
+   "button_wireless_4",
+   6
+  ],
+  [
+   "plug_smart",
+   6
+  ],
+  [
+   "radiator_valve",
+   6
+  ],
+  [
+   "thermostatic_radiator_valve",
+   6
+  ]
+ ],
+ "treatedLotP3627": [
+  "presence_sensor_radar HS204ZX/HS204ZV",
+  "contact_sensor_zigbee ZG-102ZL",
+  "button_emergency_sos ZG-101Z",
+  "smart_knob+smart_remote_1_button ZG-101ZL",
+  "rain_sensor HS118Z/AY-223Z",
+  "soil_sensor HS303Z",
+  "lcdtemphumidsensor_3+temphumidsensor2+temphumidsensor3 ZG-227Z/ZG-227ZL/AY201Z",
+  "climate_sensor AY201Z"
+ ],
+ "nextPriorities": [
+  "climate_sensor",
+  "device_radiator_valve",
+  "switch_1gang/2gang/3gang",
+  "presence_sensor_radar remainder",
+  "curtain_motor",
+  "soil_sensor remainder",
+  "thermostat_tuya_dp",
+  "plug_energy_monitor"
+ ]
+}
