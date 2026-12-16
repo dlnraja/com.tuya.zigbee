@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T01:05:26.001Z",
+  "generated": "2026-12-16T15:57:42.113Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,41 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 50
+    "issues": 45
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 813,
+      "reason": "pull request"
+    },
+    {
+      "issue": 767,
+      "about": "non classé",
+      "author": "jocke-sve-62",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/767",
+      "commit": "ac65596e42",
+      "commitAt": "2026-12-16T10:07:03Z",
+      "ci": "red",
+      "lastAuthor": "dlnraja",
+      "reason": "CI red"
+    },
+    {
+      "issue": 810,
+      "reason": "pull request"
+    },
+    {
+      "issue": 809,
+      "reason": "pull request"
+    },
+    {
+      "issue": 808,
+      "reason": "pull request"
+    },
+    {
+      "issue": 807,
+      "reason": "pull request"
+    },
     {
       "issue": 804,
       "reason": "pull request"
@@ -63,14 +94,7 @@
     },
     {
       "issue": 682,
-      "about": "non classé",
-      "author": "john1v",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/682",
-      "commit": "ce2687b3c3",
-      "commitAt": "2026-12-15T16:01:31Z",
-      "ci": "green",
-      "lastAuthor": "dlnraja",
-      "reason": "last message is from the owner"
+      "reason": "closed"
     },
     {
       "issue": 786,
@@ -185,30 +209,6 @@
     },
     {
       "issue": 738,
-      "reason": "pull request"
-    },
-    {
-      "issue": 744,
-      "reason": "pull request"
-    },
-    {
-      "issue": 739,
-      "reason": "pull request"
-    },
-    {
-      "issue": 740,
-      "reason": "pull request"
-    },
-    {
-      "issue": 735,
-      "reason": "pull request"
-    },
-    {
-      "issue": 736,
-      "reason": "pull request"
-    },
-    {
-      "issue": 731,
       "reason": "pull request"
     }
   ]

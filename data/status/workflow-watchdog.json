@@ -1,48 +1,18 @@
 {
-  "at": "2026-12-16T01:04:59.049Z",
-  "checked": 70,
+  "at": "2026-12-16T15:57:15.438Z",
+  "checked": 71,
   "findings": [
-    {
-      "kind": "stale",
-      "sig": "fdc18acb5c2b",
-      "wf": "auto-enrich-closed-loop.yml",
-      "detail": "no scheduled run for 24 h (expected <= 18 h)"
-    },
-    {
-      "kind": "stale",
-      "sig": "cf8d8a652784",
-      "wf": "diag-autoreply-bastien.yml",
-      "detail": "no scheduled run for 23 h (expected <= 18 h)"
-    },
-    {
-      "kind": "stale",
-      "sig": "56448ceef503",
-      "wf": "forum-poll.yml",
-      "detail": "no scheduled run for 20 h (expected <= 18 h)"
-    },
-    {
-      "kind": "stale",
-      "sig": "e01d2118f052",
-      "wf": "intake-triage.yml",
-      "detail": "no scheduled run for 19 h (expected <= 18 h)"
-    },
     {
       "kind": "stale",
       "sig": "51b1a88060ce",
       "wf": "promote-live.yml",
-      "detail": "no scheduled run for 12 h (expected <= 8 h)"
+      "detail": "no scheduled run for 9 h (expected <= 8 h)"
     },
     {
       "kind": "stale",
       "sig": "7d65ac8624e8",
       "wf": "publish-hold-bisect.yml",
-      "detail": "no scheduled run for 12 h (expected <= 8 h)"
-    },
-    {
-      "kind": "stale",
-      "sig": "7356bb049710",
-      "wf": "publish-self-heal.yml",
-      "detail": "no scheduled run for 16 h (expected <= 14 h)"
+      "detail": "no scheduled run for 9 h (expected <= 8 h)"
     },
     {
       "kind": "repeated-failure",
@@ -54,13 +24,49 @@
       "kind": "repeated-failure",
       "sig": "ci-351d901e2c87",
       "wf": ".github/workflows/node22-tests.yml",
-      "detail": "8 failures in 72 h: Node 22 runtime tests failed on fix/p3607-gh778-master (test / Full suite on Node 22: no-log)"
+      "detail": "11 failures in 72 h: Node 22 runtime tests failed on fix/zg106z-illuminance-3011-p3620 (test / Full suite on Node 22: no-log)"
     },
     {
       "kind": "repeated-failure",
       "sig": "ci-a614dec56b7b",
       "wf": ".github/workflows/pr-gate.yml",
-      "detail": "3 failures in 72 h: 🚦 PR Gate failed on fix/p3607-gh778-master (🚦 Version + Sacred Couple + routing / 🧪 Critical routing tests (mocha): no-log)"
+      "detail": "4 failures in 72 h: 🚦 PR Gate failed on fix/zg106z-illuminance-3011-p3620 (🚦 Version + Sacred Couple + routing / 🧪 Critical routing tests (mocha): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-57f650364735",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "6 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-edd7f9128ffe",
+      "wf": ".github/workflows/syntax-check.yml",
+      "detail": "12 failures in 72 h: 🔍 Syntax Check & SDK3 Validation failed on master (syntax-check / Check GitHub Actions policy: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-7646881c10df",
+      "wf": ".github/workflows/unified-ci.yml",
+      "detail": "8 failures in 72 h: 🛡️ Unified CI/CD Orchestrator failed on master (🔍 Universal Validation (SDK 3 Strict) / 🛡️ GitHub Actions & YAML Policy Gate: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-b92caa847afb",
+      "wf": ".github/workflows/validate.yml",
+      "detail": "5 failures in 72 h: 🔍 Validate Homey App failed on master (🔍 Validate / 🛡️ GitHub Actions & YAML Policy Gate: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-c453e4d7c227",
+      "wf": ".github/workflows/ci-self-check.yml",
+      "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix/harvest-raw-push-p3025 (self-check / Push helper + hygiene + data gate tests: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-64478740eb3e",
+      "wf": ".github/workflows/ci-self-check.yml",
+      "detail": "6 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on master (self-check / Hygiene ratchet (pins, Node 20 actions, node-version, timeouts, raw pushes): no-log)"
     }
   ]
 }
