@@ -36,7 +36,7 @@ describe('P3620 ZG-106Z illuminance 3011 + DP101 battery steal (#767)', () => {
   });
 
   it('DP101 stays internal, DP102 is lux, neither is battery', () => {
-    assert.match(driver, /101: \{ capability: null, internal: 'zg106z_dp101_undocumented' \}/);
+    assert.match(driver, /101: \{ cap: null, internal: 'zg106z_dp101_undocumented' \}/);
     assert.match(driver, /102: \{ capability: 'measure_luminance', divisor: 1 \}/);
   });
 
