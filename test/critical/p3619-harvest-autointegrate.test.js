@@ -213,3 +213,61 @@ test('P3619 PR body cites crossed sources with pinned links', () => {
   assert.match(body, /button_wireless_6/);
   assert.match(body, /#557 stays open/);
 });
+
+test('P3621 zhc scan covers every src/devices/*.ts vendor file, not only tuya.ts', () => {
+  const neoFixture = `
+    {
+        fingerprint: tuya.fingerprint("TS0601", [
+            "_TZE204_z7a2jmyy",
+            "_TZE284_z7a2jmyy",
+        ]),
+        model: "NAS-WV03B",
+        vendor: "NEO",
+        description: "Smart sprinkler timer with measurements",
+        exposes: [e.switch(), e.battery()],
+    },
+`;
+  const evidence = H.parseZhcDevices([
+    { name: 'tuya.ts', text: ZHC_FIXTURE },
+    { name: 'neo.ts', text: neoFixture },
+  ]);
+  const valve = evidence.get('_tze284_z7a2jmyy');
+  assert.ok(valve && valve.length === 1, 'neo.ts couple found');
+  assert.equal(valve[0].pid, 'TS0601');
+  assert.equal(valve[0].model, 'NAS-WV03B');
+  assert.match(valve[0].ref, /^src\/devices\/neo\.ts#L\d+$/);
+  assert.ok(evidence.get('_tze284_abcd1234'), 'tuya.ts couple still found');
+});
+
+test('P3621 cross-product lead already covered under another pid resolves as skip', () => {
+  const drivers = [
+    { id: 'water_valve_smart', compose: { class: 'switch', capabilities: ['onoff'],
+      zigbee: { manufacturerName: ['_TZE284_z7a2jmyy'], productId: ['TS0601'] } } },
+    { id: 'button_wireless_6', compose: { class: 'button', capabilities: ['button.1'],
+      zigbee: { manufacturerName: ['_TZ3000_nrfkrgf4'], productId: ['TS0046'] } } },
+  ];
+  const index = H.indexDrivers(drivers);
+  const evidence = H.parseZhcDevices([{ name: 'neo.ts', text:
+    'fingerprint: tuya.fingerprint("TS0601", ["_TZE284_z7a2jmyy"]), model: "NAS-WV03B", description: "Smart sprinkler timer", exposes: [e.switch()]' }]);
+  const d = H.decide({ mfr: '_TZE284_z7a2jmyy', pid: 'TS0046' }, index, evidence);
+  assert.equal(d.action, 'skip');
+  assert.equal(d.level, 'already-covered-other-pid');
+  assert.equal(d.driver, 'water_valve_smart');
+  // Ledger: the parked cross-product entry leaves on skip.
+  const ledger = { version: 1, entries: [{ mfr: '_TZE284_z7a2jmyy', pid: 'TS0046',
+    level: 'absent', retry: true, reasons: [], evidence: [], lead: {}, count: 1 }] };
+  const merged = H.mergeLedger(ledger, [d], '2026-12-16T18:40:00.000Z');
+  assert.equal(merged.entries.length, 0);
+});
+
+test('P3621 exact-couple evidence still wins over the cross-product skip', () => {
+  const drivers = [
+    { id: 'water_valve_smart', compose: { class: 'switch', capabilities: ['onoff'],
+      zigbee: { manufacturerName: ['_TZE284_z7a2jmyy'], productId: ['TS0601'] } } },
+  ];
+  const index = H.indexDrivers(drivers);
+  const evidence = H.parseZhcDevices([{ name: 'tuya.ts', text:
+    'fingerprint: tuya.fingerprint("TS0046", ["_TZE284_z7a2jmyy"]), model: "TS0046_remote", description: "6 button remote control", exposes: [e.action(["1_single"])]' }]);
+  const d = H.decide({ mfr: '_TZE284_z7a2jmyy', pid: 'TS0046' }, index, evidence);
+  assert.notEqual(d.level, 'already-covered-other-pid');
+});

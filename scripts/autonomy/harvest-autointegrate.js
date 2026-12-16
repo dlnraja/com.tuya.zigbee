@@ -7,7 +7,8 @@
  * TOKEN-FREE BY DESIGN: no LLM call, no API key, no paid service, ever.
  * Deterministic code only, cross-checking public sources that the workflow
  * fetches beforehand (pinned by commit SHA, cached, clean fallback):
- *   - Zigbee2MQTT / zigbee-herdsman-converters (src/devices/tuya.ts)
+ *   - Zigbee2MQTT / zigbee-herdsman-converters (src/devices/*.ts, every
+ *     vendor file: tuya.ts alone misses e.g. neo.ts NAS-WV03B valves)
  *   - ZHA quirks (zhaquirks/tuya/*.py)
  *   - deCONZ device JSONs (devices/tuya/*.json)
  *   - Blakadder database.js
@@ -44,7 +45,8 @@
  *     [--decisions-out=path.json] [--pr-body-out=path.md]
  *
  * Sources dir layout (filled by the workflow, pinned SHAs in sources.json):
- *   zhc-tuya.ts, zha/*.py, deconz/*.json, blakadder-database.js,
+ *   zhc/*.ts (legacy zhc-tuya.ts still read), zha/*.py, deconz/*.json,
+ *   blakadder-database.js,
  *   sources.json {zhc:{sha}, zha:{sha}, deconz:{sha}, blakadder:{fetchedAt}}
  * Any missing source file is a clean fallback: that source simply
  * contributes no evidence (and the decision says so).
@@ -260,12 +262,14 @@ function classCompatible(tags, driverClass) {
 }
 
 /**
- * Parse zigbee-herdsman-converters src/devices/tuya.ts definitions.
+ * Parse one zigbee-herdsman-converters src/devices/<vendor>.ts file.
  * Extracts fingerprint(modelID, [mfrs]) blocks with model/description and
  * the exposes of the same definition object. Deterministic regex parsing
- * of a structured source; no eval, no execution.
+ * of a structured source; no eval, no execution. P3621: every vendor file
+ * is scanned, not only tuya.ts (e.g. _TZE284_z7a2jmyy NAS-WV03B lives in
+ * neo.ts and was a false "absent" while only tuya.ts was read).
  */
-function parseZhcTuya(text) {
+function parseZhcFile(text, fileName) {
   const out = new Map();
   const src = String(text || '');
   const fpRe = /fingerprint:\s*tuya\.fingerprint\(\s*"([^"]+)"\s*,\s*\[([^\]]*)\]\s*\)/g;
@@ -281,7 +285,7 @@ function parseZhcTuya(text) {
     const windowText = src.slice(start, Math.min(next === -1 ? src.length : next, start + 4000));
     const model = (windowText.match(/model:\s*"([^"]+)"/) || [])[1] || null;
     const description = (windowText.match(/description:\s*"([^"]+)"/) || [])[1] || '';
-    const exposes = [...windowText.matchAll(/e\.([a-z_]+)\(/g)].map((x) => x[1]);
+    const exposes = [...windowText.matchAll(/\be\.([a-z_]+)\(/g)].map((x) => x[1]);
     const line = src.slice(0, start).split('\n').length;
     const tags = typeTagsFromText(`${description} ${exposes.join(' ')}`);
     for (const mfr of mfrs) {
@@ -289,11 +293,19 @@ function parseZhcTuya(text) {
       if (!out.has(k)) { out.set(k, []); }
       out.get(k).push({
         source: 'zigbee2mqtt', pid, model, description,
-        typeTags: tags, ref: `src/devices/tuya.ts#L${line}`,
+        typeTags: tags, ref: `src/devices/${fileName}#L${line}`,
       });
     }
   }
   return out;
+}
+
+/** Back-compat wrapper: single tuya.ts text. */
+function parseZhcTuya(text) { return parseZhcFile(text, 'tuya.ts'); }
+
+/** Parse every src/devices/*.ts vendor file into one evidence map. */
+function parseZhcDevices(files) {
+  return mergeEvidence((files || []).map(({ name, text }) => parseZhcFile(text, name)));
 }
 
 /** Parse ZHA quirk files: TuyaQuirkBuilder("mfr","pid") / .applies_to(...). */
@@ -405,6 +417,24 @@ function decide(lead, index, evidenceByMfr) {
   if (coveredBy.length > 1) {
     return { ...base, action: 'park', level: 'conflict', driver: null,
       reasons: [`couple claimed by several drivers: ${coveredBy.join(', ')}`], retry: false };
+  }
+
+  // Cross-product lead (P3621): this manufacturerName is already covered
+  // by exactly one driver under a different productId, and no source
+  // confirms the lead pairing. The forum table crossed two products
+  // (e.g. _TZE284_z7a2jmyy/TS0046 while the valve is TS0601 in
+  // water_valve_smart). Resolved: skip, leave the ledger, never create a
+  // false duplicate couple in a TS0046 driver.
+  const exactEvidence = evidence.filter((e) => e.pid && lc(e.pid) === lc(pid));
+  const mfrCouples = (index.mfrToCouples && index.mfrToCouples.get(lc(mfr))) || [];
+  const mfrDrivers = [...new Set(mfrCouples.map((c) => c.driver))];
+  if (!exactEvidence.length && mfrDrivers.length === 1 &&
+      mfrCouples.every((c) => lc(c.pid) !== lc(pid))) {
+    const coveredPids = [...new Set(mfrCouples.map((c) => c.pid))].join(', ');
+    return { ...base, action: 'skip', level: 'already-covered-other-pid',
+      driver: mfrDrivers[0], retry: false,
+      reasons: [`manufacturerName already covered by ${mfrDrivers[0]} under ${coveredPids}; ` +
+        `lead pairing ${mfr}/${pid} is a cross-product row, no source confirms it`] };
   }
 
   // Source conflict: a source knows this mfr under a different pid.
@@ -687,8 +717,16 @@ function loadSources(sourcesDir) {
     const f = path.join(sourcesDir, rel);
     return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
   };
-  const zhc = read('zhc-tuya.ts');
-  if (zhc) { maps.push(parseZhcTuya(zhc)); present.push('zigbee2mqtt'); }
+  const zhcDir = path.join(sourcesDir, 'zhc');
+  const zhcFiles = fs.existsSync(zhcDir)
+    ? fs.readdirSync(zhcDir).filter((n) => n.endsWith('.ts')).sort()
+      .map((name) => ({ name, text: fs.readFileSync(path.join(zhcDir, name), 'utf8') }))
+    : [];
+  const zhcLegacy = read('zhc-tuya.ts');
+  if (zhcLegacy && !zhcFiles.some((f) => f.name === 'tuya.ts')) {
+    zhcFiles.push({ name: 'tuya.ts', text: zhcLegacy });
+  }
+  if (zhcFiles.length) { maps.push(parseZhcDevices(zhcFiles)); present.push('zigbee2mqtt'); }
   const zhaDir = path.join(sourcesDir, 'zha');
   if (fs.existsSync(zhaDir)) {
     const files = fs.readdirSync(zhaDir).filter((n) => n.endsWith('.py'))
@@ -818,7 +856,7 @@ if (require.main === module) {
 module.exports = {
   isValidMfr, isValidPid, parseLeadsJsonl, parseIssueCommentTable,
   filterCandidates, indexDrivers, loadDriverIndex,
-  parseZhcTuya, parseZhaQuirks, parseDeconz, parseBlakadder,
+  parseZhcTuya, parseZhcFile, parseZhcDevices, parseZhaQuirks, parseDeconz, parseBlakadder,
   mergeEvidence, typeTagsFromText, classCompatible,
   decide, applyRunCap, mergeLedger, retryLeadsFromLedger,
   applyIntegrations, buildPrBody, loadSources, LEDGER_REL,
