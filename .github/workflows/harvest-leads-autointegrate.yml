@@ -282,17 +282,29 @@ jobs:
 
       # Ledger-only runs (everything parked): gated direct commit, max
       # one per day, same convention as the harvest ledger commits.
+      # WHY(P3619, 2026-12-16): BOT_BATCH=0 — without it, P3255d diverts this
+      # data/leads [skip ci] commit to the rolling bot/data branch and the
+      # ledger only reaches master at the next daily fold (03:17 UTC), while
+      # the step log claimed "pushed on master". The agent layer reviews the
+      # parked ledger from master the same morning, so land it same-run:
+      # pushWithRetry fetch/rebase/push (never force) absorbs concurrent
+      # autonomy pushes, and --max-per-day=1 already bounds master noise.
+      # --light-gate skips the full rules-gates profile for this ledger-only
+      # JSON commit (it cost 14m46s in run 49723613807; digest-guard above
+      # and the JSON/TITAN scans inside safe-auto-commit still run).
       - name: Commit parked ledger (gated)
         if: ${{ inputs.dry_run != true && steps.decide.outputs.integrate == '0' && vars.HARVEST_AUTOINTEGRATE_LEDGER != '0' }}
         continue-on-error: true
+        timeout-minutes: 10
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOT_BATCH: '0'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/ci/digest-guard.js --delta data/leads/harvest-parked.json \
             || { git checkout -- data/leads/harvest-parked.json 2>/dev/null; exit 1; }
-          node scripts/ci/safe-auto-commit.js --id=harvest-parked --max-per-day=1 \
+          node scripts/ci/safe-auto-commit.js --id=harvest-parked --max-per-day=1 --light-gate \
             --message="chore(leads): harvest parked ledger (P3619)" \
             --paths="data/leads/harvest-parked.json"
 
