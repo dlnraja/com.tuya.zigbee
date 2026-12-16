@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-16T14:50:47.319Z",
+ "updated": "2026-12-16T21:18:51.924Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -16478,6 +16478,21 @@
    "logIdShort": "7b4673ef",
    "drivers": [
     "plug_energy_monitor"
+   ]
+  },
+  "diag:ae1dae9ef39976a6": {
+   "status": "done",
+   "date": "2026-12-16",
+   "hash": "f83b346fccbe7ea6",
+   "note": "github mail; 4 couple(s); nothing new to act on",
+   "by": "fetch-diags",
+   "kind": "github",
+   "mailDate": "2026-12-16T18:40:45.000Z",
+   "couples": [
+    "moes|ZG-204ZK",
+    "moes|ZG-204ZL",
+    "moes|ZG-204Z",
+    "moes|ZG-204ZM"
    ]
   },
   "diag:ae2a55744f354cda": {
