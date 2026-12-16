@@ -50,9 +50,9 @@ on:
     types: [completed]
     branches: [master]
   schedule:
-    # Weekdays after the 07:37 UTC forum harvest job (fallback if the
+    # Daily after the 07:37 UTC forum harvest job (fallback if the
     # workflow_run trigger was missed).
-    - cron: '17 8 * * 1-5'
+    - cron: '17 8 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
