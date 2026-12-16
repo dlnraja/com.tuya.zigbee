@@ -333,7 +333,7 @@ jobs:
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           [ -f scripts/ci/bot-commit-guard.sh ] && { bash scripts/ci/bot-commit-guard.sh || exit 1; }
           git commit -m "feat(drivers): harvest auto-integrate couples (P3619)"
-          git push -u origin "$BRANCH"
+          bash .github/scripts/git-push-retry.sh --branch "$BRANCH"
           DRAFT="--draft"
           [ "${{ vars.HARVEST_AUTOINTEGRATE_AUTOMERGE }}" = "1" ] && DRAFT=""
           url=$(gh pr create -R "${GITHUB_REPOSITORY}" \
