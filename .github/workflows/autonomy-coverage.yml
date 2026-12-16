@@ -1,6 +1,6 @@
 # >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
-# What it does: Daily proof that every Homey treatment runs in free GitHub Actions: workflow coverage
-#   audit, issue relance candidates, Test-publish confirmation, harvest-email cleanup plan. Report-only.
+# What it does: Daily proof that every Homey treatment runs in free GitHub Actions: workflow coverage audit,
+#   issue relance candidates, Test-publish confirmation, harvest-email cleanup plan. Report-only.
 # Ideas from (thank you): GitHub Actions docs; rhysd (actionlint); the Athom homey CLI docs for the validate
 #   levels.
 # Ground rules: free GitHub minutes; any AI step is optional and stays inside included free quotas; public
