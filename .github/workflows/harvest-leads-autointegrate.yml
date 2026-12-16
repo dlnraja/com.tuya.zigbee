@@ -1,0 +1,453 @@
+# >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
+# What it does: After the forum harvest, cross-checks new leads against public Zigbee2MQTT, ZHA, deCONZ and
+#   Blakadder data and integrates only unambiguous couples via a gated PR. Token-free deterministic main path;
+#   optional free second opinion is advisory only. Ambiguous leads are parked in a ledger with evidence.
+# Ideas from (thank you): Renovate and Dependabot for the merge-when-green pattern; the actions/stale and
+#   actions/labeler maintainers; Koen Kanters and the zigbee-herdsman-converters / Zigbee2MQTT contributors;
+#   the zigpy / ZHA device handler authors; the deCONZ contributors; Blakadder's Zigbee device database.
+# Ground rules: free GitHub minutes; any AI step is optional and stays inside included free quotas; public
+#   posting stays off or ledger-gated.
+# <<< about
+# Harvest Leads Auto-Integrate (P3619)
+# Triggers: workflow_run (Forum Poll) + schedule weekdays 08:17 UTC + workflow_dispatch
+# Secrets: none required. GITHUB_TOKEN only (models: read for the optional free
+#   GitHub Models second opinion). GH_PAT used when present so PR checks run.
+#
+# TOKEN-FREE MAIN PATH: deterministic code + public source cross-check
+# (Zigbee2MQTT/zigbee-herdsman-converters, ZHA, deCONZ, Blakadder), pinned by
+# commit SHA and cached. No LLM, no API key, no paid service decides anything.
+# Optional free second opinion for ambiguous leads only (GitHub Models via
+# GITHUB_TOKEN, failover local Ollama when vars.HARVEST_OLLAMA=1): advisory,
+# traced in PR/ledger, never merges alone; deterministic gates and required
+# checks decide; disagreement with sources keeps the lead parked.
+#
+# Switches (repo variables):
+#   HARVEST_AUTOINTEGRATE_DISABLED=true  kill switch, whole workflow off
+#   HARVEST_AUTOINTEGRATE_PR=0           no PR creation (artifact + summary only)
+#   HARVEST_AUTOINTEGRATE_LEDGER=0       no direct ledger commit
+#   HARVEST_AUTOINTEGRATE_AUTOMERGE=1    merge PR when required checks green
+#                                        (default off: constitution R17 draft PRs)
+#   HARVEST_SECOND_OPINION=off           disable the free LLM second opinion
+#   HARVEST_OLLAMA=1                     enable local-model failover in runner
+# Issue #557 stays open. Never posts on the forum. Never pushes master
+# without a PR (ledger-only commits go through safe-auto-commit, max 1/day).
+#
+# GitHub Actions terms compliance (Additional Products and Features,
+# Actions section): this workflow only classifies a handful of ambiguous
+# device leads for integration into this repository's own Homey app -
+# directly related to producing the project. Bounded load: main path is
+# deterministic code; the optional local model (Ollama, Qwen2.5 1.5B/3B,
+# Apache-2.0) runs only when ambiguous leads exist AND the maintainer set
+# vars.HARVEST_OLLAMA=1 (off by default), with a per-run cap, model cache
+# and hard step timeouts. Not a service offered to third parties, no
+# cryptomining, no remote desktop, no disproportionate load.
+
+name: Harvest Leads Auto-Integrate (P3619)
+
+on:
+  workflow_run:
+    workflows: ['🌍 Forum Poll (P69)']
+    types: [completed]
+    branches: [master]
+  schedule:
+    # Weekdays after the 07:37 UTC forum harvest job (fallback if the
+    # workflow_run trigger was missed).
+    - cron: '17 8 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (decisions + PR body as artifact, no edits, no PR)'
+        type: boolean
+        default: true
+      max_couples:
+        description: 'Max integrations per run'
+        type: string
+        default: '10'
+      test_ollama:
+        description: 'Real Ollama path test on a fixture lead (no integration, no PR, no merge)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+  models: read
+
+concurrency:
+  group: harvest-autointegrate
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NODE_VERSION: '22'
+  AI_ALLOW_PAID: 'false'
+  FORUM_AUTO_POST: '0'
+  HARVEST_MAX: ${{ inputs.max_couples || '10' }}
+  # Manifest ceiling guard (bytes). Dylan prefers raising the limit over
+  # slimming; this workflow never raises it alone: over ceiling = PR left
+  # open with diagnostic, couples stay parked for the maintainer decision.
+  HARVEST_MANIFEST_CEILING_BYTES: '3310000'
+
+jobs:
+  autointegrate:
+    name: Harvest leads auto-integrate
+    if: ${{ inputs.test_ollama != true && vars.HARVEST_AUTOINTEGRATE_DISABLED != 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: master
+          fetch-depth: 0
+          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: .github/npm-cache-key.sha256
+
+      - name: Install deps
+        run: |
+          if [ -f package.json ]; then
+            npm ci --prefer-offline --no-audit || npm install --no-audit
+          fi
+
+      # Live lead source: rolling harvest comment on #557 (marker), plus
+      # docs/knowledge/forum-leads.jsonl when the harvest commit is enabled.
+      - name: Fetch harvest leads from issue 557
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .cache/harvest
+          gh api "repos/${GITHUB_REPOSITORY}/issues/557/comments?per_page=100" \
+            --paginate --jq '.[] | select(.body | contains("<!-- forum-harvest-leads -->")) | .body' \
+            > .cache/harvest/issue-comment.md || true
+          wc -l .cache/harvest/issue-comment.md docs/knowledge/forum-leads.jsonl || true
+
+      # Public sources, pinned by commit SHA, cached. Every fetch is
+      # continue-on-error: an unreachable source contributes no evidence
+      # and the decision parks instead of guessing (clean fallback).
+      - name: Resolve public source SHAs
+        id: shas
+        run: |
+          mkdir -p .cache/harvest-sources
+          zhc=$(git ls-remote https://github.com/Koenkk/zigbee-herdsman-converters.git HEAD | cut -f1)
+          zha=$(git ls-remote https://github.com/zigpy/zha-device-handlers.git HEAD | cut -f1)
+          deconz=$(git ls-remote https://github.com/dresden-elektronik/deconz-rest-plugin.git HEAD | cut -f1)
+          echo "zhc=$zhc" >> "$GITHUB_OUTPUT"
+          echo "zha=$zha" >> "$GITHUB_OUTPUT"
+          echo "deconz=$deconz" >> "$GITHUB_OUTPUT"
+          cat > .cache/harvest-sources/sources.json <<EOF
+          {"zhc":{"sha":"$zhc"},"zha":{"sha":"$zha"},"deconz":{"sha":"$deconz"},"blakadder":{"fetchedAt":"$(date -u +%F)"}}
+          EOF
+
+      - name: Restore public source cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: .cache/harvest-sources
+          key: harvest-sources-${{ steps.shas.outputs.zhc }}-${{ steps.shas.outputs.zha }}-${{ steps.shas.outputs.deconz }}
+
+      - name: Fetch public sources (pinned, token-free)
+        continue-on-error: true
+        env:
+          ZHC_SHA: ${{ steps.shas.outputs.zhc }}
+          ZHA_SHA: ${{ steps.shas.outputs.zha }}
+          DECONZ_SHA: ${{ steps.shas.outputs.deconz }}
+        run: |
+          cd .cache/harvest-sources
+          [ -f zhc-tuya.ts ] || curl -sL --max-time 60 \
+            "https://raw.githubusercontent.com/Koenkk/zigbee-herdsman-converters/${ZHC_SHA}/src/devices/tuya.ts" \
+            -o zhc-tuya.ts || true
+          if [ ! -d zha ]; then
+            git clone -q --depth 1 --filter=blob:none --sparse \
+              https://github.com/zigpy/zha-device-handlers.git zha-clone && \
+            (cd zha-clone && git sparse-checkout set zhaquirks/tuya >/dev/null 2>&1 && \
+             git checkout -q "$ZHA_SHA" 2>/dev/null || true) && \
+            mkdir -p zha && cp zha-clone/zhaquirks/tuya/*.py zha/ 2>/dev/null || true
+            rm -rf zha-clone
+          fi
+          if [ ! -d deconz ]; then
+            git clone -q --depth 1 --filter=blob:none --sparse \
+              https://github.com/dresden-elektronik/deconz-rest-plugin.git deconz-clone && \
+            (cd deconz-clone && git sparse-checkout set devices/tuya >/dev/null 2>&1 && \
+             git checkout -q "$DECONZ_SHA" 2>/dev/null || true) && \
+            mkdir -p deconz && cp deconz-clone/devices/tuya/*.json deconz/ 2>/dev/null || true
+            rm -rf deconz-clone
+          fi
+          curl -sL --max-time 60 "https://zigbee.blakadder.com/assets/js/database.js" \
+            -o blakadder-database.js || true
+          ls -la . zha deconz 2>/dev/null | head -20
+
+      # Deterministic pass first (dry), so the second opinion and the
+      # apply step work on the exact same decisions document.
+      - name: Deterministic cross-check (token-free)
+        id: decide
+        run: |
+          node scripts/autonomy/harvest-autointegrate.js --dry-run \
+            --max="${HARVEST_MAX}" \
+            --leads=docs/knowledge/forum-leads.jsonl \
+            --issue-comment=.cache/harvest/issue-comment.md \
+            --sources-dir=.cache/harvest-sources \
+            --decisions-out=.cache/harvest/decisions.json \
+            --pr-body-out=.cache/harvest/pr-body.md
+          node -e "const d=require('./.cache/harvest/decisions.json'); \
+            console.log('integrate='+d.integrate+' park='+d.park+' skip='+d.skip); \
+            const fs=require('fs'); \
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, \
+              'integrate='+d.integrate+'\npark='+d.park+'\neligible=' + \
+              d.decisions.filter(x=>x.action==='park'&&['ambiguous-driver','insufficient-evidence'].includes(x.level)).length+'\n');"
+
+      # Optional free second opinion: GitHub Models via GITHUB_TOKEN
+      # (models: read, no secret), failover local Ollama when enabled.
+      # Advisory only; promotion guards are deterministic (see script).
+      - name: Cache local model (optional failover)
+        if: ${{ vars.HARVEST_OLLAMA == '1' && steps.decide.outputs.eligible != '0' }}
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~/.ollama/models
+          key: harvest-ollama-${{ vars.HARVEST_OLLAMA_MODEL || 'qwen2.5:1.5b' }}
+
+      # Bounded by design: opt-in variable (off by default), only when
+      # ambiguous leads exist, small Apache-2.0 model, cached weights,
+      # health-check before pull, hard timeout. Project-related use only
+      # (classifying leads for this repo's own app); see header comment.
+      - name: Local model failover setup (optional, edge, zero key)
+        if: ${{ vars.HARVEST_OLLAMA == '1' && steps.decide.outputs.eligible != '0' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          HARVEST_OLLAMA_MODEL: ${{ vars.HARVEST_OLLAMA_MODEL || 'qwen2.5:1.5b' }}
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS --max-time 2 http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 2
+          done
+          curl -fsS --max-time 5 http://127.0.0.1:11434/api/tags >/dev/null
+          ollama pull "$HARVEST_OLLAMA_MODEL"
+
+      - name: Free second opinion (ambiguous leads only)
+        if: ${{ vars.HARVEST_SECOND_OPINION != 'off' && steps.decide.outputs.eligible != '0' }}
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HARVEST_OLLAMA: ${{ vars.HARVEST_OLLAMA || '0' }}
+          HARVEST_OLLAMA_MODEL: ${{ vars.HARVEST_OLLAMA_MODEL || 'qwen2.5:1.5b' }}
+          HARVEST_MODELS_MODEL: ${{ vars.HARVEST_MODELS_MODEL || 'openai/gpt-4o-mini' }}
+        run: |
+          node scripts/autonomy/harvest-second-opinion.js \
+            --decisions=.cache/harvest/decisions.json \
+            --out=.cache/harvest/decisions.json
+          node scripts/autonomy/harvest-autointegrate.js --dry-run \
+            --apply-decisions=.cache/harvest/decisions.json \
+            --pr-body-out=.cache/harvest/pr-body.md
+
+      - name: Apply integrations + ledger
+        id: apply
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          node scripts/autonomy/harvest-autointegrate.js \
+            --apply-decisions=.cache/harvest/decisions.json \
+            --pr-body-out=.cache/harvest/pr-body.md
+          git status --porcelain
+
+      - name: Resync app.json + gates
+        id: gates
+        if: ${{ inputs.dry_run != true && steps.decide.outputs.integrate != '0' }}
+        run: |
+          node scripts/maintenance/sync-appjson-zigbee.js
+          node --test test/critical/p3619-harvest-autointegrate.test.js \
+                      test/critical/p3619-harvest-second-opinion.test.js
+          size=$(stat -c%s app.json)
+          echo "app.json bytes: $size (ceiling ${HARVEST_MANIFEST_CEILING_BYTES})"
+          if [ "$size" -gt "${HARVEST_MANIFEST_CEILING_BYTES}" ]; then
+            echo "::warning::manifest ceiling exceeded ($size > ${HARVEST_MANIFEST_CEILING_BYTES}); PR will stay open, no auto-merge"
+            echo "ceiling_exceeded=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rules gates (full, before commit)
+        if: ${{ inputs.dry_run != true && steps.decide.outputs.integrate != '0' }}
+        uses: ./.github/actions/rules-gates
+        with:
+          profile: full
+
+      # Ledger-only runs (everything parked): gated direct commit, max
+      # one per day, same convention as the harvest ledger commits.
+      - name: Commit parked ledger (gated)
+        if: ${{ inputs.dry_run != true && steps.decide.outputs.integrate == '0' && vars.HARVEST_AUTOINTEGRATE_LEDGER != '0' }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/ci/digest-guard.js --delta data/leads/harvest-parked.json \
+            || { git checkout -- data/leads/harvest-parked.json 2>/dev/null; exit 1; }
+          node scripts/ci/safe-auto-commit.js --id=harvest-parked --max-per-day=1 \
+            --message="chore(leads): harvest parked ledger (P3619)" \
+            --paths="data/leads/harvest-parked.json"
+
+      # Integration PR: English body citing crossed sources (R24). Draft
+      # by default (constitution R17); auto-merge only when the maintainer
+      # set HARVEST_AUTOINTEGRATE_AUTOMERGE=1 AND required checks are green
+      # AND the manifest ceiling holds. Never a direct push to master.
+      - name: Open integration PR
+        id: pr
+        if: ${{ inputs.dry_run != true && steps.decide.outputs.integrate != '0' && vars.HARVEST_AUTOINTEGRATE_PR != '0' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="harvest/autointegrate-$(date -u +%Y%m%d-%H%M)"
+          git checkout -b "$BRANCH"
+          git add drivers config/architecture/publish-sacred-keep-couples.json \
+                  data/leads/reported-couples.json data/leads/harvest-parked.json app.json
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          [ -f scripts/ci/bot-commit-guard.sh ] && { bash scripts/ci/bot-commit-guard.sh || exit 1; }
+          git commit -m "feat(drivers): harvest auto-integrate couples (P3619)"
+          git push -u origin "$BRANCH"
+          DRAFT="--draft"
+          [ "${{ vars.HARVEST_AUTOINTEGRATE_AUTOMERGE }}" = "1" ] && DRAFT=""
+          url=$(gh pr create -R "${GITHUB_REPOSITORY}" \
+            --title "feat(drivers): harvest auto-integrate couples (P3619)" \
+            --body-file .cache/harvest/pr-body.md \
+            --base master --head "$BRANCH" $DRAFT)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "PR: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Auto-merge when required checks are green (opt-in)
+        if: ${{ steps.pr.outputs.url != '' && vars.HARVEST_AUTOINTEGRATE_AUTOMERGE == '1' && steps.gates.outputs.ceiling_exceeded != 'true' }}
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          # PRs opened with GITHUB_TOKEN do not trigger checks; without
+          # GH_PAT there may be nothing to watch - then leave the PR open
+          # with the diagnostic instead of merging blind.
+          if gh pr checks "$PR_URL" --watch --fail-fast; then
+            gh pr merge "$PR_URL" --squash --delete-branch
+            echo "Merged $PR_URL (required checks green)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::checks not green or not triggered; PR left open: $PR_URL"
+            echo "Auto-merge skipped, PR left open: $PR_URL" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload decisions artifact
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (node24, P3025b)
+        with:
+          name: harvest-autointegrate
+          path: |
+            .cache/harvest/decisions.json
+            .cache/harvest/pr-body.md
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Short summary (shared report helper)
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          INTEGRATE: ${{ steps.decide.outputs.integrate }}
+          PARK: ${{ steps.decide.outputs.park }}
+        run: |
+          [ -f scripts/lib/report-writer.js ] || exit 0
+          if [ "$JOB_STATUS" = "success" ]; then s="Finished cleanly. Token-free cross-check of harvest leads: ${INTEGRATE:-0} integrated via gated PR, ${PARK:-0} parked with evidence. No LLM decides; optional free second opinion is advisory only."; else s="Stopped early ($JOB_STATUS); the red step above says why. Harvest leads stay parked in the ledger, nothing was merged blind."; fi
+          node scripts/lib/report-writer.js --title "harvest-leads-autointegrate" --summary "$s" --headers "item|value" --row "job|autointegrate" --row "result|$JOB_STATUS" --thanks "Koen Kanters and the zigbee-herdsman-converters / Zigbee2MQTT contributors" --thanks "the zigpy / ZHA device handler authors" --thanks "Blakadder's Zigbee device database" >> "$GITHUB_STEP_SUMMARY" || true
+
+  # Real test of the Ollama failover path, on demand only
+  # (workflow_dispatch with test_ollama=true). Runs the local model on one
+  # fixture ambiguous lead and verifies output parsing + runtime. Nothing
+  # is integrated, committed, PR'd or merged: read-only token, decisions
+  # stay in .cache. Same bounds as production (small Apache-2.0 model,
+  # cached weights, health-check, hard timeouts).
+  test-ollama:
+    name: Ollama path test (fixture lead, no integration)
+    if: ${{ inputs.test_ollama == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: master
+
+      - name: Setup Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: .github/npm-cache-key.sha256
+
+      - name: Cache local model
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~/.ollama/models
+          key: harvest-ollama-${{ vars.HARVEST_OLLAMA_MODEL || 'qwen2.5:1.5b' }}
+
+      - name: Install Ollama + health-check + pull (bounded)
+        timeout-minutes: 8
+        env:
+          HARVEST_OLLAMA_MODEL: ${{ vars.HARVEST_OLLAMA_MODEL || 'qwen2.5:1.5b' }}
+        run: |
+          start=$(date +%s)
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS --max-time 2 http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 2
+          done
+          curl -fsS --max-time 5 http://127.0.0.1:11434/api/tags
+          ollama pull "$HARVEST_OLLAMA_MODEL"
+          echo "ollama setup seconds: $(( $(date +%s) - start ))"
+
+      - name: Fixture ambiguous lead -> local second opinion (timed)
+        timeout-minutes: 6
+        env:
+          # Empty token forces the Ollama failover path (GitHub Models
+          # is skipped), which is exactly what this test exercises.
+          GITHUB_TOKEN: ''
+          HARVEST_OLLAMA: '1'
+          HARVEST_OLLAMA_MODEL: ${{ vars.HARVEST_OLLAMA_MODEL || 'qwen2.5:1.5b' }}
+        run: |
+          mkdir -p .cache/harvest
+          cat > .cache/harvest/decisions.json <<'JSON'
+          {"decisions":[{"mfr":"_TZE284_abcd1234","pid":"TS0046","action":"park","level":"ambiguous-driver","driver":null,"retry":true,"reasons":["fixture: several compatible drivers declare TS0046"],"evidence":[{"source":"zigbee2mqtt","pid":"TS0046","model":"TS0046_remote","description":"6 button remote control","typeTags":["button"],"ref":"src/devices/tuya.ts#L1"}],"lead":{},"secondOpinion":null}]}
+          JSON
+          start=$(date +%s)
+          node scripts/autonomy/harvest-second-opinion.js \
+            --decisions=.cache/harvest/decisions.json \
+            --out=.cache/harvest/decisions.json
+          elapsed=$(( $(date +%s) - start ))
+          echo "second-opinion seconds: $elapsed"
+          node -e "
+            const d = require('./.cache/harvest/decisions.json').decisions[0];
+            const o = d.secondOpinion;
+            console.log(JSON.stringify(d, null, 2));
+            if (!o || o.provider !== 'ollama-local') {
+              console.error('FAIL: no parsed opinion from local Ollama');
+              process.exit(1);
+            }
+            if (typeof o.confidence !== 'number') {
+              console.error('FAIL: opinion confidence not parsed');
+              process.exit(1);
+            }
+            console.log('OK: Ollama opinion parsed, provider=' + o.provider +
+              ' driver=' + o.driver + ' confidence=' + o.confidence);
+          "
+          echo "### Ollama path test" >> "$GITHUB_STEP_SUMMARY"
+          echo "Fixture lead classified locally in ${elapsed}s; opinion parsed; nothing integrated or merged." >> "$GITHUB_STEP_SUMMARY"
+          git status --porcelain --untracked-files=no | tee /tmp/dirty.txt
+          test ! -s /tmp/dirty.txt
