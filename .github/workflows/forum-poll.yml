@@ -23,8 +23,8 @@ on:
     # Dedicated run for redundancy and clearer logs.
     # P2491: 4×/day (was 6) — fewer Discourse/GH API overlaps with L99/auto-enrich
     - cron: '15 2,8,14,20 * * *'
-    # P3474: weekday harvest only (07:37 UTC). The four-hour poll job is skipped on this cron.
-    - cron: '37 7 * * 1-5'
+    # P3474+P3623: daily harvest incl. weekends (07:37 UTC). The four-hour poll job is skipped on this cron.
+    - cron: '37 7 * * *'
   workflow_dispatch:
     inputs:
       topic_id:
@@ -535,7 +535,7 @@ jobs:
   # On 401/403, falls back to public JSON. Budget <= 60 requests, stop on 429.
   forum-harvest-leads:
     name: Forum harvest leads
-    if: ${{ vars.FORUM_HARVEST_DISABLED != 'true' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '37 7 * * 1-5') }}
+    if: ${{ vars.FORUM_HARVEST_DISABLED != 'true' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '37 7 * * *') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
