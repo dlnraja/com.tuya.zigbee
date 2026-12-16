@@ -3253,6 +3253,18 @@
       "pid": "TS0601",
       "driverId": "presence_sensor_radar",
       "note": "P3619 harvest auto-integrate L1-expanded: exact couple in Zigbee2MQTT, model [ZG-204ZL] narrows TS0601 to presence_sensor_radar, type [presence, illuminance] compatible Sources: zigbee2mqtt."
+    },
+    {
+      "mfr": "_TZD200_gfng0whq",
+      "pid": "ZG-204ZL",
+      "driverId": "presence_sensor_radar",
+      "note": "P3626 2026-12-17 pairing productId guard: zhc hobeian.ts zigbeeModel [ZG-204ZL, HS204ZL] + fingerprint TS0601 for _TZD200_gfng0whq; device may announce modelId ZG-204ZL, pin both forms so slimming never drops pairing recognition"
+    },
+    {
+      "mfr": "_TZD200_gfng0whq",
+      "pid": "HS204ZL",
+      "driverId": "presence_sensor_radar",
+      "note": "P3626 2026-12-17 pairing productId guard: zhc hobeian.ts whiteLabel HYSYIOT HS204ZL for _TZD200_gfng0whq, zigbeeModel HS204ZL attested"
     }
   ]
 }
