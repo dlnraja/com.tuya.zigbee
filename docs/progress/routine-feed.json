@@ -3,31 +3,20 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "7c2571e463",
+    "sha": "50104096c4",
     "by": "dlnraja",
-    "at": "2026-12-16T04:58:03.000Z",
-    "subject": "ci(harvest): daily fallback schedule, weekends included (P3619)"
+    "at": "2026-12-16T06:31:22.000Z",
+    "subject": "ci(harvest): ledger lands on master same-run, BOT_BATCH=0 + light gate (P3619)"
    },
-   "workflows_seen": 23,
-   "in_progress": 2,
+   "workflows_seen": 27,
+   "in_progress": 4,
    "red": [
     {
-     "workflow": "?? Syntax Check & SDK3 Validation",
-     "run_id": 49722473347,
-     "sha": "7c2571e463",
-     "on_tip": true,
-     "created_at": "2026-12-16T04:58:06.000Z",
-     "event": "push",
-     "actor": "github-actions[bot]",
-     "failed_job": "syntax-check",
-     "failed_step": "Check GitHub Actions policy"
-    },
-    {
      "workflow": "??? Unified CI/CD Orchestrator",
-     "run_id": 49722473189,
-     "sha": "7c2571e463",
+     "run_id": 49735585685,
+     "sha": "50104096c4",
      "on_tip": true,
-     "created_at": "2026-12-16T04:58:06.000Z",
+     "created_at": "2026-12-16T06:31:25.000Z",
      "event": "push",
      "actor": "github-actions[bot]",
      "failed_job": "?? Universal Validation (SDK 3 Strict)",
@@ -35,31 +24,54 @@
     },
     {
      "workflow": "CI self-check (actionlint + YAML + hygiene + manifest/data/~",
-     "run_id": 49722473174,
-     "sha": "7c2571e463",
+     "run_id": 49735585464,
+     "sha": "50104096c4",
      "on_tip": true,
-     "created_at": "2026-12-16T04:58:06.000Z",
+     "created_at": "2026-12-16T06:31:25.000Z",
      "event": "push",
      "actor": "dlnraja",
      "failed_job": "self-check",
      "failed_step": "Hygiene ratchet (pins, Node 20 actions, node-version, timeo~"
     },
     {
-     "workflow": "Node 22 runtime tests",
-     "run_id": 49719576621,
-     "sha": "fd79e8b6cf",
-     "on_tip": false,
-     "created_at": "2026-12-16T04:36:15.000Z",
+     "workflow": "?? Syntax Check & SDK3 Validation",
+     "run_id": 49735585604,
+     "sha": "50104096c4",
+     "on_tip": true,
+     "created_at": "2026-12-16T06:31:25.000Z",
      "event": "push",
      "actor": "dlnraja",
-     "failed_job": "strict",
-     "failed_step": "node:test strict (P3057-3)"
+     "failed_job": "syntax-check",
+     "failed_step": "Check GitHub Actions policy"
+    },
+    {
+     "workflow": "?? Validate Homey App",
+     "run_id": 49729131168,
+     "sha": "b05085b592",
+     "on_tip": false,
+     "created_at": "2026-12-16T05:46:07.000Z",
+     "event": "schedule",
+     "actor": "github-actions[bot]",
+     "failed_job": "?? Validate",
+     "failed_step": "??? GitHub Actions & YAML Policy Gate"
     }
    ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 11,
+    "noise_automation_commits": 12,
     "non_automation": [
+     {
+      "sha": "50104096c4",
+      "by": "dlnraja",
+      "at": "2026-12-16T06:31:22.000Z",
+      "subject": "ci(harvest): ledger lands on master same-run, BOT_BATCH=0 + light gate (P3619)"
+     },
+     {
+      "sha": "1f3614835e",
+      "by": "dlnraja",
+      "at": "2026-12-16T06:30:57.000Z",
+      "subject": "fix(ci): honest bot/data diversion reporting + --light-gate for leads ledgers (P3619)"
+     },
      {
       "sha": "7c2571e463",
       "by": "dlnraja",
@@ -95,18 +107,6 @@
       "by": "dlnraja",
       "at": "2026-12-16T04:27:34.000Z",
       "subject": "test(P3618): update P3604/P3613 facade pins to the rewired UDH require"
-     },
-     {
-      "sha": "641204fd9e",
-      "by": "dlnraja",
-      "at": "2026-12-16T04:18:06.000Z",
-      "subject": "Merge PR #807: fix(P3618): load real UniversalDataHandler in UnifiedSensorBase (ZG-204Z UDH path)"
-     },
-     {
-      "sha": "3860b5c82f",
-      "by": "dlnraja",
-      "at": "2026-12-16T04:16:37.000Z",
-      "subject": "fix(P3618): load real UniversalDataHandler in UnifiedSensorBase (ZG-204Z UDH path)"
      }
     ],
     "fresh_2h": true
@@ -150,6 +150,66 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 49735585751,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T06:31:25.000Z"
+   },
+   {
+    "run_id": 49735585489,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T06:31:25.000Z"
+   },
+   {
+    "run_id": 49735524751,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T06:31:01.000Z"
+   },
+   {
+    "run_id": 49735524687,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T06:31:01.000Z"
+   },
+   {
+    "run_id": 49728217958,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T05:39:26.000Z"
+   },
+   {
+    "run_id": 49727278125,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T05:32:31.000Z"
+   },
    {
     "run_id": 49722473202,
     "workflow": "Auto-Publish on Push",
@@ -329,72 +389,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-15T18:59:38.000Z"
-   },
-   {
-    "run_id": 49618202817,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-15T18:42:37.000Z"
-   },
-   {
-    "run_id": 49616246223,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-15T18:33:06.000Z"
-   },
-   {
-    "run_id": 49615168715,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-15T18:27:55.000Z"
-   },
-   {
-    "run_id": 49615168705,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-15T18:27:55.000Z"
-   },
-   {
-    "run_id": 49614930906,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "cancelled",
-    "at": "2026-12-15T18:26:45.000Z"
-   },
-   {
-    "run_id": 49614930896,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-15T18:26:45.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 17,
-   "auto_publish_success_24h": 14,
-   "other_master_publish_runs_24h": 16,
+   "auto_publish_runs_24h": 19,
+   "auto_publish_success_24h": 16,
+   "other_master_publish_runs_24h": 18,
    "in_progress": 0,
    "test_writebacks_24h": 1,
    "test_writebacks_48h": [
@@ -409,77 +409,18 @@
   }
  },
  "github": {
-  "since": "2026-12-16T01:27:04.070Z",
+  "since": "2026-12-16T05:09:14.472Z",
   "open_prs": [],
-  "changed_issues": [
-   {
-    "number": 809,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "feat(autonomy): harvest leads auto-integrate scripts and tests (P3619)",
-    "comments": 1
-   },
-   {
-    "number": 808,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "test(P3618): update P3604/P3613 facade pins to the rewired UDH require",
-    "comments": 1
-   },
-   {
-    "number": 807,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(P3618): load real UniversalDataHandler in UnifiedSensorBase (ZG-204Z UDH path)",
-    "comments": 1
-   },
-   {
-    "number": 776,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "Autonomy weekly digest",
-    "comments": 1
-   }
-  ],
+  "changed_issues": [],
   "new_comments": [
    {
-    "number": 809,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T04:36:16.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 808,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T04:28:39.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 807,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T04:18:09.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 776,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T02:04:41.000Z",
-    "mfrs": [],
+    "number": 767,
+    "by": "jocke-sve-62",
+    "own": false,
+    "at": "2026-12-16T06:36:30.000Z",
+    "mfrs": [
+     "_TZ3000_7y90pany"
+    ],
     "pids": []
    }
   ]
@@ -616,7 +557,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-16T05:09:14.472Z"
+  "checked_before": "2026-12-16T06:42:40.673Z"
  },
  "athom": {
   "available": true,
@@ -705,13 +646,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-16T05:09:14.472Z",
+ "generated_at": "2026-12-16T06:42:40.673Z",
  "source": {
-  "run_id": "49723778031",
+  "run_id": "49736940487",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "7c2571e463",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49723778031",
+  "workflow_sha": "50104096c4",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49736940487",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -719,5 +660,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "0464316e85ab"
+ "content_hash": "d31a5341b54d"
 }
