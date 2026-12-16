@@ -1,7 +1,7 @@
 # >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
-# What it does: After the forum harvest, cross-checks new leads against public Zigbee2MQTT, ZHA, deCONZ and
-#   Blakadder data and integrates only unambiguous couples via a gated PR. Token-free deterministic main path;
-#   optional free second opinion is advisory only. Ambiguous leads are parked in a ledger with evidence.
+# What it does: After the forum harvest, cross-checks leads against Zigbee2MQTT, ZHA, deCONZ and Blakadder;
+#   integrates only unambiguous couples via gated PR, parks ambiguous ones with evidence. Token-free main
+#   path.
 # Ideas from (thank you): Renovate and Dependabot for the merge-when-green pattern; the actions/stale and
 #   actions/labeler maintainers; Koen Kanters and the zigbee-herdsman-converters / Zigbee2MQTT contributors;
 #   the zigpy / ZHA device handler authors; the deCONZ contributors; Blakadder's Zigbee device database.
