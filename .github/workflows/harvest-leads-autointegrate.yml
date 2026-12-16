@@ -24,6 +24,8 @@
 # Switches (repo variables):
 #   HARVEST_AUTOINTEGRATE_DISABLED=true  kill switch, whole workflow off
 #   HARVEST_AUTOINTEGRATE_PR=0           no PR creation (artifact + summary only)
+#   BOT_PUBLIC=1                         required to open the integration PR
+#                                        (P3255 bot-silence gate, repo-wide)
 #   HARVEST_AUTOINTEGRATE_LEDGER=0       no direct ledger commit
 #   HARVEST_AUTOINTEGRATE_AUTOMERGE=1    merge PR when required checks green
 #                                        (default off: constitution R17 draft PRs)
@@ -84,7 +86,19 @@ defaults:
 
 env:
   NODE_VERSION: '22'
+  # P2542/P2562 forfait + local-smart-learn (all workflows): cron workflows
+  # must force local AI; harvest main path is token-free, second opinion is
+  # free-quota only, so these guards change nothing functionally.
+  AI_PLAN_MODE: 'forfait'
+  AI_FORCE_LOCAL: 'true'
+  AI_ALLOW_REMOTE: 'false'
   AI_ALLOW_PAID: 'false'
+  AI_ENSEMBLE: 'false'
+  AI_MAP_REDUCE: 'false'
+  AI_FULL_CONTEXT: 'false'
+  GMAIL_DIAG_AI_MAX: '0'
+  LOCAL_SMART_LEARN: 'true'
+  LOCAL_ENERGY_LEARN: 'true'
   FORUM_AUTO_POST: '0'
   HARVEST_MAX: ${{ inputs.max_couples || '10' }}
   # Manifest ceiling guard (bytes). Dylan prefers raising the limit over
@@ -320,7 +334,7 @@ jobs:
       # AND the manifest ceiling holds. Never a direct push to master.
       - name: Open integration PR
         id: pr
-        if: ${{ inputs.dry_run != true && steps.decide.outputs.integrate != '0' && vars.HARVEST_AUTOINTEGRATE_PR != '0' }}
+        if: ${{ inputs.dry_run != true && steps.decide.outputs.integrate != '0' && vars.HARVEST_AUTOINTEGRATE_PR != '0' && vars.BOT_PUBLIC == '1' }}  # P3255 bot-silence
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
         run: |
@@ -332,7 +346,7 @@ jobs:
                   data/leads/reported-couples.json data/leads/harvest-parked.json app.json
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           [ -f scripts/ci/bot-commit-guard.sh ] && { bash scripts/ci/bot-commit-guard.sh || exit 1; }
-          git commit -m "feat(drivers): harvest auto-integrate couples (P3619) [skip ci]"
+          git commit -m "feat(drivers): harvest auto-integrate couples (P3619)"
           # P3025 hygiene: pushes go through the shared race-safe helper
           # (raw git push in a workflow fails the hygiene ratchet).
           bash .github/scripts/git-push-retry.sh --branch "$BRANCH"
