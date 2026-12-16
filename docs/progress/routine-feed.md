@@ -1,68 +1,52 @@
-# Routine feed (generated 2026-12-16T01:27:04.070Z, run 49692547210, hash 46bd53c5a33c)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49692547210
+# Routine feed (generated 2026-12-16T05:09:14.472Z, run 49723778031, hash 0464316e85ab)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49723778031
 
 ## CI (latest run per workflow; red only)
-- master: tip eedea2ef1e by github-actions[bot] at 2026-12-16T01:24:46.000Z; in progress 4; red 0; fresh non-automation commit <2h: YES
-  - commit eedea2ef1e github-actions[bot] 2026-12-16T01:24:46.000Z: chore(resilience): inventory + critical-first audit [skip ci]
-  - commit 8aae9f2ac7 github-actions[bot] 2026-12-15T22:10:29.000Z: chore(sources): registry ingestion cursors + proposals [skip ci]
-  - commit b036acf3cd github-actions[bot] 2026-12-15T20:42:31.000Z: v9.0.1711: 479 drivers, 4416 FPs [skip ci]
-  - commit b61f2e07dc dlnraja 2026-12-15T20:14:53.000Z: fix(P3617): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (_TZE200_juzago6i / TS0601) (#804)
+- master: tip 7c2571e463 by dlnraja at 2026-12-16T04:58:03.000Z; in progress 2; red 4; fresh non-automation commit <2h: YES
+  - RED ?? Syntax Check & SDK3 Validation run 49722473347 @7c2571e463 (tip)
+  - RED ??? Unified CI/CD Orchestrator run 49722473189 @7c2571e463 (tip)
+  - RED CI self-check (actionlint + YAML + hygiene + manifest/data/~ run 49722473174 @7c2571e463 (tip)
+  - RED Node 22 runtime tests run 49719576621 @fd79e8b6cf
+  - commit 7c2571e463 dlnraja 2026-12-16T04:58:03.000Z: ci(harvest): daily fallback schedule, weekends included (P3619)
+  - commit 0be122ced3 dlnraja 2026-12-16T04:38:17.000Z: ci(harvest): autonomous forum-leads auto-integration workflow (P3619)
+  - commit fd79e8b6cf dlnraja 2026-12-16T04:36:12.000Z: Merge PR #809: feat(autonomy): harvest leads auto-integrate scripts and tests (P3619)
+  - commit 76bf3568f2 dlnraja 2026-12-16T04:31:18.000Z: feat(autonomy): harvest leads auto-integrate scripts and tests (P3619)
 - stable-v5: tip dbac0ad8c6 by github-actions[bot] at 2026-12-16T01:08:50.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
-  - commit e36042b553 dlnraja 2026-12-15T20:13:30.000Z: fix(P3617): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (_TZE200_juzago6i / TS0601) (#805)
 - bastien-home: tip edaa68bce4 by github-actions[bot] at 2026-12-16T01:07:34.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
-  - commit 12f1b7b7bf dlnraja 2026-12-15T20:17:24.000Z: fix(P3617): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (_TZE200_juzago6i / TS0601) (#806)
-  - commit 670a67ccd8 dlnraja 2026-12-15T19:31:35.000Z: Merge PR #803: test(P3616c): update p2929 forcePrune and p3384 trialAllow=479 for Bastien full-fleet
-  - commit a1e0a11822 dlnraja 2026-12-15T19:30:23.000Z: test(P3616c): update p2929 forcePrune and p3384 trialAllow=479 for Bastien full-fleet
 
-## Publish: master Auto-Publish runs 24h 13 (success 11, other publish runs 12), Test write-backs 24h 1, in progress 0, slot busy
-- 2026-12-15T20:17:28.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 49637637527)
-- 2026-12-15T20:14:56.000Z Auto-Publish on Push master push by dlnraja: success (run 49637113989)
-- 2026-12-15T20:14:56.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 49637113981)
-- 2026-12-15T20:13:34.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 49636839928)
-- 2026-12-15T20:13:34.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 49636839843)
-- 2026-12-15T19:45:52.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by dlnraja: success (run 49631187661)
-- 2026-12-15T19:03:48.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 49622540213)
-- 2026-12-15T18:59:38.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 49621666006)
-- 2026-12-15T18:42:37.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 49618202817)
-- 2026-12-15T18:33:06.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 49616246223)
+## Publish: master Auto-Publish runs 24h 17 (success 14, other publish runs 16), Test write-backs 24h 1, in progress 0, slot busy
+- 2026-12-16T04:58:06.000Z Auto-Publish on Push master push by dlnraja: success (run 49722473202)
+- 2026-12-16T04:58:06.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 49722473295)
+- 2026-12-16T04:38:21.000Z Auto-Publish on Push master push by dlnraja: success (run 49719847377)
+- 2026-12-16T04:38:21.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 49719847395)
+- 2026-12-16T04:36:15.000Z Auto-Publish on Push master push by dlnraja: success (run 49719576781)
+- 2026-12-16T04:36:15.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 49719576759)
+- 2026-12-16T04:28:39.000Z Auto-Publish on Push master push by dlnraja: cancelled (run 49718529342)
+- 2026-12-16T04:28:39.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 49718529323)
+- 2026-12-16T04:18:09.000Z Auto-Publish on Push master push by dlnraja: success (run 49717115032)
+- 2026-12-16T04:18:09.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 49717115071)
 - Test write-back b7ccf091bc 2026-12-15T14:48:15.000Z: chore(version): v9.0.1707 written back after Test [skip ci]
 
-## GitHub (since 2026-12-15T10:55:38.244Z)
+## GitHub (since 2026-12-16T01:27:04.070Z)
 - open PRs 0: none
-- PR #806 NEW closed by dlnraja: fix(P3617): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (_TZE200_juzago6i / T~
-- PR #804 NEW closed by dlnraja: fix(P3617): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (_TZE200_juzago6i / T~
-- PR #805 NEW closed by dlnraja: fix(P3617): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (_TZE200_juzago6i / T~
-- PR #803 NEW closed by dlnraja: test(P3616c): update p2929 forcePrune and p3384 trialAllow=479 for Bastien full-fleet
-- PR #802 NEW closed by dlnraja: fix(P3616b): prune orphan flow cards from 99 compacted synthetic drivers & honor driver_i~
-- PR #801 NEW closed by dlnraja: feat(P3616): unlock Bastien full-fleet publish (447 drivers) while protecting mandatory h~
-- PR #800 NEW closed by dlnraja: fix(P3615): port Tuya TimeSync, custom GMT offset & Epoch 2000 parity to bastien-home (19~
-- PR #799 NEW closed by dlnraja: fix(P3615): port Tuya TimeSync, custom GMT offset & Epoch 2000 parity to stable-v5 (19074~
-- PR #798 NEW closed by dlnraja: fix(P3615): complete lib/tuya/TuyaSpecificClusterDevice TimeSync + GMT parity (19074e52)
-- PR #797 NEW closed by dlnraja: feat(P3614): port energy forecasting, self-calibration & predictive health upgrades to ba~
-- PR #796 NEW closed by dlnraja: feat(P3614): port energy forecasting, self-calibration & predictive health upgrades to st~
-- PR #795 NEW closed by dlnraja: feat(P3614): upgrade energy forecasting, self-calibration & PredictiveHealthEngine intell~
-- comment on #806 by dlnraja (owner) 2026-12-15T20:04:15.000Z
-- comment on #805 by dlnraja (owner) 2026-12-15T20:02:55.000Z
-- comment on #804 by dlnraja (owner) 2026-12-15T19:59:10.000Z
-- comment on #803 by dlnraja (owner) 2026-12-15T19:31:38.000Z
-- comment on #802 by dlnraja (owner) 2026-12-15T19:03:47.000Z
-- comment on #801 by dlnraja (owner) 2026-12-15T18:59:38.000Z
-- comment on #800 by dlnraja (owner) 2026-12-15T18:33:05.000Z
-- comment on #799 by dlnraja (owner) 2026-12-15T18:27:55.000Z
-- comment on #798 by dlnraja (owner) 2026-12-15T18:26:45.000Z
-- comment on #797 by dlnraja (owner) 2026-12-15T17:58:01.000Z
-- comment on #796 by dlnraja (owner) 2026-12-15T17:55:57.000Z
-- comment on #795 by dlnraja (owner) 2026-12-15T17:54:54.000Z
+- PR #809 NEW closed by dlnraja: feat(autonomy): harvest leads auto-integrate scripts and tests (P3619)
+- PR #808 NEW closed by dlnraja: test(P3618): update P3604/P3613 facade pins to the rewired UDH require
+- PR #807 NEW closed by dlnraja: fix(P3618): load real UniversalDataHandler in UnifiedSensorBase (ZG-204Z UDH path)
+- issue #776 upd closed by github-actions[bot]: Autonomy weekly digest
+- comment on #809 by dlnraja (owner) 2026-12-16T04:36:16.000Z
+- comment on #808 by dlnraja (owner) 2026-12-16T04:28:39.000Z
+- comment on #807 by dlnraja (owner) 2026-12-16T04:18:09.000Z
+- comment on #776 by dlnraja (owner) 2026-12-16T02:04:41.000Z
 
-## Forum 140352: highest #2318, previous feed #2315, new 3; last 8 below (NEW = past the previous feed)
+## Forum 140352: highest #2318, previous feed #2318, new 0; last 8 below (NEW = past the previous feed)
 - #2311 Anders_Nilsson2 2026-12-11T18:14:34.953Z ids _TZE284_s4sa1mcx TS0601 answered
 - #2312 dlnraja 2026-12-12T17:38:01.412Z ids _TZE284_s4sa1mcx ZG-204Z
 - #2313 DomLAJO 2026-12-13T11:20:30.502Z answered
 - #2314 dlnraja 2026-12-13T13:31:15.747Z ids ZG-204Z
 - #2315 DomLAJO 2026-12-14T16:28:29.350Z answered
-- #2316 NEW dlnraja 2026-12-15T16:38:56.437Z ids ZG-204Z
-- #2317 NEW Thomas_Lautenbach 2026-12-15T17:02:59.877Z ids _TZE200_juzago6i TS0601 answered
-- #2318 NEW dlnraja 2026-12-15T20:15:40.038Z ids _TZE200_juzago6i TS0601
+- #2316 dlnraja 2026-12-15T16:38:56.437Z ids ZG-204Z
+- #2317 Thomas_Lautenbach 2026-12-15T17:02:59.877Z ids _TZE200_juzago6i TS0601 answered
+- #2318 dlnraja 2026-12-15T20:15:40.038Z ids _TZE200_juzago6i TS0601
 
 ## Athom builds
 - com.dlnraja.tuya.zigbee.bastien: latest 1.0.319 test ; failed in list 0
