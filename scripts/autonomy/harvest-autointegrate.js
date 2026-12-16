@@ -119,12 +119,20 @@ function parseIssueCommentTable(md) {
 function filterCandidates(leads) {
   const seen = new Map();
   const rejected = [];
+  const barePidLeads = [];
   for (const lead of leads || []) {
     if (!lead || lead.status !== 'missing') {
       rejected.push({ lead, reason: `status-${(lead && lead.status) || 'unknown'}` });
       continue;
     }
-    if (!lead.mfr || !lead.pid) {
+    if (!lead.mfr) {
+      // Bare productId/model lead: expand later against crossed sources.
+      const bareId = lead.pid || lead.model;
+      if (bareId && isValidPid(bareId)) { barePidLeads.push(lead); }
+      else { rejected.push({ lead, reason: 'incomplete-couple' }); }
+      continue;
+    }
+    if (!lead.pid) {
       rejected.push({ lead, reason: 'incomplete-couple' });
       continue;
     }
@@ -139,7 +147,7 @@ function filterCandidates(leads) {
     }
     seen.set(key, lead);
   }
-  return { candidates: [...seen.values()], rejected };
+  return { candidates: [...seen.values()], rejected, barePidLeads };
 }
 
 // ------------------------------------------------------------ driver index
@@ -292,7 +300,7 @@ function parseZhcFile(text, fileName) {
       const k = lc(mfr);
       if (!out.has(k)) { out.set(k, []); }
       out.get(k).push({
-        source: 'zigbee2mqtt', pid, model, description,
+        source: 'zigbee2mqtt', mfr, pid, model, description,
         typeTags: tags, ref: `src/devices/${fileName}#L${line}`,
       });
     }
@@ -397,6 +405,71 @@ function mergeEvidence(maps) {
   return out;
 }
 
+// ------------------------------------------------------- bare pid expansion
+const BARE_PID_MAX_MFRS = 25;
+
+/**
+ * Expand bare productId/model leads (P3622) into attested couples.
+ * Evidence is indexed by pid AND model across every crossed source, so a
+ * lead "ZG-204ZL" finds every manufacturerName attested for that model
+ * with its characteristics. Each couple is decided separately downstream.
+ * Returns {candidates, parked}: parked holds documented decisions for
+ * bare pids with no attested mfr or too many (generic pid like TS0601).
+ */
+function expandBarePidLeads(barePidLeads, evidenceByMfr) {
+  const byPidOrModel = new Map();
+  for (const [mfrKey, list] of (evidenceByMfr || new Map()).entries()) {
+    for (const e of list || []) {
+      for (const key of [e.pid, e.model]) {
+        if (!key) { continue; }
+        const k = lc(key);
+        if (!byPidOrModel.has(k)) { byPidOrModel.set(k, []); }
+        byPidOrModel.get(k).push({ mfrKey, evidence: e });
+      }
+    }
+  }
+  const candidates = [];
+  const parked = [];
+  const seenBare = new Set();
+  for (const lead of barePidLeads || []) {
+    const bareId = lead.pid || lead.model;
+    if (!bareId || seenBare.has(lc(bareId))) { continue; }
+    seenBare.add(lc(bareId));
+    const hits = byPidOrModel.get(lc(bareId)) || [];
+    const couples = new Map();
+    for (const { mfrKey, evidence } of hits) {
+      if (!evidence.pid) { continue; }
+      const key = coupleKey(mfrKey, evidence.pid);
+      if (!couples.has(key)) {
+        couples.set(key, { mfr: evidence.mfr || mfrKey, pid: evidence.pid, evidence: [] });
+      }
+      couples.get(key).evidence.push(evidence);
+    }
+    if (!couples.size) {
+      parked.push({ mfr: null, pid: bareId, lead, evidence: [],
+        action: 'park', level: 'bare-pid-unresolved', driver: null, retry: true,
+        reasons: [`bare productId ${bareId}: no manufacturerName attested in crossed sources yet; kept for retry, never invented`] });
+      continue;
+    }
+    if (couples.size > BARE_PID_MAX_MFRS) {
+      parked.push({ mfr: null, pid: bareId, lead, evidence: [],
+        action: 'park', level: 'bare-pid-too-broad', driver: null, retry: true,
+        reasons: [`bare productId ${bareId}: ${couples.size} attested manufacturerNames, too broad for deterministic expansion; agent layer narrows by characteristics`] });
+      continue;
+    }
+    // Sibling map: drivers already covering other mfrs of this bare id,
+    // used to narrow ambiguous generic pids (e.g. TS0601) deterministically.
+    for (const c of couples.values()) {
+      candidates.push({ ...lead, mfr: c.mfr, pid: c.pid, model: lead.model || bareId,
+        status: 'missing', expandedFromBarePid: bareId,
+        characteristics: c.evidence.map((e) => ({
+          source: e.source, model: e.model, description: e.description,
+          typeTags: e.typeTags, ref: e.ref })) });
+    }
+  }
+  return { candidates, parked };
+}
+
 // ---------------------------------------------------------------- decision
 /**
  * Decide one candidate lead. Pure and auditable: returns the action, the
@@ -483,8 +556,45 @@ function decide(lead, index, evidenceByMfr) {
       retry: true };
   }
   if (compatible.length > 1) {
-    return { ...base, action: 'park', level: 'ambiguous-driver', driver: null,
-      reasons: [`several compatible drivers declare ${pid}: ${compatible.join(', ')}`],
+    // P3622 narrowing: evidence model declared as productId by exactly one
+    // compatible driver, or sibling manufacturerNames of the same source
+    // definition already covered mostly by one compatible driver.
+    const models = [...new Set(evidence.map((e) => e.model).filter(Boolean))];
+    const modelDrivers = compatible.filter((id) =>
+      (index.byId.get(id).pids || []).some((p) => models.some((mo) => lc(p) === lc(mo))));
+    let narrowed = modelDrivers.length === 1 ? modelDrivers[0] : null;
+    if (!narrowed && lead.expandedFromBarePid) {
+      const votes = new Map();
+      for (const [otherMfr, couples] of (index.mfrToCouples || new Map()).entries()) {
+        if (otherMfr === lc(mfr)) { continue; }
+        const otherEvidence = (evidenceByMfr && evidenceByMfr.get(otherMfr)) || [];
+        const sibling = otherEvidence.some((e) =>
+          models.some((mo) => lc(e.model || '') === lc(mo)) && lc(e.pid || '') === lc(pid));
+        if (!sibling) { continue; }
+        for (const c of couples) {
+          if (compatible.includes(c.driver)) {
+            votes.set(c.driver, (votes.get(c.driver) || 0) + 1);
+          }
+        }
+      }
+      const ranked = [...votes.entries()].sort((a, b) => b[1] - a[1]);
+      if (ranked.length && ranked[0][1] >= 2 &&
+          (ranked.length === 1 || ranked[0][1] > ranked[1][1])) {
+        narrowed = ranked[0][0];
+      }
+    }
+    if (!narrowed) {
+      return { ...base, action: 'park', level: 'ambiguous-driver', driver: null,
+        reasons: [`several compatible drivers declare ${pid}: ${compatible.join(', ')}`],
+        retry: true };
+    }
+    if (zhcExact) {
+      return { ...base, action: 'integrate', level: 'L1-expanded', driver: narrowed,
+        reasons: [`exact couple in Zigbee2MQTT, model [${models.join(', ')}] narrows ${pid} to ${narrowed}, type [${allTags.join(', ')}] compatible`],
+        retry: false };
+    }
+    return { ...base, action: 'park', level: 'insufficient-evidence', driver: null,
+      reasons: [`narrowed to ${narrowed} but no exact Zigbee2MQTT couple evidence`],
       retry: true };
   }
   const driver = compatible[0];
@@ -802,16 +912,23 @@ function main() {
   const ledger = readJson(ledgerPath, null);
   leads = leads.concat(retryLeadsFromLedger(ledger));
 
-  const { candidates, rejected } = filterCandidates(leads);
+  const { candidates, rejected, barePidLeads } = filterCandidates(leads);
   const index = loadDriverIndex(root);
   const { evidenceByMfr, present, pins } = loadSources(sourcesDir);
+  const expansion = expandBarePidLeads(barePidLeads, evidenceByMfr);
+  const seenCouples = new Set(candidates.map((l) => coupleKey(l.mfr, l.pid)));
+  const expandedCandidates = expansion.candidates
+    .filter((l) => !seenCouples.has(coupleKey(l.mfr, l.pid)));
 
-  let decisions = candidates.map((lead) => decide(lead, index, evidenceByMfr));
+  let decisions = candidates.concat(expandedCandidates)
+    .map((lead) => decide(lead, index, evidenceByMfr))
+    .concat(expansion.parked);
   decisions = applyRunCap(decisions, max);
 
   const summary = {
     dryRun, sourcesPresent: present, pins,
-    leadsIn: leads.length, candidates: candidates.length,
+    leadsIn: leads.length, candidates: candidates.length + expandedCandidates.length,
+    barePidLeads: barePidLeads.length, expandedCouples: expandedCandidates.length,
     rejectedNoise: rejected.length,
     integrate: decisions.filter((d) => d.action === 'integrate').length,
     park: decisions.filter((d) => d.action === 'park').length,
@@ -858,6 +975,6 @@ module.exports = {
   filterCandidates, indexDrivers, loadDriverIndex,
   parseZhcTuya, parseZhcFile, parseZhcDevices, parseZhaQuirks, parseDeconz, parseBlakadder,
   mergeEvidence, typeTagsFromText, classCompatible,
-  decide, applyRunCap, mergeLedger, retryLeadsFromLedger,
+  decide, applyRunCap, mergeLedger, retryLeadsFromLedger, expandBarePidLeads, BARE_PID_MAX_MFRS,
   applyIntegrations, buildPrBody, loadSources, LEDGER_REL,
 };
