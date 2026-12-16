@@ -3,88 +3,65 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "28213d1c7d",
+    "sha": "d49633f880",
     "by": "dlnraja",
-    "at": "2026-12-16T19:52:47.000Z",
-    "subject": "Merge PR #816: feat(autonomy): P3623 coverage audit, relance candidates, Test confirmation"
+    "at": "2026-12-16T21:44:14.000Z",
+    "subject": "fix(autonomy): regenerate about header at generator width P3625 [skip ci]"
    },
-   "workflows_seen": 27,
-   "in_progress": 1,
-   "red": [
-    {
-     "workflow": "Node 22 runtime tests",
-     "run_id": 49889859371,
-     "sha": "28213d1c7d",
-     "on_tip": true,
-     "created_at": "2026-12-16T19:52:51.000Z",
-     "event": "push",
-     "actor": "dlnraja",
-     "failed_job": "test",
-     "failed_step": "Full suite on Node 22"
-    },
-    {
-     "workflow": "CI self-check (actionlint + YAML + hygiene + manifest/data/~",
-     "run_id": 49889859575,
-     "sha": "28213d1c7d",
-     "on_tip": true,
-     "created_at": "2026-12-16T19:52:51.000Z",
-     "event": "push",
-     "actor": "dlnraja",
-     "failed_job": "self-check",
-     "failed_step": "Manifest budget + parasite combos (P3243 ? Athom refuses an~"
-    }
-   ],
+   "workflows_seen": 31,
+   "in_progress": 2,
+   "red": [],
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 12,
     "non_automation": [
      {
+      "sha": "d49633f880",
+      "by": "dlnraja",
+      "at": "2026-12-16T21:44:14.000Z",
+      "subject": "fix(autonomy): regenerate about header at generator width P3625 [skip ci]"
+     },
+     {
+      "sha": "f0c9c22a9e",
+      "by": "dlnraja",
+      "at": "2026-12-16T21:15:44.000Z",
+      "subject": "fix(digest): daily incl weekends P3623 [skip ci]"
+     },
+     {
+      "sha": "5bd6be50d3",
+      "by": "dlnraja",
+      "at": "2026-12-16T21:14:59.000Z",
+      "subject": "fix(forum-poll): daily harvest incl weekends P3623 [skip ci]"
+     },
+     {
+      "sha": "ab67f9f53b",
+      "by": "dlnraja",
+      "at": "2026-12-16T21:14:02.000Z",
+      "subject": "Merge PR #817: fix(ci): P3624 green master - p3619 case keys + manifest budget for ZG-204ZL couple"
+     },
+     {
+      "sha": "9a42b65782",
+      "by": "dlnraja",
+      "at": "2026-12-16T21:13:47.000Z",
+      "subject": "feat(autonomy): daily coverage audit workflow P3623 [skip ci]"
+     },
+     {
+      "sha": "36a0871e31",
+      "by": "dlnraja",
+      "at": "2026-12-16T21:13:20.000Z",
+      "subject": "fix(harvest): bot-commit-guard adjacent to commit P3624 [skip ci]"
+     },
+     {
+      "sha": "9ebc689e16",
+      "by": "dlnraja",
+      "at": "2026-12-16T21:12:52.000Z",
+      "subject": "fix(ci): P3624 green master - p3619 case keys + manifest budget for ZG-204ZL couple"
+     },
+     {
       "sha": "28213d1c7d",
       "by": "dlnraja",
       "at": "2026-12-16T19:52:47.000Z",
       "subject": "Merge PR #816: feat(autonomy): P3623 coverage audit, relance candidates, Test confirmation"
-     },
-     {
-      "sha": "3b4e8155ca",
-      "by": "dlnraja",
-      "at": "2026-12-16T19:51:46.000Z",
-      "subject": "feat(autonomy): P3623 security/confidentiality checks in coverage audit"
-     },
-     {
-      "sha": "386615d6b6",
-      "by": "dlnraja",
-      "at": "2026-12-16T19:50:24.000Z",
-      "subject": "feat(autonomy): P3623 coverage audit, relance candidates, Test confirmation"
-     },
-     {
-      "sha": "cf438f8007",
-      "by": "dlnraja",
-      "at": "2026-12-16T19:01:07.000Z",
-      "subject": "fix(harvest): fetch all zhc src/devices files P3621 [skip ci]"
-     },
-     {
-      "sha": "31ff779599",
-      "by": "dlnraja",
-      "at": "2026-12-16T18:55:58.000Z",
-      "subject": "Merge PR #815: feat(harvest): P3622 bare productId expansion + integrate _TZD200_gfng0whq (ZG-204ZL)"
-     },
-     {
-      "sha": "7504178bf5",
-      "by": "dlnraja",
-      "at": "2026-12-16T18:51:46.000Z",
-      "subject": "feat(harvest): P3622 bare productId expansion, integrate _TZD200_gfng0whq ZG-204ZL"
-     },
-     {
-      "sha": "bc5db5850a",
-      "by": "dlnraja",
-      "at": "2026-12-16T18:45:34.000Z",
-      "subject": "Merge PR #814: fix(harvest): P3621 scan all zhc src/devices/*.ts, resolve cross-product TS0046 leads"
-     },
-     {
-      "sha": "9aa6c02c5d",
-      "by": "dlnraja",
-      "at": "2026-12-16T18:38:30.000Z",
-      "subject": "fix(harvest): P3621 scan all zhc src/devices/*.ts, resolve cross-product TS0046 leads"
      }
     ],
     "fresh_2h": true
@@ -128,6 +105,36 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 49913159303,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T21:48:07.000Z"
+   },
+   {
+    "run_id": 49906425330,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T21:14:05.000Z"
+   },
+   {
+    "run_id": 49906425510,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-16T21:14:05.000Z"
+   },
    {
     "run_id": 49889859461,
     "workflow": "Auto-Publish on Push",
@@ -337,42 +344,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-16T09:19:13.000Z"
-   },
-   {
-    "run_id": 49762496492,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T09:19:13.000Z"
-   },
-   {
-    "run_id": 49738496108,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T06:51:23.000Z"
-   },
-   {
-    "run_id": 49738496196,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-16T06:51:23.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 21,
-   "auto_publish_success_24h": 20,
-   "other_master_publish_runs_24h": 21,
+   "auto_publish_runs_24h": 23,
+   "auto_publish_success_24h": 22,
+   "other_master_publish_runs_24h": 22,
    "in_progress": 0,
    "test_writebacks_24h": 1,
    "test_writebacks_48h": [
@@ -392,65 +369,27 @@
   }
  },
  "github": {
-  "since": "2026-12-16T16:12:40.524Z",
+  "since": "2026-12-16T20:24:59.582Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 816,
+    "number": 817,
     "pr": true,
     "new": true,
     "state": "closed",
     "by": "dlnraja",
-    "title": "feat(autonomy): P3623 coverage audit, relance candidates, Test confirmation",
-    "comments": 1
-   },
-   {
-    "number": 815,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "feat(harvest): P3622 bare productId expansion + integrate _TZD200_gfng0whq (ZG-204ZL)",
-    "comments": 1
-   },
-   {
-    "number": 814,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(harvest): P3621 scan all zhc src/devices/*.ts, resolve cross-product TS0046 leads",
+    "title": "fix(ci): P3624 green master - p3619 case keys + manifest budget for ZG-204ZL couple",
     "comments": 1
    }
   ],
   "new_comments": [
    {
-    "number": 816,
+    "number": 817,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-16T19:52:51.000Z",
+    "at": "2026-12-16T21:14:05.000Z",
     "mfrs": [],
     "pids": []
-   },
-   {
-    "number": 815,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T18:56:01.000Z",
-    "mfrs": [
-     "_TZD200_gfng0whq"
-    ],
-    "pids": []
-   },
-   {
-    "number": 814,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T18:45:38.000Z",
-    "mfrs": [],
-    "pids": [
-     "TS0046"
-    ]
    }
   ]
  },
@@ -458,24 +397,8 @@
   "topic": 140352,
   "highest_post": 2319,
   "last_posted_at": "2026-12-16T16:16:44.642Z",
-  "prev_highest": 2318,
-  "new_since_prev": [
-   {
-    "n": 2319,
-    "by": "dlnraja",
-    "at": "2026-12-16T16:16:44.642Z",
-    "reply_to": 2315,
-    "mfrs": [],
-    "pids": [],
-    "models": [
-     "ZG-204Z"
-    ],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
+  "prev_highest": 2319,
+  "new_since_prev": [],
   "recent": [
    {
     "n": 2312,
@@ -600,7 +523,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-16T20:24:59.582Z"
+  "checked_before": "2026-12-16T21:52:16.482Z"
  },
  "athom": {
   "available": true,
@@ -689,13 +612,13 @@
    "bastien-home": "success"
   }
  },
- "generated_at": "2026-12-16T20:24:59.582Z",
+ "generated_at": "2026-12-16T21:52:16.482Z",
  "source": {
-  "run_id": "49896215729",
+  "run_id": "49913620485",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "28213d1c7d",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49896215729",
+  "workflow_sha": "d49633f880",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/49913620485",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -703,5 +626,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "0d47fe23ada6"
+ "content_hash": "3a3c91887827"
 }
