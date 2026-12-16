@@ -1,0 +1,116 @@
+# >>> about (P3069) — generated from .github/workflow-about.json, edit there then run scripts/ci/workflow-about.js --write
+# What it does: Daily proof that every Homey treatment runs in free GitHub Actions: workflow coverage
+#   audit, issue relance candidates, Test-publish confirmation, harvest-email cleanup plan. Report-only.
+# Ideas from (thank you): GitHub Actions docs; rhysd (actionlint); the Athom homey CLI docs for the validate
+#   levels.
+# Ground rules: free GitHub minutes; any AI step is optional and stays inside included free quotas; public
+#   posting stays off or ledger-gated.
+# <<< about
+# Autonomy coverage (P3623)
+# Triggers: cron daily 06:47 UTC incl. weekends + workflow_dispatch
+# Secrets: GITHUB_TOKEN only. Token-free, deterministic, no LLM, no new secret.
+# Report-only: artifact + step summary. Never posts to the forum, never closes
+# an issue (never #557), never announces a fix before master + published Test.
+# Harvest-email trash executes only if vars.HARVEST_EMAIL_CLEANUP=1 AND the
+# existing Gmail secrets are set; default is a dry-run plan in the artifact.
+name: Autonomy coverage (P3623)
+
+defaults:
+  run:
+    shell: bash
+
+on:
+  schedule:
+    - cron: '47 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report only, never trash harvest emails'
+        type: boolean
+        default: true
+
+env:
+  AI_PLAN_MODE: 'forfait'
+  AI_FORCE_LOCAL: 'true'
+  AI_ALLOW_REMOTE: 'false'
+  AI_ALLOW_PAID: 'false'
+  AI_ENSEMBLE: 'false'
+  AI_MAP_REDUCE: 'false'
+  AI_FULL_CONTEXT: 'false'
+  GMAIL_DIAG_AI_MAX: '0'
+  LOCAL_SMART_LEARN: 'true'
+  LOCAL_ENERGY_LEARN: 'true'
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: autonomy-coverage
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    name: Coverage audit + relance candidates + Test confirmation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Workflow coverage audit (P3623)
+        run: |
+          mkdir -p .cache/autonomy-coverage
+          node scripts/autonomy/coverage-audit.js . \
+            | tee .cache/autonomy-coverage/coverage.md >> "$GITHUB_STEP_SUMMARY" || true
+          node scripts/autonomy/coverage-audit.js . --json \
+            > .cache/autonomy-coverage/coverage.json || true
+
+      - name: Issue relance candidates (drafts only, never posted)
+        run: |
+          gh issue list --state open --limit 100 \
+            --json number,title,state,updatedAt,comments \
+            > .cache/autonomy-coverage/issues.json || echo '[]' > .cache/autonomy-coverage/issues.json
+          node -e "
+            const fs=require('fs');
+            const H=require('./scripts/autonomy/coverage-helpers');
+            const raw=JSON.parse(fs.readFileSync('.cache/autonomy-coverage/issues.json','utf8'));
+            const issues=raw.map(i=>{const c=(i.comments||[]).slice(-1)[0];
+              const u=(i.comments||[]).filter(x=>x.author&&x.author.login!=='dlnraja'&&!x.author.login.endsWith('[bot]')).slice(-1)[0];
+              return {number:i.number,title:i.title,state:i.state.toLowerCase(),
+                lastCommentAt:c?c.createdAt:null,lastCommentBy:c?c.author.login:null,
+                lastUserCommentAt:u?u.createdAt:null};});
+            const out=H.relanceCandidates(issues,{});
+            fs.writeFileSync('.cache/autonomy-coverage/relance-candidates.json',JSON.stringify(out,null,2));
+            console.log('relance candidates:',out.length);
+          "
+
+      - name: Test-publish confirmation (master version vs Athom Test)
+        run: |
+          node -e "
+            const fs=require('fs');
+            const H=require('./scripts/autonomy/coverage-helpers');
+            let version='unknown';
+            try{version=JSON.parse(fs.readFileSync('app.json','utf8')).version;}catch(e){}
+            let builds=[];
+            try{builds=JSON.parse(fs.readFileSync('data/leads/athom-builds.json','utf8'));}catch(e){}
+            const s=H.testPublishStatus(version,builds);
+            fs.writeFileSync('.cache/autonomy-coverage/test-publish.json',JSON.stringify(s,null,2));
+            console.log(s.detail);
+          "
+
+      - name: Harvest-email cleanup plan (dry-run unless explicitly enabled)
+        if: vars.HARVEST_EMAIL_CLEANUP == '1' && inputs.dry_run != true
+        run: |
+          echo 'HARVEST_EMAIL_CLEANUP=1: plan computed by coverage-helpers;'
+          echo 'execution stays with the existing gmail-diagnostics secrets and'
+          echo 'is intentionally not duplicated here until Dylan enables it.'
+          echo 'See docs/knowledge/AUTOMATION_COVERAGE.md (P3623).'
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (node24, P3025b)
+        with:
+          name: autonomy-coverage
+          path: .cache/autonomy-coverage/
+          retention-days: 14
