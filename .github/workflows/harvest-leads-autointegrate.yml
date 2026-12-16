@@ -176,9 +176,14 @@ jobs:
           DECONZ_SHA: ${{ steps.shas.outputs.deconz }}
         run: |
           cd .cache/harvest-sources
-          [ -f zhc-tuya.ts ] || curl -sL --max-time 60 \
-            "https://raw.githubusercontent.com/Koenkk/zigbee-herdsman-converters/${ZHC_SHA}/src/devices/tuya.ts" \
-            -o zhc-tuya.ts || true
+          if [ ! -d zhc ]; then
+            git clone -q --depth 1 --filter=blob:none --sparse \
+              https://github.com/Koenkk/zigbee-herdsman-converters.git zhc-clone && \
+            (cd zhc-clone && git sparse-checkout set src/devices >/dev/null 2>&1 && \
+             git checkout -q "$ZHC_SHA" 2>/dev/null || true) && \
+            mkdir -p zhc && cp zhc-clone/src/devices/*.ts zhc/ 2>/dev/null || true
+            rm -rf zhc-clone
+          fi
           if [ ! -d zha ]; then
             git clone -q --depth 1 --filter=blob:none --sparse \
               https://github.com/zigpy/zha-device-handlers.git zha-clone && \
