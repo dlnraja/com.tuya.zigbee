@@ -2,7 +2,7 @@
 // P3613: Verify UnifiedSensorBase HYBRID hardening:
 // 1. SDK3 iasCluster.onZoneStatusChangeNotification callback wiring (preserves existing cb, avoids double-wrap)
 // 2. ZCL occupancySensing transform handles zigbee-clusters Bitmap objects ({ occupied }, .get('occupied'), { value }, { bitmap })
-// 3. Preserves P3604 static facade require('../utils/UniversalDataHandler')
+// 3. P3618 rewired the UDH require to the real lib/UniversalDataHandler (P3604 guard kept as safety net)
 require('../_support/homey-stub');
 const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');
@@ -116,8 +116,9 @@ describe('P3613 UnifiedSensorBase HYBRID IAS callback & occupancySensing Bitmap 
     assert.ok(logs.some((l) => l.includes('Occupancy inversion: true -> false')));
   });
 
-  it('preserves P3604 static facade require(../utils/UniversalDataHandler)', () => {
+  it('loads the real UniversalDataHandler require(../UniversalDataHandler) since P3618', () => {
     const src = loadSource();
-    assert.ok(/require\('\.\.\/utils\/UniversalDataHandler'\)/.test(src));
+    assert.ok(/require\('\.\.\/UniversalDataHandler'\)/.test(src));
+    assert.ok(!/require\('\.\.\/utils\/UniversalDataHandler'\)/.test(src));
   });
 });

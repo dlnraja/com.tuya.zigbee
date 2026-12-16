@@ -1,10 +1,10 @@
 'use strict';
 // P3604 - UnifiedSensorBase vs the static UniversalDataHandler facade (14/12/2026).
 // Diag ZG-204Z (v9.0.1695): "[WARN] Universal Data Handler failed: this.universalDataHandler.initialize is not a function".
-// lib/devices/UnifiedSensorBase.js loads lib/utils/UniversalDataHandler (static helpers only: no initialize, no on) and
-// called new X().initialize(zclNode). The call is now guarded (typeof initialize/on === 'function'); the facade is NOT
-// rewired to lib/UniversalDataHandler (different contract). Replay: the real try/catch block is extracted from the source
-// and run against the real facade.
+// lib/devices/UnifiedSensorBase.js loaded lib/utils/UniversalDataHandler (static helpers only: no initialize, no on) and
+// called new X().initialize(zclNode). The call was guarded (typeof initialize/on === 'function') by P3604; P3618 then
+// rewired the require to the real lib/UniversalDataHandler (EventEmitter with initialize/on), guard kept as safety net.
+// Replay: the real try/catch block is extracted from the source and run against the real facade.
 require('../_support/homey-stub');
 const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');
@@ -44,8 +44,9 @@ describe('P3604 UnifiedSensorBase guards the static UniversalDataHandler facade'
     assert.strictEqual(typeof inst.on, 'undefined');
   });
 
-  it('UnifiedSensorBase still loads the lib/utils facade (not rewired)', () => {
-    assert.ok(/require\('\.\.\/utils\/UniversalDataHandler'\)/.test(SRC));
+  it('UnifiedSensorBase loads the real lib/UniversalDataHandler (rewired by P3618)', () => {
+    assert.ok(/require\('\.\.\/UniversalDataHandler'\)/.test(SRC));
+    assert.ok(!/require\('\.\.\/utils\/UniversalDataHandler'\)/.test(SRC));
   });
 
   it('replay with the real facade: no "initialize is not a function", handler cleared, no failure path', async () => {
