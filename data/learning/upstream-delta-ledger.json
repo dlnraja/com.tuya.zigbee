@@ -1833,6 +1833,78 @@
    "ref": "v1.22.0",
    "title": "v1.22.0 - Clean Socket Shutdown & Preserved Spaces",
    "url": "https://github.com/jasonacox/tinytuya/releases/tag/v1.22.0"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "4119af51a2",
+   "title": "feat: Tuya TS0001: expose countdown, inching, switch type and power-on behavior (#14159)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/4119af51a2b7b11a3425a4db1f36b0ea02f18643"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "e70e9c6e1a",
+   "title": "fix: Tuya: clamp out-of-range inputs in utils.mapNumberRange (#14112)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/e70e9c6e1a96e85f7ce12b837e75e5c26f162610"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "44acda70b3",
+   "title": "fix(detect): Detect `_TZ3000_rzrykyhb` as Lidl HG06338 (#14156)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/44acda70b3215cfa276c2ec752203b4e25a152d4"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "5f8f54b8f4",
+   "title": "fix: Sonoff TRVZB: clear stale timer target temperature when no timer is set (#14102)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/5f8f54b8f4c89005f369fbb16c6a0994d9034725"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "ccd5dfb611",
+   "title": "fix: Tuya TS0201: fix incorrect humidity readings with 0.01% firmware (#13946)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/ccd5dfb6118b959ff305504623a86d7d64c41073"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "3564dd004d",
+   "title": "feat: Namron Edge Thermostat: support regulator mode (#14152)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/3564dd004d9b0568c77df139f990573f5a03dbc1"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "448a03f307",
+   "title": "fix(detect): Detect `_TZ3000_oknvq1nn` as Tuya ZN231392 https://github.com/Koenkk/zigbee-herdsman-co",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/448a03f307d4a05467aa23e797478cb6e943df41"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "cc48934cfc",
+   "title": "fix: Tuya TS0601_thermostat_4: report heating status correctly (#14148)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/cc48934cfcbb0f92494f6195670765851dd235a6"
+  },
+  {
+   "at": "2026-12-16T01:03:48.987Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.143.0",
+   "title": "v26.143.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.143.0"
   }
  ]
 }

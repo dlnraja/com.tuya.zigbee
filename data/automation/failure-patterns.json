@@ -1,4 +1,13 @@
 {
   "note": "P3048: CI failure patterns learned without AI from the automation journal (additive only). A message joins 'transient' after >= 2 runs recovered by a plain re-run of the same commit within 30 days, never when it looks like a code/test/validation failure. Remove an entry by hand only.",
-  "transient": []
+  "transient": [
+    {
+      "literal": "Process completed with exit code",
+      "learnedAt": "2026-12-16T01:03:05.474Z",
+      "evidence": [
+        "47861784694",
+        "49371406842"
+      ]
+    }
+  ]
 }

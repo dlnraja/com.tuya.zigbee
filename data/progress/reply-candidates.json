@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T22:22:46.066Z",
+  "generated": "2026-12-16T01:05:26.001Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,96 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 53
+    "issues": 50
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 804,
+      "reason": "pull request"
+    },
+    {
+      "issue": 798,
+      "reason": "pull request"
+    },
+    {
+      "issue": 795,
+      "reason": "pull request"
+    },
+    {
+      "issue": 792,
+      "reason": "pull request"
+    },
+    {
+      "issue": 789,
+      "reason": "pull request"
+    },
+    {
+      "issue": 559,
+      "about": "non classé",
+      "author": "Lalla80111",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/559",
+      "commit": "c42feb35ed",
+      "commitAt": "2026-12-15T16:48:27Z",
+      "ci": "green",
+      "lastAuthor": "dlnraja",
+      "reason": "last message is from the owner"
+    },
+    {
+      "issue": 682,
+      "about": "non classé",
+      "author": "john1v",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/682",
+      "commit": "ce2687b3c3",
+      "commitAt": "2026-12-15T16:01:31Z",
+      "ci": "green",
+      "lastAuthor": "dlnraja",
+      "reason": "last message is from the owner"
+    },
+    {
+      "issue": 786,
+      "reason": "pull request"
+    },
+    {
+      "issue": 782,
+      "reason": "pull request"
+    },
+    {
+      "issue": 779,
+      "reason": "pull request"
+    },
+    {
+      "issue": 745,
+      "reason": "closed"
+    },
+    {
+      "issue": 759,
+      "reason": "closed"
+    },
+    {
+      "issue": 768,
+      "reason": "closed"
+    },
+    {
+      "issue": 770,
+      "reason": "closed"
+    },
+    {
+      "issue": 772,
+      "reason": "closed"
+    },
+    {
+      "issue": 774,
+      "reason": "closed"
+    },
+    {
+      "issue": 16709,
+      "reason": "not found"
+    },
+    {
+      "issue": 8549,
+      "reason": "not found"
+    },
     {
       "issue": 3756,
       "reason": "not found"
@@ -56,17 +142,6 @@
     {
       "issue": 100,
       "reason": "not found"
-    },
-    {
-      "issue": 559,
-      "about": "non classé",
-      "author": "Lalla80111",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/559",
-      "commit": "f9d1f8210d",
-      "commitAt": "2026-12-13T14:17:53Z",
-      "ci": "pending",
-      "lastAuthor": "Lalla80111",
-      "reason": "CI pending"
     },
     {
       "issue": 766,
@@ -134,74 +209,6 @@
     },
     {
       "issue": 731,
-      "reason": "pull request"
-    },
-    {
-      "issue": 732,
-      "reason": "pull request"
-    },
-    {
-      "issue": 724,
-      "reason": "pull request"
-    },
-    {
-      "issue": 723,
-      "reason": "pull request"
-    },
-    {
-      "issue": 718,
-      "reason": "pull request"
-    },
-    {
-      "issue": 721,
-      "reason": "pull request"
-    },
-    {
-      "issue": 699,
-      "reason": "closed"
-    },
-    {
-      "issue": 700,
-      "reason": "closed"
-    },
-    {
-      "issue": 701,
-      "reason": "closed"
-    },
-    {
-      "issue": 702,
-      "reason": "closed"
-    },
-    {
-      "issue": 720,
-      "reason": "pull request"
-    },
-    {
-      "issue": 717,
-      "reason": "pull request"
-    },
-    {
-      "issue": 716,
-      "reason": "pull request"
-    },
-    {
-      "issue": 715,
-      "reason": "pull request"
-    },
-    {
-      "issue": 714,
-      "reason": "pull request"
-    },
-    {
-      "issue": 713,
-      "reason": "pull request"
-    },
-    {
-      "issue": 712,
-      "reason": "pull request"
-    },
-    {
-      "issue": 711,
       "reason": "pull request"
     }
   ]
