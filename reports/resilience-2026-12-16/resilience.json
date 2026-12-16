@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:24:42.974Z",
+  "generatedAt": "2026-12-16T16:10:18.638Z",
   "policy": "SHADOW forum — intelligence in code/CI only",
   "complementary": "P2224/P2225 — inventory + critical-first + parallel layer vocabularies",
   "criticalFirst": false,
@@ -60,21 +60,21 @@
           "script": "tools/ci/p2138-sacred-couple-matrix-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 101,
-          "tail": "8195968\n[PARSE] before id=fingerprints.json proc=6110 seq=3 bytes=56234 boot=6 heap=6085008 rss=58458112\n[PARSE] after id=fingerprints.json seq=3 bytes=56234 ms=0 boot=6 heap=6315336 rss=58458112\n[PARSE] lookup dev=d0 drv=fingerprint mfr=_TZE284_m1cvyneb pid=redacted dir=lookup proc=6110 seq=4 boot=9 heap=7444680 rss=59244544\n[PARSE] drop id=redacted n=1 proc=6110 boot=11 heap=6479744 rss=60030976"
+          "durationMs": 115,
+          "tail": "122240\n[PARSE] before id=fingerprints.json proc=6152 seq=3 bytes=56234 boot=7 heap=6054488 rss=58384384\n[PARSE] after id=fingerprints.json seq=3 bytes=56234 ms=0 boot=7 heap=6251192 rss=58384384\n[PARSE] lookup dev=d0 drv=fingerprint mfr=_TZE284_m1cvyneb pid=redacted dir=lookup proc=6152 seq=4 boot=10 heap=7274064 rss=59170816\n[PARSE] drop id=redacted n=1 proc=6152 boot=13 heap=6490288 rss=59957248"
         },
         {
           "script": "tools/ci/sacred-couple-dry-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 464,
+          "durationMs": 569,
           "tail": "[sacred-couple-dry-gate] dry-run apply scripts\n  - p101-lot2: ok\n  - blakadder-new: skip (input_missing)\n  - issue-439: ok\n  - canonical-gaps: skip (input_missing)"
         },
         {
           "script": "tools/ci/dual-claim-compose-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 79,
+          "durationMs": 99,
           "tail": "ak_sensor\n  [other] ewelink shared=[ts0601] drivers=climate_sensor | water_leak_sensor\n  [other] lumi shared=[ts0601] drivers=device_generic_tuya_universal | motion_sensor\n  [other] lumi shared=[ts0601] drivers=device_generic_tuya_universal | vibration_sensor\n  [other] lumi shared=[ts0601] drivers=motion_sensor | vibration_sensor\nMode: warn (exit 0). Pass --strict to fail on _TZ* family conflicts."
         }
       ],
@@ -117,14 +117,14 @@
           "script": "tools/ci/battery-button-intelligence-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 252,
+          "durationMs": 293,
           "tail": "[battery-button-gate] errors=0 warnings=48\n  B5: 14\n  F1: 24\n  C2: 10\n[battery-button-gate] report: reports/BATTERY_BUTTON_INTELLIGENCE.md"
         },
         {
           "script": "tools/ci/button-physical-gang-parity-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 22,
+          "durationMs": 28,
           "tail": "[P2395] physical_gang parity OK (16 drivers)"
         }
       ],
@@ -213,14 +213,14 @@
           "script": "tools/ci/p216-zcl-battery-half-percent-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 29,
+          "durationMs": 33,
           "tail": "PASS: P216 ZCL battery half-percent (no blind /2)"
         },
         {
           "script": "tools/ci/battery-button-intelligence-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 252,
+          "durationMs": 304,
           "tail": "[battery-button-gate] errors=0 warnings=48\n  B5: 14\n  F1: 24\n  C2: 10\n[battery-button-gate] report: reports/BATTERY_BUTTON_INTELLIGENCE.md"
         }
       ],
@@ -265,28 +265,28 @@
           "script": "tools/ci/adaptive-double-division-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 124,
+          "durationMs": 138,
           "tail": "[adaptive-double-division-gate] hits=2 hardHits=0 mode=soft\n  (soft) lib/devices/BaseUnifiedDevice.js: AdaptiveDataParser + local divisor/smartDivisor in same file\n  (soft) lib/tuya/TuyaEF00Manager.js: AdaptiveDataParser + local divisor/smartDivisor in same file"
         },
         {
           "script": "tools/ci/energy-compose-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 47,
+          "durationMs": 58,
           "tail": "energy-compose-gate: scanned 479 driver.compose.json files\nOK: no Homey Energy v3 approximation + power-cap conflicts\nNOTE: 4 driver(s) have energy.batteries + measure_power/meter_power without approximation (informational)"
         },
         {
           "script": "tools/ci/l14-capability-writers-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 23,
+          "durationMs": 27,
           "tail": "[l14-capability-writers-gate] PASS"
         },
         {
           "script": "scripts/validation/check-energy-divisor.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 54,
+          "durationMs": 67,
           "tail": "🔍 TITAN v5 — Checking energy divisor validation...\n\nFound 80 drivers with meter_power capability\n\n\n📊 Results:\n   Drivers with energy capability: 80\n   Drivers without divisor: 0\n\n✅ All energy drivers have proper divisor settings"
         }
       ],
@@ -329,7 +329,7 @@
           "script": "tools/ci/audit-sacred-couple-dps.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 100,
+          "durationMs": 115,
           "tail": " no driver dpMapping\n p2276-dikb3dp6-3phase-not-climate (energy_meter_3phase): 50 issue(s)\n   DP23 missing_in_driver — knowledge documents DP — not in driver compose/device\n   DP29 missing_in_driver — knowledge documents DP — not in driver compose/device\n   DP1 missing_in_driver — Z2M defines energy — no driver dpMapping\n   DP23 missing_in_driver — Z2M defines produced_energy — no driver dpMapping"
         }
       ],
@@ -367,7 +367,7 @@
           "script": "tools/ci/l14-capability-writers-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 26,
+          "durationMs": 31,
           "tail": "[l14-capability-writers-gate] PASS"
         }
       ],
@@ -404,7 +404,7 @@
           "script": "tools/ci/p214-intelligent-protocol-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 28,
+          "durationMs": 31,
           "tail": "xists test/critical/p214-intelligent-protocol-detect.test.js\n  ✅ BSEED w5xztuy7 sacred zcl_only\n  ✅ TS000x leftover EF00 → zcl_only (no gang bleed)\n  ✅ MCU EF00+ZCL → HYBRID listen\n  ✅ EF00-only → TUYA_DP\n  ✅ TS0601 ZCL escape (no EF00)\n  ✅ IntelligentProtocolRouter respects sacred zcl_only\n  ✅ UniversalLayerBootstrap wires detect + EF00 soft-attach\n\nPASS: P214 intelligent ZCL/EF00 adaptation gate"
         }
       ],
@@ -443,14 +443,14 @@
           "script": "tools/ci/button-physical-gang-parity-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 25,
+          "durationMs": 26,
           "tail": "[P2395] physical_gang parity OK (16 drivers)"
         },
         {
           "script": "tools/ci/button-flow-harvest.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 1231,
+          "durationMs": 1359,
           "tail": "6\n    },\n    {\n      \"driverId\": \"handheld_remote_4_buttons\",\n      \"triggers\": 25\n    },\n    {\n      \"driverId\": \"wall_remote_4_gang\",\n      \"triggers\": 25\n    },\n    {\n      \"driverId\": \"button_wireless_3\",\n      \"triggers\": 22\n    },\n    {\n      \"driverId\": \"remote_button_emergency_sos\",\n      \"triggers\": 21\n    },\n    {\n      \"driverId\": \"wall_remote_4_gang_3\",\n      \"triggers\": 21\n    }\n  ]\n}"
         }
       ],
@@ -459,7 +459,7 @@
           "script": "check:flows",
           "ok": false,
           "exitCode": 127,
-          "durationMs": 2,
+          "durationMs": 3,
           "tail": "/bin/sh: 1: npm.cmd: not found"
         },
         {
@@ -538,8 +538,8 @@
           "script": "tools/ci/p2138-sacred-couple-matrix-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 101,
-          "tail": "200064\n[PARSE] before id=fingerprints.json proc=6239 seq=3 bytes=56234 boot=7 heap=6074368 rss=58462208\n[PARSE] after id=fingerprints.json seq=3 bytes=56234 ms=0 boot=7 heap=6315296 rss=58462208\n[PARSE] lookup dev=d0 drv=fingerprint mfr=_TZE284_m1cvyneb pid=redacted dir=lookup proc=6239 seq=4 boot=10 heap=7444640 rss=59379712\n[PARSE] drop id=redacted n=1 proc=6239 boot=12 heap=6462792 rss=60035072"
+          "durationMs": 116,
+          "tail": "126336\n[PARSE] before id=fingerprints.json proc=6282 seq=3 bytes=56234 boot=7 heap=6093496 rss=58388480\n[PARSE] after id=fingerprints.json seq=3 bytes=56234 ms=1 boot=8 heap=6315336 rss=58388480\n[PARSE] lookup dev=d0 drv=fingerprint mfr=_TZE284_m1cvyneb pid=redacted dir=lookup proc=6282 seq=4 boot=11 heap=7444680 rss=59305984\n[PARSE] drop id=redacted n=1 proc=6282 boot=13 heap=6460736 rss=60092416"
         }
       ],
       "npm": [],
@@ -570,7 +570,7 @@
           "script": "check:timer-context",
           "ok": false,
           "exitCode": 127,
-          "durationMs": 3,
+          "durationMs": 2,
           "tail": "/bin/sh: 1: npm.cmd: not found"
         }
       ],
@@ -605,8 +605,8 @@
           "script": "tools/ci/homey-heap-json-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 70,
-          "tail": "homey-heap-json-gate: max 2 MB\nWARN data/leads/sweep-checkpoint.json 2.49MB ignored=true\nWARN data/mfs_db.json 4.98MB ignored=true\nWARN data/product-reference.json 3.41MB ignored=true\nOK"
+          "durationMs": 76,
+          "tail": "homey-heap-json-gate: max 2 MB\nWARN data/leads/sweep-checkpoint.json 2.5MB ignored=true\nWARN data/mfs_db.json 4.98MB ignored=true\nWARN data/product-reference.json 3.41MB ignored=true\nOK"
         }
       ],
       "npm": [],
@@ -637,14 +637,14 @@
           "script": "tools/ci/forum-ai-paste-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 22,
+          "durationMs": 27,
           "tail": "=== Forum AI-paste gate (T157628) ===\nPolicy: prefer silent enrichment; never paste unchecked AI to Discourse.\nNo files given. Pass draft paths or --scan-defaults.\nOK (policy reminder only)."
         },
         {
           "script": "tools/ci/anti-bot-regression-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 567,
+          "durationMs": 684,
           "tail": "-nqqylykc-wall-dimmer:zigbee_universal: missing driver zigbee_universal\n  ~ skip registry:p2828-ocr-9em5sfh-not-invent:zigbee_universal: missing driver zigbee_universal\n  ~ skip registry:p2836-sonoff-swv-water-valve-garden:socket: missing driver socket\n  ~ skip registry:p2837-vuwtqx0t-zemismart-214c-water-valve:zigbee_universal: missing driver zigbee_universal\n  ✅ No known bot regressions detected"
         }
       ],
@@ -706,14 +706,14 @@
           "script": "tools/ci/layer-coverage-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 215,
+          "durationMs": 250,
           "tail": " remotes\nPASS  Power-cut rejoin fires a flow trigger independent of unavailable timeout\nPASS  PowerClusterPolicy exists\nPASS  PollControlPolicy exists\nPASS  DeviceIOFacade skips pollControl bind on sleepy\nPASS  Availability restores last_seen after restart\nPASS  TuyaZigbeeDevice onUninit tears down via _destroyDevice\nPASS  UnifiedSwitchBase tears down on onUninit not only onDeleted\n\nOK (54 checks)"
         },
         {
           "script": "tools/ci/p214-intelligent-protocol-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 28,
+          "durationMs": 30,
           "tail": "xists test/critical/p214-intelligent-protocol-detect.test.js\n  ✅ BSEED w5xztuy7 sacred zcl_only\n  ✅ TS000x leftover EF00 → zcl_only (no gang bleed)\n  ✅ MCU EF00+ZCL → HYBRID listen\n  ✅ EF00-only → TUYA_DP\n  ✅ TS0601 ZCL escape (no EF00)\n  ✅ IntelligentProtocolRouter respects sacred zcl_only\n  ✅ UniversalLayerBootstrap wires detect + EF00 soft-attach\n\nPASS: P214 intelligent ZCL/EF00 adaptation gate"
         }
       ],
@@ -750,7 +750,7 @@
           "script": "tools/ci/ensure-case-variants.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 95,
+          "durationMs": 111,
           "tail": "═════\n  Ensure Homey case variants (P99/P2677)\n  root: /home/runner/work/com.tuya.zigbee/com.tuya.zigbee\n  mode: DRY-RUN\n═══════════════════════════════════════════════\nDrivers needing variants: 2\nMfr variants to add: 0\nPid variants to add: 0\n  · presence_radar_aoyan_ay204t: mfr +0 pid +0 (mfr 2→2)\n  · water_leak_aoyan_ay222z: mfr +0 pid +0 (mfr 2→2)\n═══════════════════════════════════════════════"
         }
       ],
@@ -783,7 +783,7 @@
           "script": "tools/ci/workflow-estate-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 118,
+          "durationMs": 136,
           "tail": "al.yml (25 5 * * 2,5); routine-feed.yml (25 5 * * 1-5)\n  ~ cron: 2 workflows at 4:41 UTC: homey-secrets-health.yml (41 4 * * 1); ssot-couple-enrich.yml (41 4 * * *)\n  ~ cron: 2 workflows at 3:30 UTC: recurrent-orchestrator.yml (30 3 * * *); storage-cleanup.yml (30 3 * * *)\n  ~ cron: 2 workflows at 4:25 UTC: routine-feed.yml (25 4 * * 1-5); safe-sync-stable.yml (25 4 * * *)\n  ✅ Estate checks passed"
         }
       ],
@@ -816,7 +816,7 @@
           "script": "tools/ci/wifi-local-first-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 29,
+          "durationMs": 31,
           "tail": "═══════════════════════════════════════════════\n  WiFi local-first gate (P194)\n═══════════════════════════════════════════════\n  ~ wifi_camera: device.js does not extend TuyaLocalDevice\n  ✅ 32 Tuya wifi_* drivers expose local-first settings"
         }
       ],
@@ -848,7 +848,7 @@
           "script": "tools/ci/layer-coverage-gate.js",
           "ok": true,
           "exitCode": 0,
-          "durationMs": 218,
+          "durationMs": 294,
           "tail": " remotes\nPASS  Power-cut rejoin fires a flow trigger independent of unavailable timeout\nPASS  PowerClusterPolicy exists\nPASS  PollControlPolicy exists\nPASS  DeviceIOFacade skips pollControl bind on sleepy\nPASS  Availability restores last_seen after restart\nPASS  TuyaZigbeeDevice onUninit tears down via _destroyDevice\nPASS  UnifiedSwitchBase tears down on onUninit not only onDeleted\n\nOK (54 checks)"
         }
       ],

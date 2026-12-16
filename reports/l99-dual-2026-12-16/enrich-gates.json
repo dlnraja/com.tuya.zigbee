@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T01:24:45.295Z",
+  "at": "2026-12-16T16:10:21.377Z",
   "track": "master",
   "appId": "com.dlnraja.tuya.zigbee",
   "hard": false,
@@ -41,7 +41,7 @@
       "ok": true,
       "skipped": false,
       "name": "test/critical/l99-energy-jump-divisor.test.js",
-      "detail": "# skipped 0 | # todo 0 | # duration_ms 30.905696",
+      "detail": "# skipped 0 | # todo 0 | # duration_ms 35.835426",
       "status": 0
     },
     {
@@ -49,7 +49,7 @@
       "ok": true,
       "skipped": false,
       "name": "test/critical/l99-daylight-atmosphere.test.js",
-      "detail": "# skipped 0 | # todo 0 | # duration_ms 30.635971",
+      "detail": "# skipped 0 | # todo 0 | # duration_ms 37.022106",
       "status": 0
     },
     {
@@ -57,7 +57,7 @@
       "ok": true,
       "skipped": false,
       "name": "test/hue-smart-features.test.js",
-      "detail": "# skipped 0 | # todo 0 | # duration_ms 81.591555",
+      "detail": "# skipped 0 | # todo 0 | # duration_ms 96.012874",
       "status": 0
     },
     {
