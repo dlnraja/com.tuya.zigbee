@@ -346,7 +346,14 @@ jobs:
                   data/leads/reported-couples.json data/leads/harvest-parked.json app.json
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           [ -f scripts/ci/bot-commit-guard.sh ] && { bash scripts/ci/bot-commit-guard.sh || exit 1; }
-          git commit -m "feat(drivers): harvest auto-integrate couples (P3619)"
+          # P193 estate gate: every workflow auto-commit carries [skip ci]
+          # (tools/ci/workflow-estate-gate.js, no PR-branch exemption; same
+          # convention as bug-report-auto-pr). Consequence: PR checks do not
+          # trigger on this commit, so the auto-merge watch below leaves the
+          # PR open with its warning and the daily supervision layer merges
+          # after checking; restoring auto-merge-on-green would need a
+          # PR-branch exemption in the estate gate itself.
+          git commit -m "feat(drivers): harvest auto-integrate couples (P3619) [skip ci]"
           # P3025 hygiene: pushes go through the shared race-safe helper
           # (raw git push in a workflow fails the hygiene ratchet).
           bash .github/scripts/git-push-retry.sh --branch "$BRANCH"
