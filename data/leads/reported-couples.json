@@ -210,6 +210,16 @@
       "mfr": "_TZD200_gfng0whq",
       "pid": "TS0601",
       "source": "forum harvest ?/? via P3619 auto-integrate L1-expanded"
+    },
+    {
+      "mfr": "_TZD200_gfng0whq",
+      "pid": "ZG-204ZL",
+      "source": "P3626 zhc hobeian.ts zigbeeModel ZG-204ZL + fingerprint TS0601 (pairing modelId form)"
+    },
+    {
+      "mfr": "_TZD200_gfng0whq",
+      "pid": "HS204ZL",
+      "source": "P3626 zhc hobeian.ts whiteLabel HYSYIOT HS204ZL, zigbeeModel HS204ZL"
     }
   ]
 }
