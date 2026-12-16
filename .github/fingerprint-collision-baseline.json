@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-10-14T11:06:13.752Z",
-  "note": "P2677 refresh — heobian≡hobeian collision keys; Athom brand case forms | P2820 Z2M/ZHA dual complementary",
+  "note": "P2677 refresh — heobian≡hobeian collision keys; Athom brand case forms | P2820 Z2M/ZHA dual complementary | P3627 pairing productId forms intentional dual-home (ZG-227Z temp/hum, ZG-102ZL contact)",
   "collisions": [
     {
       "key": "_tz3000_5iixzdo7|TS0301",
@@ -6017,6 +6017,34 @@
       "drivers": [
         "presence_radar_aoyan_ay204t",
         "presence_sensor_radar"
+      ]
+    },
+    {
+      "key": "_tze284_a8sdabtg|ZG-227Z",
+      "drivers": [
+        "lcdtemphumidsensor",
+        "temphumidsensor2"
+      ]
+    },
+    {
+      "key": "_tze284_a8sdabtg|zg-227z",
+      "drivers": [
+        "lcdtemphumidsensor",
+        "temphumidsensor2"
+      ]
+    },
+    {
+      "key": "_tze200_n8dljorx|ZG-102ZL",
+      "drivers": [
+        "contact_sensor",
+        "contact_sensor_zigbee"
+      ]
+    },
+    {
+      "key": "_tze200_n8dljorx|zg-102zl",
+      "drivers": [
+        "contact_sensor",
+        "contact_sensor_zigbee"
       ]
     }
   ]
