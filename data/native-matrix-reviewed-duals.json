@@ -241,6 +241,28 @@
       "source": "Z2M lumi.ts DJT11LM / RTCGQ13LM",
       "date": "2026-10-21",
       "reviewed_by": "delegated rule 2026-10-21: specific driver wins (P2934)"
+    },
+    {
+      "couple": "_tze200_n8dljorx|zg-102zl",
+      "drivers": [
+        "contact_sensor",
+        "contact_sensor_zigbee"
+      ],
+      "reason": "P3627 pairing productId completion: ZG-102ZL modelId form attested (hobeian.ts zigbeeModel ZG-102ZL); manufacturer already dual-homed in both contact drivers with TS0601, contact_sensor already declared ZG-102ZL. Intentional dual-home pairing form, never remove.",
+      "source": "zigbee-herdsman-converters src/devices/hobeian.ts ZG-102ZL",
+      "date": "2026-12-17",
+      "reviewed_by": "P3627 pairing-pid audit"
+    },
+    {
+      "couple": "_tze284_a8sdabtg|zg-227z",
+      "drivers": [
+        "lcdtemphumidsensor",
+        "temphumidsensor2"
+      ],
+      "reason": "P3627 pairing productId completion: ZG-227Z modelId form attested (hobeian.ts zigbeeModel ZG-227Z/ZG-227ZL/AY201Z); manufacturer already dual-homed in both temp/humidity drivers. Intentional dual-home pairing form, never remove.",
+      "source": "zigbee-herdsman-converters src/devices/hobeian.ts ZG-227Z",
+      "date": "2026-12-17",
+      "reviewed_by": "P3627 pairing-pid audit"
     }
   ]
 }
