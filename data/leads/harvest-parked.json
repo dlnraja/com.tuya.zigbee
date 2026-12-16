@@ -1,6 +1,47 @@
 {
   "version": 1,
   "why": "Harvest leads parked by harvest-autointegrate (P3619): deterministic workflow could not integrate them; agent layer reviews. Token-free, no LLM in CI.",
-  "entries": [],
-  "updatedAt": "2026-12-16T18:37:37.000Z"
+  "entries": [
+    {
+      "mfr": null,
+      "pid": "TS0046",
+      "level": "bare-pid-unresolved",
+      "retry": true,
+      "reasons": [
+        "bare productId TS0046: no manufacturerName attested in crossed sources yet; kept for retry, never invented"
+      ],
+      "evidence": [],
+      "secondOpinion": null,
+      "lead": {
+        "topic": null,
+        "post": null,
+        "author": null,
+        "url": null
+      },
+      "firstSeen": "2026-12-16T18:51:01.981Z",
+      "lastSeen": "2026-12-16T18:51:01.981Z",
+      "count": 1
+    },
+    {
+      "mfr": null,
+      "pid": "ZG-204Z",
+      "level": "bare-pid-unresolved",
+      "retry": true,
+      "reasons": [
+        "bare productId ZG-204Z: no manufacturerName attested in crossed sources yet; kept for retry, never invented"
+      ],
+      "evidence": [],
+      "secondOpinion": null,
+      "lead": {
+        "topic": null,
+        "post": null,
+        "author": null,
+        "url": null
+      },
+      "firstSeen": "2026-12-16T18:51:01.981Z",
+      "lastSeen": "2026-12-16T18:51:01.981Z",
+      "count": 1
+    }
+  ],
+  "updatedAt": "2026-12-16T18:51:01.981Z"
 }

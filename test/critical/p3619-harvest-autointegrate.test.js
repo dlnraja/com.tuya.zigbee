@@ -66,10 +66,13 @@ test('P3619 noise filtering: bare pid, covered, misattribution, malformed', () =
     { mfr: '_TZE284_abcd1234', pid: 'TS0046', status: 'missing' },
     { mfr: '_TZE284_abcd1234', pid: 'TS0046', status: 'missing' },
   ];
-  const { candidates, rejected } = H.filterCandidates(leads);
+  const { candidates, rejected, barePidLeads } = H.filterCandidates(leads);
   assert.equal(candidates.length, 1);
   assert.equal(candidates[0].mfr, '_TZE284_abcd1234');
-  assert.equal(rejected.length, 6);
+  // P3622: the bare ZG-204Z lead is no longer noise, it expands later.
+  assert.equal(barePidLeads.length, 1);
+  assert.equal(barePidLeads[0].model, 'ZG-204Z');
+  assert.equal(rejected.length, 5);
 });
 
 test('P3619 issue comment table parsing (rolling #557 comment)', () => {
@@ -270,4 +273,65 @@ test('P3621 exact-couple evidence still wins over the cross-product skip', () =>
     'fingerprint: tuya.fingerprint("TS0046", ["_TZE284_z7a2jmyy"]), model: "TS0046_remote", description: "6 button remote control", exposes: [e.action(["1_single"])]' }]);
   const d = H.decide({ mfr: '_TZE284_z7a2jmyy', pid: 'TS0046' }, index, evidence);
   assert.notEqual(d.level, 'already-covered-other-pid');
+});
+
+test('P3622 bare productId lead expands to attested manufacturerNames with characteristics', () => {
+  const { candidates, barePidLeads } = H.filterCandidates([
+    { mfr: null, pid: 'ZG-204ZL', model: null, status: 'missing' },
+    { mfr: null, pid: 'TS0046', model: null, status: 'missing' },
+  ]);
+  assert.equal(candidates.length, 0);
+  assert.equal(barePidLeads.length, 2);
+  const evidence = H.parseZhcDevices([{ name: 'hobeian.ts', text: `
+    { fingerprint: tuya.fingerprint("TS0601", ["_TZE200_3towulqd", "_TZD200_gfng0whq"]),
+      model: "ZG-204ZL", vendor: "HOBEIAN", description: "Luminance motion sensor",
+      exposes: [e.presence(), e.illuminance()] },
+    { zigbeeModel: ["TS0046"], model: "TS0046", vendor: "Tuya",
+      description: "Wireless switch with 6 buttons" },
+  ` }]);
+  const { candidates: expanded, parked } = H.expandBarePidLeads(barePidLeads, evidence);
+  assert.equal(expanded.length, 2);
+  assert.ok(expanded.every((l) => l.expandedFromBarePid === 'ZG-204ZL'));
+  assert.ok(expanded[0].characteristics[0].typeTags.includes('presence'));
+  assert.equal(parked.length, 1);
+  assert.equal(parked[0].level, 'bare-pid-unresolved');
+  assert.equal(parked[0].pid, 'TS0046');
+  assert.equal(parked[0].retry, true);
+});
+
+test('P3622 expanded absent couple integrates via sibling narrowing, covered siblings skip', () => {
+  const drivers = [
+    { id: 'presence_sensor_radar', compose: { class: 'sensor',
+      capabilities: ['alarm_motion', 'measure_luminance'],
+      zigbee: { manufacturerName: ['_TZE200_3towulqd', '_TZE200_1ibpyhdc'],
+        productId: ['TS0601', 'ZG-204ZL'] } } },
+    { id: 'climate_sensor', compose: { class: 'sensor',
+      capabilities: ['measure_temperature'],
+      zigbee: { manufacturerName: ['_TZE200_bjawzodf'], productId: ['TS0601'] } } },
+  ];
+  const index = H.indexDrivers(drivers);
+  const evidence = H.parseZhcDevices([{ name: 'hobeian.ts', text: `
+    { fingerprint: tuya.fingerprint("TS0601",
+        ["_TZE200_3towulqd", "_TZE200_1ibpyhdc", "_TZD200_gfng0whq"]),
+      model: "ZG-204ZL", description: "Luminance motion sensor",
+      exposes: [e.presence(), e.illuminance()] },
+  ` }]);
+  const { candidates: expanded } = H.expandBarePidLeads(
+    [{ mfr: null, pid: 'ZG-204ZL', status: 'missing' }], evidence);
+  const decisions = expanded.map((l) => H.decide(l, index, evidence));
+  const byMfr = Object.fromEntries(decisions.map((d) => [d.mfr, d]));
+  assert.equal(byMfr._tze200_3towulqd.action, 'skip');
+  assert.equal(byMfr._tzd200_gfng0whq.action, 'integrate');
+  assert.equal(byMfr._tzd200_gfng0whq.driver, 'presence_sensor_radar');
+});
+
+test('P3622 too-broad bare pid parks documented instead of bulk expansion', () => {
+  const mfrs = Array.from({ length: 30 }, (_, i) =>
+    `"_TZE200_${String(i).padStart(8, 'a')}"`).join(', ');
+  const evidence = H.parseZhcDevices([{ name: 'tuya.ts', text:
+    `{ fingerprint: tuya.fingerprint("TS0601", [${mfrs}]), model: "TS0601_x", description: "sensor", exposes: [e.battery()] }` }]);
+  const { candidates: expanded, parked } = H.expandBarePidLeads(
+    [{ mfr: null, pid: 'TS0601', status: 'missing' }], evidence);
+  assert.equal(expanded.length, 0);
+  assert.equal(parked[0].level, 'bare-pid-too-broad');
 });

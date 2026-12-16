@@ -3247,6 +3247,12 @@
       "pid": "TS0601",
       "driverId": "presence_sensor_radar",
       "note": "P3617 2026-12-15 Homey forum #2317 (@Thomas_Lautenbach): battery 24GHz PIR+mmWave presence sensor (Z2M PR #11141 TS0601-PIR-Sensor)"
+    },
+    {
+      "mfr": "_TZD200_gfng0whq",
+      "pid": "TS0601",
+      "driverId": "presence_sensor_radar",
+      "note": "P3619 harvest auto-integrate L1-expanded: exact couple in Zigbee2MQTT, model [ZG-204ZL] narrows TS0601 to presence_sensor_radar, type [presence, illuminance] compatible Sources: zigbee2mqtt."
     }
   ]
 }
