@@ -2,6 +2,10 @@
 // #95: TuyaDpProfileDevice `mirrors` keep an exact standard capability (read by the Matter Bridge,
 // Alexa and Google) in sync with a sub-capability, both ways, without removing the source.
 // Runs in a child process so no lib module is loaded into the shared mocha process.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it, before } = require('./_support/dual-runner');
 const assert = require('assert');
 const path = require('path');
 const { spawnSync } = require('child_process');

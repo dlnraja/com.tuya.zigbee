@@ -4,6 +4,10 @@
  * P2914 — memory leak + budget guards (Homey app heap limit ~64 MB; Bastien 1.0.161 crashed with
  * "Reached heap limit Allocation failed - JavaScript heap out of memory" on 18/10/2026).
  */
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

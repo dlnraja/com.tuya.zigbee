@@ -2,6 +2,10 @@
 /* eslint-env mocha */
 // P3064 family uplift: late optional capabilities, receive-only DP listener, TS0601 smoke/CO,
 // TOQCB2-80 breaker temperature. Sources: zigbee-herdsman-converters tuya.ts (facts only).
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const Module = require('module');
 const { EventEmitter } = require('events');

@@ -2,6 +2,10 @@
 /* eslint-env mocha */
 // P3080: SONOFF|MINI-ZBRBS gets its own driver (one couple = one driver). Source: zhc sonoff.ts
 // (windowCovering lift, coverInverted false) + interview docs/data/interviews/MINI-ZBRBS__SONOFF.json.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
