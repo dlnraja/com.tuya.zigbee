@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1714": {
+    "en": "Fixed: climate sensors and pairing and device recognition (ZG-204ZL, TS0601). Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : capteurs d'ambiance et appairage et reconnaissance des appareils (ZG-204ZL, TS0601). Et 3 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1713": {
-    "en": "New: device support (ZG-204ZL). Fixed: general reliability (TS0046) and pairing and device recognition (ZG-204ZL). Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : prise en charge des appareils (ZG-204ZL). Corrigé : fiabilité générale (TS0046) et appairage et reconnaissance des appareils (ZG-204ZL). En coulisses : tests et contrôles de publication."
+    "en": "New: device support (ZG-204ZL). Fixed: general reliability (TS0046) and pairing and device recognition (ZG-204ZL). Behind the scenes: tests and publishing checks."
   },
   "9.0.1712": {
     "en": "Fixed: general reliability (ZG-204Z), crash fixes (ZG-106Z), climate sensors & battery reporting (ZG-106Z) and lights and dimmers. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
@@ -967,14 +970,5 @@
   },
   "9.0.1695": {
     "en": "New: wall switches & Flow cards. Fixed: pairing and device recognition, crash fixes and energy meters (TS011F). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1694": {
-    "en": "Changed: keep SDM-GT extra DPs unmapped; SDM01V1-GT/SDM02V1-GT DP29 total power in plain W, DP102/103 report interval no longer ."
-  },
-  "9.0.1693": {
-    "en": "Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1692": {
-    "en": "Fixed: Flow cards. Behind the scenes: tests and publishing checks."
   }
 }
