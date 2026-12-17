@@ -1,6 +1,10 @@
 'use strict';
 // P3255e (t834u chunk 4): scraping workflows keep output in artifacts/job summary; repo commits only with vars.SCRAPE_COMMIT == '1'.
 // P3474: forum-harvest-leads uses dedicated vars.FORUM_HARVEST_COMMIT == '1' (do not turn on the global SCRAPE_COMMIT switch).
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

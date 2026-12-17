@@ -1,6 +1,10 @@
 'use strict';
 // Mail routine 01/11: every line of the Athom publish outcomes ledger must be valid JSON
 // and the processing_failed build #3688 (9.0.1606) must be recorded once.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

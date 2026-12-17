@@ -1,6 +1,10 @@
 'use strict';
 // P3133: .github/state/** is gitignored by security policy, so upstream-watch must persist its
 // ETag state through actions/cache, never through `git add` (which exits 1 on an ignored path).
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

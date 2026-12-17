@@ -1,6 +1,10 @@
 'use strict';
 /* eslint-env mocha */
 // P3243c: a post-Test write-back note is never a vague family line (P3075 ceiling); it names items + P/GH refs.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');
 const CE = require('../../scripts/automation/changelog-entry.js');
 let B = null; try { B = require('../../scripts/automation/changelog-backfill.js'); } catch (_) { B = null; }
