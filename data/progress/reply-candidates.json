@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T15:57:42.113Z",
+  "generated": "2026-12-17T11:39:01.941Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,98 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 45
+    "issues": 53
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 835,
+      "reason": "pull request"
+    },
+    {
+      "issue": 834,
+      "reason": "pull request"
+    },
+    {
+      "issue": 833,
+      "reason": "pull request"
+    },
+    {
+      "issue": 832,
+      "reason": "pull request"
+    },
+    {
+      "issue": 831,
+      "reason": "pull request"
+    },
+    {
+      "issue": 830,
+      "reason": "pull request"
+    },
+    {
+      "issue": 829,
+      "reason": "pull request"
+    },
+    {
+      "issue": 828,
+      "reason": "pull request"
+    },
+    {
+      "issue": 827,
+      "reason": "pull request"
+    },
+    {
+      "issue": 826,
+      "reason": "pull request"
+    },
+    {
+      "issue": 825,
+      "reason": "pull request"
+    },
+    {
+      "issue": 824,
+      "reason": "pull request"
+    },
+    {
+      "issue": 823,
+      "reason": "pull request"
+    },
+    {
+      "issue": 822,
+      "reason": "pull request"
+    },
+    {
+      "issue": 821,
+      "reason": "pull request"
+    },
+    {
+      "issue": 820,
+      "reason": "pull request"
+    },
+    {
+      "issue": 819,
+      "reason": "pull request"
+    },
+    {
+      "issue": 818,
+      "reason": "pull request"
+    },
+    {
+      "issue": 817,
+      "reason": "pull request"
+    },
+    {
+      "issue": 816,
+      "reason": "pull request"
+    },
+    {
+      "issue": 815,
+      "reason": "pull request"
+    },
+    {
+      "issue": 814,
+      "reason": "pull request"
+    },
     {
       "issue": 813,
       "reason": "pull request"
@@ -115,101 +203,6 @@
     {
       "issue": 759,
       "reason": "closed"
-    },
-    {
-      "issue": 768,
-      "reason": "closed"
-    },
-    {
-      "issue": 770,
-      "reason": "closed"
-    },
-    {
-      "issue": 772,
-      "reason": "closed"
-    },
-    {
-      "issue": 774,
-      "reason": "closed"
-    },
-    {
-      "issue": 16709,
-      "reason": "not found"
-    },
-    {
-      "issue": 8549,
-      "reason": "not found"
-    },
-    {
-      "issue": 3756,
-      "reason": "not found"
-    },
-    {
-      "issue": 3755,
-      "reason": "not found"
-    },
-    {
-      "issue": 2307,
-      "reason": "not found"
-    },
-    {
-      "issue": 771,
-      "about": "interrupteur, énergie, demande — `_TZ3000_lvhy15ix` `TS0003`",
-      "author": "JohnHomey",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/771",
-      "commit": "128d3634fd",
-      "commitAt": "2026-12-13T14:17:53Z",
-      "ci": "green",
-      "lastAuthor": "dlnraja",
-      "reason": "last message is from the owner"
-    },
-    {
-      "issue": 100,
-      "reason": "not found"
-    },
-    {
-      "issue": 766,
-      "reason": "pull request"
-    },
-    {
-      "issue": 760,
-      "reason": "pull request"
-    },
-    {
-      "issue": 754,
-      "reason": "pull request"
-    },
-    {
-      "issue": 2135,
-      "reason": "not found"
-    },
-    {
-      "issue": 2302,
-      "reason": "not found"
-    },
-    {
-      "issue": 751,
-      "reason": "pull request"
-    },
-    {
-      "issue": 2299,
-      "reason": "not found"
-    },
-    {
-      "issue": 750,
-      "reason": "pull request"
-    },
-    {
-      "issue": 747,
-      "reason": "pull request"
-    },
-    {
-      "issue": 746,
-      "reason": "pull request"
-    },
-    {
-      "issue": 738,
-      "reason": "pull request"
     }
   ]
 }

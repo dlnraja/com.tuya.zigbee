@@ -1905,6 +1905,30 @@
    "ref": "v26.143.0",
    "title": "v26.143.0",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.143.0"
+  },
+  {
+   "at": "2026-12-17T11:37:20.656Z",
+   "source": "deconz",
+   "kind": "commit",
+   "ref": "57cd067f2a",
+   "title": "DDF for Tuya water level sensor ME202WZ (_TZE284_mxujdmxo) (#8728)",
+   "url": "https://github.com/dresden-elektronik/deconz-rest-plugin/commit/57cd067f2a7ae4bc16a52c9ec08608ae00d1ab50"
+  },
+  {
+   "at": "2026-12-17T11:37:20.656Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "fc133edd15",
+   "title": "feat(device): use the new tinytuya preserve_spaces feature.",
+   "url": "https://github.com/make-all/tuya-local/commit/fc133edd1528f4160105c1a36d666c766bbacc44"
+  },
+  {
+   "at": "2026-12-17T11:37:20.656Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "9799f60745",
+   "title": "deps: update to tinytuya 1.22.0",
+   "url": "https://github.com/make-all/tuya-local/commit/9799f6074542584722374784d59c3991500f04ef"
   }
  ]
 }
