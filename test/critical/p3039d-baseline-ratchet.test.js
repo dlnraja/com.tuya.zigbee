@@ -10,8 +10,9 @@ const ROOT = path.join(__dirname, '..', '..');
 const base = JSON.parse(fs.readFileSync(path.join(ROOT, '.github/mfr-multi-driver-parasitic-baseline.json'), 'utf8')).parasitic;
 
 describe('P3039d parasitic baseline ratchet', () => {
-  it('never grows past 1825 combos', () => {
-    assert.ok(base.length <= 1825, `baseline grew to ${base.length}`);
+  it('never grows past 1829 combos', () => {
+    // P3627 pairing modelId lot: +4 reviewed parasitic combos (PR #823), measured 1829.
+    assert.ok(base.length <= 1829, `baseline grew to ${base.length}`);
   });
   it('HOBEIAN ZG-101ZD combos follow the pid to smart_knob_zg101zd', () => {
     const set = new Set(base);
