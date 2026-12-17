@@ -6,7 +6,7 @@
 
 | Metric | Value |
 |--------|-------|
-| Version | v9.0.1714 |
+| Version | v9.0.1715 |
 | Drivers | 479 |
 | Fingerprints | 18,960 |
 | Last Updated | 2026-12-17 |

@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1715": {
+    "en": "Changed: pacer test suite timeout 60000.",
+    "fr": "Modifié : pacer test suite timeout 60000."
+  },
   "9.0.1714": {
-    "en": "Fixed: climate sensors and pairing and device recognition (ZG-204ZL, TS0601). Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : capteurs d'ambiance et appairage et reconnaissance des appareils (ZG-204ZL, TS0601). Et 3 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "Fixed: climate sensors and pairing and device recognition (ZG-204ZL, TS0601). Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1713": {
     "en": "New: device support (ZG-204ZL). Fixed: general reliability (TS0046) and pairing and device recognition (ZG-204ZL). Behind the scenes: tests and publishing checks."
@@ -967,8 +970,5 @@
   },
   "9.0.1696": {
     "en": "Fixed: motion sensors & pairing and device recognition (ZG-204Z). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1695": {
-    "en": "New: wall switches & Flow cards. Fixed: pairing and device recognition, crash fixes and energy meters (TS011F). Behind the scenes: tests and publishing checks."
   }
 }
