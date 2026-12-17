@@ -1,6 +1,10 @@
 'use strict';
 // P3253 (KB daily 2026-11-03): two wrong-class couples moved to the driver their upstream model needs,
 // exact mfr+pid only, and pinned so the publish compactor keeps them.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const path = require('path');
 const fs = require('fs');
