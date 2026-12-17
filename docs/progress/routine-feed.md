@@ -1,14 +1,13 @@
-# Routine feed (generated 2026-12-17T17:19:01.437Z, run 50111597961, hash 5b45dd23494f)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50111597961
+# Routine feed (generated 2026-12-17T18:33:36.315Z, run 50127025154, hash 46c5ef42168b)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50127025154
 
 ## CI (latest run per workflow; red only)
-- master: tip 728298f00d by github-actions[bot] at 2026-12-17T14:35:23.000Z; in progress 1; red 1; fresh non-automation commit <2h: no
-  - RED Node 22 runtime tests run 50023125227 @87ad385b13
-  - commit 7791f502e9 github-actions[bot] 2026-12-17T11:49:16.000Z: chore(resilience): inventory + critical-first audit [skip ci]
+- master: tip 38e903d251 by github-actions[bot] at 2026-12-17T17:22:22.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
 - stable-v5: tip dbac0ad8c6 by github-actions[bot] at 2026-12-16T01:08:50.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 - bastien-home: tip edaa68bce4 by github-actions[bot] at 2026-12-16T01:07:34.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 
-## Publish: master Auto-Publish runs 24h 26 (success 23, other publish runs 25), Test write-backs 24h 1, in progress 0, slot busy
+## Publish: master Auto-Publish runs 24h 27 (success 24, other publish runs 25), Test write-backs 24h 1, in progress 0, slot busy
+- 2026-12-17T17:36:59.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 50115912233)
 - 2026-12-17T12:33:22.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 50053778175)
 - 2026-12-17T10:45:12.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 50034652974)
 - 2026-12-17T09:41:27.000Z Auto-Publish on Push master push by dlnraja: success (run 50023125427)
@@ -18,16 +17,14 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - 2026-12-17T08:58:16.000Z Auto-Publish on Push master push by dlnraja: success (run 50015424948)
 - 2026-12-17T08:58:16.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50015424796)
 - 2026-12-17T08:40:00.000Z Auto-Publish on Push master push by dlnraja: success (run 50012350964)
-- 2026-12-17T08:40:00.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50012350921)
 - Test write-back ae807f9de7 2026-12-16T23:07:12.000Z: chore(version): v9.0.1713 written back after Test [skip ci]
 - Test write-back ed2b8cabef 2026-12-16T15:53:59.000Z: chore(version): v9.0.1712 written back after Test [skip ci]
 
-## GitHub (since 2026-12-17T11:51:09.645Z)
-- open PRs 0: none
-- issue #767 upd open by jocke-sve-62: [DEVICE]
-- issue #682 upd closed by john1v: Bug: duplicate entries in manufacturer_name
-- comment on #682 by john1v 2026-12-17T12:03:18.000Z
-- comment on #767 by dlnraja (owner) 2026-12-17T08:09:17.000Z
+## GitHub (since 2026-12-17T17:19:01.437Z)
+- open PRs 1: #836 dlnraja
+- PR #836 NEW open by dlnraja: fix(767): P3634 harden sleepy-battery TX gates
+- comment on #836 by dlnraja (owner) 2026-12-17T18:27:23.000Z
+- comment on #836 by dlnraja (owner) 2026-12-17T18:21:31.000Z
 
 ## Forum 140352: highest #2322, previous feed #2322, new 0; last 8 below (NEW = past the previous feed)
 - #2315 DomLAJO 2026-12-14T16:28:29.350Z answered
