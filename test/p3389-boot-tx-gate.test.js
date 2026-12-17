@@ -1,6 +1,10 @@
 'use strict';
 // P3389 (t1023u): boot stampede guard. Fail-before: no gate, 11 devices configure reporting all at
 // once (peak 11) and ZigBeeDevice.configureAttributeReporting is the raw library method.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 require('./_support/homey-stub');
 const assert = require('assert');
 const path = require('path');

@@ -3,6 +3,10 @@
 // P2965: intentional padded manufacturerNames are accepted by the R20 identifier audit only through
 // the separate, sourced allowlist (data/rules/padded-mfr-allowlist.json) and only as the exact string
 // in the listed driver. The legacy baseline stays shrink-only.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');

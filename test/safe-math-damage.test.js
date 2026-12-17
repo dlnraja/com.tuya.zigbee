@@ -3,6 +3,10 @@
 // An old bulk "safe math" rewrite turned `(a - b) / c` into `(a - safeDivide(b), c)` (comma operator, always c),
 // `x / 1000` into `x * 1000`, and `substring(0, 4)` into `substring(0, safeMultiply(4))` (empty string -> NaN).
 // These checks keep the repaired code repaired and fail if the pattern comes back anywhere in drivers/ or lib/.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

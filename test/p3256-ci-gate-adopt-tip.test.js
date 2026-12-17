@@ -1,5 +1,9 @@
 'use strict';
 // P3256: a code-identical tip (bot [skip ci] commits) must not hold master as "superseded" forever.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const { missingCiAction } = require('../.github/scripts/athom-publish-policy.js');
 

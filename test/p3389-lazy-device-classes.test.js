@@ -2,6 +2,10 @@
 // P3389 (t1023u, p3272 Bastien OOM): device.js bodies run on first use, so ~440 drivers without a
 // paired device no longer cost class bodies + their libs at boot. Fail-before: no lazy helper, the
 // ratchet finds eager device.js files and the 66 MB boot child sees no heap difference.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 require('./_support/homey-stub');
 const assert = require('assert');
 const fs = require('fs');

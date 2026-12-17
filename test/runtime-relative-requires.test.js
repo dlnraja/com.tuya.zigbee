@@ -3,6 +3,10 @@
 // never crashes at runtime with "Cannot find module" (stable-v5 had six such holes on 2026-10-04,
 // left by partial ports). Strings inside comments are ignored. Known dead legacy paths are listed
 // below; they sit in comments or legacy code that never runs.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
