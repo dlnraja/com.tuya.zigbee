@@ -176,7 +176,7 @@ describe('P3436 refresh_status is implemented where the compose declares it (#22
     v.d.tuyaEF00Manager.requestAllDPs = async (opts) => { calls.push(opts); return true; };
     assert.strictEqual(await v.d.refreshValveStatus(), true);
     assert.strictEqual(await v.d.onMaintenanceAction({ id: 'refresh_status' }), true);
-    assert.deepStrictEqual(calls, [{ readOnly: true }, { readOnly: true }]);
+    assert.deepStrictEqual(calls, [{ readOnly: true, awake: true }, { readOnly: true, awake: true }]); // P3634 explicit refresh = awake window
     assert.deepStrictEqual(v.sent, [], 'no DP write (never DP1) on refresh');
   });
 });

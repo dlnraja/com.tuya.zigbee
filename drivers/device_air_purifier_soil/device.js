@@ -575,7 +575,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
    */
   async onWakeUp() {
     this.log('[SOIL] Device woke up - requesting all DPs');
-    await this.requestAllDPs();
+    await this.requestAllDPs({ awake: true });
   }
 
   /**
