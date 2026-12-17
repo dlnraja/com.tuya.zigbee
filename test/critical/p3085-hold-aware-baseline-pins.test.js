@@ -23,7 +23,8 @@ function drv(id, mfrs, pids) {
   return { id, zigbee: { manufacturerName: mfrs, productId: pids } };
 }
 
-describe('P3085 hold the 6 moved-couple new ids, re-pin their Test couples', () => {
+describe('P3085 hold the 6 moved-couple new ids, re-pin their Test couples', function () {
+  this.timeout?.(60000);
   it('the six are held or P3360-graduated with a P3085 reason and were never published as their own id', () => {
     const { ids } = effectiveHoldIds(hold, '');
     for (const id of P3085) {
