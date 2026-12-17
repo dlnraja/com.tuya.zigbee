@@ -1,6 +1,10 @@
 'use strict';
 /* eslint-env mocha */
 // #99 W10: per-source DP parsers return facts only (couples, DP ids, names), never throw.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const { parseZ2M, parseZHA, parseTuyaLocal, forCouple } = require('../tools/sources/dp-parsers');
 

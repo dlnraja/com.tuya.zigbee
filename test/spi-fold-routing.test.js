@@ -1,6 +1,10 @@
 'use strict';
 // SPI fold (c5def1c840, 10/10/2026): led_controller_rgb (published) serves Gledopto GL-SPI-206P couples with the SPI
 // device class; every other RGB device keeps the default class. Case variants are normalized by lowercase match.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it, after } = require('./_support/dual-runner');
 const assert = require('assert');
 const Module = require('module');
 const path = require('path');

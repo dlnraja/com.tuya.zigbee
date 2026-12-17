@@ -2,6 +2,10 @@
 // P3389 (t1023u, lead 5 bounded everything): per-device-id maps in UniversalThrottleManager grew for
 // the life of the app (one entry per device id ever seen: deleted / re-paired / phantom ids).
 // Fail-before: 1000 ids leave 1000 semaphore entries and 1000 TX trackers after cleanup().
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const path = require('path');
 

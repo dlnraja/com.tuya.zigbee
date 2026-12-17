@@ -2,6 +2,10 @@
 // PCr2-2 (W5) and PCr2-4: normalized interview facts feed the native matrix (Green Power 0x0021,
 // SONOFF 0xFC57, Philips 0xFC00 ...), the W5 audit tool runs, and the one exact couple applied
 // from it (eWeLight TS0502B -> light_cct_ts0502b) is present. File reads happen inside the tests.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
