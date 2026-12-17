@@ -1,50 +1,86 @@
 {
- "version": 1,
- "why": "Pairing productId audit baseline (P3627, Dylan 2026-12-17): Homey matches manufacturerName x productId at pairing; harvest pushes historically declared the fingerprint pid (e.g. TS0601) without the commercial modelId form (e.g. ZG-204ZL/HS204ZL) attested by zhc zigbeeModel/whiteLabel. scripts/autonomy/pairing-productid-audit.js recomputes gaps from zhc src/devices/*.ts; this ledger is the ratchet baseline for the autonomous loop, gaps may only shrink. Raw gaps include false positives (mfr declared in a neighbouring driver, whiteLabel window bleed) that the agent layer must judge before completing; never invent a couple.",
+ "version": 2,
+ "why": "Pairing productId audit baseline (P3627, hardened P3631, Dylan 2026-12-17): Homey matches manufacturerName x productId at pairing; harvest pushes historically declared the fingerprint pid (e.g. TS0601) without the commercial modelId form (e.g. ZG-204ZL/HS204ZL) attested by zhc zigbeeModel/whiteLabel. scripts/autonomy/pairing-productid-audit.js recomputes gaps from zhc src/devices/*.ts; this ledger is the ratchet baseline for the autonomous loop, gaps may only shrink. Report-only: the agent layer judges each lot, never invent a couple.",
+ "method": "P3631 definition-block parse of zhc (brace-matched, no character windows, no neighbour bleed); pid proposed only where its manufacturerName pre-exists in the driver; class control description family vs driver class/capabilities/id (incoherent or unknown parked with reason, gang mismatch parked); multi-mfr zigbeeModel forms attach only on single-mfr definition or exact mfr-suffix correlation, else parked ambiguous; whiteLabel without explicit mfr list is not evidence; synthetic manufacturerNames parked malformed; every new dual-home couple and parasite-risk addition (manufacturerName list > 400 or generic brand mfr) flagged review-required, never silently baselined; proposal lots capped at 40 pid couples, overflow parked lot-cap.",
  "generatedAt": "2026-12-17",
  "zhcCommit": "b4e2767",
- "gapCouples": 553,
- "driversWithGaps": 107,
+ "gapCouples": 875,
+ "proposedGapCouples": 522,
+ "driversWithGaps": 144,
+ "missingPidCouples": 1696,
+ "proposedPidCouples": 545,
+ "parkedPidCouples": 1151,
+ "reviewPidCouples": 1377,
+ "reasonHistogram": {
+  "malformed-mfr": 28,
+  "parasite-risk": 1349,
+  "zigbee-model-ambiguous-multi-mfr": 560,
+  "class-incoherent": 399,
+  "dual-home": 107,
+  "class-review": 63,
+  "class-unknown": 198,
+  "gang-mismatch": 21
+ },
  "topDrivers": [
   [
-   "climate_sensor",
-   71
+   "curtain_motor",
+   98
   ],
   [
-   "device_radiator_valve",
-   44
+   "climate_sensor",
+   85
   ],
   [
    "switch_1gang",
-   31
+   61
   ],
   [
-   "switch_2gang",
-   25
+   "device_radiator_valve",
+   46
+  ],
+  [
+   "light_bulb_rgb_rgbw",
+   33
   ],
   [
    "presence_sensor_radar",
-   23
+   29
   ],
   [
    "switch_3gang",
-   22
+   27
   ],
   [
-   "curtain_motor",
+   "wall_dimmer_tuya",
    21
   ],
   [
-   "thermostat_tuya_dp",
-   11
+   "radiator_valve",
+   19
   ],
   [
-   "plug_energy_monitor",
-   10
+   "switch_2gang",
+   18
   ],
   [
    "switch_4gang",
-   10
+   18
+  ],
+  [
+   "light_rgbcct_ts0505b",
+   13
+  ],
+  [
+   "soil_sensor",
+   12
+  ],
+  [
+   "bulb_rgbw",
+   11
+  ],
+  [
+   "button_wireless_4",
+   11
   ],
   [
    "tunable_bulb_E14",
@@ -55,11 +91,23 @@
    9
   ],
   [
-   "button_wireless_2",
+   "dimmer_wall_1gang",
    9
   ],
   [
-   "soil_sensor",
+   "sensor_motion_presence",
+   9
+  ],
+  [
+   "switch_wall_6gang",
+   9
+  ],
+  [
+   "thermostat_tuya_dp",
+   9
+  ],
+  [
+   "water_leak_sensor_tuya",
    9
   ],
   [
@@ -67,46 +115,85 @@
    9
   ],
   [
-   "sensor_motion_presence",
+   "curtain_motor_shutter",
    8
   ],
   [
-   "bulb_dimmable",
-   7
-  ],
-  [
-   "smoke_sensor_ts0601_dp",
-   7
-  ],
-  [
-   "usb_outlet_advanced",
-   7
-  ],
-  [
-   "wall_dimmer_tuya",
-   7
-  ],
-  [
-   "wall_switch_3gang_1way",
-   7
-  ],
-  [
-   "button_wireless_4",
-   6
-  ],
-  [
-   "plug_smart",
-   6
-  ],
-  [
-   "radiator_valve",
-   6
-  ],
-  [
-   "thermostatic_radiator_valve",
-   6
+   "generic_tuya",
+   8
   ]
  ],
+ "byFamily": {
+  "climate_sensor": {
+   "gapCouples": 85,
+   "proposedGapCouples": 37,
+   "proposedPidCouples": 37,
+   "parkedPidCouples": 71
+  },
+  "device_radiator_valve": {
+   "gapCouples": 46,
+   "proposedGapCouples": 38,
+   "proposedPidCouples": 38,
+   "parkedPidCouples": 53
+  },
+  "switch_1gang": {
+   "gapCouples": 61,
+   "proposedGapCouples": 37,
+   "proposedPidCouples": 37,
+   "parkedPidCouples": 28
+  },
+  "switch_2gang": {
+   "gapCouples": 18,
+   "proposedGapCouples": 16,
+   "proposedPidCouples": 17,
+   "parkedPidCouples": 3
+  },
+  "switch_3gang": {
+   "gapCouples": 27,
+   "proposedGapCouples": 22,
+   "proposedPidCouples": 22,
+   "parkedPidCouples": 5
+  },
+  "presence_sensor_radar": {
+   "gapCouples": 29,
+   "proposedGapCouples": 14,
+   "proposedPidCouples": 14,
+   "parkedPidCouples": 16
+  },
+  "curtain_motor": {
+   "gapCouples": 98,
+   "proposedGapCouples": 38,
+   "proposedPidCouples": 40,
+   "parkedPidCouples": 417
+  },
+  "thermostat_tuya_dp": {
+   "gapCouples": 9,
+   "proposedGapCouples": 2,
+   "proposedPidCouples": 3,
+   "parkedPidCouples": 7
+  },
+  "plug_energy_monitor": {
+   "gapCouples": 7,
+   "proposedGapCouples": 7,
+   "proposedPidCouples": 7,
+   "parkedPidCouples": 0
+  },
+  "soil_sensor": {
+   "gapCouples": 12,
+   "proposedGapCouples": 4,
+   "proposedPidCouples": 5,
+   "parkedPidCouples": 17
+  }
+ },
+ "previousLedger": {
+  "version": 1,
+  "gapCouples": 553,
+  "missingPidCouples": 649,
+  "survivorsProposedPidCouples": 310,
+  "parkedPidCouples": 245,
+  "goneBleedPidCouples": 94,
+  "note": "P3627 window parser: 94 pid couples were neighbour-definition bleed (e.g. TS0224 attached to _TZ3000_fa9mlvja), 245 survive only as parked with a documented reason, 310 remain proposed. Hardened parser also finds evidence the windows missed (fingerprint array forms, whiteLabels beyond 2500 chars), hence the larger raw gap count with verdicts."
+ },
  "treatedLotP3627": [
   "presence_sensor_radar HS204ZX/HS204ZV",
   "contact_sensor_zigbee ZG-102ZL",
@@ -126,5 +213,6 @@
   "soil_sensor remainder",
   "thermostat_tuya_dp",
   "plug_energy_monitor"
- ]
+ ],
+ "lotRule": "Lots capped at 40 proposed pid couples, deterministic order, every reviewRequired entry (dual-home, parasite-risk, class-review) judged and documented by the agent layer before applying; baselines never raised silently."
 }
