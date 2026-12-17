@@ -2,6 +2,10 @@
 // Local backports of zigbee-clusters 3.x (Time cluster attributes) and homey-zigbeedriver 2.2.18
 // (finite transition durations, dim read-back race) while the app stays on 2.6.0 / 2.2.17 for
 // Homey firmware >= 12.2.0 (Node 16/18). Runs in a child process: no lib module is loaded here.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it, before } = require('./_support/dual-runner');
 const assert = require('assert');
 const path = require('path');
 const { spawnSync } = require('child_process');

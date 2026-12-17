@@ -25,16 +25,21 @@ describe('P3057-3 node:test strict runner', () => {
     assert.ok(S.NODE_TEST_RE.test("const { describe, it } = require('../_support/dual-runner');"));
     assert.ok(S.NODE_TEST_RE.test("const { describe, it } = require('./_support/dual-runner');"));
     assert.ok(!S.NODE_TEST_RE.test("describe('x', () => { it('y', () => {}); });"));
+    // Bare example: synthetic fixture. The example used to rotate through real
+    // bare mocha-global files as conversion batches landed (ai-quota-guard,
+    // then compact-zigbee-priority, then zigbee-resilience); P3632 converted
+    // the last of them, so no real bare describe/it file remains to point at.
+    const bareDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3057-bare-'));
+    const bareFile = path.join(bareDir, 'bare-mocha-global.test.js');
+    fs.writeFileSync(bareFile, "describe('x', () => { it('y', () => {}); });\n");
     const picked = S.nodeTestFiles([
       path.join(ROOT, 'test/p3192-aao3yzhs-battery.test.js'),
       path.join(ROOT, 'test/critical/p3320-shipped-latin1-assets.test.js'),
-      // Bare example, rotated as batches convert files: zigbee-resilience
-      // is still bare mocha-global (compact-zigbee-priority was converted to dual-runner).
-      path.join(ROOT, 'test/zigbee-resilience.test.js'),
+      bareFile,
     ]);
     assert.ok(picked.some((f) => f.endsWith('p3192-aao3yzhs-battery.test.js')), 'dual-runner file picked up');
     assert.ok(picked.some((f) => f.endsWith('p3320-shipped-latin1-assets.test.js')), 'dual-runner file picked up');
-    assert.ok(!picked.some((f) => f.endsWith('zigbee-resilience.test.js')), 'bare mocha-global file excluded');
+    assert.ok(!picked.some((f) => f.endsWith('bare-mocha-global.test.js')), 'bare mocha-global file excluded');
   });
 
   it('a new failure fails, a baselined one is tolerated, a passing baselined one is stale', () => {
