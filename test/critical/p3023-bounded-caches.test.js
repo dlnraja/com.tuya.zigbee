@@ -24,7 +24,11 @@ function mkDev(i = 0) {
   };
 }
 
-describe('P3023 bounded caches', () => {
+describe('P3023 bounded caches', function () {
+  // P3630: real-timer pacer test (2-20 ms timers, <100 ms nominal) timed out at the
+  // 10000 ms mocha default under CI load (Autonomous review #681, master 8ceb9269);
+  // same suite-timeout precedent as P3070/P3085. Pacer code unchanged since 2026-11-15.
+  this.timeout?.(60000);
   it('RawFrameDeduplicator: clamps an oversized maxCacheSize and stays ≤ cap under random frames', () => {
     const d = new RFD({ maxCacheSize: 500 });
     assert.strictEqual(d.maxCacheSize, RFD.DEFAULT_MAX_KEYS);
