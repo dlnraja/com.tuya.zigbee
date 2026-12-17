@@ -3,13 +3,13 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "7791f502e9",
+    "sha": "728298f00d",
     "by": "github-actions[bot]",
-    "at": "2026-12-17T11:49:16.000Z",
-    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+    "at": "2026-12-17T14:35:23.000Z",
+    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
    },
-   "workflows_seen": 37,
-   "in_progress": 4,
+   "workflows_seen": 60,
+   "in_progress": 1,
    "red": [
     {
      "workflow": "Node 22 runtime tests",
@@ -25,58 +25,16 @@
    ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 11,
+    "noise_automation_commits": 9,
     "non_automation": [
      {
       "sha": "7791f502e9",
       "by": "github-actions[bot]",
       "at": "2026-12-17T11:49:16.000Z",
       "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
-     },
-     {
-      "sha": "355e79617b",
-      "by": "github-actions[bot]",
-      "at": "2026-12-17T09:58:27.000Z",
-      "subject": "v9.0.1717: 479 drivers, 4417 FPs [skip ci]"
-     },
-     {
-      "sha": "87ad385b13",
-      "by": "dlnraja",
-      "at": "2026-12-17T09:41:23.000Z",
-      "subject": "Merge PR #835: test: P3632 convert last 6 bare-mocha files to dual-runner (batch 6, bare=0)"
-     },
-     {
-      "sha": "a1307e942a",
-      "by": "dlnraja",
-      "at": "2026-12-17T09:39:46.000Z",
-      "subject": "test: P3632 convert last 6 bare-mocha files to dual-runner (batch 6, bare=0)"
-     },
-     {
-      "sha": "e6f565414b",
-      "by": "dlnraja",
-      "at": "2026-12-17T09:32:46.000Z",
-      "subject": "Merge PR #834: test: P3632 convert 30 bare-mocha files to dual-runner (batch 5)"
-     },
-     {
-      "sha": "f840a974b7",
-      "by": "dlnraja",
-      "at": "2026-12-17T09:31:39.000Z",
-      "subject": "test: P3632 convert 30 bare-mocha files to dual-runner (batch 5)"
-     },
-     {
-      "sha": "c6c04aa74b",
-      "by": "github-actions[bot]",
-      "at": "2026-12-17T09:18:52.000Z",
-      "subject": "v9.0.1716: 479 drivers, 4417 FPs [skip ci]"
-     },
-     {
-      "sha": "b8ceb7ef6f",
-      "by": "dlnraja",
-      "at": "2026-12-17T08:58:12.000Z",
-      "subject": "Merge PR #833: test: P3632 convert 30 bare-mocha files to dual-runner (batch 4)"
      }
     ],
-    "fresh_2h": true
+    "fresh_2h": false
    }
   },
   "stable-v5": {
@@ -117,6 +75,16 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 50053778175,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-17T12:33:22.000Z"
+   },
    {
     "run_id": 50034652974,
     "workflow": "Auto-Publish on Push",
@@ -346,24 +314,14 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-17T05:41:22.000Z"
-   },
-   {
-    "run_id": 49981185689,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T05:08:15.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 30,
-   "auto_publish_success_24h": 27,
-   "other_master_publish_runs_24h": 28,
+   "auto_publish_runs_24h": 26,
+   "auto_publish_success_24h": 23,
+   "other_master_publish_runs_24h": 25,
    "in_progress": 0,
-   "test_writebacks_24h": 2,
+   "test_writebacks_24h": 1,
    "test_writebacks_48h": [
     {
      "sha": "ae807f9de7",
@@ -381,63 +339,9 @@
   }
  },
  "github": {
-  "since": "2026-12-16T21:52:16.482Z",
+  "since": "2026-12-17T11:51:09.645Z",
   "open_prs": [],
   "changed_issues": [
-   {
-    "number": 835,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "test: P3632 convert last 6 bare-mocha files to dual-runner (batch 6, bare=0)",
-    "comments": 1
-   },
-   {
-    "number": 834,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "test: P3632 convert 30 bare-mocha files to dual-runner (batch 5)",
-    "comments": 1
-   },
-   {
-    "number": 833,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "test: P3632 convert 30 bare-mocha files to dual-runner (batch 4)",
-    "comments": 1
-   },
-   {
-    "number": 832,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "test: P3632 convert 30 bare-mocha files to dual-runner (batch 3) + rotate bare example",
-    "comments": 1
-   },
-   {
-    "number": 831,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "test: P3633 dual-runner 60s mocha suite default, forward timeout options",
-    "comments": 1
-   },
-   {
-    "number": 830,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "test: P3632 convert 30 bare-mocha files to dual-runner (batch 2)",
-    "comments": 1
-   },
    {
     "number": 767,
     "pr": false,
@@ -448,160 +352,21 @@
     "comments": 10
    },
    {
-    "number": 829,
-    "pr": true,
-    "new": true,
+    "number": 682,
+    "pr": false,
+    "new": false,
     "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(767): P3631 stop forced magic-query TX storm at sleepy battery sensors",
-    "comments": 1
-   },
-   {
-    "number": 828,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3631 harden pairing productId audit before big lots",
-    "comments": 1
-   },
-   {
-    "number": 827,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3630 P3023 pacer test suite timeout (CI load flake)",
-    "comments": 1
-   },
-   {
-    "number": 826,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3629 strict pairing lot gates (soil HS303Z regex, parasitic ratchet 1829)",
-    "comments": 1
-   },
-   {
-    "number": 825,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3628 tolerate unavailable firmware OTA index",
-    "comments": 1
-   },
-   {
-    "number": 824,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3627 baseline test timeouts for app.json CLI suites",
-    "comments": 1
-   },
-   {
-    "number": 823,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3627 parasitic baseline for pairing modelId forms",
-    "comments": 1
-   },
-   {
-    "number": 822,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3627 native-matrix reviewed duals for pairing forms",
-    "comments": 1
-   },
-   {
-    "number": 821,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3627 collision baseline dual-home pairing forms",
-    "comments": 1
-   },
-   {
-    "number": 820,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(drivers): P3627 pairing productId audit lot + guard",
-    "comments": 1
-   },
-   {
-    "number": 819,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(ci): P3626 manifest budget parasites to measured 65906",
-    "comments": 1
-   },
-   {
-    "number": 818,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(drivers): P3626 ZG-204ZL pairing productId forms",
-    "comments": 1
+    "by": "john1v",
+    "title": "Bug: duplicate entries in manufacturer_name",
+    "comments": 11
    }
   ],
   "new_comments": [
    {
-    "number": 835,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T09:41:27.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 834,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T09:32:50.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 833,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T08:58:15.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 832,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T08:40:00.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 831,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T08:26:04.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 830,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T08:16:11.000Z",
+    "number": 682,
+    "by": "john1v",
+    "own": false,
+    "at": "2026-12-17T12:03:18.000Z",
     "mfrs": [],
     "pids": []
    },
@@ -612,110 +377,6 @@
     "at": "2026-12-17T08:09:17.000Z",
     "mfrs": [],
     "pids": []
-   },
-   {
-    "number": 829,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T07:57:27.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 828,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T07:53:25.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 827,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T07:34:37.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 826,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T06:48:14.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 767,
-    "by": "jocke-sve-62",
-    "own": false,
-    "at": "2026-12-17T06:11:38.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 825,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T05:41:22.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 824,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T05:08:15.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 823,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T00:36:28.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 822,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T23:55:24.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 821,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T23:49:35.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 820,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T23:44:56.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 819,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T23:39:52.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 818,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-16T23:33:13.000Z",
-    "mfrs": [],
-    "pids": []
    }
   ]
  },
@@ -723,56 +384,8 @@
   "topic": 140352,
   "highest_post": 2322,
   "last_posted_at": "2026-12-17T08:09:49.215Z",
-  "prev_highest": 2319,
-  "new_since_prev": [
-   {
-    "n": 2320,
-    "by": "dlnraja",
-    "at": "2026-12-16T23:26:06.880Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2321,
-    "by": "dlnraja",
-    "at": "2026-12-17T07:19:41.516Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2322,
-    "by": "dlnraja",
-    "at": "2026-12-17T08:09:49.215Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZE200_juzago6i",
-     "_TZD200_gfng0whq"
-    ],
-    "pids": [],
-    "models": [
-     "ZG-204Z",
-     "ZG-204ZL",
-     "ZG-102ZL",
-     "ZG-101Z"
-    ],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
+  "prev_highest": 2322,
+  "new_since_prev": [],
   "recent": [
    {
     "n": 2315,
@@ -893,7 +506,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-17T11:51:09.645Z"
+  "checked_before": "2026-12-17T17:19:01.437Z"
  },
  "athom": {
   "available": true,
@@ -982,13 +595,13 @@
    "stable-v5": "success"
   }
  },
- "generated_at": "2026-12-17T11:51:09.645Z",
+ "generated_at": "2026-12-17T17:19:01.437Z",
  "source": {
-  "run_id": "50045887273",
+  "run_id": "50111597961",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "0f45b83e5b",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50045887273",
+  "workflow_sha": "728298f00d",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50111597961",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -996,5 +609,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "72354e8b6d14"
+ "content_hash": "5b45dd23494f"
 }
