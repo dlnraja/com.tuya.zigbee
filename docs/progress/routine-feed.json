@@ -3,37 +3,18 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "728298f00d",
+    "sha": "38e903d251",
     "by": "github-actions[bot]",
-    "at": "2026-12-17T14:35:23.000Z",
-    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
+    "at": "2026-12-17T17:22:22.000Z",
+    "subject": "chore(feed): routine feed (no AI) [auto:routine-feed] [skip ci]"
    },
-   "workflows_seen": 60,
+   "workflows_seen": 54,
    "in_progress": 1,
-   "red": [
-    {
-     "workflow": "Node 22 runtime tests",
-     "run_id": 50023125227,
-     "sha": "87ad385b13",
-     "on_tip": false,
-     "created_at": "2026-12-17T09:41:27.000Z",
-     "event": "push",
-     "actor": "dlnraja",
-     "failed_job": "strict",
-     "failed_step": "node:test strict (P3057-3)"
-    }
-   ],
+   "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 9,
-    "non_automation": [
-     {
-      "sha": "7791f502e9",
-      "by": "github-actions[bot]",
-      "at": "2026-12-17T11:49:16.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
-     }
-    ],
+    "noise_automation_commits": 4,
+    "non_automation": [],
     "fresh_2h": false
    }
   },
@@ -75,6 +56,16 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 50115912233,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-17T17:36:59.000Z"
+   },
    {
     "run_id": 50053778175,
     "workflow": "?? Auto-Fix + Publish Pipeline",
@@ -304,21 +295,11 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-17T05:41:22.000Z"
-   },
-   {
-    "run_id": 49985684324,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T05:41:22.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 26,
-   "auto_publish_success_24h": 23,
+   "auto_publish_runs_24h": 27,
+   "auto_publish_success_24h": 24,
    "other_master_publish_runs_24h": 25,
    "in_progress": 0,
    "test_writebacks_24h": 1,
@@ -339,42 +320,41 @@
   }
  },
  "github": {
-  "since": "2026-12-17T11:51:09.645Z",
-  "open_prs": [],
+  "since": "2026-12-17T17:19:01.437Z",
+  "open_prs": [
+   {
+    "number": 836,
+    "by": "dlnraja",
+    "draft": false,
+    "base": "master",
+    "updated_at": "2026-12-17T18:27:23Z"
+   }
+  ],
   "changed_issues": [
    {
-    "number": 767,
-    "pr": false,
-    "new": false,
+    "number": 836,
+    "pr": true,
+    "new": true,
     "state": "open",
-    "by": "jocke-sve-62",
-    "title": "[DEVICE]",
-    "comments": 10
-   },
-   {
-    "number": 682,
-    "pr": false,
-    "new": false,
-    "state": "closed",
-    "by": "john1v",
-    "title": "Bug: duplicate entries in manufacturer_name",
-    "comments": 11
+    "by": "dlnraja",
+    "title": "fix(767): P3634 harden sleepy-battery TX gates",
+    "comments": 2
    }
   ],
   "new_comments": [
    {
-    "number": 682,
-    "by": "john1v",
-    "own": false,
-    "at": "2026-12-17T12:03:18.000Z",
+    "number": 836,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-17T18:27:23.000Z",
     "mfrs": [],
     "pids": []
    },
    {
-    "number": 767,
+    "number": 836,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-17T08:09:17.000Z",
+    "at": "2026-12-17T18:21:31.000Z",
     "mfrs": [],
     "pids": []
    }
@@ -506,7 +486,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-17T17:19:01.437Z"
+  "checked_before": "2026-12-17T18:33:36.315Z"
  },
  "athom": {
   "available": true,
@@ -595,13 +575,13 @@
    "stable-v5": "success"
   }
  },
- "generated_at": "2026-12-17T17:19:01.437Z",
+ "generated_at": "2026-12-17T18:33:36.315Z",
  "source": {
-  "run_id": "50111597961",
+  "run_id": "50127025154",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "728298f00d",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50111597961",
+  "workflow_sha": "38e903d251",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50127025154",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -609,5 +589,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "5b45dd23494f"
+ "content_hash": "46c5ef42168b"
 }
