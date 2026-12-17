@@ -5,6 +5,10 @@
  * Before: +13.6 MB per 100 events (diagnostic log ring 2000/device, cons strings) and 150 intervals left
  * after delete (telemetry estimator attached via record(), duplicate DynamicCapabilityManager).
  */
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const path = require('path');
 const { execFileSync } = require('child_process');

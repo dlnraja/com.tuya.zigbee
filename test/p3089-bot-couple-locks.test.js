@@ -2,6 +2,10 @@
 /* eslint-env mocha */
 // P3089: the 9.0.1604 publish bot re-added HOBEIAN on sensor_contact_zigbee (old p61 re-inject rule, against the
 // P3077 batch 2 move) and "sonoff" next to SONOFF on the dedicated MINI-ZBRBS driver (case-variant pass).
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');

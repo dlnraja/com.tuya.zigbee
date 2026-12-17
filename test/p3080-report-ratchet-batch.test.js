@@ -1,6 +1,10 @@
 'use strict';
 // P3080 item 4 (t585u): issue and forum titles are summarised with topicOf instead of copied,
 // and the report ratchet baseline went from 21 quoting scripts down to 1.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

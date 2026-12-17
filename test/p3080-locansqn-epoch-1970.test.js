@@ -2,6 +2,10 @@
 // P3080 (task:next-08): _TZE200/_TZE284_locansqn (SZ-T04 / TH01Z LCD clock) answer time requests with
 // [UTC][Local] seconds since 1970. Sources: Z2M nous.ts tuyaBase timeStart "1970" and Johan
 // lcdtemphumidsensor_3 syncTuyaTime (UTC first, Date.now()/1000). Other LCD sensors keep epoch 2000.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const F = require('../lib/tuya/TuyaTimeSyncFormats');
 const DB = require('../lib/tuya/MCUFormatDatabase');
