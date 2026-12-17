@@ -108,7 +108,7 @@ describe('P3438 water_valve_smart read-only refresh flow action (forum 140352 #2
     const start = src.indexOf('async refreshValveStatus()');
     assert.ok(start > 0);
     const body = src.slice(start, src.indexOf('\n  }\n', start));
-    assert.ok(/requestAllDPs\(\{ readOnly: true \}\)/.test(body));
+    assert.ok(/requestAllDPs\(\{ readOnly: true, awake: true \}\)/.test(body));
     assert.ok(!/sendDP|sendEf00DpMaxFallback|setValve/.test(body));
   });
 });

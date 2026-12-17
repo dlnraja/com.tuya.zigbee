@@ -41,7 +41,7 @@ describe('P3286 intake couples', () => {
   it('FrankEver FK_V02 exposes DP102 and keeps DP9 and DP101 internal', () => {
     const src = read('drivers/water_valve_smart/device.js');
     assert.match(src, /102:\s*\{[^}]*capability:\s*'valve_position'/);
-    assert.match(src, /requestAllDPs\(\{\s*readOnly:\s*true\s*\}\)/);
+    assert.match(src, /requestAllDPs\(\{\s*readOnly:\s*true,\s*awake:\s*true\s*\}\)/);
     assert.match(src, /9:\s*\{[^}]*capability:\s*null/);
     assert.match(src, /101:\s*\{[^}]*capability:\s*null/);
     const position = tuyaPosition(100);
