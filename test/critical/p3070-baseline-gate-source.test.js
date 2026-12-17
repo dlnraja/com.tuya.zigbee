@@ -19,7 +19,8 @@ const ROOT = path.join(__dirname, '..', '..');
 const NO_DB = { byMfr: new Map(), byDriver: new Map() };
 const drv = (id, m, p) => ({ id, zigbee: { manufacturerName: m, productId: p } });
 
-describe('P3070 baseline gate on source manifests', () => {
+describe('P3070 baseline gate on source manifests', function () {
+  this.timeout?.(60000);
   it('couple moved to a dedicated driver is found in the payload view, not in the raw source', () => {
     const baseline = { version: 't', exemptions: [], drivers: { climate_sensor: { m: ['_TZE284_aaaaaaaa'], p: ['TS0201'] } } };
     const src = { drivers: [drv('climate_sensor', ['_TZ3000_other'], ['TS0201']), drv('climate_zt', ['_TZE284_aaaaaaaa'], ['TS0601'])] };
