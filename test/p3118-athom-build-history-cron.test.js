@@ -1,5 +1,9 @@
 'use strict';
 // P3118: athom-build-history must run on its own (daily cron), read-only, honour the kill switch.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');

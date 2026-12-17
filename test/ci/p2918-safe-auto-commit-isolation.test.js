@@ -1,6 +1,10 @@
 'use strict';
 // P2918: safe-auto-commit judges the staged change alone; unrelated unstaged edits left by
 // earlier steps of the same job are set aside during the gate and restored afterwards.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it, before, after } = require('../_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');

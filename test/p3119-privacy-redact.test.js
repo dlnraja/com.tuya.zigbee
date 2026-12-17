@@ -1,5 +1,9 @@
 'use strict';
 // P3119: privacy redaction keeps placeholders stable per entity and leaves technical facts intact.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const { redact } = require('../scripts/ci/privacy-redact');
 describe('P3119 privacy-redact', () => {

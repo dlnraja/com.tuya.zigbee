@@ -1,6 +1,10 @@
 'use strict';
 // P2906–P2909 (2026-10-20): shared rules-gates in the publish paths + unified-ci, own-repo history
 // sweep, ledger intake for diagnostics and forum posts, forum catch-up past lastSeen.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');
