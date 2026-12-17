@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1717": {
+    "en": "v9.0.1717: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
+    "fr": "v9.0.1717 : Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+  },
   "9.0.1716": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1715": {
     "en": "Changed: pacer test suite timeout 60000."
@@ -967,8 +970,5 @@
   },
   "9.0.1698": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1697": {
-    "en": "Fixed: general reliability (TS0003, TS011F)."
   }
 }

@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1715] - 2026-12-17
+## [9.0.1716] - 2026-12-17
+
+Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
+---
+
+ [9.0.1715] - 2026-12-17
 
 Changed: pacer test suite timeout 60000.
 ---
