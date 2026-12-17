@@ -22,7 +22,8 @@ const compose = JSON.parse(
 );
 
 // P3019: Arteco = Z2M ZS-SF00 soil fertility sensor (modelID "Arteco", manufacturerName "A89G12C").
-const SOIL_PID_RE = /^(ts0601|zg-303z|zg-303zl|ay-303z|ay-302z|cs-201z|sgs02z|sg502z|arteco)$/i;
+// P3627: HS303Z = HOBEIAN white-label soil modelId attested in Z2M hobeian.ts, added for pairing recognition.
+const SOIL_PID_RE = /^(ts0601|zg-303z|zg-303zl|ay-303z|ay-302z|cs-201z|sgs02z|sg502z|hs303z|arteco)$/i;
 
 describe('P2811 soil QT-07S / AOYAN clusters + couples', () => {
   it('locks myd45weu + TS0601 and AOYAN + AY-303Z on soil_sensor', () => {
