@@ -1,6 +1,10 @@
 'use strict';
 /* eslint-env mocha */
 // P3196: git-push-retry re-checks the 15-min master gap after fetch/rebase and waits instead of pushing.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it, before, after } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');

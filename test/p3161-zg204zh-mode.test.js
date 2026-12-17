@@ -1,5 +1,9 @@
 'use strict';
 // P3161: ZG-204ZH DP112 has its own mode dropdown (Z2M hobeian.ts: pir_and_radar=0, pir_or_radar=1, only_radar=2).
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const path = require('path');
 const configs = require('../drivers/presence_sensor_radar/configs.js');

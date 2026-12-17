@@ -1,6 +1,10 @@
 'use strict';
 // P3219: fetch-diags privacy gate failed (secret-assignment) because a secret key glued to a KEEP_TECH
 // token (measure_/alarm_/_TZE...) escaped redact(); the gate then saw it. Redactor must close that gap.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const p = require('../.github/scripts/privacy-redactor.js');
 

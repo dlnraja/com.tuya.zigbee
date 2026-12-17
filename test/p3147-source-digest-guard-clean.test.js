@@ -2,6 +2,10 @@
 // P3147 (01/11/2026 Paris): scripts/lib/source-digest.js must stay at 0 house-data hits for the P3120 guard.
 // Its inline ROOM_RE fallback used to name the owner on the same line as the room words, so the guard counted
 // every room word of the regex itself (11 > baseline 0, code-quality run 41306600547).
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

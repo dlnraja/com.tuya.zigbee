@@ -3,6 +3,10 @@
 // homey-app-diag/<uuid>.json whose uuid was already our own alias "[REDACTED_UUID:<hash>]" (gate read
 // "UUID:<hash>" as a secret), and redact() of a raw uuid produced the broken "[REDACTED_UUID:[REDACTED_SECRET]".
 // Also: c6d8ee46 is a forum post id, not a diag -> nonDiag, never found:false.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');
