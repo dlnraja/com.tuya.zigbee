@@ -46,7 +46,7 @@ describe('P3287 forum 140352 week couples', () => {
     assert.deepStrictEqual(owners('_tze200_1n2zev06'), ['water_valve_smart']);
     const src = fs.readFileSync(path.join(ROOT, 'drivers/water_valve_smart/device.js'), 'utf8');
     assert.match(src, /102:\s*\{[^}]*capability:\s*'valve_position'/);
-    assert.match(src, /requestAllDPs\(\{\s*readOnly:\s*true\s*\}\)/);
+    assert.match(src, /requestAllDPs\(\{\s*readOnly:\s*true,\s*awake:\s*true\s*\}\)/);
     assert.match(src, /9:\s*\{[^}]*capability:\s*null/);
     assert.match(src, /101:\s*\{[^}]*capability:\s*null/);
     const mgr = fs.readFileSync(path.join(ROOT, 'lib/tuya/TuyaEF00Manager.js'), 'utf8');
@@ -71,7 +71,7 @@ describe('P3287 forum 140352 week couples', () => {
     assert.match(src, /transform:\s*tuyaPercentToValvePosition/);
     assert.match(src, /27:\s*\{[^}]*internal:\s*'power_off_state'/);
     assert.match(src, /refreshValveStatus\(/);
-    assert.match(src, /requestAllDPs\(\{\s*readOnly:\s*true\s*\}\)/);
+    assert.match(src, /requestAllDPs\(\{\s*readOnly:\s*true,\s*awake:\s*true\s*\}\)/);
     assert.match(src, /_triggerAppLevelButtonFlows\(\)\s*\{/);
     assert.match(src, /sendEf00DpMaxFallback\(this, 101,/);
     const fk = src.split('if (this.isFrankeverFkV02)')[1].split('if (this.isFrankeverFkBv05)')[0];

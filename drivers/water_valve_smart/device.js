@@ -324,7 +324,7 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
           }
           this._registerValvePositionListener();
           if (mgr && typeof mgr.requestAllDPs === 'function') {
-            await mgr.requestAllDPs({ readOnly: true });
+            await mgr.requestAllDPs({ readOnly: true, awake: true });
             this.log('[WATER-VALVE] FK_V02 status dataQuery (read-only, no DP1 command)');
           }
         }
@@ -471,7 +471,7 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
   async refreshValveStatus() {
     const mgr = this.tuyaEF00Manager || this._tuyaEF00Manager;
     if (mgr && typeof mgr.requestAllDPs === 'function') {
-      await mgr.requestAllDPs({ readOnly: true });
+      await mgr.requestAllDPs({ readOnly: true, awake: true });
       this.log('[WATER-VALVE] refreshValveStatus dataQuery (read-only, no DP1 command)');
       return true;
     }

@@ -297,7 +297,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
     this.homey.setTimeout(() => {
       if (this._destroyed) {return;}
       this.log('[SOIL] Delayed DP query for battery device stabilization...');
-      this.requestAllDPs().catch((e) => {
+      this.requestAllDPs({ awake: true }).catch((e) => {
         this.log('[SOIL] Delayed DP query failed:', e.message);
       });
     }, 5000);
@@ -675,7 +675,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
 
   async onEndDeviceAnnounce() {
     this.log('[REJOIN] Device announced itself');
-    await this.requestAllDPs().catch(() => {});
+    await this.requestAllDPs({ awake: true }).catch(() => {});
   }
 }
 
