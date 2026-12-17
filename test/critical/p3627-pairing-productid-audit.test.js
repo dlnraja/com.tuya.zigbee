@@ -66,7 +66,7 @@ test('P3627 lot productId forms declared in compose and app.json', () => {
 
 test('P3627 pairing gaps ledger is a ratchet baseline', () => {
   const ledger = readJson('data/leads/pairing-pid-gaps.json');
-  assert.equal(ledger.version, 1);
+  assert.equal(ledger.version, 2); // P3631 hardened method, see p3631 test
   assert.ok(Number.isInteger(ledger.gapCouples) && ledger.gapCouples >= 0);
   assert.ok(Array.isArray(ledger.topDrivers));
   assert.match(ledger.why, /pairing/i);
