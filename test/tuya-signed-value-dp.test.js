@@ -2,6 +2,10 @@
 /* eslint-env mocha */
 // x-scan #110 / Z2M #12646: Tuya VALUE datapoints are signed int32 (negative temperatures,
 // calibration offsets). Pins every decoder that turns a 4-byte VALUE into a number.
+// Dual-runner (P3020): run under both mocha and node:test (was bare mocha globals:
+// `node --test` failed with "describe is not defined", so the file never ran in the
+// node:test strict job). Behaviour and assertions unchanged.
+const { describe, it } = require('./_support/dual-runner');
 const assert = require('assert');
 const enhanced = require('../lib/tuya/dp-parser-enhanced');
 
