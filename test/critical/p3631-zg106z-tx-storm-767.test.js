@@ -40,8 +40,10 @@ describe('P3631 ZG-106Z TX storm: no forced magic-query at sleepy battery device
       cluster: d.zclNode.endpoints[1].clusters.powerConfiguration,
       clusterLabel: 'powerConfiguration', attribute: 'batteryPercentageRemaining', endpoint: 1,
     });
+    assert.deepStrictEqual(steps.map((x) => x.name), ['zcl-native', 'alt-endpoint', 'magic-query']);
     const r = await MC.runChain(d, 'read.powerConfiguration.batteryPercentageRemaining', steps, { now: 0 });
     assert.strictEqual(r.ok, false);
+    assert.strictEqual(r.via, null);
     assert.strictEqual(q, 0);
   });
 
@@ -50,13 +52,14 @@ describe('P3631 ZG-106Z TX storm: no forced magic-query at sleepy battery device
     const d = mkDev({
       hasCapability: (c) => c === 'measure_battery',
       mainsPowered: true,
-      tuyaEF00Manager: { queryAllDatapoints: async () => { q++; return true; } },
+      tuyaEF00Manager: { queryAllDatapoints: async (o) => { q++; assert.deepStrictEqual(o, { force: true }); return true; } },
     });
     const steps = MC.standardReadSteps(d, {
       cluster: d.zclNode.endpoints[1].clusters.powerConfiguration,
       clusterLabel: 'powerConfiguration', attribute: 'batteryPercentageRemaining', endpoint: 1,
     });
     const r = await MC.runChain(d, 'read.powerConfiguration.batteryPercentageRemaining', steps, { now: 0 });
+    assert.strictEqual(r.ok, true);
     assert.strictEqual(r.via, 'magic-query');
     assert.strictEqual(q, 1);
   });
@@ -74,8 +77,27 @@ describe('P3631 ZG-106Z TX storm: no forced magic-query at sleepy battery device
       clusterLabel: 'powerConfiguration', attribute: 'batteryPercentageRemaining', endpoint: 1,
     });
     const r = await MC.runChain(d, 'read.powerConfiguration.batteryPercentageRemaining', steps, { now: 0 });
+    assert.strictEqual(r.ok, true);
     assert.strictEqual(r.via, 'magic-query');
     assert.strictEqual(q, 1);
+  });
+
+  it('magic:false removes the magic-query step entirely', async () => {
+    let q = 0;
+    const d = mkDev({
+      hasCapability: (c) => c === 'measure_battery',
+      mainsPowered: true,
+      tuyaEF00Manager: { queryAllDatapoints: async () => { q++; return true; } },
+    });
+    const steps = MC.standardReadSteps(d, {
+      cluster: d.zclNode.endpoints[1].clusters.powerConfiguration,
+      clusterLabel: 'powerConfiguration', attribute: 'batteryPercentageRemaining', endpoint: 1,
+      magic: false,
+    });
+    assert.deepStrictEqual(steps.map((x) => x.name), ['zcl-native', 'alt-endpoint']);
+    const r = await MC.runChain(d, 'read.powerConfiguration.batteryPercentageRemaining', steps, { now: 0 });
+    assert.strictEqual(r.ok, false);
+    assert.strictEqual(q, 0);
   });
 
 });
