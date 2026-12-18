@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1718] - 2026-12-18
+## [9.0.1719] - 2026-12-18
+
+Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1718] - 2026-12-18
 
 Fixed: memory and timers and battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.
 ---

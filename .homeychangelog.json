@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1720": {
+    "en": "Fixed: crash fixes. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : plantages. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1719": {
-    "en": "Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : fiabilité générale (ZG-204Z). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks."
   },
   "9.0.1718": {
     "en": "Fixed: memory and timers and battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
@@ -967,8 +970,5 @@
   },
   "9.0.1701": {
     "en": "Changed: master Publish blocked by the archive ceiling - review the PostRestartPressDedup require."
-  },
-  "9.0.1700": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
