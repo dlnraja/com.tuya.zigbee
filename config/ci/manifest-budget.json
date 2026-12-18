@@ -1,12 +1,12 @@
 {
  "max": {
   "appBytes": 3229468,
-  "combos": 128166,
+  "combos": 128260,
   "parasites": 66625,
   "appDrivers": 479
  },
  "hypothesis": "athom-manifest-size-limit (P3243): any never-published driver -> AggregateError",
- "updated": "2026-12-16",
+ "updated": "2026-12-18",
  "raised": [
   {
    "at": "2026-11-28",
@@ -29,5 +29,6 @@
  "note_p3530": "P3530 (GH#680 move of _TZ3000_cicwjqth|TS011F usb_dongle_triple -> plug_energy_monitor): the maker now sits on a driver with more pids, so the zero-parasite plan counts more unsourced cartesian combos; the old driver lost its share. Budget lifted to the measured value only, no slack (precedent P3439/P3451/P3471/P3500/P3511): parasites 65690->65699",
  "note_p3532": "P3532 KB daily 2026-12-07: seven exact upstream couples (zhc da28bc1: _TZE284_o82bxgpq, _TZE28C1000000_z4octmnr, _TZ3000_bd5rxyna, _TZ3000_qdnrzbd3, _TZ3210_3fokyaq6, _TZE204_wo2axd51, _TYZB01_hww2py6b) each added next to a sibling of the same zhc definition; the host drivers have several pids, so the zero-parasite plan counts their unsourced cartesian combos. Budget lifted to the measured value only, no slack (precedent P3500/P3511/P3520/P3530): parasites 65699->65727",
  "note_p3622": "P3622 (2026-12-16 bare-productId expansion): _TZD200_gfng0whq|TS0601 (Z2M hobeian.ts ZG-204ZL) integrated on presence_sensor_radar next to its exact zhc siblings; the host driver carries 56 productIds, so the zero-parasite plan counts 55 unsourced cartesian combos for this sourced mfr and combos rise by 56. Budget lifted to the measured value only, no slack (precedent note_p3511/P3520/P3530/P3532): parasites 65727->65782, combos 126988->127044. appBytes/appDrivers within budget.",
- "note_p3627": "P3627 (2026-12-17 pairing productId audit lot): attested modelId forms added to 11 drivers (presence HS204ZX/HS204ZV, contact ZG-102ZL, SOS ZG-101Z, knob/remote ZG-101ZL, rain HS118Z/AY-223Z, soil HS303Z, temp/hum ZG-227Z/ZG-227ZL/AY201Z, climate AY201Z) with sacred/reported pins; host drivers carry many sourced mfrs so cartesian combos/parasites rise. Budget lifted to measured values only, no slack (precedent note_p3622/P3626): combos 127044->128166, parasites 65782->66625 (includes P3626 HS204ZL delta), appBytes 3224366 within budget."
+ "note_p3627": "P3627 (2026-12-17 pairing productId audit lot): attested modelId forms added to 11 drivers (presence HS204ZX/HS204ZV, contact ZG-102ZL, SOS ZG-101Z, knob/remote ZG-101ZL, rain HS118Z/AY-223Z, soil HS303Z, temp/hum ZG-227Z/ZG-227ZL/AY201Z, climate AY201Z) with sacred/reported pins; host drivers carry many sourced mfrs so cartesian combos/parasites rise. Budget lifted to measured values only, no slack (precedent note_p3622/P3626): combos 127044->128166, parasites 65782->66625 (includes P3626 HS204ZL delta), appBytes 3224366 within budget.",
+ "note_p3637": "P3637 (2026-12-18 forum #2326 Seba): _TZ3000_mmgw5laj|TS0042 attested 2-gang battery scene switch added to button_wireless_2; host driver carries 94 productIds so cartesian combos rise by 94. Budget lifted to measured value only, no slack (precedent note_p3627): combos 128166->128260. Parasites/appBytes within budget."
 }
