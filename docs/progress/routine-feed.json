@@ -3,17 +3,17 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "145de0e35e",
+    "sha": "92f2b0dde5",
     "by": "github-actions[bot]",
-    "at": "2026-12-18T16:17:00.000Z",
-    "subject": "chore(ledger): Athom Test v9.0.1720 recorded [skip ci]"
+    "at": "2026-12-18T17:35:51.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-gmail-diagnostics] [skip ci]"
    },
-   "workflows_seen": 29,
+   "workflows_seen": 33,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 10,
+    "noise_automation_commits": 9,
     "non_automation": [
      {
       "sha": "48fd6b22c3",
@@ -347,8 +347,8 @@
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 5,
-   "auto_publish_success_24h": 5,
+   "auto_publish_runs_24h": 4,
+   "auto_publish_success_24h": 4,
    "other_master_publish_runs_24h": 7,
    "in_progress": 0,
    "test_writebacks_24h": 0,
@@ -358,103 +358,17 @@
   }
  },
  "github": {
-  "since": "2026-12-18T11:31:03.127Z",
+  "since": "2026-12-18T16:54:10.733Z",
   "open_prs": [],
-  "changed_issues": [
-   {
-    "number": 839,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(button): P3636 lint ratchet - no empty catch blocks",
-    "comments": 1
-   },
-   {
-    "number": 838,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(button): P3636 idempotent listener registry on re-arm (RSH-SC021 crash)",
-    "comments": 1
-   },
-   {
-    "number": 837,
-    "pr": true,
-    "new": true,
-    "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(battery): P3635 ZCL 200 sentinel must not overwrite DP121 on wake",
-    "comments": 1
-   }
-  ],
-  "new_comments": [
-   {
-    "number": 839,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-18T15:49:15.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 838,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-18T15:04:21.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 837,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-18T14:26:03.000Z",
-    "mfrs": [],
-    "pids": []
-   }
-  ]
+  "changed_issues": [],
+  "new_comments": []
  },
  "forum": {
   "topic": 140352,
   "highest_post": 2325,
   "last_posted_at": "2026-12-18T14:30:07.704Z",
-  "prev_highest": 2323,
-  "new_since_prev": [
-   {
-    "n": 2324,
-    "by": "DomLAJO",
-    "at": "2026-12-18T14:17:37.269Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [
-     "ZG-204Z",
-     "SNZB-03"
-    ],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": true
-   },
-   {
-    "n": 2325,
-    "by": "dlnraja",
-    "at": "2026-12-18T14:30:07.704Z",
-    "reply_to": 2324,
-    "mfrs": [],
-    "pids": [],
-    "models": [
-     "ZG-204Z",
-     "SNZB-03"
-    ],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
+  "prev_highest": 2325,
+  "new_since_prev": [],
   "recent": [
    {
     "n": 2314,
@@ -583,7 +497,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-18T16:54:10.733Z"
+  "checked_before": "2026-12-18T18:14:41.059Z"
  },
  "athom": {
   "available": true,
@@ -672,13 +586,13 @@
    "stable-v5": "success"
   }
  },
- "generated_at": "2026-12-18T16:54:10.733Z",
+ "generated_at": "2026-12-18T18:14:41.059Z",
  "source": {
-  "run_id": "50342870928",
+  "run_id": "50357927925",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "145de0e35e",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50342870928",
+  "workflow_sha": "92f2b0dde5",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50357927925",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -686,5 +600,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "16f0eb6fbf68"
+ "content_hash": "75bc4d091d62"
 }

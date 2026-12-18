@@ -1,8 +1,8 @@
-# Routine feed (generated 2026-12-18T16:54:10.733Z, run 50342870928, hash 16f0eb6fbf68)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50342870928
+# Routine feed (generated 2026-12-18T18:14:41.059Z, run 50357927925, hash 75bc4d091d62)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50357927925
 
 ## CI (latest run per workflow; red only)
-- master: tip 145de0e35e by github-actions[bot] at 2026-12-18T16:17:00.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
+- master: tip 92f2b0dde5 by github-actions[bot] at 2026-12-18T17:35:51.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
   - commit 48fd6b22c3 github-actions[bot] 2026-12-18T16:14:52.000Z: v9.0.1720: 479 drivers, 4417 FPs [skip ci]
   - commit a0e93bee26 dlnraja 2026-12-18T15:49:12.000Z: Merge PR #839: fix(button): P3636 lint ratchet - no empty catch blocks
   - commit bdaa402f73 dlnraja 2026-12-18T15:29:10.000Z: fix(button): P3636 lint ratchet - no empty catch blocks
@@ -10,7 +10,7 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - stable-v5: tip dbac0ad8c6 by github-actions[bot] at 2026-12-16T01:08:50.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 - bastien-home: tip edaa68bce4 by github-actions[bot] at 2026-12-16T01:07:34.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 
-## Publish: master Auto-Publish runs 24h 5 (success 5, other publish runs 7), Test write-backs 24h 0, in progress 0, slot free
+## Publish: master Auto-Publish runs 24h 4 (success 4, other publish runs 7), Test write-backs 24h 0, in progress 0, slot free
 - 2026-12-18T15:49:15.000Z Auto-Publish on Push master push by dlnraja: success (run 50330821815)
 - 2026-12-18T15:49:15.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50330822094)
 - 2026-12-18T15:04:22.000Z Auto-Publish on Push master push by dlnraja: success (run 50322221596)
@@ -22,24 +22,18 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - 2026-12-17T21:51:38.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 50166293158)
 - 2026-12-17T21:05:21.000Z Auto-Publish on Push master push by dlnraja: success (run 50157443719)
 
-## GitHub (since 2026-12-18T11:31:03.127Z)
+## GitHub (since 2026-12-18T16:54:10.733Z)
 - open PRs 0: none
-- PR #839 NEW closed by dlnraja: fix(button): P3636 lint ratchet - no empty catch blocks
-- PR #838 NEW closed by dlnraja: fix(button): P3636 idempotent listener registry on re-arm (RSH-SC021 crash)
-- PR #837 NEW closed by dlnraja: fix(battery): P3635 ZCL 200 sentinel must not overwrite DP121 on wake
-- comment on #839 by dlnraja (owner) 2026-12-18T15:49:15.000Z
-- comment on #838 by dlnraja (owner) 2026-12-18T15:04:21.000Z
-- comment on #837 by dlnraja (owner) 2026-12-18T14:26:03.000Z
 
-## Forum 140352: highest #2325, previous feed #2323, new 2; last 8 below (NEW = past the previous feed)
+## Forum 140352: highest #2325, previous feed #2325, new 0; last 8 below (NEW = past the previous feed)
 - #2314 dlnraja 2026-12-13T13:31:15.747Z ids ZG-204Z
 - #2315 DomLAJO 2026-12-14T16:28:29.350Z answered
 - #2316 dlnraja 2026-12-15T16:38:56.437Z ids ZG-204Z
 - #2317 Thomas_Lautenbach 2026-12-15T17:02:59.877Z ids _TZE200_juzago6i TS0601
 - #2322 dlnraja 2026-12-17T08:09:49.215Z ids _TZE200_juzago6i _TZD200_gfng0whq ZG-204Z ZG-204ZL ZG-102ZL ZG-101Z
 - #2323 DomLAJO 2026-12-18T11:21:29.155Z
-- #2324 NEW DomLAJO 2026-12-18T14:17:37.269Z ids ZG-204Z SNZB-03 answered
-- #2325 NEW dlnraja 2026-12-18T14:30:07.704Z ids ZG-204Z SNZB-03
+- #2324 DomLAJO 2026-12-18T14:17:37.269Z ids ZG-204Z SNZB-03 answered
+- #2325 dlnraja 2026-12-18T14:30:07.704Z ids ZG-204Z SNZB-03
 
 ## Athom builds
 - com.dlnraja.tuya.zigbee.bastien: latest 1.0.319 test ; failed in list 0
