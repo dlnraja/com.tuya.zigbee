@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-18T18:24:53.028Z",
+ "updated": "2026-12-18T21:29:49.216Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -11801,6 +11801,18 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-12-14T00:53:34.000Z"
+  },
+  "diag:58c2467dcce7105c": {
+   "status": "done",
+   "date": "2026-12-18",
+   "hash": "011e02b4f4115edb",
+   "note": "device_issue mail; 1 couple(s); nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "device_issue",
+   "mailDate": "2026-12-18T21:01:38.000Z",
+   "couples": [
+    "_TZ3000_mmgw5laj|TS0042"
+   ]
   },
   "diag:590a840ec0318e0c": {
    "status": "done",
