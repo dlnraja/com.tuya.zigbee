@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-18T10:02:06.443Z",
+ "updated": "2026-12-18T11:51:38.327Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -8249,6 +8249,27 @@
    "kind": "general",
    "mailDate": "2026-10-18T22:37:54.000Z"
   },
+  "diag:1b77735240acb75e": {
+   "status": "pending",
+   "date": "2026-12-18",
+   "hash": "ae32f67ae529048a",
+   "note": "diagnostic mail; 1 couple(s); 1 in several drivers",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-18T11:18:22.000Z",
+   "appVersion": "9.0.1718",
+   "logIdShort": "c126dd99",
+   "couples": [
+    "HOBEIAN|ZG-204ZK"
+   ],
+   "conflicts": [
+    "HOBEIAN"
+   ],
+   "drivers": [
+    "presence_sensor_radar"
+   ],
+   "kb": "battery_mains"
+  },
   "diag:1b858dacae9a5491": {
    "status": "done",
    "date": "2026-12-17",
@@ -9737,6 +9758,15 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-11-03T11:40:33.000Z"
+  },
+  "diag:35d44431a14b9c9b": {
+   "status": "done",
+   "date": "2026-12-18",
+   "hash": "66233bf83477444a",
+   "note": "changelog mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "changelog",
+   "mailDate": "2026-12-18T11:31:34.000Z"
   },
   "diag:35d46107b92bfccf": {
    "status": "pending",
@@ -16427,6 +16457,22 @@
    "kind": "general",
    "mailDate": "2026-11-17T07:46:32.000Z"
   },
+  "diag:ab794405ef0cc56e": {
+   "status": "pending",
+   "date": "2026-12-18",
+   "hash": "459b229cde969c98",
+   "note": "crash_report mail; 1 error line(s)",
+   "by": "gmail-diagnostics",
+   "kind": "crash_report",
+   "mailDate": "2026-12-18T06:00:48.000Z",
+   "appVersion": "9.0.1718",
+   "logIdShort": "c15a2b35",
+   "drivers": [
+    "button_wireless_3",
+    "illuminance_sensor"
+   ],
+   "errors": 1
+  },
   "diag:abb85d602506074e": {
    "status": "done",
    "date": "2026-10-24",
@@ -20869,6 +20915,16 @@
    "by": "gmail-diagnostics",
    "kind": "github",
    "mailDate": "2026-10-22T14:42:26.000Z"
+  },
+  "diag:f8737db6d81d93db": {
+   "status": "pending",
+   "date": "2026-12-18",
+   "hash": "c469bbb10d1fa7d1",
+   "note": "github mail; 6 error line(s)",
+   "by": "gmail-diagnostics",
+   "kind": "github",
+   "mailDate": "2026-12-18T06:01:56.000Z",
+   "errors": 6
   },
   "diag:f87ef73fe0f0a1e9": {
    "status": "done",
