@@ -3,18 +3,25 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "38e903d251",
+    "sha": "a2a0c6775e",
     "by": "github-actions[bot]",
-    "at": "2026-12-17T17:22:22.000Z",
-    "subject": "chore(feed): routine feed (no AI) [auto:routine-feed] [skip ci]"
+    "at": "2026-12-18T11:13:32.000Z",
+    "subject": "chore(automation): journal + digest (P3048, no AI) [auto:automation-loop] [skip ci]"
    },
    "workflows_seen": 54,
-   "in_progress": 1,
+   "in_progress": 4,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 4,
-    "non_automation": [],
+    "noise_automation_commits": 9,
+    "non_automation": [
+     {
+      "sha": "e469f5dde4",
+      "by": "github-actions[bot]",
+      "at": "2026-12-18T08:47:50.000Z",
+      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
+     }
+    ],
     "fresh_2h": false
    }
   },
@@ -56,6 +63,46 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 50224027954,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-18T04:21:21.000Z"
+   },
+   {
+    "run_id": 50166293158,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-17T21:51:38.000Z"
+   },
+   {
+    "run_id": 50157443719,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-17T21:05:21.000Z"
+   },
+   {
+    "run_id": 50157443646,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-17T21:05:21.000Z"
+   },
    {
     "run_id": 50115912233,
     "workflow": "Auto-Publish on Push",
@@ -255,98 +302,54 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-17T07:34:38.000Z"
-   },
-   {
-    "run_id": 50001946097,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T07:34:38.000Z"
-   },
-   {
-    "run_id": 49995097019,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T06:48:13.000Z"
-   },
-   {
-    "run_id": 49995096998,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T06:48:13.000Z"
-   },
-   {
-    "run_id": 49985684208,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T05:41:22.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 27,
-   "auto_publish_success_24h": 24,
-   "other_master_publish_runs_24h": 25,
+   "auto_publish_runs_24h": 2,
+   "auto_publish_success_24h": 2,
+   "other_master_publish_runs_24h": 4,
    "in_progress": 0,
-   "test_writebacks_24h": 1,
+   "test_writebacks_24h": 0,
    "test_writebacks_48h": [
     {
      "sha": "ae807f9de7",
      "at": "2026-12-16T23:07:12.000Z",
      "subject": "chore(version): v9.0.1713 written back after Test [skip ci]"
-    },
-    {
-     "sha": "ed2b8cabef",
-     "at": "2026-12-16T15:53:59.000Z",
-     "subject": "chore(version): v9.0.1712 written back after Test [skip ci]"
     }
    ],
    "note": "a Test write-back commit is the evidence of an Athom upload; run success alone is not",
-   "slot_heuristic": "busy"
+   "slot_heuristic": "free"
   }
  },
  "github": {
-  "since": "2026-12-17T17:19:01.437Z",
-  "open_prs": [
-   {
-    "number": 836,
-    "by": "dlnraja",
-    "draft": false,
-    "base": "master",
-    "updated_at": "2026-12-17T18:27:23Z"
-   }
-  ],
+  "since": "2026-12-17T18:33:36.315Z",
+  "open_prs": [],
   "changed_issues": [
+   {
+    "number": 767,
+    "pr": false,
+    "new": false,
+    "state": "open",
+    "by": "jocke-sve-62",
+    "title": "[DEVICE]",
+    "comments": 11
+   },
    {
     "number": 836,
     "pr": true,
-    "new": true,
-    "state": "open",
+    "new": false,
+    "state": "closed",
     "by": "dlnraja",
     "title": "fix(767): P3634 harden sleepy-battery TX gates",
-    "comments": 2
+    "comments": 6
    }
   ],
   "new_comments": [
    {
-    "number": 836,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-17T18:27:23.000Z",
+    "number": 767,
+    "by": "jocke-sve-62",
+    "own": false,
+    "at": "2026-12-18T06:01:35.000Z",
     "mfrs": [],
     "pids": []
    },
@@ -354,7 +357,39 @@
     "number": 836,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-17T18:21:31.000Z",
+    "at": "2026-12-17T20:50:13.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 836,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-17T20:35:33.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 836,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-17T20:09:08.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 836,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-17T20:02:29.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 767,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-17T08:09:17.000Z",
     "mfrs": [],
     "pids": []
    }
@@ -362,11 +397,70 @@
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2322,
-  "last_posted_at": "2026-12-17T08:09:49.215Z",
+  "highest_post": 2323,
+  "last_posted_at": "2026-12-18T11:21:29.155Z",
   "prev_highest": 2322,
-  "new_since_prev": [],
+  "new_since_prev": [
+   {
+    "n": 2323,
+    "by": "DomLAJO",
+    "at": "2026-12-18T11:21:29.155Z",
+    "reply_to": null,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
+   }
+  ],
   "recent": [
+   {
+    "n": 2312,
+    "by": "dlnraja",
+    "at": "2026-12-12T17:38:01.412Z",
+    "reply_to": 2311,
+    "mfrs": [
+     "_TZE284_s4sa1mcx"
+    ],
+    "pids": [],
+    "models": [
+     "ZG-204Z"
+    ],
+    "images": 0,
+    "own": true,
+    "skip_reply": false,
+    "answered_by_owner": false
+   },
+   {
+    "n": 2313,
+    "by": "DomLAJO",
+    "at": "2026-12-13T11:20:30.502Z",
+    "reply_to": 2312,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": true
+   },
+   {
+    "n": 2314,
+    "by": "dlnraja",
+    "at": "2026-12-13T13:31:15.747Z",
+    "reply_to": 2313,
+    "mfrs": [],
+    "pids": [],
+    "models": [
+     "ZG-204Z"
+    ],
+    "images": 0,
+    "own": true,
+    "skip_reply": false,
+    "answered_by_owner": false
+   },
    {
     "n": 2315,
     "by": "DomLAJO",
@@ -410,58 +504,6 @@
     "images": 0,
     "own": false,
     "skip_reply": false,
-    "answered_by_owner": true
-   },
-   {
-    "n": 2318,
-    "by": "dlnraja",
-    "at": "2026-12-15T20:15:40.038Z",
-    "reply_to": 2317,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2319,
-    "by": "dlnraja",
-    "at": "2026-12-16T16:16:44.642Z",
-    "reply_to": 2315,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2320,
-    "by": "dlnraja",
-    "at": "2026-12-16T23:26:06.880Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2321,
-    "by": "dlnraja",
-    "at": "2026-12-17T07:19:41.516Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
     "answered_by_owner": false
    },
    {
@@ -484,9 +526,22 @@
     "own": true,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2323,
+    "by": "DomLAJO",
+    "at": "2026-12-18T11:21:29.155Z",
+    "reply_to": null,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-17T18:33:36.315Z"
+  "checked_before": "2026-12-18T11:31:03.127Z"
  },
  "athom": {
   "available": true,
@@ -506,11 +561,11 @@
    },
    "com.dlnraja.tuya.zigbee": {
     "latest": {
-     "id": 3792,
-     "version": "9.0.1717",
+     "id": 3793,
+     "version": "9.0.1718",
      "state": "test",
      "channel": null,
-     "at": "2026-12-17T09:57:38.704Z"
+     "at": "2026-12-17T21:32:56.858Z"
     },
     "failed": 0,
     "listed": 8,
@@ -531,7 +586,7 @@
   }
  },
  "watchdog": {
-  "at": "2026-12-17T11:38:34.868Z",
+  "at": "2026-12-18T11:12:58.345Z",
   "count": 10,
   "top": [
    {
@@ -567,21 +622,21 @@
   ]
  },
  "personal_data_guard": {
-  "run_id": 50043877214,
-  "at": "2026-12-17T11:37:29.000Z",
+  "run_id": 50283385967,
+  "at": "2026-12-18T11:12:50.000Z",
   "jobs": {
-   "master": "success",
    "bastien-home": "success",
+   "master": "success",
    "stable-v5": "success"
   }
  },
- "generated_at": "2026-12-17T18:33:36.315Z",
+ "generated_at": "2026-12-18T11:31:03.127Z",
  "source": {
-  "run_id": "50127025154",
+  "run_id": "50285981934",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "38e903d251",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50127025154",
+  "workflow_sha": "a2a0c6775e",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50285981934",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -589,5 +644,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "46c5ef42168b"
+ "content_hash": "b8a5b6f2c6ca"
 }
