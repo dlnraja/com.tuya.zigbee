@@ -1,49 +1,49 @@
-# Routine feed (generated 2026-12-18T11:31:03.127Z, run 50285981934, hash b8a5b6f2c6ca)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50285981934
+# Routine feed (generated 2026-12-18T16:54:10.733Z, run 50342870928, hash 16f0eb6fbf68)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50342870928
 
 ## CI (latest run per workflow; red only)
-- master: tip a2a0c6775e by github-actions[bot] at 2026-12-18T11:13:32.000Z; in progress 4; red 0; fresh non-automation commit <2h: no
-  - commit e469f5dde4 github-actions[bot] 2026-12-18T08:47:50.000Z: chore(sources): registry ingestion cursors + proposals [skip ci]
+- master: tip 145de0e35e by github-actions[bot] at 2026-12-18T16:17:00.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
+  - commit 48fd6b22c3 github-actions[bot] 2026-12-18T16:14:52.000Z: v9.0.1720: 479 drivers, 4417 FPs [skip ci]
+  - commit a0e93bee26 dlnraja 2026-12-18T15:49:12.000Z: Merge PR #839: fix(button): P3636 lint ratchet - no empty catch blocks
+  - commit bdaa402f73 dlnraja 2026-12-18T15:29:10.000Z: fix(button): P3636 lint ratchet - no empty catch blocks
+  - commit 2739052407 dlnraja 2026-12-18T15:04:18.000Z: Merge PR #838: fix(button): P3636 idempotent listener registry on re-arm (RSH-SC021 crash)
 - stable-v5: tip dbac0ad8c6 by github-actions[bot] at 2026-12-16T01:08:50.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 - bastien-home: tip edaa68bce4 by github-actions[bot] at 2026-12-16T01:07:34.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 
-## Publish: master Auto-Publish runs 24h 2 (success 2, other publish runs 4), Test write-backs 24h 0, in progress 0, slot free
+## Publish: master Auto-Publish runs 24h 5 (success 5, other publish runs 7), Test write-backs 24h 0, in progress 0, slot free
+- 2026-12-18T15:49:15.000Z Auto-Publish on Push master push by dlnraja: success (run 50330821815)
+- 2026-12-18T15:49:15.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50330822094)
+- 2026-12-18T15:04:22.000Z Auto-Publish on Push master push by dlnraja: success (run 50322221596)
+- 2026-12-18T15:04:22.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50322221513)
+- 2026-12-18T14:26:04.000Z Auto-Publish on Push master push by dlnraja: success (run 50315184236)
+- 2026-12-18T14:26:03.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50315184199)
+- 2026-12-18T12:08:10.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 50292062033)
 - 2026-12-18T04:21:21.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 50224027954)
 - 2026-12-17T21:51:38.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 50166293158)
 - 2026-12-17T21:05:21.000Z Auto-Publish on Push master push by dlnraja: success (run 50157443719)
-- 2026-12-17T21:05:21.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50157443646)
-- 2026-12-17T17:36:59.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 50115912233)
-- 2026-12-17T12:33:22.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 50053778175)
-- 2026-12-17T10:45:12.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 50034652974)
-- 2026-12-17T09:41:27.000Z Auto-Publish on Push master push by dlnraja: success (run 50023125427)
-- 2026-12-17T09:41:27.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50023125648)
-- 2026-12-17T09:32:50.000Z Auto-Publish on Push master push by dlnraja: success (run 50021591306)
-- Test write-back ae807f9de7 2026-12-16T23:07:12.000Z: chore(version): v9.0.1713 written back after Test [skip ci]
 
-## GitHub (since 2026-12-17T18:33:36.315Z)
+## GitHub (since 2026-12-18T11:31:03.127Z)
 - open PRs 0: none
-- issue #767 upd open by jocke-sve-62: [DEVICE]
-- PR #836 upd closed by dlnraja: fix(767): P3634 harden sleepy-battery TX gates
-- comment on #767 by jocke-sve-62 2026-12-18T06:01:35.000Z
-- comment on #836 by dlnraja (owner) 2026-12-17T20:50:13.000Z
-- comment on #836 by dlnraja (owner) 2026-12-17T20:35:33.000Z
-- comment on #836 by dlnraja (owner) 2026-12-17T20:09:08.000Z
-- comment on #836 by dlnraja (owner) 2026-12-17T20:02:29.000Z
-- comment on #767 by dlnraja (owner) 2026-12-17T08:09:17.000Z
+- PR #839 NEW closed by dlnraja: fix(button): P3636 lint ratchet - no empty catch blocks
+- PR #838 NEW closed by dlnraja: fix(button): P3636 idempotent listener registry on re-arm (RSH-SC021 crash)
+- PR #837 NEW closed by dlnraja: fix(battery): P3635 ZCL 200 sentinel must not overwrite DP121 on wake
+- comment on #839 by dlnraja (owner) 2026-12-18T15:49:15.000Z
+- comment on #838 by dlnraja (owner) 2026-12-18T15:04:21.000Z
+- comment on #837 by dlnraja (owner) 2026-12-18T14:26:03.000Z
 
-## Forum 140352: highest #2323, previous feed #2322, new 1; last 8 below (NEW = past the previous feed)
-- #2312 dlnraja 2026-12-12T17:38:01.412Z ids _TZE284_s4sa1mcx ZG-204Z
-- #2313 DomLAJO 2026-12-13T11:20:30.502Z answered
+## Forum 140352: highest #2325, previous feed #2323, new 2; last 8 below (NEW = past the previous feed)
 - #2314 dlnraja 2026-12-13T13:31:15.747Z ids ZG-204Z
 - #2315 DomLAJO 2026-12-14T16:28:29.350Z answered
 - #2316 dlnraja 2026-12-15T16:38:56.437Z ids ZG-204Z
 - #2317 Thomas_Lautenbach 2026-12-15T17:02:59.877Z ids _TZE200_juzago6i TS0601
 - #2322 dlnraja 2026-12-17T08:09:49.215Z ids _TZE200_juzago6i _TZD200_gfng0whq ZG-204Z ZG-204ZL ZG-102ZL ZG-101Z
-- #2323 NEW DomLAJO 2026-12-18T11:21:29.155Z
+- #2323 DomLAJO 2026-12-18T11:21:29.155Z
+- #2324 NEW DomLAJO 2026-12-18T14:17:37.269Z ids ZG-204Z SNZB-03 answered
+- #2325 NEW dlnraja 2026-12-18T14:30:07.704Z ids ZG-204Z SNZB-03
 
 ## Athom builds
 - com.dlnraja.tuya.zigbee.bastien: latest 1.0.319 test ; failed in list 0
-- com.dlnraja.tuya.zigbee: latest 9.0.1718 test ; failed in list 0
+- com.dlnraja.tuya.zigbee: latest 9.0.1720 test ; failed in list 0
 - com.dlnraja.tuya.zigbee.stable: latest 5.12.635 test ; failed in list 0
 
 ## Automation watchdog
