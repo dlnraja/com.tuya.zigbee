@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T11:39:01.941Z",
+  "generated": "2026-12-18T11:13:26.399Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,14 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 53
+    "issues": 52
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 836,
+      "reason": "pull request"
+    },
     {
       "issue": 835,
       "reason": "pull request"
@@ -130,7 +134,7 @@
       "commit": "ac65596e42",
       "commitAt": "2026-12-16T10:07:03Z",
       "ci": "red",
-      "lastAuthor": "dlnraja",
+      "lastAuthor": "jocke-sve-62",
       "reason": "CI red"
     },
     {
@@ -198,10 +202,6 @@
     },
     {
       "issue": 745,
-      "reason": "closed"
-    },
-    {
-      "issue": 759,
       "reason": "closed"
     }
   ]

@@ -1929,6 +1929,14 @@
    "ref": "9799f60745",
    "title": "deps: update to tinytuya 1.22.0",
    "url": "https://github.com/make-all/tuya-local/commit/9799f6074542584722374784d59c3991500f04ef"
+  },
+  {
+   "at": "2026-12-18T11:11:40.340Z",
+   "source": "hass-localtuya",
+   "kind": "commit",
+   "ref": "6d0fa80616",
+   "title": "fix(pytuya): advance seqno on heartbeat replies to fix v3.5 command timeouts (#913)",
+   "url": "https://github.com/xZetsubou/hass-localtuya/commit/6d0fa8061692559f2d608d94019b45dc9563a64f"
   }
  ]
 }
