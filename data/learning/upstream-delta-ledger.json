@@ -1937,6 +1937,70 @@
    "ref": "6d0fa80616",
    "title": "fix(pytuya): advance seqno on heartbeat replies to fix v3.5 command timeouts (#913)",
    "url": "https://github.com/xZetsubou/hass-localtuya/commit/6d0fa8061692559f2d608d94019b45dc9563a64f"
+  },
+  {
+   "at": "2026-12-19T10:40:21.033Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "2bcdc1680e",
+   "title": "feat: Third Reality 3RSP02028BZ: allow querying power, energy, voltage, current, frequency and power",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/2bcdc1680ee78cbcfc45ca4cdc1b4c3f0dd7a683"
+  },
+  {
+   "at": "2026-12-19T10:40:21.033Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "61328bc022",
+   "title": "fix(detect): Detect `_TZE28C1000000_hpyu4boh` as Tuya TS0601_cover_8 https://github.com/Koenkk/zigbe",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/61328bc022091ae3674bacdf437f029548fe9c1a"
+  },
+  {
+   "at": "2026-12-19T10:40:21.033Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "41af6dcf12",
+   "title": "fix(detect): Detect `TZE2841000000_o3x45p96` as AVATTO TRV06_1 (#14187)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/41af6dcf12b3f10e1c68fd10d93ada1352bb0d1b"
+  },
+  {
+   "at": "2026-12-19T10:40:21.033Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "21e08c4953",
+   "title": "fix(detect): Detect `_TZ3000_v5498kdm` as Nous B1Z (#14184)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/21e08c495322417bc5db1de5df4736a912551f26"
+  },
+  {
+   "at": "2026-12-19T10:40:21.033Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "79caaefe40",
+   "title": "fix: Tuya TS0210: fix battery and voltage reporting (#14174)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/79caaefe40b507991699e3f50b143e91f9cdc2f8"
+  },
+  {
+   "at": "2026-12-19T10:40:21.033Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "a6a55100cd",
+   "title": "feat: Chayo TOWSMR1-40A-A: expose `power_on_behavior` https://github.com/Koenkk/zigbee-herdsman-conv",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/a6a55100cdd5f86bb698fc287e35191fea810321"
+  },
+  {
+   "at": "2026-12-19T10:40:21.033Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "d04704782a",
+   "title": "fix: Tuya: fix the database being rewritten each time a device reports its firmware version (#14172)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/d04704782ac9e99d6fc9f02291f49ff11772d852"
+  },
+  {
+   "at": "2026-12-19T10:40:21.033Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.144.0",
+   "title": "v26.144.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.144.0"
   }
  ]
 }

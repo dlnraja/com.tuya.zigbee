@@ -1,17 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-18T11:11:40.219Z",
+ "watermark": "2026-12-19T10:40:20.945Z",
  "seen": [
-  "watch:7356bb049710",
-  "watch:ci-36aeff16af05",
-  "watch:ci-5f7fe9c41b03",
-  "watchdog-run:2026-11-22",
-  "automation-loop:2026-11-22",
-  "self-maintain:2026-11-23",
-  "ci-fail:45139686381:1",
-  "ci-fail:45083992888:1",
-  "ci-fail:45075364135:1",
-  "ci-fail:45071608132:1",
   "ci-fail:45071608131:1",
   "ci-fail:45071608060:1",
   "ci-fail:45066607552:1",
@@ -601,15 +591,25 @@
   "ci-fail:50126083550:1",
   "ci-fail:50124827443:1",
   "ci-fail:50124827448:1",
-  "ci-fail:50124788523:1"
+  "ci-fail:50124788523:1",
+  "watchdog-run:2026-12-18",
+  "automation-loop:2026-12-18",
+  "self-maintain:2026-12-19",
+  "ci-fail:50389602658:1",
+  "ci-fail:50389602636:1",
+  "ci-fail:50389367473:1",
+  "ci-fail:50389367643:1",
+  "ci-fail:50389314806:1",
+  "ci-fail:50322221314:1",
+  "ci-fail:50321940671:1"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 52,
+   "ok": 53,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 52,
+   "okStreak": 53,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,13 +623,13 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-18T11:11:21.881Z",
+   "lastAt": "2026-12-19T10:40:07.824Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
    "ok": 0,
    "fail": 125,
-   "transient": 2,
+   "transient": 6,
    "warn": 11,
    "okStreak": 0,
    "failStreak": 125,
@@ -638,14 +638,14 @@
     "fail",
     "fail",
     "fail",
-    "fail",
-    "fail",
-    "fail",
-    "fail",
+    "transient",
+    "transient",
+    "transient",
+    "transient",
     "transient",
     "transient"
    ],
-   "lastAt": "2026-12-18T11:11:36.586Z",
+   "lastAt": "2026-12-19T10:40:20.945Z",
    "hint": "backoff"
   },
   "pr-gate.yml": {
@@ -673,15 +673,15 @@
   "node22-tests.yml": {
    "ok": 0,
    "fail": 283,
-   "transient": 49,
+   "transient": 52,
    "warn": 13,
    "okStreak": 0,
    "failStreak": 283,
    "last": [
     "fail",
-    "fail",
-    "fail",
-    "fail",
+    "transient",
+    "transient",
+    "transient",
     "transient",
     "transient",
     "transient",
@@ -689,7 +689,7 @@
     "transient",
     "transient"
    ],
-   "lastAt": "2026-12-18T11:11:40.219Z",
+   "lastAt": "2026-12-19T10:40:17.935Z",
    "hint": "backoff"
   },
   "syntax-check.yml": {
@@ -820,11 +820,11 @@
    "ok": 10,
    "fail": 0,
    "transient": 0,
-   "warn": 41,
+   "warn": 42,
    "okStreak": 10,
    "failStreak": 0,
    "last": [
-    "ok",
+    "warn",
     "warn",
     "warn",
     "warn",
@@ -835,15 +835,15 @@
     "warn",
     "warn"
    ],
-   "lastAt": "2026-12-17T11:38:34.863Z",
+   "lastAt": "2026-12-18T11:12:58.340Z",
    "hint": "relax"
   },
   "automation-loop": {
-   "ok": 51,
+   "ok": 52,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 51,
+   "okStreak": 52,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-17T11:39:02.787Z",
+   "lastAt": "2026-12-18T11:13:27.563Z",
    "hint": "relax"
   },
   "publish-stable.yml": {

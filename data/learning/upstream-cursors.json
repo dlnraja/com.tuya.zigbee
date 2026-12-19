@@ -3,25 +3,25 @@
  "note": "P3073 upstream cursors: last thing seen per source (read-only watch).",
  "sources": {
   "zhc": {
-   "last": "b4e2767fa047773d9bbc071c21c955e92777c8c5",
-   "checkedAt": "2026-12-17T11:37:20.656Z",
+   "last": "fd62d6d770f4319ac5b266b01b2b89844831d0ee",
+   "checkedAt": "2026-12-19T10:40:21.033Z",
    "kind": "commits",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-12-16T01:03:48.987Z"
+   "changedAt": "2026-12-19T10:40:21.033Z"
   },
   "zhc-rel": {
-   "last": "v26.143.0",
-   "checkedAt": "2026-12-17T11:37:20.656Z",
+   "last": "v26.144.0",
+   "checkedAt": "2026-12-19T10:40:21.033Z",
    "kind": "releases",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-12-16T01:03:48.987Z"
+   "changedAt": "2026-12-19T10:40:21.033Z"
   },
   "zha-quirks": {
-   "last": "0365b800f36201230e610abf53bb5c6340f48d26",
-   "checkedAt": "2026-12-17T11:37:20.656Z",
+   "last": "e8729f67bce19422e890f5df0a19ecb65f721892",
+   "checkedAt": "2026-12-19T10:40:21.033Z",
    "kind": "commits",
    "what": "zigpy/zha-device-handlers",
-   "changedAt": "2026-12-09T18:52:08.913Z"
+   "changedAt": "2026-12-19T10:40:21.033Z"
   },
   "deconz": {
    "last": "57cd067f2a7ae4bc16a52c9ec08608ae00d1ab50",
@@ -32,7 +32,7 @@
   },
   "johan": {
    "last": "67c25a6d3ff14fa33bad951218ecc909333724da",
-   "checkedAt": "2026-12-17T11:37:20.656Z",
+   "checkedAt": "2026-12-19T10:40:21.033Z",
    "kind": "commits",
    "what": "JohanBendz/com.tuya.zigbee",
    "changedAt": "2026-12-04T05:52:10.100Z"
@@ -104,11 +104,11 @@
    "changedAt": "2026-12-10T20:46:20.848Z"
   },
   "r-homey": {
-   "checkedAt": "2026-12-11T21:53:37.601Z",
+   "checkedAt": "2026-12-19T10:40:21.033Z",
    "kind": "reddit",
    "what": "r/homey",
    "lastError": "403",
-   "backoffUntil": "2026-12-18T21:53:37.601Z"
+   "backoffUntil": "2026-12-26T10:40:21.033Z"
   },
   "r-homeassistant": {
    "checkedAt": "2026-12-12T20:38:00.367Z",
@@ -217,5 +217,5 @@
    }
   }
  },
- "updatedAt": "2026-12-18T11:11:40.340Z"
+ "updatedAt": "2026-12-19T10:40:21.033Z"
 }
