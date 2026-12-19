@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.320": {
+    "en": "Changed: startup dataQuery & 5s throttled DP1 refresh on DP8/DP101 for ZY-N1/TZ-SC.",
+    "fr": "Modifié : startup dataQuery & 5s throttled DP1 refresh on DP8/DP101 for ZY-N1/TZ-SC."
+  },
   "1.0.319": {
     "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin.",
     "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin."
