@@ -3,6 +3,7 @@
 require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 
 const { UnifiedSensorBase } = require('../../lib/devices/UnifiedSensorBase');
+const { isSleepyBattery } = require('../../lib/zigbee/sleepyBattery');
 
 // P3608: phantom capabilities that pure illuminance+battery sensors (e.g. _TZ3000_7y90pany / ZG-106Z) do not have
 const PHANTOM_CLIMATE_CAPS = Object.freeze([
@@ -92,7 +93,10 @@ class IlluminanceSensorDevice extends UnifiedSensorBase {
           this._illuminanceReportingConfigured
           || (typeof this.getStoreValue === 'function' && this.getStoreValue('illuminance_reporting_configured'))
         );
-        if (!alreadyConfigured && typeof illuminanceCluster.configureReporting === 'function') {
+        // WHY(P3638 / #767): on non-first boot, sleepy illuminance sensors are asleep;
+        // retrying configureReporting on every app restart causes guaranteed TX errors.
+        const skipSleepyBootCfg = isSleepyBattery(this) && typeof this.isFirstInit === 'function' && !this.isFirstInit();
+        if (!alreadyConfigured && !skipSleepyBootCfg && typeof illuminanceCluster.configureReporting === 'function') {
           this._illuminanceReportingConfigured = true;
           await illuminanceCluster.configureReporting({
             measuredValue: {
