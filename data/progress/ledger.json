@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-19T06:57:09.469Z",
+ "updated": "2026-12-19T09:38:24.216Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -27013,10 +27013,26 @@
    "note": "merged PR; identities covered (_TYST11_sgabhwa6)",
    "by": "advance-sweep"
   },
+  "dlnraja-issue:631": {
+   "status": "done",
+   "date": "2026-12-19",
+   "updatedAt": "2026-11-07T19:58:01Z",
+   "note": "merged PR; identities covered (historical)",
+   "by": "advance-sweep"
+  },
   "dlnraja-issue:632": {
    "status": "done",
-   "date": "2026-11-13",
-   "note": "GH#632 TRV602Z _TZE204_ltwbm23f and _TZE284_ltwbm23f placed on device_radiator_valve with trv602z DP profile; sacred-keep so compaction does not drop them"
+   "date": "2026-12-19",
+   "note": "open issue; identities covered (_TZE204_ltwbm23f)",
+   "updatedAt": "2026-12-16T09:11:52Z",
+   "by": "advance-sweep"
+  },
+  "dlnraja-issue:634": {
+   "status": "done",
+   "date": "2026-12-19",
+   "updatedAt": "2026-11-28T09:25:27Z",
+   "note": "merged PR; identities covered (_TZE204_ltwbm23f,_TZE284_ltwbm23f,_TZE200_ltwbm23f)",
+   "by": "advance-sweep"
   },
   "dlnraja-issue:64": {
    "status": "pending",
@@ -33729,6 +33745,18 @@
   "forum:140352#2317": {
    "status": "done",
    "date": "2026-12-15",
+   "note": "couples-present",
+   "by": "advance-sweep"
+  },
+  "forum:140352#2324": {
+   "status": "deferred",
+   "date": "2026-12-19",
+   "note": "diag-only",
+   "by": "advance-sweep"
+  },
+  "forum:140352#2326": {
+   "status": "done",
+   "date": "2026-12-19",
    "note": "couples-present",
    "by": "advance-sweep"
   },
@@ -42369,7 +42397,7 @@
    "by": "advance-sweep"
   },
   "johan-issue:1246": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 3,
@@ -42378,10 +42406,13 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed issue; identities covered (_TZ3000_tsgqxdb4)",
+   "by": "advance-sweep"
   },
   "johan-issue:1247": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 2,
@@ -42390,10 +42421,13 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed issue; identities covered (_TZE204_ahwvlkpy)",
+   "by": "advance-sweep"
   },
   "johan-issue:1248": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 1,
@@ -42401,7 +42435,10 @@
    "mailDate": "2026-09-28",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (_TZ3000_ltt60asa,_TZ3000_bczr4e10)",
+   "by": "advance-sweep"
   },
   "johan-issue:1249": {
    "status": "pending",
@@ -42435,7 +42472,7 @@
    ]
   },
   "johan-issue:1251": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 0,
@@ -42443,10 +42480,13 @@
    "mailDate": "2025-07-21",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (historical)",
+   "by": "advance-sweep"
   },
   "johan-issue:1252": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 1,
@@ -42455,10 +42495,13 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed issue; identities covered (_TZ3000_iiacqpdz)",
+   "by": "advance-sweep"
   },
   "johan-issue:1253": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 7,
@@ -42467,10 +42510,13 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (_TZE200_pay2byax,_TZ3000_mrpevh8p,_TZ3000_0dumfk2z)",
+   "by": "advance-sweep"
   },
   "johan-issue:1254": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 0,
@@ -42478,10 +42524,13 @@
    "mailDate": "2025-07-21",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (historical)",
+   "by": "advance-sweep"
   },
   "johan-issue:1255": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 0,
@@ -42489,10 +42538,13 @@
    "mailDate": "2025-07-21",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (historical)",
+   "by": "advance-sweep"
   },
   "johan-issue:1256": {
-   "status": "pending",
+   "status": "done",
    "kind": "issue",
    "state": "closed",
    "comments": 6,
@@ -42501,10 +42553,13 @@
    "mailEvents": [
     "comment",
     "close"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed issue; identities covered (_TZ3000_gwkzibhs,_TZ3000_4fjiwweb,_TZ3000_402vrq2i)",
+   "by": "advance-sweep"
   },
   "johan-issue:1257": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 0,
@@ -42512,10 +42567,13 @@
    "mailDate": "2025-07-22",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (historical)",
+   "by": "advance-sweep"
   },
   "johan-issue:1258": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 0,
@@ -42523,10 +42581,13 @@
    "mailDate": "2025-07-22",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (historical)",
+   "by": "advance-sweep"
   },
   "johan-issue:1259": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 0,
@@ -42534,7 +42595,10 @@
    "mailDate": "2025-07-22",
    "mailEvents": [
     "comment"
-   ]
+   ],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (historical)",
+   "by": "advance-sweep"
   },
   "johan-issue:126": {
    "status": "deferred",
@@ -42547,13 +42611,16 @@
    "by": "advance-sweep"
   },
   "johan-issue:1260": {
-   "status": "pending",
+   "status": "done",
    "kind": "pr",
    "state": "closed",
    "comments": 1,
    "upstreamUpdatedAt": "2026-07-12T21:37:31Z",
    "mailDate": "2025-07-24",
-   "mailEvents": []
+   "mailEvents": [],
+   "date": "2026-12-19",
+   "note": "closed PR; identities covered (historical)",
+   "by": "advance-sweep"
   },
   "johan-issue:1261": {
    "status": "pending",
