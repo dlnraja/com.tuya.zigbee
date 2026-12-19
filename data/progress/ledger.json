@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-19T12:43:20.630Z",
+ "updated": "2026-12-19T16:22:40.255Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -12911,6 +12911,15 @@
    "kind": "general",
    "mailDate": "2026-10-19T05:48:28.000Z"
   },
+  "diag:6aa751ea6629fa1d": {
+   "status": "done",
+   "date": "2026-12-19",
+   "hash": "a1736eba701c09d1",
+   "note": "device_issue mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "device_issue",
+   "mailDate": "2026-12-19T14:05:44.000Z"
+  },
   "diag:6ac4d38f7e5a5c94": {
    "status": "pending",
    "date": "2026-10-30",
@@ -15224,6 +15233,21 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-11-02T23:53:54.000Z"
+  },
+  "diag:942031755e55e8e1": {
+   "status": "done",
+   "date": "2026-12-19",
+   "hash": "1df0c11f836c806b",
+   "note": "github mail; 4 couple(s); nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "github",
+   "mailDate": "2026-12-19T13:37:36.000Z",
+   "couples": [
+    "moes|ZG-204ZK",
+    "moes|ZG-204ZL",
+    "moes|ZG-204Z",
+    "moes|ZG-204ZM"
+   ]
   },
   "diag:9427d83a45083c6b": {
    "status": "pending",
