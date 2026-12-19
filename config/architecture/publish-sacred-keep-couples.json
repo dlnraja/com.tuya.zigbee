@@ -3505,6 +3505,12 @@
       "pid": "AY201Z",
       "driverId": "climate_sensor",
       "note": "P3627 2026-12-17 pairing productId audit: zhc hobeian.ts zigbeeModel [ZG-227Z, ZG-227ZL, AY201Z]; pin pairing form so slimming never drops recognition"
+    },
+    {
+      "mfr": "_TZ3000_mmgw5laj",
+      "pid": "TS0042",
+      "driverId": "button_wireless_2",
+      "note": "P3646 2026-12-20 Homey forum #2326/#2333/#2338 (@Seba, Homey Pro mini): 2-gang battery wireless scene switch paired as Unknown on Test v9.0.1722/v9.0.1723 because P3637 added it to source app.json (index 340/342) without a sacred pin and prepare-publish compaction dropped it (exact precedent: P3511 GH#686 _TZ3000_kt7obmnn). Interview attested in sprut/Hub#3158 (https://github.com/sprut/Hub/issues/3158, EP1 [0,1,6,57344], EP2 [1,6]) + Z2M TS0042 (https://www.zigbee2mqtt.io/devices/TS0042.html)."
     }
   ]
 }
