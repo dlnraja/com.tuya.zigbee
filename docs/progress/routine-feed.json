@@ -3,68 +3,19 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "92f2b0dde5",
+    "sha": "180ff14b92",
     "by": "github-actions[bot]",
-    "at": "2026-12-18T17:35:51.000Z",
-    "subject": "chore(xr): cross-research diags [auto:xr-gmail-diagnostics] [skip ci]"
+    "at": "2026-12-19T16:53:57.000Z",
+    "subject": "chore(xr): cross-research needs-info [auto:xr-auto-enrich-closed-loop] [skip ci]"
    },
-   "workflows_seen": 33,
+   "workflows_seen": 51,
    "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 9,
-    "non_automation": [
-     {
-      "sha": "48fd6b22c3",
-      "by": "github-actions[bot]",
-      "at": "2026-12-18T16:14:52.000Z",
-      "subject": "v9.0.1720: 479 drivers, 4417 FPs [skip ci]"
-     },
-     {
-      "sha": "a0e93bee26",
-      "by": "dlnraja",
-      "at": "2026-12-18T15:49:12.000Z",
-      "subject": "Merge PR #839: fix(button): P3636 lint ratchet - no empty catch blocks"
-     },
-     {
-      "sha": "bdaa402f73",
-      "by": "dlnraja",
-      "at": "2026-12-18T15:29:10.000Z",
-      "subject": "fix(button): P3636 lint ratchet - no empty catch blocks"
-     },
-     {
-      "sha": "2739052407",
-      "by": "dlnraja",
-      "at": "2026-12-18T15:04:18.000Z",
-      "subject": "Merge PR #838: fix(button): P3636 idempotent listener registry on re-arm (RSH-SC021 crash)"
-     },
-     {
-      "sha": "adf6b5b084",
-      "by": "dlnraja",
-      "at": "2026-12-18T15:02:38.000Z",
-      "subject": "fix(button): P3636 idempotent listener registry on re-arm (RSH-SC021 crash)"
-     },
-     {
-      "sha": "286aca0322",
-      "by": "github-actions[bot]",
-      "at": "2026-12-18T14:53:10.000Z",
-      "subject": "v9.0.1719: 479 drivers, 4417 FPs [skip ci]"
-     },
-     {
-      "sha": "8a390cfb0a",
-      "by": "dlnraja",
-      "at": "2026-12-18T14:26:00.000Z",
-      "subject": "Merge PR #837: fix(battery): P3635 ZCL 200 sentinel must not overwrite DP121 on wake"
-     },
-     {
-      "sha": "acb9d10fec",
-      "by": "dlnraja",
-      "at": "2026-12-18T14:24:31.000Z",
-      "subject": "fix(battery): P3635 ZCL 200 sentinel must not overwrite DP121 on wake (ZG-204Z diag)"
-     }
-    ],
-    "fresh_2h": true
+    "noise_automation_commits": 7,
+    "non_automation": [],
+    "fresh_2h": false
    }
   },
   "stable-v5": {
@@ -105,6 +56,116 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 50512200819,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-19T16:38:28.000Z"
+   },
+   {
+    "run_id": 50511200380,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-19T16:28:51.000Z"
+   },
+   {
+    "run_id": 50482580596,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-19T11:36:46.000Z"
+   },
+   {
+    "run_id": 50472924955,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-19T09:51:29.000Z"
+   },
+   {
+    "run_id": 50442280495,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-19T04:16:09.000Z"
+   },
+   {
+    "run_id": 50409302217,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-18T23:19:44.000Z"
+   },
+   {
+    "run_id": 50393991264,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-18T21:40:09.000Z"
+   },
+   {
+    "run_id": 50390756484,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-18T21:20:20.000Z"
+   },
+   {
+    "run_id": 50390756021,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-18T21:20:20.000Z"
+   },
+   {
+    "run_id": 50389602560,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-18T21:13:27.000Z"
+   },
+   {
+    "run_id": 50389602480,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-18T21:13:27.000Z"
+   },
    {
     "run_id": 50330821815,
     "workflow": "Auto-Publish on Push",
@@ -214,142 +275,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-17T21:05:21.000Z"
-   },
-   {
-    "run_id": 50115912233,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T17:36:59.000Z"
-   },
-   {
-    "run_id": 50053778175,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T12:33:22.000Z"
-   },
-   {
-    "run_id": 50034652974,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T10:45:12.000Z"
-   },
-   {
-    "run_id": 50023125427,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T09:41:27.000Z"
-   },
-   {
-    "run_id": 50023125648,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T09:41:27.000Z"
-   },
-   {
-    "run_id": 50021591306,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T09:32:50.000Z"
-   },
-   {
-    "run_id": 50021591356,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T09:32:50.000Z"
-   },
-   {
-    "run_id": 50015424948,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T08:58:16.000Z"
-   },
-   {
-    "run_id": 50015424796,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T08:58:16.000Z"
-   },
-   {
-    "run_id": 50012350964,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T08:40:00.000Z"
-   },
-   {
-    "run_id": 50012350921,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T08:40:00.000Z"
-   },
-   {
-    "run_id": 50010004991,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T08:26:05.000Z"
-   },
-   {
-    "run_id": 50010004959,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-17T08:26:05.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 4,
-   "auto_publish_success_24h": 4,
-   "other_master_publish_runs_24h": 7,
+   "auto_publish_runs_24h": 5,
+   "auto_publish_success_24h": 5,
+   "other_master_publish_runs_24h": 6,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -358,33 +289,126 @@
   }
  },
  "github": {
-  "since": "2026-12-18T16:54:10.733Z",
+  "since": "2026-12-18T18:14:41.059Z",
   "open_prs": [],
-  "changed_issues": [],
-  "new_comments": []
+  "changed_issues": [
+   {
+    "number": 844,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "prpoth",
+    "title": "[doorwindowsensor_4] Bug: Zbeacon DS01 door/window contact is paired as \"Unknown Zigbee d~",
+    "comments": 0
+   },
+   {
+    "number": 843,
+    "pr": false,
+    "new": true,
+    "state": "closed",
+    "by": "github-actions[bot]",
+    "title": "Upstream watch digest",
+    "comments": 1
+   },
+   {
+    "number": 842,
+    "pr": true,
+    "new": true,
+    "state": "closed",
+    "by": "dlnraja",
+    "title": "chore(ci): P3637 manifest combos budget to measured value",
+    "comments": 1
+   },
+   {
+    "number": 841,
+    "pr": true,
+    "new": true,
+    "state": "closed",
+    "by": "dlnraja",
+    "title": "feat(button): P3637 add _TZ3000_mmgw5laj TS0042 to button_wireless_2",
+    "comments": 1
+   },
+   {
+    "number": 840,
+    "pr": false,
+    "new": true,
+    "state": "open",
+    "by": "vladivdv-bot",
+    "title": "Battery-powered curtain motors stop responding after Homey Bridge restart (curtain_motor)",
+    "comments": 0
+   }
+  ],
+  "new_comments": [
+   {
+    "number": 843,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-19T16:43:34.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 842,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-18T21:20:20.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 841,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-18T21:13:27.000Z",
+    "mfrs": [
+     "_TZ3000_mmgw5laj"
+    ],
+    "pids": [
+     "TS0042"
+    ]
+   }
+  ]
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2325,
-  "last_posted_at": "2026-12-18T14:30:07.704Z",
+  "highest_post": 2327,
+  "last_posted_at": "2026-12-19T13:55:40.896Z",
   "prev_highest": 2325,
-  "new_since_prev": [],
-  "recent": [
+  "new_since_prev": [
    {
-    "n": 2314,
-    "by": "dlnraja",
-    "at": "2026-12-13T13:31:15.747Z",
-    "reply_to": 2313,
-    "mfrs": [],
-    "pids": [],
-    "models": [
-     "ZG-204Z"
+    "n": 2326,
+    "by": "Seba",
+    "at": "2026-12-18T20:51:33.768Z",
+    "reply_to": null,
+    "mfrs": [
+     "_TZ3000_mmgw5laj"
     ],
+    "pids": [
+     "TS0042"
+    ],
+    "models": [],
     "images": 0,
-    "own": true,
+    "own": false,
     "skip_reply": false,
     "answered_by_owner": false
    },
+   {
+    "n": 2327,
+    "by": "Victor_Bicknese",
+    "at": "2026-12-19T13:55:40.896Z",
+    "reply_to": null,
+    "mfrs": [
+     "_TZE204_r6kfl9ta"
+    ],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
+   }
+  ],
+  "recent": [
    {
     "n": 2315,
     "by": "DomLAJO",
@@ -452,19 +476,6 @@
     "answered_by_owner": false
    },
    {
-    "n": 2323,
-    "by": "DomLAJO",
-    "at": "2026-12-18T11:21:29.155Z",
-    "reply_to": null,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
     "n": 2324,
     "by": "DomLAJO",
     "at": "2026-12-18T14:17:37.269Z",
@@ -495,9 +506,41 @@
     "own": true,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2326,
+    "by": "Seba",
+    "at": "2026-12-18T20:51:33.768Z",
+    "reply_to": null,
+    "mfrs": [
+     "_TZ3000_mmgw5laj"
+    ],
+    "pids": [
+     "TS0042"
+    ],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
+   },
+   {
+    "n": 2327,
+    "by": "Victor_Bicknese",
+    "at": "2026-12-19T13:55:40.896Z",
+    "reply_to": null,
+    "mfrs": [
+     "_TZE204_r6kfl9ta"
+    ],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-18T18:14:41.059Z"
+  "checked_before": "2026-12-19T17:45:36.414Z"
  },
  "athom": {
   "available": true,
@@ -542,57 +585,57 @@
   }
  },
  "watchdog": {
-  "at": "2026-12-18T11:12:58.345Z",
+  "at": "2026-12-19T10:41:35.511Z",
   "count": 10,
   "top": [
    {
     "kind": "repeated-failure",
-    "wf": "autonomous-review.yml",
-    "detail": "13 failures in 72 h: Autonomous review failed on fix/p3626-manifest-budget (critical tests / Full critical suite: no-lo~"
+    "wf": "syntax-check.yml",
+    "detail": "12 failures in 72 h: ?? Syntax Check & SDK3 Validation failed on master (syntax-check / Check GitHub Actions policy: no~"
    },
    {
     "kind": "repeated-failure",
-    "wf": "node22-tests.yml",
-    "detail": "21 failures in 72 h: Node 22 runtime tests failed on feat/autonomy-coverage-p3623 (test / Full suite on Node 22: no-log)"
+    "wf": "unified-ci.yml",
+    "detail": "8 failures in 72 h: ??? Unified CI/CD Orchestrator failed on master (?? Universal Validation (SDK 3 Strict) / ??? GitHu~"
    },
    {
     "kind": "repeated-failure",
-    "wf": "pr-gate.yml",
-    "detail": "9 failures in 72 h: ?? PR Gate failed on fix/p3626-zg204zl-pairing-productid (?? Version + Sacred Couple + routing / ??~"
-   },
-   {
-    "kind": "repeated-failure",
-    "wf": "node22-tests.yml",
-    "detail": "11 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
+    "wf": "validate.yml",
+    "detail": "5 failures in 72 h: ?? Validate Homey App failed on master (?? Validate / ??? GitHub Actions & YAML Policy Gate: no-log)"
    },
    {
     "kind": "repeated-failure",
     "wf": "ci-self-check.yml",
-    "detail": "8 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix/p3622-harvest-~"
+    "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix/harvest-raw-pu~"
    },
    {
     "kind": "repeated-failure",
-    "wf": "syntax-check.yml",
-    "detail": "12 failures in 72 h: ?? Syntax Check & SDK3 Validation failed on master (syntax-check / Check GitHub Actions policy: no~"
+    "wf": "node22-tests.yml",
+    "detail": "13 failures in 72 h: Node 22 runtime tests failed on feat/autonomy-coverage-p3623 (test / Full suite on Node 22: no-log)"
+   },
+   {
+    "kind": "repeated-failure",
+    "wf": "node22-tests.yml",
+    "detail": "9 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
    }
   ]
  },
  "personal_data_guard": {
-  "run_id": 50283385967,
-  "at": "2026-12-18T11:12:50.000Z",
+  "run_id": 50477527919,
+  "at": "2026-12-19T10:41:44.000Z",
   "jobs": {
+   "stable-v5": "success",
    "bastien-home": "success",
-   "master": "success",
-   "stable-v5": "success"
+   "master": "success"
   }
  },
- "generated_at": "2026-12-18T18:14:41.059Z",
+ "generated_at": "2026-12-19T17:45:36.414Z",
  "source": {
-  "run_id": "50357927925",
+  "run_id": "50518995687",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "92f2b0dde5",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50357927925",
+  "workflow_sha": "180ff14b92",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50518995687",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -600,5 +643,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "75bc4d091d62"
+ "content_hash": "02572ba6987f"
 }
