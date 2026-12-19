@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-19T09:38:24.216Z",
+ "updated": "2026-12-19T12:43:20.630Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -572,6 +572,24 @@
     "dps": 0,
     "diag": 0,
     "fixCommits": 2
+   }
+  },
+  "autopilot-issue:840": {
+   "status": "deferred",
+   "date": "2026-12-19",
+   "hash": "2183e55df5b87e76",
+   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "needs-info",
+   "author": "vladivdv-bot",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/840",
+   "mfrs": [],
+   "pids": [],
+   "drivers": [],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
+    "fixCommits": 0
    }
   },
   "autopilot-pr:579": {
@@ -57053,19 +57071,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-17",
-   "hash": "f17b1e847c2366eb",
+   "date": "2026-12-19",
+   "hash": "fd5692af993e21a2",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
     "branchesDeleted": 0,
-    "issues": 7,
+    "issues": 8,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "50066001212"
+   "lastChangeRun": "50488449035"
   }
  }
 }
