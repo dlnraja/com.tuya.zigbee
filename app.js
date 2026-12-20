@@ -220,6 +220,17 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
         allDevices: (h) => require('./lib/utils/memwarn-cleaners')._allDevices(h),
       });
     } catch (_) { /* best-effort */ }
+    // P3650: adaptive CPU/memory/event-loop resource manager + Homey Pro mini profile.
+    try {
+      const arm = require('./lib/utils/AdaptiveResourceManager');
+      arm.attach(this.homey, { log: (...a) => this.log(...a) });
+      if (this.memwarnGuard && typeof this.memwarnGuard.run === 'function') {
+        arm.registerCachePruner('app-memwarn-cleaners', (reason) => {
+          try { this.memwarnGuard.run(`arm:${reason}`); } catch (_e) { /* soft */ }
+        });
+      }
+      this.adaptiveResourceManager = arm;
+    } catch (_e) { /* best-effort */ }
     // P3312: an oversized setting is parsed again on every start (Bastien OOM in JsonParser); drop it once, named in the log.
     try {
       require('./lib/memory/SettingsBudget').enforceSettingsBudget(this.homey, { log: (...a) => this.log(...a) });
@@ -1857,6 +1868,8 @@ class TuyaUnifiedZigbeeApp extends Homey.App {
     try { require('./lib/utils/parse-trace').traceDevice('lifecycle', this, { driver: 'app', dir: 'uninit' }); } catch (_) { /* trace only */ }
     try { await require('./lib/utils/energy-kpi').flushKpi(this.homey); } catch (_e) { /* soft */ } // P2961
     try { require('./lib/memory/budget-hooks').uninstall(); } catch (_e) { /* soft */ } // P3023
+    try { require('./lib/utils/AdaptiveResourceManager').destroy(); } catch (_e) { /* soft */ } // P3650
+    try { require('./lib/utils/UniversalThrottleManager').stopCleanup(); } catch (_e) { /* soft */ } // P3650
     this._destroyed = true;
     this.log('[WARN] App uninitializing...');
     try { if (this._p3198BootTimer) {this.homey.clearTimeout(this._p3198BootTimer);} if (this._p3198Interval) {this.homey.clearInterval(this._p3198Interval);} } catch (_e) { /* soft */ } // P3198
