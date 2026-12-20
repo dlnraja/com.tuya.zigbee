@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1724] - 2026-12-20
+## [9.0.1725] - 2026-12-20
+
+Fixed: general reliability (TS0042). Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1724] - 2026-12-20
 
 Changed: guard TuyaDPDataLogger on _dpProfileExclusive & throttle chatty DP store/inference bursts.
 ---
