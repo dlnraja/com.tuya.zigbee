@@ -185,6 +185,11 @@
       "mfr": "_TZ3000_mmgw5laj",
       "pid": "TS0042",
       "source": "P3646 Homey forum #2326/#2333/#2338 (@Seba, Homey Pro mini) + sprut/Hub#3158 interview + Z2M TS0042"
+    },
+    {
+      "mfr": "Zbeacon",
+      "pid": "DS01",
+      "source": "P3647 GH#844 (prpoth interview EP1 [0,3,1,1280,32]) + ZHA zhaquirks/zbeacon/doorsensor.py + deCONZ #7415 + pvvx DS01_zbeacon"
     }
   ]
 }

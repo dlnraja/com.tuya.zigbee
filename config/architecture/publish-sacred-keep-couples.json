@@ -2617,6 +2617,12 @@
       "pid": "TS0042",
       "driverId": "button_wireless_2",
       "note": "P3646 2026-12-20 Homey forum #2326/#2333/#2338 (@Seba, Homey Pro mini): 2-gang battery wireless scene switch paired as Unknown on Test v9.0.1722/v9.0.1723 because P3637/P3642 added it to source app.json without a sacred pin and prepare-publish compaction dropped it (exact precedent: P3511 GH#686 _TZ3000_kt7obmnn). Interview attested in sprut/Hub#3158 (https://github.com/sprut/Hub/issues/3158, EP1 [0,1,6,57344], EP2 [1,6]) + Z2M TS0042 (https://www.zigbee2mqtt.io/devices/TS0042.html)."
+    },
+    {
+      "mfr": "Zbeacon",
+      "pid": "DS01",
+      "driverId": "doorwindowsensor_4",
+      "note": "P3647 2026-12-20 GH#844 (prpoth, Homey Pro 2019, Test v9.0.1720/v9.0.1724): door/window contact sensor reporting manufacturerName Zbeacon (capital Z) + modelId DS01 (EP1 [0,3,1,1280,32], out [25], IAS Zone contactSwitch, battery 2xAAA) paired as Unknown because master lacked a sacred pin so prepare-publish compaction dropped Zbeacon while keeping zbeacon/ZBEACON, and stable-v5/bastien-home lacked Zbeacon in doorwindowsensor_4. Cross-checked: ZHA zhaquirks/zbeacon/doorsensor.py (DS01DoorSensor), deCONZ #7415 (traschke), pvvx DS01_zbeacon, Z2M SNZB-04."
     }
   ]
 }
