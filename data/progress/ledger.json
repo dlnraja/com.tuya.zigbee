@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-20T11:28:24.734Z",
+ "updated": "2026-12-20T12:48:22.381Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -576,11 +576,11 @@
   },
   "autopilot-issue:840": {
    "status": "deferred",
-   "date": "2026-12-19",
-   "hash": "2183e55df5b87e76",
-   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "date": "2026-12-20",
+   "hash": "473105d8756315f4",
+   "note": "already-supported: referenced by fix commit(s); no couple in the text; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
-   "kind": "needs-info",
+   "kind": "already-supported",
    "author": "vladivdv-bot",
    "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/840",
    "mfrs": [],
@@ -589,6 +589,24 @@
    "counts": {
     "dps": 0,
     "diag": 0,
+    "fixCommits": 1
+   }
+  },
+  "autopilot-issue:844": {
+   "status": "deferred",
+   "date": "2026-12-20",
+   "hash": "87c80850218cb569",
+   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "needs-info",
+   "author": "prpoth",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/844",
+   "mfrs": [],
+   "pids": [],
+   "drivers": [],
+   "counts": {
+    "dps": 0,
+    "diag": 1,
     "fixCommits": 0
    }
   },
