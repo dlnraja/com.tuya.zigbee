@@ -1,20 +1,21 @@
 {
-  "generated": "2026-12-19T09:38:24.919Z",
+  "generated": "2026-12-20T09:44:10.906Z",
   "source": "data/leads/johan-canonical-index.json",
   "repo": "JohanBendz/com.tuya.zigbee",
   "note": "Acceptance view, structured fields only. missing-couple = identity cited upstream with no home driver here (verify real hardware before adding, W4). behaviour = needs physical test, not a pairing gap.",
   "summary": {
-    "threads": 609,
-    "covered": 492,
-    "behaviour": 107,
+    "threads": 626,
+    "covered": 505,
+    "behaviour": 110,
     "dual-couple": 7,
-    "missing-couple": 3,
-    "missingCouples": 3
+    "missing-couple": 4,
+    "missingCouples": 4
   },
   "missingCouples": [
     "_TZ3000_bzzgvet0|Zbeacon",
     "_TZ3210_iiacqpdz|TS011F",
-    "_TZB210_rkgngb5o|EP1"
+    "_TZB210_rkgngb5o|EP1",
+    "_TZD200_sjjp9bti|TS0202"
   ],
   "rows": [
     {
@@ -2070,6 +2071,23 @@
         }
       ],
       "acceptance": "behaviour"
+    },
+    {
+      "n": 516,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/516",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZ3000_pxfjrzyj",
+          "pid": "TS0002",
+          "drivers": [
+            "switch_2gang"
+          ]
+        }
+      ],
+      "acceptance": "covered"
     },
     {
       "n": 522,
@@ -5647,6 +5665,24 @@
       "acceptance": "covered"
     },
     {
+      "n": 1046,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1046",
+      "state": "open",
+      "reason": "reopened",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE204_q76rtoa9",
+          "pid": "TS0601",
+          "drivers": [
+            "siren"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
       "n": 1047,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1047",
       "state": "closed",
@@ -9167,6 +9203,24 @@
       "acceptance": "covered"
     },
     {
+      "n": 1297,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1297",
+      "state": "open",
+      "reason": "reopened",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_dq8bu0pt",
+          "pid": "TS0601",
+          "drivers": [
+            "curtain_motor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
       "n": 1298,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1298",
       "state": "open",
@@ -12091,7 +12145,7 @@
         "69",
         "103"
       ],
-      "regression": false,
+      "regression": true,
       "objectives": [],
       "coverage": [
         {
@@ -12109,7 +12163,7 @@
           ]
         }
       ],
-      "acceptance": "covered"
+      "acceptance": "behaviour"
     },
     {
       "n": 1458,
@@ -14381,6 +14435,20 @@
       ],
       "coverage": [
         {
+          "mfr": "_TZE200_zo0cfekv",
+          "pid": "TS0601",
+          "drivers": [
+            "wall_switch_3gang_1way"
+          ]
+        },
+        {
+          "mfr": "_TZ3000_hbic3ka3",
+          "pid": "TS0003",
+          "drivers": [
+            "switch_3gang"
+          ]
+        },
+        {
           "mfr": "_TZ3000_2xlvlnez",
           "pid": "TS011F",
           "drivers": [
@@ -14511,6 +14579,33 @@
           "pid": "TS0501B",
           "drivers": [
             "led_controller_dimmable"
+          ]
+        }
+      ],
+      "acceptance": "behaviour"
+    },
+    {
+      "n": 1591,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1591",
+      "state": "open",
+      "canonical": 1382,
+      "batches": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "regression": true,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_zo0cfekv",
+          "pid": "TS0601",
+          "drivers": [
+            "wall_switch_3gang_1way"
           ]
         }
       ],
@@ -14794,6 +14889,34 @@
       "acceptance": "behaviour"
     },
     {
+      "n": 1612,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1612",
+      "state": "open",
+      "batches": [
+        "1",
+        "2"
+      ],
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_dq8bu0pt",
+          "pid": "TS0601",
+          "drivers": [
+            "curtain_motor"
+          ]
+        },
+        {
+          "mfr": "_TZE204_jktmrpoj",
+          "pid": "TS0601",
+          "drivers": [
+            "garage_door_opener"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
       "n": 1614,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1614",
       "state": "closed",
@@ -14812,6 +14935,37 @@
       "acceptance": "covered"
     },
     {
+      "n": 1615,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1615",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZ3000_mmkbptmx",
+          "pid": "TS0004",
+          "drivers": [
+            "switch_4gang"
+          ]
+        },
+        {
+          "mfr": "_TZ3002_pzao9ls1",
+          "pid": "TS0726",
+          "drivers": [
+            "wall_switch_4gang_1way"
+          ]
+        },
+        {
+          "mfr": "_TZ3000_s6ma1nh4",
+          "pid": "TS0004",
+          "drivers": [
+            "switch_4gang"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
       "n": 1616,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1616",
       "state": "closed",
@@ -14824,6 +14978,193 @@
           "pid": "TS0044",
           "drivers": [
             "scene_switch_4"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1617,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1617",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZD200_sjjp9bti",
+          "pid": "TS0202",
+          "drivers": []
+        }
+      ],
+      "acceptance": "missing-couple"
+    },
+    {
+      "n": 1621,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1621",
+      "state": "open",
+      "regression": false,
+      "objectives": [
+        "row"
+      ],
+      "coverage": [],
+      "acceptance": "behaviour"
+    },
+    {
+      "n": 1628,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1628",
+      "state": "closed",
+      "closedAt": "2026-12-19T18:07:07Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_rd8cdssd",
+          "pid": "TS0601",
+          "drivers": [
+            "wall_switch_3gang_1way"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1630,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1630",
+      "state": "closed",
+      "closedAt": "2026-12-19T19:13:47Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_uenof8jd",
+          "pid": "TS0601",
+          "drivers": [
+            "climate_sensor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1631,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1631",
+      "state": "closed",
+      "closedAt": "2026-12-19T19:35:30Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_zo0cfekv",
+          "pid": "TS0601",
+          "drivers": [
+            "wall_switch_3gang_1way"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1632,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1632",
+      "state": "closed",
+      "closedAt": "2026-12-19T19:35:41Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_zo0cfekv",
+          "pid": "TS0601",
+          "drivers": [
+            "wall_switch_3gang_1way"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1633,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1633",
+      "state": "open",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE204_wc2w9t1s",
+          "pid": "TS0601",
+          "drivers": [
+            "thermostatic_radiator_valve"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1640,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1640",
+      "state": "closed",
+      "closedAt": "2026-12-19T23:21:15Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_dq8bu0pt",
+          "pid": "TS0601",
+          "drivers": [
+            "curtain_motor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1641,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1641",
+      "state": "closed",
+      "closedAt": "2026-12-19T23:37:10Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_u6x1zyv2",
+          "pid": "TS0601",
+          "drivers": [
+            "rain_sensor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1642,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1642",
+      "state": "closed",
+      "closedAt": "2026-12-19T23:37:07Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_u6x1zyv2",
+          "pid": "TS0601",
+          "drivers": [
+            "rain_sensor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1643,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1643",
+      "state": "closed",
+      "closedAt": "2026-12-19T23:36:52Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_u6x1zyv2",
+          "pid": "TS0601",
+          "drivers": [
+            "rain_sensor"
           ]
         }
       ],
