@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.638": {
+  "5.12.639": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.638": {
+    "en": "Fixed: general reliability (TS0042): pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction (P3646, #2338).",
+    "fr": "Corrigé : fiabilité générale (TS0042) : pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction (P3646, #2338)."
   },
   "5.12.637": {
     "en": "Changed: guard TuyaDPDataLogger on _dpProfileExclusive & throttle chatty DP store/inference bursts.",
