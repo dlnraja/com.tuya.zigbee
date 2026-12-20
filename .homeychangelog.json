@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.321": {
+    "en": "Changed: guard TuyaDPDataLogger on _dpProfileExclusive & throttle chatty DP store/inference bursts.",
+    "fr": "Modifié : guard TuyaDPDataLogger on _dpProfileExclusive & throttle chatty DP store/inference bursts."
+  },
   "1.0.320": {
     "en": "Changed: startup dataQuery & 5s throttled DP1 refresh on DP8/DP101 for ZY-N1/TZ-SC.",
     "fr": "Modifié : startup dataQuery & 5s throttled DP1 refresh on DP8/DP101 for ZY-N1/TZ-SC."
