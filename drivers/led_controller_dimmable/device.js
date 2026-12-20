@@ -111,6 +111,9 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
   _registerCapabilityListeners() {
     this.registerCapabilityListener('onoff', async (value) => {
       this.log(`[LED] Setting onoff: ${value}`);
+      // WHY(P3651, diag 2026-12-20 TS0501B): mark software command so PhysicalButtonMixin
+      // does not fire ghost physical button flows or scene-mode wake re-apply.
+      if (typeof this.markAppCommand === 'function') { this.markAppCommand(1, !!value); }
       if (this._onOffCluster) {
         try {
           if (value) { await this._onOffCluster.setOn(); }
@@ -131,6 +134,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
 
     this.registerCapabilityListener('dim', async (value) => {
       this.log(`[LED] DIM COMMAND: ${Math.round(value * 100)}%`);
+      if (typeof this.markAppCommand === 'function') { this.markAppCommand(1, value > 0); }
       const level = Math.max(1, Math.min(254, Math.round(value * 254)));
       const tuyaBrightness = Math.max(10, Math.min(1000, Math.round(value * 1000)));
       this.log(`[LED] Target: ZCL=${level} Tuya=${tuyaBrightness}`);
