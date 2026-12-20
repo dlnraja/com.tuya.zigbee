@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T10:42:01.198Z",
+  "generated": "2026-12-20T10:46:46.121Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,33 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 53
+    "issues": 55
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 840,
+      "about": "volet, énergie, batterie",
+      "author": "vladivdv-bot",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/840",
+      "commit": "edc931687a",
+      "commitAt": "2026-12-19T22:41:35Z",
+      "ci": "green",
+      "lastAuthor": "dlnraja",
+      "reason": "last message is from the owner"
+    },
+    {
+      "issue": 846,
+      "reason": "pull request"
+    },
+    {
+      "issue": 845,
+      "reason": "pull request"
+    },
+    {
+      "issue": 2327,
+      "reason": "not found"
+    },
     {
       "issue": 842,
       "reason": "pull request"
@@ -158,7 +181,7 @@
       "commit": "ac65596e42",
       "commitAt": "2026-12-16T10:07:03Z",
       "ci": "red",
-      "lastAuthor": "jocke-sve-62",
+      "lastAuthor": "dlnraja",
       "reason": "CI red"
     },
     {
@@ -179,22 +202,6 @@
     },
     {
       "issue": 804,
-      "reason": "pull request"
-    },
-    {
-      "issue": 798,
-      "reason": "pull request"
-    },
-    {
-      "issue": 795,
-      "reason": "pull request"
-    },
-    {
-      "issue": 792,
-      "reason": "pull request"
-    },
-    {
-      "issue": 789,
       "reason": "pull request"
     }
   ]

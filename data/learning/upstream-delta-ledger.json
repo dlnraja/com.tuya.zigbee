@@ -2001,6 +2001,14 @@
    "ref": "v26.144.0",
    "title": "v26.144.0",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.144.0"
+  },
+  {
+   "at": "2026-12-20T10:45:03.062Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "578d74c0e0",
+   "title": "Atorch DT20HBW: add Juwei CW24 product, fix remaining energy and warning, add counters (#6315)",
+   "url": "https://github.com/make-all/tuya-local/commit/578d74c0e0aeda948f003d395b363231fe9f1542"
   }
  ]
 }

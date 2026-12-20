@@ -1,60 +1,30 @@
 {
-  "at": "2026-12-19T10:41:35.511Z",
+  "at": "2026-12-20T10:46:18.722Z",
   "checked": 72,
   "findings": [
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-edd7f9128ffe",
-      "wf": ".github/workflows/syntax-check.yml",
-      "detail": "12 failures in 72 h: 🔍 Syntax Check & SDK3 Validation failed on master (syntax-check / Check GitHub Actions policy: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-7646881c10df",
-      "wf": ".github/workflows/unified-ci.yml",
-      "detail": "8 failures in 72 h: 🛡️ Unified CI/CD Orchestrator failed on master (🔍 Universal Validation (SDK 3 Strict) / 🛡️ GitHub Actions & YAML Policy Gate: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-b92caa847afb",
-      "wf": ".github/workflows/validate.yml",
-      "detail": "5 failures in 72 h: 🔍 Validate Homey App failed on master (🔍 Validate / 🛡️ GitHub Actions & YAML Policy Gate: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-c453e4d7c227",
-      "wf": ".github/workflows/ci-self-check.yml",
-      "detail": "4 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix/harvest-raw-push-p3025 (self-check / Push helper + hygiene + data gate tests: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-351d901e2c87",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "13 failures in 72 h: Node 22 runtime tests failed on feat/autonomy-coverage-p3623 (test / Full suite on Node 22: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-57f650364735",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "9 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-a614dec56b7b",
-      "wf": ".github/workflows/pr-gate.yml",
-      "detail": "6 failures in 72 h: 🚦 PR Gate failed on fix/p3626-zg204zl-pairing-productid (🚦 Version + Sacred Couple + routing / 🧪 Critical routing tests (mocha): no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-64478740eb3e",
-      "wf": ".github/workflows/ci-self-check.yml",
-      "detail": "6 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on master (self-check / Hygiene ratchet (pins, Node 20 actions, node-version, timeouts, raw pushes): no-log)"
-    },
     {
       "kind": "repeated-failure",
       "sig": "ci-6b7f6cfbf7a6",
       "wf": ".github/workflows/autonomous-review.yml",
       "detail": "7 failures in 72 h: Autonomous review failed on fix/p3626-manifest-budget (critical tests / Full critical suite: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-351d901e2c87",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "10 failures in 72 h: Node 22 runtime tests failed on feat/autonomy-coverage-p3623 (test / Full suite on Node 22: no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-a614dec56b7b",
+      "wf": ".github/workflows/pr-gate.yml",
+      "detail": "5 failures in 72 h: 🚦 PR Gate failed on fix/p3626-zg204zl-pairing-productid (🚦 Version + Sacred Couple + routing / 🧪 Critical routing tests (mocha): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-57f650364735",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "5 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
     },
     {
       "kind": "repeated-failure",
