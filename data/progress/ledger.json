@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-20T12:48:22.381Z",
+ "updated": "2026-12-20T16:37:52.548Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -7086,6 +7086,15 @@
    "kind": "general",
    "mailDate": "2026-12-13T18:56:34.000Z"
   },
+  "diag:06e11ac75509a9cd": {
+   "status": "done",
+   "date": "2026-12-20",
+   "hash": "73941c5bfa41b02a",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-12-20T12:46:48.000Z"
+  },
   "diag:06e683f09188121a": {
    "status": "done",
    "date": "2026-11-16",
@@ -9468,6 +9477,15 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-12-06T17:08:23.000Z"
+  },
+  "diag:2e46a69c8d0c61e0": {
+   "status": "done",
+   "date": "2026-12-20",
+   "hash": "9767dbaf7a2e6f5c",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-12-20T12:46:30.000Z"
   },
   "diag:2e729711ead5528a": {
    "status": "done",
@@ -12130,6 +12148,20 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-10-24T13:47:52.000Z"
+  },
+  "diag:5b01eaa2d7da6afc": {
+   "status": "done",
+   "date": "2026-12-20",
+   "hash": "4b4cb72e4e0d4d95",
+   "note": "github mail; 3 couple(s); nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "github",
+   "mailDate": "2026-12-20T13:47:33.000Z",
+   "couples": [
+    "moes|ZG-204Z",
+    "moes|ZG-204ZM",
+    "moes|ZG-204ZK"
+   ]
   },
   "diag:5b0854522c11c19e": {
    "status": "done",
@@ -18541,6 +18573,15 @@
    "kind": "general",
    "mailDate": "2026-10-20T07:15:56.000Z"
   },
+  "diag:c66fcdac231d01c0": {
+   "status": "done",
+   "date": "2026-12-20",
+   "hash": "c96d2bf7a2ecfe23",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-12-20T12:46:45.000Z"
+  },
   "diag:c6d1bf0b02d46d46": {
    "status": "done",
    "date": "2026-12-06",
@@ -20442,6 +20483,15 @@
    "by": "gmail-diagnostics",
    "kind": "github",
    "mailDate": "2026-12-12T00:53:44.000Z"
+  },
+  "diag:e74282e6dc68c8f4": {
+   "status": "done",
+   "date": "2026-12-20",
+   "hash": "6c50048b44033772",
+   "note": "device_issue mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "device_issue",
+   "mailDate": "2026-12-20T15:17:41.000Z"
   },
   "diag:e76318d49f38b1dc": {
    "status": "done",
