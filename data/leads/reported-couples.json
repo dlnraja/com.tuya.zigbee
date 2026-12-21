@@ -187,6 +187,21 @@
       "source": "GH#767 jocke-sve-62 interview (exact wire string), pure illuminance + battery sensor (P3608/P3609)"
     },
     {
+      "mfr": "_TZ3000_7y90pany",
+      "pid": "TS0222",
+      "source": "P3658b GH#767 Z2M tuya.ts / deCONZ / Domoticz ZG-106Z wire modelId TS0222"
+    },
+    {
+      "mfr": "_TZE284_1wnh8bqp",
+      "pid": "TS0601",
+      "source": "P3660 forum #2346 Stian_Bjorno ZT08-style climate sensor (DP3 battery_state enum) moved from button_wireless_2"
+    },
+    {
+      "mfr": "_TZE204_1wnh8bqp",
+      "pid": "TS0601",
+      "source": "P3660 forum #2346 Stian_Bjorno ZT08-style climate sensor sibling moved from button_wireless_2"
+    },
+    {
       "mfr": "_TZ3210_gbyhz34u",
       "pid": "TS0505B",
       "source": "GH#778 isoerkan RGB+CCT bulb TS0505B (clusters 0,3,4,5,6,8,768,4096,61184)"

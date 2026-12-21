@@ -134,7 +134,9 @@ class ClimateSensorDevice extends UnifiedSensorBase {
     // DP1 temp×10, DP2 humidity raw 0-100, DP3 battery_state 0/1/2 -> 10/50/100, DP38 probe×10
     // TZ-ZT01_GA4 / _TZE284_8se38w3c and its long-name twin _TZE2841000000_8se38w3c
     // (forum 140352#2265, okidoki; DP layout per Z2M tuya.ts TZ-ZT01_GA4): same DP3 battery_state enum.
-    if (containsCI(mfr, 'hodyryli') || containsCI(mfr, '8se38w3c')) {
+    // P3660 (forum 140352#2346, Stian_Bjorno): _TZE284_1wnh8bqp / _TZE204_1wnh8bqp
+    // (Z2M TS0601_temperature_humidity_sensor_2, ZHA tuya_sensor.py): DP1 temp/10, DP2 hum raw, DP3 battery_state enum.
+    if (containsCI(mfr, 'hodyryli') || containsCI(mfr, '8se38w3c') || containsCI(mfr, '1wnh8bqp')) {
       // P3445: ZT08 temperature DPs are signed 16-bit tenths (zhc b0a32b0/16cc40a); TZ-ZT01_GA4 stays divideBy10 upstream
       const zt08 = containsCI(mfr, 'hodyryli');
       return {

@@ -498,13 +498,53 @@ class CurtainMotorDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedC
   }
 
   /**
+   * P3657 / GH#840: Reset failure counters/warnings/timers on ZDO 0x0013 Device
+   * Announce (e.g. battery blind rejoins after Homey Bridge restart) and issue
+   * a single awake DP refresh without replaying movement commands.
+   */
+  async onEndDeviceAnnounce() {
+    if (this._destroyed) {return;}
+    try {
+      await super.onEndDeviceAnnounce?.();
+    } catch (_e) { /* soft */ }
+    this._lastCommSuccess = Date.now();
+    this._commFailures = 0;
+    this._cancelHealthProbe();
+    this.unsetWarning?.().catch(() => {});
+    if (this.mainsPowered === false) {
+      if (typeof this.tuyaEF00Manager?.requestAllDPs === 'function') {
+        await this.tuyaEF00Manager.requestAllDPs({ awake: true }).catch(() => {});
+      } else if (typeof this.io?.queryAllDPs === 'function') {
+        await this.io.queryAllDPs({ awake: true }).catch(() => {});
+      }
+    }
+  }
+
+  /**
+   * P3657 / GH#840: Homey SDK3 calls onUninit() (not onDeleted()) on app
+   * reloads and Bridge restarts; clear health timers to avoid orphans.
+   */
+  async onUninit() {
+    this._destroyed = true;
+    this._cancelHealthProbe();
+    if (this._healthInterval) {
+      clearInterval(this._healthInterval);
+      this._healthInterval = null;
+    }
+    await super.onUninit?.();
+  }
+
+  /**
    * v5.7.9: Cleanup on device removal
    */
   async onDeleted() {
     if (this._destroyed) {return;}
     this._destroyed = true;
     this._cancelHealthProbe();
-    if (this._healthInterval) {clearInterval(this._healthInterval);}
+    if (this._healthInterval) {
+      clearInterval(this._healthInterval);
+      this._healthInterval = null;
+    }
     await super.onDeleted?.();
   }
 

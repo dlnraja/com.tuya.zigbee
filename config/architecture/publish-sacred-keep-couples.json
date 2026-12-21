@@ -1683,6 +1683,24 @@
       "note": "P2817 forum#2257 meter91 ZG-106Z lux"
     },
     {
+      "mfr": "_TZ3000_7y90pany",
+      "pid": "TS0222",
+      "driverId": "illuminance_sensor",
+      "note": "P3658b GH#767 Z2M tuya.ts / deCONZ / Domoticz ZG-106Z wire modelId TS0222"
+    },
+    {
+      "mfr": "_TZE284_1wnh8bqp",
+      "pid": "TS0601",
+      "driverId": "climate_sensor",
+      "note": "P3660 forum#2346 Stian_Bjorno ZT08-style climate sensor moved from button_wireless_2"
+    },
+    {
+      "mfr": "_TZE204_1wnh8bqp",
+      "pid": "TS0601",
+      "driverId": "climate_sensor",
+      "note": "P3660 forum#2346 Stian_Bjorno ZT08-style climate sensor sibling moved from button_wireless_2"
+    },
+    {
       "mfr": "AOYAN",
       "pid": "AY-302Z",
       "driverId": "soil_sensor",

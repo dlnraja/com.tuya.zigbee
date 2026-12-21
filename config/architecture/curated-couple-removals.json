@@ -1346,6 +1346,21 @@
       ],
       "why": "2026-12-06 owner approved 2026-12-06 GH#681 (dlnraja t1131s5972): modelId CK-BL702-SWP-01(7020) is the Woolley BSD29/BSD59 Zigbee 3.0 smart plug with metering (zhc woolley.ts), not a wireless button. The pid leaves button_wireless_2 and stays on plug_energy_monitor.",
       "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/woolley.ts (BSD29/BSD59, zigbeeModel CK-BL702-SWP-01(7020))"
+    },
+    {
+      "driver": "button_wireless_2",
+      "mfr": [
+        "_TZE204_1wnh8bqp",
+        "_TZE284_1wnh8bqp",
+        "_tze204_1wnh8bqp",
+        "_tze284_1wnh8bqp",
+        "_TZE204_1WNH8BQP",
+        "_tze204_1WNH8BQP",
+        "_TZE284_1WNH8BQP",
+        "_tze284_1WNH8BQP"
+      ],
+      "why": "P3660 (2026-12-21 forum #2346 Stian_Bjorno): _TZE284_1wnh8bqp and _TZE204_1wnh8bqp (TS0601) are ZT08-style climate/temp/humidity sensors (Z2M tuya.ts / ZHA tuya_sensor.py), not 2-button wireless switches. Moved from button_wireless_2 to climate_sensor.",
+      "source": "https://community.homey.app/t/140352/2346 + Z2M tuya.ts"
     }
   ]
 }

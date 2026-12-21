@@ -466,6 +466,7 @@ function rankCaseVariant(v, isBrandPair, opts) {
 // strips real MixedCase wire strings like Zbeacon, eWeLink, LoraTap, eWeLight, Hobeian, Sonoff, Bosch.
 function isPreferredMixedBrand(v, mfrs) {
   if (!v || String(v).startsWith('_')) { return false; }
+  if (/^tuyatec-/i.test(String(v))) { return false; }
   if (v === v.toLowerCase() || v === v.toUpperCase()) { return false; }
   const k = mfrKey(v);
   const sameMixed = mfrs.filter((x) => mfrKey(x) === k && x !== x.toLowerCase() && x !== x.toUpperCase());
