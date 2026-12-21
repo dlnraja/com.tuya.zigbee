@@ -2647,6 +2647,30 @@
       "pid": "TS0042",
       "driverId": "button_wireless_2",
       "note": "P3646 2026-12-20 Homey forum #2326/#2333/#2338 (@Seba, Homey Pro mini): 2-gang battery wireless scene switch paired as Unknown on Test v9.0.1722/v9.0.1723 because P3637/P3642 added it to source app.json without a sacred pin and prepare-publish compaction dropped it (exact precedent: P3511 GH#686 _TZ3000_kt7obmnn). Interview attested in sprut/Hub#3158 (https://github.com/sprut/Hub/issues/3158, EP1 [0,1,6,57344], EP2 [1,6]) + Z2M TS0042 (https://www.zigbee2mqtt.io/devices/TS0042.html)."
+    },
+    {
+      "mfr": "Zbeacon",
+      "pid": "DS01",
+      "driverId": "doorwindowsensor_4",
+      "note": "P3647 GH#844 prpoth Zbeacon DS01 contact sensor"
+    },
+    {
+      "mfr": "_TZ3000_7y90pany",
+      "pid": "TS0222",
+      "driverId": "illuminance_sensor",
+      "note": "P3658b GH#767 Z2M tuya.ts / deCONZ / Domoticz ZG-106Z wire modelId TS0222"
+    },
+    {
+      "mfr": "_TZE284_1wnh8bqp",
+      "pid": "TS0601",
+      "driverId": "climate_sensor",
+      "note": "P3660 forum#2346 Stian_Bjorno ZT08-style climate sensor moved from button_wireless_2"
+    },
+    {
+      "mfr": "_TZE204_1wnh8bqp",
+      "pid": "TS0601",
+      "driverId": "climate_sensor",
+      "note": "P3660 forum#2346 Stian_Bjorno ZT08-style climate sensor sibling moved from button_wireless_2"
     }
   ]
 }

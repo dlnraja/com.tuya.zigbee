@@ -415,7 +415,14 @@ return Math.min(100, safeMultiply(v, 2)); // Fallback: treat as raw with x2
       relativeHumidity: {
         attributeReport: (data) => {
           if (data.measuredValue !== undefined) {
-            let rawHum = require('../../lib/helpers/ZclHumidityScale').scaleZclHumidity(data.measuredValue, require('../../lib/helpers/ZclHumidityScale').mfrOf(this)); // P3002: ZCL 0.01 units
+            const { mfrOf, scaleZclHumidity } = require('../../lib/helpers/ZclHumidityScale');
+            const p3656 = require('../../lib/helpers/P3656Upstream');
+            const _mfr = mfrOf(this);
+            const _ffe4 = p3656.isNcw88jfqMfr(_mfr) ? this.getStoreValue?.('tuya_basic_ffe4') : null;
+            let rawHum = Number(_ffe4) === 1
+              ? p3656.correctNcw88jfqHumidity(data.measuredValue, _ffe4) / 100
+              : scaleZclHumidity(data.measuredValue, _mfr); // P3002: ZCL 0.01 units
+            if (rawHum === null || !Number.isFinite(rawHum)) { return; }
             // v5.5.317: Validate with inference engine (smooths erratic readings)
             if (this._climateInference) {
               rawHum = this._climateInference.validateHumidity(rawHum);
@@ -512,6 +519,14 @@ return Math.min(100, safeMultiply(v, 2)); // Fallback: treat as raw with x2
 
     // Store zclNode for time sync
     this._zclNode = zclNode;
+
+    // P3656: Best-effort basic 0xFFE4 read once for _TZ3210_ncw88jfq humidity scaling
+    try {
+      const p3656 = require('../../lib/helpers/P3656Upstream');
+      if (p3656.isNcw88jfqMfr(p3656.getDeviceMfr(this))) {
+        p3656.readBasicFfe4Once(this, zclNode).catch(() => {});
+      }
+    } catch (_e) { /* soft */ }
 
     // v5.5.317: Initialize intelligent inference engines
     this._climateInference = new ClimateInference(this, {
@@ -1267,8 +1282,14 @@ return Math.min(100, safeMultiply(v, 2)); // Fallback: treat as raw with x2
       try {
         const attrs = await humCluster.readAttributes(['measuredValue']).catch(() => ({}));
         if (attrs.measuredValue !== undefined ) {
-          const hum = require('../../lib/helpers/ZclHumidityScale').scaleZclHumidity(attrs.measuredValue, require('../../lib/helpers/ZclHumidityScale').mfrOf(this)); // P3002: ZCL 0.01 units
-          if (hum >= 0 && hum <= 100) {
+          const { mfrOf, scaleZclHumidity } = require('../../lib/helpers/ZclHumidityScale');
+          const p3656 = require('../../lib/helpers/P3656Upstream');
+          const _mfr = mfrOf(this);
+          const _ffe4 = p3656.isNcw88jfqMfr(_mfr) ? this.getStoreValue?.('tuya_basic_ffe4') : null;
+          const hum = Number(_ffe4) === 1
+            ? p3656.correctNcw88jfqHumidity(attrs.measuredValue, _ffe4) / 100
+            : scaleZclHumidity(attrs.measuredValue, _mfr); // P3002: ZCL 0.01 units
+          if (hum !== null && hum >= 0 && hum <= 100) {
             this.log(`[ZCL-READ]  Humidity: ${hum}%`);
             await this.safeSetCapabilityValue('measure_humidity', parseFloat(hum)).catch(() => { });
           }

@@ -195,6 +195,26 @@
       "mfr": "_TZ3000_mmgw5laj",
       "pid": "TS0042",
       "source": "P3646 Homey forum #2326/#2333/#2338 (@Seba, Homey Pro mini) + sprut/Hub#3158 interview + Z2M TS0042"
+    },
+    {
+      "mfr": "Zbeacon",
+      "pid": "DS01",
+      "source": "GH#844 prpoth Zbeacon DS01 contact sensor"
+    },
+    {
+      "mfr": "_TZ3000_7y90pany",
+      "pid": "TS0222",
+      "source": "P3658b GH#767 Z2M tuya.ts / deCONZ / Domoticz ZG-106Z wire modelId TS0222"
+    },
+    {
+      "mfr": "_TZE284_1wnh8bqp",
+      "pid": "TS0601",
+      "source": "P3660 forum #2346 Stian_Bjorno ZT08-style climate sensor moved from button_wireless_2"
+    },
+    {
+      "mfr": "_TZE204_1wnh8bqp",
+      "pid": "TS0601",
+      "source": "P3660 forum #2346 Stian_Bjorno ZT08-style climate sensor sibling moved from button_wireless_2"
     }
   ]
 }

@@ -1434,6 +1434,168 @@
         "git_history": "climate_sensor bulk import (dead tile)",
         "sibling_pids": "_TZE200_ybsqljjg|TS0601"
       }
+    },
+    {
+      "couple": "_TZE204_1wnh8bqp|TS0601",
+      "driver": "button_wireless_2",
+      "pr": "P3660",
+      "verdict": "Moved from button_wireless_2 to climate_sensor (ZT08-style temp/humidity sensor with DP3 battery_state enum, forum #2346 @Stian_Bjorno)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0601_temperature_humidity_sensor_2)",
+        "zha": "https://github.com/zigpy/zha-device-handlers (tuya_sensor.py)",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352/2346",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZE284_1wnh8bqp|TS0601, _TZE204_1wnh8bqp|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE284_1wnh8bqp|TS0601",
+      "driver": "button_wireless_2",
+      "pr": "P3660",
+      "verdict": "Moved from button_wireless_2 to climate_sensor (ZT08-style temp/humidity sensor with DP3 battery_state enum, forum #2346 @Stian_Bjorno)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0601_temperature_humidity_sensor_2)",
+        "zha": "https://github.com/zigpy/zha-device-handlers (tuya_sensor.py)",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352/2346",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZE284_1wnh8bqp|TS0601, _TZE204_1wnh8bqp|TS0601"
+      }
+    },
+    {
+      "couple": "_tze204_1wnh8bqp|TS0601",
+      "driver": "button_wireless_2",
+      "pr": "P3660",
+      "verdict": "Moved from button_wireless_2 to climate_sensor (ZT08-style temp/humidity sensor with DP3 battery_state enum, forum #2346 @Stian_Bjorno)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0601_temperature_humidity_sensor_2)",
+        "zha": "https://github.com/zigpy/zha-device-handlers (tuya_sensor.py)",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352/2346",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZE284_1wnh8bqp|TS0601, _TZE204_1wnh8bqp|TS0601"
+      }
+    },
+    {
+      "couple": "_tze284_1wnh8bqp|TS0601",
+      "driver": "button_wireless_2",
+      "pr": "P3660",
+      "verdict": "Moved from button_wireless_2 to climate_sensor (ZT08-style temp/humidity sensor with DP3 battery_state enum, forum #2346 @Stian_Bjorno)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0601_temperature_humidity_sensor_2)",
+        "zha": "https://github.com/zigpy/zha-device-handlers (tuya_sensor.py)",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352/2346",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZE284_1wnh8bqp|TS0601, _TZE204_1wnh8bqp|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE204_1WNH8BQP|TS0601",
+      "driver": "button_wireless_2",
+      "pr": "P3660",
+      "verdict": "Moved from button_wireless_2 to climate_sensor (ZT08-style temp/humidity sensor with DP3 battery_state enum, forum #2346 @Stian_Bjorno)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0601_temperature_humidity_sensor_2)",
+        "zha": "https://github.com/zigpy/zha-device-handlers (tuya_sensor.py)",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352/2346",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZE284_1wnh8bqp|TS0601, _TZE204_1wnh8bqp|TS0601"
+      }
+    },
+    {
+      "couple": "_tze204_1WNH8BQP|TS0601",
+      "driver": "button_wireless_2",
+      "pr": "P3660",
+      "verdict": "Moved from button_wireless_2 to climate_sensor (ZT08-style temp/humidity sensor with DP3 battery_state enum, forum #2346 @Stian_Bjorno)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0601_temperature_humidity_sensor_2)",
+        "zha": "https://github.com/zigpy/zha-device-handlers (tuya_sensor.py)",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352/2346",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZE284_1wnh8bqp|TS0601, _TZE204_1wnh8bqp|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE284_1WNH8BQP|TS0601",
+      "driver": "button_wireless_2",
+      "pr": "P3660",
+      "verdict": "Moved from button_wireless_2 to climate_sensor (ZT08-style temp/humidity sensor with DP3 battery_state enum, forum #2346 @Stian_Bjorno)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0601_temperature_humidity_sensor_2)",
+        "zha": "https://github.com/zigpy/zha-device-handlers (tuya_sensor.py)",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352/2346",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZE284_1wnh8bqp|TS0601, _TZE204_1wnh8bqp|TS0601"
+      }
+    },
+    {
+      "couple": "_tze284_1WNH8BQP|TS0601",
+      "driver": "button_wireless_2",
+      "pr": "P3660",
+      "verdict": "Moved from button_wireless_2 to climate_sensor (ZT08-style temp/humidity sensor with DP3 battery_state enum, forum #2346 @Stian_Bjorno)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0601_temperature_humidity_sensor_2)",
+        "zha": "https://github.com/zigpy/zha-device-handlers (tuya_sensor.py)",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352/2346",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZE284_1wnh8bqp|TS0601, _TZE204_1wnh8bqp|TS0601"
+      }
+    },
+    {
+      "couple": "ZBEACON|DS01",
+      "driver": "doorwindowsensor_4",
+      "pr": "P3647",
+      "verdict": "Replaced synthetic uppercase ZBEACON in place with exact wire MixedCase Zbeacon (+0 B for 2,648,768 B cap); lowercase zbeacon retained for kb parity",
+      "sources": {
+        "z2m": "not checked",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "GH#844 prpoth live Homey interview",
+        "diags": "GH#844 confirmed working in v9.0.1726",
+        "git_history": "P3647/P3648 Zbeacon case survival fix",
+        "sibling_pids": "Zbeacon|DS01, zbeacon|DS01"
+      }
     }
   ]
 }

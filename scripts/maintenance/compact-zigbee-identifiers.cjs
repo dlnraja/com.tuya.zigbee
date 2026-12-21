@@ -287,11 +287,57 @@ function comboCount(driver) {
   return manufacturers.length * products.length;
 }
 
+// Rank a manufacturer string variant independently of input order so sorting never drops wire forms (#682/#773, P3648).
+const TUYA_CANON_RE = /^_[A-Z0-9]+_[a-z0-9]+$/;
+const CAMEL_BRAND_RE = /^[a-z].*[A-Z]/;
+const INNER_CAP_BRAND_RE = /[a-z][A-Z]/;
+function rankCaseVariant(v, isBrandPair, opts) {
+  const isLower = v === v.toLowerCase();
+  const isUpper = v === v.toUpperCase();
+  if (String(v).startsWith('_')) {
+    if (TUYA_CANON_RE.test(v)) { return 0; }
+    if (!isLower && !isUpper) { return 1; }
+    if (isLower) { return 2; }
+    return 3;
+  }
+  const isMixed = !isLower && !isUpper;
+  const mixedRank = isMixed
+    ? (CAMEL_BRAND_RE.test(v) ? 0 : (INNER_CAP_BRAND_RE.test(v) ? 1 : 2))
+    : 3;
+  if (isBrandPair) {
+    if (isUpper) { return 0; }
+    if (opts && opts.preferMixedBrands) {
+      if (isMixed) { return 1 + mixedRank; }
+      return 4;
+    }
+    if (isLower) { return 1; }
+    return 2 + mixedRank;
+  }
+  if (isMixed) { return mixedRank; }
+  if (isLower) { return 3; }
+  return 4;
+}
+
+function isPreferredMixedBrand(v, mfrs) {
+  if (!v || String(v).startsWith('_')) { return false; }
+  if (/^tuyatec-/i.test(String(v))) { return false; }
+  if (v === v.toLowerCase() || v === v.toUpperCase()) { return false; }
+  const k = mfrKey(v);
+  const sameMixed = mfrs.filter((x) => mfrKey(x) === k && x !== x.toLowerCase() && x !== x.toUpperCase());
+  if (sameMixed.length <= 1) { return true; }
+  const best = [...sameMixed].sort((a, b) => {
+    const ra = rankCaseVariant(a, false);
+    const rb = rankCaseVariant(b, false);
+    if (ra !== rb) { return ra - rb; }
+    return a < b ? -1 : a > b ? 1 : 0;
+  })[0];
+  return v === best;
+}
+
 /**
- * Cap CASE variants per unique manufacturer key.
- * Prefer original first occurrence, then lowercase, then uppercase.
+ * Cap CASE variants per unique manufacturer key deterministically (order-independent).
  */
-function limitCaseForms(manufacturers, maxForms = DEFAULT_MAX_CASE_FORMS) {
+function limitCaseForms(manufacturers, maxForms = DEFAULT_MAX_CASE_FORMS, opts = {}) {
   const limit = Math.max(1, Number(maxForms) || DEFAULT_MAX_CASE_FORMS);
   const groups = new Map();
   for (const value of manufacturers || []) {
@@ -302,18 +348,24 @@ function limitCaseForms(manufacturers, maxForms = DEFAULT_MAX_CASE_FORMS) {
     if (!list.includes(value)) list.push(value);
   }
   const out = [];
-  for (const [, variants] of groups) {
+  for (const [k, variants] of groups) {
     const preferred = [];
-    const lower = variants.find((v) => v === v.toLowerCase());
-    const upper = variants.find((v) => v === v.toUpperCase());
-    const first = variants[0];
-    for (const v of [first, lower, upper, ...variants]) {
+    const hasLower = variants.some((v) => v === v.toLowerCase());
+    const hasUpper = variants.some((v) => v === v.toUpperCase());
+    const isBrandPair = !k.startsWith('_') && hasLower && hasUpper;
+    const sorted = [...variants].sort((a, b) => {
+      const ra = rankCaseVariant(a, isBrandPair, opts);
+      const rb = rankCaseVariant(b, isBrandPair, opts);
+      if (ra !== rb) { return ra - rb; }
+      return a < b ? -1 : a > b ? 1 : 0;
+    });
+    for (const v of sorted) {
       if (!v || preferred.includes(v)) continue;
       preferred.push(v);
       if (preferred.length >= limit) break;
     }
     // P2941: padded wire forms are extra exact strings, never cut by the case cap.
-    for (const v of variants) {
+    for (const v of sorted) {
       if (v !== v.trim() && !preferred.includes(v)) preferred.push(v);
     }
     out.push(...preferred);
@@ -665,7 +717,7 @@ function compactZigbeeIdentifiers(manifest, opts = {}) {
       }
 
       // WHY(P2252): cap CASE forms so Athom raw cartesian stays near group budget
-      nextManufacturers = limitCaseForms(nextManufacturers, maxCaseForms);
+      nextManufacturers = limitCaseForms(nextManufacturers, maxCaseForms, { preferMixedBrands: true });
       // If still over raw budget, cut more groups — never drop sacred keys
       while (
         nextManufacturers.length * nextProducts.length > maxDriverCombos
@@ -703,7 +755,7 @@ function compactZigbeeIdentifiers(manifest, opts = {}) {
       afterTotal += after;
     } else {
       // Still cap CASE forms on under-budget drivers (Athom raw cartesian)
-      let emitMfrs = limitCaseForms(manufacturers, maxCaseForms);
+      let emitMfrs = limitCaseForms(manufacturers, maxCaseForms, { preferMixedBrands: true });
       let emitProducts = nextProducts;
       while (
         emitMfrs.length * emitProducts.length > maxDriverCombos
@@ -829,7 +881,7 @@ function compactZigbeeIdentifiers(manifest, opts = {}) {
       const variantPid = [...pids].reverse()
         .find((p) => !pinPidExact.has(p) && pinPidUc.has(p.toUpperCase()));
       const variantMfr = [...mfrs].reverse()
-        .find((v) => v === v.trim() && !pinMfrExact.has(v) && pinMfrLc.has(mfrKey(v)));
+        .find((v) => v === v.trim() && !pinMfrExact.has(v) && pinMfrLc.has(mfrKey(v)) && !isPreferredMixedBrand(v, mfrs));
       if (variantPid !== undefined && (mfrs.length <= pids.length || variantMfr === undefined)) {
         d.zigbee.productId = pids.filter((p) => p !== variantPid);
       } else if (variantMfr !== undefined) {
@@ -1081,6 +1133,7 @@ module.exports = {
   compactManifestFile,
   compactZigbeeIdentifiers,
   limitCaseForms,
+  rankCaseVariant,
   indexMfsDatabase,
   isSyntheticManufacturer,
   loadMfsDatabase,
