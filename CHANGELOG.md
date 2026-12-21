@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1729] - 2026-12-21
+## [9.0.1730] - 2026-12-21
+
+Fixed: general reliability (TS011F). Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1729] - 2026-12-21
 
 Fixed: thermostats & curtains and blinds (ZG-204ZV, TS0222). Behind the scenes: tests and publishing checks.
 ---
