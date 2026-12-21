@@ -1,6 +1,6 @@
 {
   "$comment": "Change-driven proposals from data/sources/registry.json. Identifiers + our own one-line summaries; review before landing (W4 couples, research first).",
-  "updated": "2026-12-20T08:45:23.887Z",
+  "updated": "2026-12-21T09:41:24.855Z",
   "proposals": [
     {
       "source": "z2m-issues",
@@ -49131,6 +49131,290 @@
       "quirk": false,
       "credit": "Homey Community Forum members (tag: zigbee)",
       "seenAt": "2026-12-20T08:45:20.192Z"
+    },
+    {
+      "source": "z2m-issues",
+      "kind": "issues",
+      "ref": "https://github.com/Koenkk/zigbee2mqtt/issues/34074",
+      "summary": "issue #34074 (closed) by Satrier, about: energy — `_TZE284_4hdbt6rn`",
+      "mfrs": [
+        "_TZE284_4hdbt6rn",
+        "_TZE284_pglpvdar"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [
+        6,
+        109,
+        1,
+        131,
+        11,
+        101,
+        102,
+        103,
+        104,
+        105,
+        107,
+        114,
+        115,
+        116,
+        118,
+        119,
+        120
+      ],
+      "bug": false,
+      "quirk": true,
+      "credit": "Koen Kanters and zigbee2mqtt contributors",
+      "seenAt": "2026-12-21T09:41:13.171Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/6036",
+      "summary": "issue #6036 (open) by bombaata, about: light, request — `TS0901`",
+      "mfrs": [],
+      "pids": [
+        "TS0901"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-21T09:41:14.058Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/pull/5035",
+      "summary": "PR #5035 (open) by jelmer, about: cover, request — `_TZE284_fzo2pocs`",
+      "mfrs": [
+        "_TZE284_fzo2pocs"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-21T09:41:14.058Z"
+    },
+    {
+      "source": "zha-quirks",
+      "kind": "converters",
+      "ref": "https://github.com/zigpy/zha-device-handlers/issues/6039",
+      "summary": "issue #6039 (open) by tyep10trev, about: request — `_TZE204_p0x2s1su`",
+      "mfrs": [
+        "_TZE204_p0x2s1su"
+      ],
+      "pids": [
+        "TS0601"
+      ],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "zigpy / zha-device-handlers contributors (Apache-2.0)",
+      "seenAt": "2026-12-21T09:41:14.059Z"
+    },
+    {
+      "source": "johan",
+      "kind": "converters",
+      "ref": "https://github.com/JohanBendz/com.tuya.zigbee/pull/1658",
+      "summary": "PR #1658 (closed) by JohanBendz, about: thermostat, switch, pairing — `TS0011`",
+      "mfrs": [],
+      "pids": [
+        "TS0011"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Johan Bendz and com.tuya.zigbee contributors",
+      "seenAt": "2026-12-21T09:41:15.010Z"
+    },
+    {
+      "source": "johan",
+      "kind": "converters",
+      "ref": "https://github.com/JohanBendz/com.tuya.zigbee/pull/1656",
+      "summary": "PR #1656 (closed) by JohanBendz, about: thermostat, switch, pairing — `TS0011`",
+      "mfrs": [],
+      "pids": [
+        "TS0011"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Johan Bendz and com.tuya.zigbee contributors",
+      "seenAt": "2026-12-21T09:41:15.010Z"
+    },
+    {
+      "source": "johan",
+      "kind": "converters",
+      "ref": "https://github.com/JohanBendz/com.tuya.zigbee/pull/1657",
+      "summary": "PR #1657 (closed) by JohanBendz, about: thermostat, switch, pairing — `TS0011`",
+      "mfrs": [],
+      "pids": [
+        "TS0011"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Johan Bendz and com.tuya.zigbee contributors",
+      "seenAt": "2026-12-21T09:41:15.010Z"
+    },
+    {
+      "source": "johan",
+      "kind": "converters",
+      "ref": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1615",
+      "summary": "issue #1615 (open) by JohanBendz, about: unclassified",
+      "mfrs": [
+        "_TZ3000_o9f2zqln",
+        "_TZ3000_mmkbptmx",
+        "_TZ3002_pzao9ls1",
+        "_TZ3000_s6ma1nh4",
+        "_TZ3000_enmfaave",
+        "_TZ3000_lwthnp7j",
+        "_TZ3000_knoj8lpk",
+        "_TZ3000_5ajpkyq6",
+        "_TZ3000_3n2minvf"
+      ],
+      "pids": [
+        "TS0726",
+        "TS0011",
+        "TS000F",
+        "TS0207",
+        "TS0004"
+      ],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Johan Bendz and com.tuya.zigbee contributors",
+      "seenAt": "2026-12-21T09:41:15.010Z"
+    },
+    {
+      "source": "homey-forum",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/140352/2344",
+      "summary": "post #2344 by dlnraja",
+      "mfrs": [
+        "_TZE204_r6kfl9ta"
+      ],
+      "pids": [],
+      "dps": [
+        1
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "Homey Community Forum members",
+      "seenAt": "2026-12-21T09:41:15.481Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163881",
+      "summary": "new app topic #163881, about: thermostat (review for ideas; credit author)",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-21T09:41:16.882Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163701/43",
+      "summary": "post #43 by SunBeech",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-21T09:41:17.242Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/163701/44",
+      "summary": "post #44 by LRvdLinden",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-21T09:41:17.242Z"
+    },
+    {
+      "source": "homey-forum-apps-category",
+      "kind": "forum-app",
+      "ref": "https://community.homey.app/t/160059/30",
+      "summary": "post #30 by ARTTU100",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum app authors (Apps category)",
+      "seenAt": "2026-12-21T09:41:17.897Z"
+    },
+    {
+      "source": "homey-forum-apps-tracked",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/147496/291",
+      "summary": "post #291 by Filip_Bergbom",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "Homey Community app topics: Switcher (iBush), HomeSuite (Gabriel_Pedrosa_Mach), Aqara Community (makleso6), Philips Hue Zigbee (Johan Bendz); Network Visualizer, sysInternals, Advanced Virtual Device, Then-card tokens petition, Mode Switch, Loops, Ultimate EMS, PELS, Energy Dashboard, Button+ and Zigbee help threads (forum authors)",
+      "seenAt": "2026-12-21T09:41:19.437Z"
+    },
+    {
+      "source": "homey-forum-apps-tracked",
+      "kind": "forum",
+      "ref": "https://community.homey.app/t/147496/292",
+      "summary": "post #292 by Ole_Markus_With",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": false,
+      "quirk": true,
+      "credit": "Homey Community app topics: Switcher (iBush), HomeSuite (Gabriel_Pedrosa_Mach), Aqara Community (makleso6), Philips Hue Zigbee (Johan Bendz); Network Visualizer, sysInternals, Advanced Virtual Device, Then-card tokens petition, Mode Switch, Loops, Ultimate EMS, PELS, Energy Dashboard, Button+ and Zigbee help threads (forum authors)",
+      "seenAt": "2026-12-21T09:41:19.437Z"
+    },
+    {
+      "source": "homey-forum-tag-zigbee",
+      "kind": "forum-zigbee",
+      "ref": "https://community.homey.app/t/156/7667",
+      "summary": "post #7667 by TedTolboom",
+      "mfrs": [],
+      "pids": [],
+      "dps": [],
+      "bug": true,
+      "quirk": false,
+      "credit": "Homey Community Forum members (tag: zigbee)",
+      "seenAt": "2026-12-21T09:41:23.968Z"
+    },
+    {
+      "source": "homey-forum-tag-zigbee",
+      "kind": "forum-zigbee",
+      "ref": "https://community.homey.app/t/140352/2344",
+      "summary": "post #2344 by dlnraja",
+      "mfrs": [
+        "_TZE204_r6kfl9ta"
+      ],
+      "pids": [],
+      "dps": [
+        1
+      ],
+      "bug": true,
+      "quirk": true,
+      "credit": "Homey Community Forum members (tag: zigbee)",
+      "seenAt": "2026-12-21T09:41:24.300Z"
     }
   ]
 }
