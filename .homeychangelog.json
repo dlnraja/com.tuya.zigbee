@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.327": {
+    "en": "Fixed: general reliability (TS0203): add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (P3664, #848).",
+    "fr": "Corrigé : fiabilité générale (TS0203) : add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (P3664, #848)."
+  },
   "1.0.326": {
     "en": "Fixed: general reliability (TS011F): backport TuyaZigBeeLightDevice dim fallback (P3661, #2351, P3663, #559).",
     "fr": "Corrigé : fiabilité générale (TS011F) : backport TuyaZigBeeLightDevice dim fallback (P3661, #2351, P3663, #559)."
