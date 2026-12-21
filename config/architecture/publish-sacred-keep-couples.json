@@ -3553,6 +3553,12 @@
       "pid": "TS0001",
       "driverId": "fingerbot",
       "note": "P3648 2026-12-20: reported-couples.json parity pin (PR #577 iassael fingerbot (P3248), 0 B manifest delta)"
+    },
+    {
+      "mfr": "_TZ3000_sok8bqck",
+      "pid": "TS0203",
+      "driverId": "contact_sensor",
+      "note": "P3664 GH#848 Mikeverlaan WOOX R7047 Smart Door/Window Sensor (TS0203, battery IAS Zone contact sensor)"
     }
   ]
 }

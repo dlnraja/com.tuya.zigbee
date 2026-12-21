@@ -445,6 +445,11 @@
       "mfr": "Zbeacon",
       "pid": "DS01",
       "source": "P3647 GH#844 (prpoth interview EP1 [0,3,1,1280,32]) + ZHA zhaquirks/zbeacon/doorsensor.py + deCONZ #7415 + pvvx DS01_zbeacon"
+    },
+    {
+      "mfr": "_TZ3000_sok8bqck",
+      "pid": "TS0203",
+      "source": "P3664 GH#848 (Mikeverlaan WOOX R7047 TS0203 contact sensor)"
     }
   ]
 }
