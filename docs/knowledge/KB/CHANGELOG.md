@@ -8,3 +8,4 @@
 - 2026-10-25 content 1b8294822e91: 15 files updated, 93 total
 - 2026-10-25 content aebbb17d7037: 4 files updated, 93 total
 - 2026-10-26 kb-daily: UNKNOWN_COMMANDS +2 rows (EF00 0x25 reply framing, 0xED00 segmented DP transfer, provisional), 7 couples parked, see ../UPSTREAM_DAILY_2026-10-26.md
+- 2026-12-21 kb-refresh: 15 mirrors + zhc-pkg 26.144.0 refreshed; couples.json & KB_SOURCES.md updated; DP catalogue held (191443 > 180000 B budget), see UPSTREAM_DAILY_2026-12-21.md
