@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.323": {
+    "en": "Changed: add and pin Zbeacon DS01 on doorwindowsensor_4.",
+    "fr": "Modifié : add and pin Zbeacon DS01 on doorwindowsensor_4."
+  },
   "1.0.322": {
     "en": "Fixed: general reliability (TS0042): pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction (P3646, #2338).",
     "fr": "Corrigé : fiabilité générale (TS0042) : pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction (P3646, #2338)."
