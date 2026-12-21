@@ -3,7 +3,13 @@
 require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const { CLUSTERS } = require('../../lib/constants/ZigbeeConstants.js');
 const TuyaZigbeeDevice = require('../../lib/tuya/TuyaZigbeeDevice');
-const { safeSetTimeout } = require('../../lib/utils/safe-timers');
+const { safeSetTimeout, safeClearTimeout } = require('../../lib/utils/safe-timers');
+
+// P3652 (GH#773 TS0501B): bound ZCL waits well below Homey 10000ms UI popup,
+// debounce rapid slider drags, and cap total fallback budget under 7500ms.
+const ZCL_CMD_TIMEOUT_MS = 3500;
+const DIM_TOTAL_BUDGET_MS = 7200;
+const DIM_DEBOUNCE_MS = 300;
 
 // Tuya DP IDs for LED dimmers
 const TUYA_DP = {
@@ -108,17 +114,102 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
     }
   }
 
+  _isTimeoutError(err) {
+    if (!err) { return false; }
+    if (err.code === 'ZCL_TIMEOUT') { return true; }
+    return /timeout/i.test(String(err.message || ''));
+  }
+
+  _runWithTimeout(fn, timeoutMs, label) {
+    const ms = Math.max(50, Number(timeoutMs) || ZCL_CMD_TIMEOUT_MS);
+    let timer = null;
+    const timeoutPromise = new Promise((_, reject) => {
+      // WHY(P3659): keep timeout timer ref'd until .finally() clears it; unref() drains
+      // Node 22 node:test event loop before the awaited Promise settles.
+      timer = safeSetTimeout(this, () => {
+        const err = new Error(`Timeout after ${ms}ms (${label})`);
+        err.code = 'ZCL_TIMEOUT';
+        reject(err);
+      }, ms);
+    });
+    const workPromise = Promise.resolve().then(() => fn());
+    workPromise.catch(() => {});
+    return Promise.race([workPromise, timeoutPromise]).finally(() => {
+      safeClearTimeout(this, timer);
+    });
+  }
+
+  _clearDimDebounce() {
+    if (this._dimDebounceTimer) {
+      safeClearTimeout(this, this._dimDebounceTimer);
+      this._dimDebounceTimer = null;
+    }
+    if (this._dimDebounceResolve) {
+      const resolvePrev = this._dimDebounceResolve;
+      this._dimDebounceResolve = null;
+      resolvePrev();
+    }
+  }
+
+  _scheduleDim(value) {
+    const debounceMs = this._dimDebounceMs !== undefined ? Number(this._dimDebounceMs) : DIM_DEBOUNCE_MS;
+    if (!(debounceMs > 0)) {
+      return this._executeDim(value);
+    }
+    this._clearDimDebounce();
+    return new Promise((resolve, reject) => {
+      this._dimDebounceResolve = resolve;
+      // WHY(P3659): keep debounce timer ref'd (cleared on next drag, fire, or onDeleted);
+      // unref() drains Node 22 node:test event loop before the awaited Promise settles.
+      const timer = safeSetTimeout(this, () => {
+        this._dimDebounceTimer = null;
+        this._dimDebounceResolve = null;
+        if (this._destroyed) {
+          resolve();
+          return;
+        }
+        this._executeDim(value).then(resolve, reject);
+      }, debounceMs);
+      this._dimDebounceTimer = timer;
+    });
+  }
+
   _registerCapabilityListeners() {
     this.registerCapabilityListener('onoff', async (value) => {
       this.log(`[LED] Setting onoff: ${value}`);
+      // WHY(P3651, diag 2026-12-20 TS0501B): mark software command so PhysicalButtonMixin
+      // does not fire ghost physical button flows or scene-mode wake re-apply.
+      if (typeof this.markAppCommand === 'function') { this.markAppCommand(1, !!value); }
+      const zclTimeout = Number(this._zclCmdTimeoutMs) > 0 ? Number(this._zclCmdTimeoutMs) : ZCL_CMD_TIMEOUT_MS;
+      const modelId = String(this._ledModelId || '').toUpperCase();
+      const isZclLight = !modelId.startsWith('TS0601');
       if (this._onOffCluster) {
         try {
-          if (value) { await this._onOffCluster.setOn(); }
-          else { await this._onOffCluster.setOff(); }
+          await this._runWithTimeout(
+            () => value
+              ? this._onOffCluster.setOn({}, { timeout: zclTimeout })
+              : this._onOffCluster.setOff({}, { timeout: zclTimeout }),
+            zclTimeout,
+            value ? 'setOn' : 'setOff'
+          );
           this.log('[LED] onoff via ZCL');
           return;
         } catch (err) {
           this.log(`[LED] ZCL onoff failed: ${err.message}`);
+          // WHY(P3652, GH#773 / Z2M #27686 TS0501B): dimmer executes physically in ~60ms but
+          // drops/delays ZCL DefaultResponse. Send one non-blocking fallback instead of hitting
+          // Homey 10000ms UI timeout or falling through to inert 0xEF00 Tuya DP writes.
+          if (isZclLight && this._isTimeoutError(err)) {
+            await this._runWithTimeout(
+              () => value
+                ? this._onOffCluster.setOn({}, { waitForResponse: false })
+                : this._onOffCluster.setOff({}, { waitForResponse: false }),
+              Math.min(1500, zclTimeout),
+              value ? 'setOn:noResp' : 'setOff:noResp'
+            );
+            this.log('[LED] onoff ZCL timed out -> sent non-blocking fallback (waitForResponse: false)');
+            return;
+          }
         }
       }
       if (this._tuyaCluster) {
@@ -129,79 +220,172 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
       throw new Error('No onOff cluster or Tuya DP available');
     });
 
-    this.registerCapabilityListener('dim', async (value) => {
-      this.log(`[LED] DIM COMMAND: ${Math.round(value * 100)}%`);
-      const level = Math.max(1, Math.min(254, Math.round(value * 254)));
-      const tuyaBrightness = Math.max(10, Math.min(1000, Math.round(value * 1000)));
-      this.log(`[LED] Target: ZCL=${level} Tuya=${tuyaBrightness}`);
+    this.registerCapabilityListener('dim', (value) => this._scheduleDim(value));
+  }
 
-      const tuyaStrategies = [];
-      const zclStrategies = [];
-      if (this._tuyaCluster) {
-        tuyaStrategies.push({
-          name: 'TUYA DP2 brightness (0-1000)',
-          fn: async () => { await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, tuyaBrightness, 'value'); }
-        });
-        tuyaStrategies.push({
-          name: 'TUYA DP2 brightness (0-255)',
-          fn: async () => { await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, level, 'value'); }
-        });
-        tuyaStrategies.push({
-          name: 'TUYA DP1 on + DP2 brightness',
-          fn: async () => {
-            if (value > 0) {
-              await this._sendTuyaDP(TUYA_DP.ON_OFF, true, 'bool');
-              await new Promise((r) => safeSetTimeout(this, r, 100));
-              if (this._destroyed) { return; }
-            }
-            await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, tuyaBrightness, 'value');
+  _buildTuyaDimStrategies(value, level, tuyaBrightness) {
+    if (!this._tuyaCluster) { return []; }
+    return [
+      {
+        name: 'TUYA DP2 brightness (0-1000)',
+        kind: 'tuya',
+        fn: async () => { await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, tuyaBrightness, 'value'); }
+      },
+      {
+        name: 'TUYA DP2 brightness (0-255)',
+        kind: 'tuya',
+        fn: async () => { await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, level, 'value'); }
+      },
+      {
+        name: 'TUYA DP1 on + DP2 brightness',
+        kind: 'tuya',
+        fn: async () => {
+          if (value > 0) {
+            await this._sendTuyaDP(TUYA_DP.ON_OFF, true, 'bool');
+            await new Promise((r) => safeSetTimeout(this, r, 100));
+            if (this._destroyed) { return; }
           }
-        });
-      }
-      if (this._levelCluster) {
-        zclStrategies.push(
-          { name: 'moveToLevelWithOnOff (t=0)', fn: () => this._levelCluster.moveToLevelWithOnOff?.({ level, transitionTime: 0 }) },
-          { name: 'moveToLevelWithOnOff (t=10)', fn: () => this._levelCluster.moveToLevelWithOnOff?.({ level, transitionTime: 10 }) },
-          { name: 'moveToLevel (t=0)', fn: () => this._levelCluster.moveToLevel?.({ level, transitionTime: 0 }) },
-          { name: 'moveToLevel (t=10)', fn: () => this._levelCluster.moveToLevel?.({ level, transitionTime: 10 }) },
-          { name: 'writeAttributes(currentLevel)', fn: () => this._levelCluster.writeAttributes?.({ currentLevel: level }) },
-          {
-            name: 'setOn + moveToLevel',
-            fn: async () => {
-              if (value > 0 && this._onOffCluster) {
-                await this._onOffCluster.setOn();
-                await new Promise((r) => safeSetTimeout(this, r, 200));
-                if (this._destroyed) { return; }
-              }
-              await this._levelCluster.moveToLevel?.({ level, transitionTime: 10 });
-            }
-          }
-        );
-      }
-      // P3603 (GH#773 TS0501B): dim via ZCL levelControl first when not pure TS0601
-      const modelId = String(this._ledModelId || '').toUpperCase();
-      const zclFirst = zclStrategies.length > 0 && !modelId.startsWith('TS0601');
-      const strategies = zclFirst ? zclStrategies.concat(tuyaStrategies) : tuyaStrategies.concat(zclStrategies);
-      this.log(`[LED] dim order: ${zclFirst ? 'ZCL first' : 'Tuya DP first'} (model=${modelId || 'unknown'})`);
-
-      let successStrategy = null;
-      for (const strategy of strategies) {
-        try {
-          this.log(`[LED] Trying: ${strategy.name}...`);
-          const result = strategy.fn();
-          if (result && typeof result.then === 'function') { await result; }
-          this.log(`[LED] SUCCESS via ${strategy.name}`);
-          successStrategy = strategy.name;
-          break;
-        } catch (err) {
-          this.log(`[LED] ${strategy.name} failed: ${err.message}`);
+          await this._sendTuyaDP(TUYA_DP.BRIGHTNESS, tuyaBrightness, 'value');
         }
       }
-      if (!successStrategy) {
-        this.error('[LED] ALL dimming strategies failed!');
-        throw new Error('All dimming strategies failed');
+    ];
+  }
+
+  _buildZclDimStrategies(value, level) {
+    if (!this._levelCluster) { return []; }
+    const zclStrategies = [];
+    if (typeof this._levelCluster.moveToLevelWithOnOff === 'function') {
+      zclStrategies.push(
+        {
+          name: 'moveToLevelWithOnOff (t=0)',
+          kind: 'zcl',
+          fn: (t) => this._levelCluster.moveToLevelWithOnOff({ level, transitionTime: 0 }, { timeout: t }),
+          noResponseFn: () => this._levelCluster.moveToLevelWithOnOff({ level, transitionTime: 0 }, { waitForResponse: false })
+        },
+        {
+          name: 'moveToLevelWithOnOff (t=10)',
+          kind: 'zcl',
+          fn: (t) => this._levelCluster.moveToLevelWithOnOff({ level, transitionTime: 10 }, { timeout: t }),
+          noResponseFn: () => this._levelCluster.moveToLevelWithOnOff({ level, transitionTime: 10 }, { waitForResponse: false })
+        }
+      );
+    }
+    if (typeof this._levelCluster.moveToLevel === 'function') {
+      zclStrategies.push(
+        {
+          name: 'moveToLevel (t=0)',
+          kind: 'zcl',
+          fn: (t) => this._levelCluster.moveToLevel({ level, transitionTime: 0 }, { timeout: t }),
+          noResponseFn: () => this._levelCluster.moveToLevel({ level, transitionTime: 0 }, { waitForResponse: false })
+        },
+        {
+          name: 'moveToLevel (t=10)',
+          kind: 'zcl',
+          fn: (t) => this._levelCluster.moveToLevel({ level, transitionTime: 10 }, { timeout: t }),
+          noResponseFn: () => this._levelCluster.moveToLevel({ level, transitionTime: 10 }, { waitForResponse: false })
+        }
+      );
+    }
+    if (typeof this._levelCluster.writeAttributes === 'function') {
+      zclStrategies.push({
+        name: 'writeAttributes(currentLevel)',
+        kind: 'zcl',
+        fn: (t) => this._levelCluster.writeAttributes({ currentLevel: level }, { timeout: t })
+      });
+    }
+    if (typeof this._levelCluster.moveToLevel === 'function') {
+      zclStrategies.push({
+        name: 'setOn + moveToLevel',
+        kind: 'zcl',
+        fn: async (t) => {
+          if (value > 0 && this._onOffCluster) {
+            await this._onOffCluster.setOn({}, { timeout: t });
+            await new Promise((r) => safeSetTimeout(this, r, 200));
+            if (this._destroyed) { return; }
+          }
+          await this._levelCluster.moveToLevel({ level, transitionTime: 10 }, { timeout: t });
+        },
+        noResponseFn: () => this._levelCluster.moveToLevel({ level, transitionTime: 10 }, { waitForResponse: false })
+      });
+    }
+    return zclStrategies;
+  }
+
+  async _tryNoResponseDimFallback(strategy, level, budgetMs, startedAt) {
+    const noRespFn = strategy.noResponseFn
+      || (() => this._levelCluster.moveToLevelWithOnOff?.({ level, transitionTime: 0 }, { waitForResponse: false }));
+    const fbRemaining = budgetMs - (Date.now() - startedAt);
+    const fbTimeout = Math.min(1500, Math.max(250, fbRemaining));
+    try {
+      await this._runWithTimeout(noRespFn, fbTimeout, `${strategy.name}:noResp`);
+      this.log(`[LED] ${strategy.name} timed out -> sent non-blocking fallback (waitForResponse: false)`);
+      this._workingDimStrategy = strategy.name;
+      return `${strategy.name} (noResp)`;
+    } catch (fbErr) {
+      this.log(`[LED] Non-blocking fallback failed: ${fbErr.message}`);
+      return null;
+    }
+  }
+
+  async _executeDim(value) {
+    this.log(`[LED] DIM COMMAND: ${Math.round(value * 100)}%`);
+    if (typeof this.markAppCommand === 'function') { this.markAppCommand(1, value > 0); }
+    const level = Math.max(1, Math.min(254, Math.round(value * 254)));
+    const tuyaBrightness = Math.max(10, Math.min(1000, Math.round(value * 1000)));
+    this.log(`[LED] Target: ZCL=${level} Tuya=${tuyaBrightness}`);
+
+    const zclTimeout = Number(this._zclCmdTimeoutMs) > 0 ? Number(this._zclCmdTimeoutMs) : ZCL_CMD_TIMEOUT_MS;
+    const budgetMs = Number(this._dimBudgetMs) > 0 ? Number(this._dimBudgetMs) : DIM_TOTAL_BUDGET_MS;
+    const startedAt = Date.now();
+
+    const tuyaStrategies = this._buildTuyaDimStrategies(value, level, tuyaBrightness);
+    const zclStrategies = this._buildZclDimStrategies(value, level);
+
+    // WHY(P3603, GH#773 TS0501B _TZ3210_f8dqbuze / _TZ3210_4zinq6io): TS05xx LED controllers are ZCL lights that
+    // also expose an inert 0xEF00 cluster. ZCL first whenever levelControl exists and model is not pure TS0601.
+    const modelId = String(this._ledModelId || '').toUpperCase();
+    const zclFirst = zclStrategies.length > 0 && !modelId.startsWith('TS0601');
+    const strategies = zclFirst ? zclStrategies.concat(tuyaStrategies) : tuyaStrategies.concat(zclStrategies);
+
+    // P3652: reuse the last known-working strategy first to avoid wasting seconds probing failed paths.
+    if (this._workingDimStrategy) {
+      const idx = strategies.findIndex((s) => s.name === this._workingDimStrategy);
+      if (idx > 0) {
+        const [cached] = strategies.splice(idx, 1);
+        strategies.unshift(cached);
       }
-    });
+    }
+    this.log(`[LED] dim order: ${zclFirst ? 'ZCL first' : 'Tuya DP first'} (model=${modelId || 'unknown'}${this._workingDimStrategy ? `, cached=${this._workingDimStrategy}` : ''})`);
+
+    let successStrategy = null;
+    for (const strategy of strategies) {
+      const remaining = budgetMs - (Date.now() - startedAt);
+      if (remaining <= 200) {
+        this.log(`[LED] Dim fallback budget (${budgetMs}ms) reached, stopping`);
+        break;
+      }
+      const stepTimeout = Math.min(zclTimeout, Math.max(250, remaining));
+      try {
+        this.log(`[LED] Trying: ${strategy.name}...`);
+        await this._runWithTimeout(() => strategy.fn(stepTimeout), stepTimeout, strategy.name);
+        this.log(`[LED] SUCCESS via ${strategy.name}`);
+        successStrategy = strategy.name;
+        this._workingDimStrategy = strategy.name;
+        break;
+      } catch (err) {
+        this.log(`[LED] ${strategy.name} failed: ${err.message}`);
+        // WHY(P3652, GH#773 / Z2M #27686 TS0501B): on ZCL timeout, send ONE non-blocking fallback
+        // instead of cascading through remaining ZCL strategies or inert 0xEF00 Tuya DP writes.
+        if (zclFirst && strategy.kind === 'zcl' && this._isTimeoutError(err)) {
+          successStrategy = await this._tryNoResponseDimFallback(strategy, level, budgetMs, startedAt);
+          break;
+        }
+      }
+    }
+    if (!successStrategy) {
+      this.error('[LED] ALL dimming strategies failed!');
+      throw new Error('All dimming strategies failed');
+    }
   }
 
   async _sendTuyaDP(dp, value, dataType = 'value') {
@@ -209,6 +393,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
     if (!this._tuyaCluster) { throw new Error('No Tuya cluster'); }
     try {
       if (typeof this._tuyaCluster.datapoint === 'function') {
+        // WHY(P2711 follow-up): full datapoint args; legacy value/dataType keys are refused by zigbee-clusters.
         await require('../../lib/helpers/UniversalDriverInit').sendStructuredDatapoint(this._tuyaCluster, dp, value, dataType);
         return;
       }
@@ -277,6 +462,7 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
 
   async onDeleted() {
     this._destroyed = true;
+    this._clearDimDebounce();
     await super.onDeleted();
     this.log('Device deleted, cleaning up');
   }

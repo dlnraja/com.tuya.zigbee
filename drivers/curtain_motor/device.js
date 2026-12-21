@@ -375,34 +375,95 @@ class CurtainMotorDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedC
   }
 
   /**
-   * v5.7.9: Monitor connection health and auto-recover
-   * Checks every 5 minutes if device is responsive
+   * WHY(P3641+P3657 / GH#840): battery blinds lost after a Homey Bridge restart never
+   * recovered - _commFailures was never incremented and _wakeUpDevice swallowed timeouts.
    */
   _startHealthMonitor() {
-    // Clear any existing interval
-    if (this._healthInterval) {clearInterval(this._healthInterval);}
+    this._healthGen = (this._healthGen || 0) + 1;
+    this._healthAttempts = 0;
+    this._healthInFlight = false;
+    this._healthInitAt = Date.now();
+    if (this.mainsPowered !== false) {return;}
+    this._scheduleHealthProbe(10 * 60 * 1000, true);
+  }
 
-    this._healthInterval = this.homey.setInterval(async () => {
-      if (this._destroyed) {return;}
-      // Skip if device had recent successful communication
-      if (Date.now() - (this._lastCommSuccess || 0) < 300000) {return;}
-      
-      // Skip if no failures tracked
-      if (!this._commFailures || this._commFailures < 1) {return;}
+  _healthTimers() {
+    return {
+      set: this.homey?.setTimeout ? this.homey.setTimeout.bind(this.homey) : globalThis.setTimeout,
+      clear: this.homey?.clearTimeout ? this.homey.clearTimeout.bind(this.homey) : globalThis.clearTimeout,
+    };
+  }
 
-      this.log('[CURTAIN] [SCAN] Running health check...');
-      try {
-        await this._wakeUpDevice();
-        // If wake-up succeeds, clear the warning
-        if (this._commFailures > 0) {
-          this._commFailures = 0;
-          this.unsetWarning().catch(() => {});
-          this.log('[CURTAIN] [OK] Health check passed - device responsive');
+  _scheduleHealthProbe(delayMs, bootProbe = false) {
+    if (this._destroyed || this.mainsPowered !== false || this._healthTimer) {return;}
+    const gen = this._healthGen || 0;
+    const { set } = this._healthTimers();
+    this._healthTimer = set(() => {
+      this._healthTimer = null;
+      if (this._destroyed || gen !== (this._healthGen || 0)) {return;}
+      this._runHealthProbe(bootProbe).catch(() => {});
+    }, delayMs);
+  }
+
+  _armHealthProbe() {
+    if (this.mainsPowered !== false || this._healthInFlight) {return;}
+    if ((this._healthAttempts || 0) >= 4) {return;}
+    this._scheduleHealthProbe(5 * 60 * 1000);
+  }
+
+  _cancelHealthProbe() {
+    this._healthGen = (this._healthGen || 0) + 1;
+    this._healthAttempts = 0;
+    if (this._healthTimer) {
+      this._healthTimers().clear(this._healthTimer);
+      this._healthTimer = null;
+    }
+  }
+
+  async _runHealthProbe(bootProbe = false) {
+    if (this._destroyed || this._healthInFlight || this.mainsPowered !== false) {return;}
+    if (bootProbe && (this._lastCommSuccess || 0) >= (this._healthInitAt || 0)) {return;}
+    if (!bootProbe && Date.now() - (this._lastCommSuccess || 0) < 5 * 60 * 1000) {return;}
+    this._healthInFlight = true;
+    const hadFailures = (this._commFailures || 0) > 0 || (this._healthAttempts || 0) > 0 || bootProbe;
+    try {
+      this.log('[CURTAIN] [SCAN] Health probe (Basic zclVersion)...');
+      const ok = await this._wakeUpDevice(10000);
+      if (ok) {
+        this._noteCoverCommSuccess?.();
+        this._healthAttempts = 0;
+        this.log('[CURTAIN] [OK] Health probe answered - device responsive');
+        if (hadFailures && typeof this.tuyaEF00Manager?.requestAllDPs === 'function') {
+          await this.tuyaEF00Manager.requestAllDPs({ awake: true }).catch(() => {});
         }
-      } catch (e) {
-        this.log('[CURTAIN] [WARN] Health check failed - device may be offline');
+        return;
       }
-    }, 300000); // Every 5 minutes
+      this._healthAttempts = (this._healthAttempts || 0) + 1;
+      const attempt = this._healthAttempts;
+      this.setWarning?.('No response from blind after Bridge restart / command failure. Check range or press pair briefly.').catch?.(() => {});
+      if (attempt < 4) {
+        const delayMs = 10 * 60 * 1000 * (2 ** (attempt - 1));
+        this._scheduleHealthProbe(delayMs);
+      }
+    } finally {
+      this._healthInFlight = false;
+    }
+  }
+
+  async onEndDeviceAnnounce() {
+    this.log('[CURTAIN] [ZB] End device announce - clearing comm failures');
+    this._commFailures = 0;
+    this._cancelHealthProbe();
+    this.unsetWarning?.().catch?.(() => {});
+    if (this.mainsPowered === false && typeof this.tuyaEF00Manager?.requestAllDPs === 'function') {
+      await this.tuyaEF00Manager.requestAllDPs({ awake: true }).catch(() => {});
+    }
+  }
+
+  async onUninit() {
+    this._cancelHealthProbe();
+    if (this._healthInterval) {clearInterval(this._healthInterval); this._healthInterval = null;}
+    await super.onUninit?.();
   }
 
   /**
@@ -411,7 +472,8 @@ class CurtainMotorDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedC
   async onDeleted() {
     if (this._destroyed) {return;}
     this._destroyed = true;
-    if (this._healthInterval) {clearInterval(this._healthInterval);}
+    this._cancelHealthProbe();
+    if (this._healthInterval) {clearInterval(this._healthInterval); this._healthInterval = null;}
     await super.onDeleted?.();
   }
 
