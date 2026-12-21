@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T13:56:52.534Z",
+ "updated": "2026-12-21T16:00:14.362Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -382,8 +382,8 @@
   },
   "autopilot-issue:683": {
    "status": "deferred",
-   "date": "2026-12-08",
-   "hash": "dadc59c572c47ff2",
+   "date": "2026-12-21",
+   "hash": "81e9d5cdb65bb79a",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -399,9 +399,9 @@
     "presence_sensor_radar"
    ],
    "counts": {
-    "dps": 0,
+    "dps": 5,
     "diag": 0,
-    "fixCommits": 2
+    "fixCommits": 3
    }
   },
   "autopilot-issue:686": {
@@ -478,8 +478,8 @@
   },
   "autopilot-issue:767": {
    "status": "deferred",
-   "date": "2026-12-17",
-   "hash": "cb72eeedecbe1189",
+   "date": "2026-12-21",
+   "hash": "f4a41f23a943de06",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -488,14 +488,16 @@
    "mfrs": [
     "_TZ3000_7y90pany"
    ],
-   "pids": [],
+   "pids": [
+    "TS0222"
+   ],
    "drivers": [
     "illuminance_sensor"
    ],
    "counts": {
     "dps": 6,
     "diag": 5,
-    "fixCommits": 2
+    "fixCommits": 3
    }
   },
   "autopilot-issue:771": {
@@ -524,8 +526,8 @@
   },
   "autopilot-issue:773": {
    "status": "deferred",
-   "date": "2026-12-15",
-   "hash": "d0548c9f1bceaf01",
+   "date": "2026-12-21",
+   "hash": "12218b24ec068096",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -542,7 +544,7 @@
    ],
    "counts": {
     "dps": 0,
-    "diag": 0,
+    "diag": 1,
     "fixCommits": 1
    }
   },
@@ -576,8 +578,8 @@
   },
   "autopilot-issue:840": {
    "status": "deferred",
-   "date": "2026-12-20",
-   "hash": "473105d8756315f4",
+   "date": "2026-12-21",
+   "hash": "01a802b6665c4c84",
    "note": "already-supported: referenced by fix commit(s); no couple in the text; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -589,16 +591,16 @@
    "counts": {
     "dps": 0,
     "diag": 0,
-    "fixCommits": 1
+    "fixCommits": 2
    }
   },
   "autopilot-issue:844": {
    "status": "deferred",
-   "date": "2026-12-20",
-   "hash": "87c80850218cb569",
-   "note": "needs-info; owner replies (draft in autopilot report), never auto-closed",
+   "date": "2026-12-21",
+   "hash": "3fb1b9f5341c9a70",
+   "note": "already-supported: referenced by fix commit(s); no couple in the text; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
-   "kind": "needs-info",
+   "kind": "already-supported",
    "author": "prpoth",
    "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/844",
    "mfrs": [],
@@ -607,7 +609,7 @@
    "counts": {
     "dps": 0,
     "diag": 1,
-    "fixCommits": 0
+    "fixCommits": 1
    }
   },
   "autopilot-pr:579": {
