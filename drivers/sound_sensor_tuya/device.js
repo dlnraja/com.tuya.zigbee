@@ -21,6 +21,8 @@ const NUMERIC_SETTINGS = {
   noise_delay: 103,
 };
 const DP_QUERY_MIN_INTERVAL_MS = 5000;
+const NOISE_CAP_MIN_INTERVAL_MS = 5000;
+const NOISE_CAP_JUMP_DB = 10;
 
 class SoundSensorTuyaDevice extends TuyaDpProfileDevice {
   get mainsPowered() { return true; }
@@ -56,11 +58,31 @@ class SoundSensorTuyaDevice extends TuyaDpProfileDevice {
     return false;
   }
 
+  // WHY(P3658 / diag bc04612a): ZY-N1/TZ-SC pushes changing DP1 (dB) every ~1-2s; writing
+  // measure_noise on every frame floods Homey IPC + Insights and triggers CPU Warning Limit crashes.
+  // Throttle steady-state updates to >=5s while passing first reading and >=10 dB jumps immediately.
+  _shouldThrottleNoiseCap(scalar) {
+    if (scalar === null || !Number.isFinite(scalar)) { return false; }
+    const now = Date.now();
+    const lastVal = this._zyn1LastNoiseVal;
+    const isFirst = lastVal === undefined || lastVal === null;
+    const isLargeJump = !isFirst && Math.abs(scalar - lastVal) >= NOISE_CAP_JUMP_DB;
+    if (!isFirst && !isLargeJump && (now - (this._zyn1LastNoiseMs || 0)) < NOISE_CAP_MIN_INTERVAL_MS) {
+      return true;
+    }
+    this._zyn1LastNoiseMs = now;
+    this._zyn1LastNoiseVal = scalar;
+    return false;
+  }
+
   _onProfileDP(dp, raw) {
     const dpNum = Number(dp);
     const scalar = Buffer.isBuffer(raw)
       ? raw.length ? raw.readUIntBE(0, Math.min(raw.length, 6)) : null
       : Number(raw);
+    if (dpNum === 1 && this._shouldThrottleNoiseCap(scalar)) {
+      return;
+    }
     if (dpNum === 8 || dpNum === 101) {
       if (!this._zyn1LastState) { this._zyn1LastState = {}; }
       const changed = scalar !== null && Number.isFinite(scalar) && this._zyn1LastState[dpNum] !== scalar;
