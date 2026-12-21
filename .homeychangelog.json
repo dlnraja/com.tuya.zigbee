@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1728": {
+    "en": "Fixed: lights and dimmers, memory and timers (TS0501B), Flow cards and crash fixes. Plus 6 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : éclairages et variateurs, mémoire et minuteries (TS0501B), cartes Flow et plantages. Et 6 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1727": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1726": {
     "en": "Changed: pin Zbeacon DS01 on doorwindowsensor_4 so it survives publish compaction."
@@ -966,8 +969,5 @@
   },
   "9.0.1709": {
     "en": "Changed: scale ZCL reporting minChange & log configureReporting failures."
-  },
-  "9.0.1708": {
-    "en": "Fixed: general reliability (ZG-106Z). Behind the scenes: tests and publishing checks."
   }
 }

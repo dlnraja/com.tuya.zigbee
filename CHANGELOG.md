@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1726] - 2026-12-21
+## [9.0.1727] - 2026-12-21
+
+Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
+---
+
+ [9.0.1726] - 2026-12-21
 
 Changed: pin Zbeacon DS01 on doorwindowsensor_4 so it survives publish compaction.
 ---
