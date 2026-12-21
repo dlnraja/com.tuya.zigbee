@@ -2653,6 +2653,12 @@
       "pid": "TS0501B",
       "driverId": "led_controller_dimmable",
       "note": "P3603 GH#773 gorper TS0501B LED dimmer sibling"
+    },
+    {
+      "mfr": "_TZ3000_sok8bqck",
+      "pid": "TS0203",
+      "driverId": "contact_sensor",
+      "note": "P3664 GH#848 Mikeverlaan WOOX R7047 Smart Door/Window Sensor (TS0203, battery IAS Zone contact sensor)"
     }
   ]
 }
