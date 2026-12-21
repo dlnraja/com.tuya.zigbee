@@ -1596,6 +1596,24 @@
         "git_history": "P3647/P3648 Zbeacon case survival fix",
         "sibling_pids": "Zbeacon|DS01, zbeacon|DS01"
       }
+    },
+    {
+      "couple": "_tz3000_26FMUPBB|TS0203",
+      "driver": "contact_sensor",
+      "pr": "P3664",
+      "verdict": "Replaced synthetic mixed-case _tz3000_26FMUPBB in place with exact wire _TZ3000_sok8bqck (+0 B for 2,648,768 B cap); _TZ3000_26fmupbb, _tz3000_26fmupbb, _TZ3000_26FMUPBB retained",
+      "sources": {
+        "z2m": "https://www.zigbee2mqtt.io/devices/TS0203.html",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "GH#848 Mikeverlaan WOOX R7047 TS0203 live Homey interview",
+        "diags": "GH#848 paired as generic on/off switch instead of contact_sensor",
+        "git_history": "P3647/P3648 in-place replacement precedent for stable-v5 byte budget",
+        "sibling_pids": "_TZ3000_26fmupbb|TS0203, _tz3000_26fmupbb|TS0203, _TZ3000_26FMUPBB|TS0203"
+      }
     }
   ]
 }

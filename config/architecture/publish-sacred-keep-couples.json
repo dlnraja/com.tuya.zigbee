@@ -2671,6 +2671,12 @@
       "pid": "TS0601",
       "driverId": "climate_sensor",
       "note": "P3660 forum#2346 Stian_Bjorno ZT08-style climate sensor sibling moved from button_wireless_2"
+    },
+    {
+      "mfr": "_TZ3000_sok8bqck",
+      "pid": "TS0203",
+      "driverId": "contact_sensor",
+      "note": "P3664 GH#848 Mikeverlaan WOOX R7047 Smart Door/Window Sensor (TS0203, battery IAS Zone contact sensor)"
     }
   ]
 }
