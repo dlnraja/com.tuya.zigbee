@@ -4,7 +4,7 @@
 
 | manufacturerName | upstream model | DPs (ZHA) | sources |
 |---|---|---|---|
-| `_TZ3210_232nryqh` | fingerbot |  | [johan@61577d8](https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/fingerbot/driver.compose.json) |
-| `_TZ3210_dse8ogfy` | fingerbot |  | [johan@61577d8](https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/fingerbot/driver.compose.json) |
-| `_TZ3210_j4pdtz9v` | fingerbot |  | [johan@61577d8](https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/fingerbot/driver.compose.json) |
-| `_TZ3210_okbss9dy` | fingerbot |  | [johan@61577d8](https://github.com/JohanBendz/com.tuya.zigbee/blob/61577d8ec2572bf8c7c4c2ff210284575acd295b/drivers/fingerbot/driver.compose.json) |
+| `_TZ3210_232nryqh` | fingerbot |  | [johan@67c25a6](https://github.com/JohanBendz/com.tuya.zigbee/blob/67c25a6d3ff14fa33bad951218ecc909333724da/drivers/fingerbot/driver.compose.json) |
+| `_TZ3210_dse8ogfy` | fingerbot |  | [johan@67c25a6](https://github.com/JohanBendz/com.tuya.zigbee/blob/67c25a6d3ff14fa33bad951218ecc909333724da/drivers/fingerbot/driver.compose.json) |
+| `_TZ3210_j4pdtz9v` | fingerbot |  | [johan@67c25a6](https://github.com/JohanBendz/com.tuya.zigbee/blob/67c25a6d3ff14fa33bad951218ecc909333724da/drivers/fingerbot/driver.compose.json) |
+| `_TZ3210_okbss9dy` | fingerbot |  | [johan@67c25a6](https://github.com/JohanBendz/com.tuya.zigbee/blob/67c25a6d3ff14fa33bad951218ecc909333724da/drivers/fingerbot/driver.compose.json) |

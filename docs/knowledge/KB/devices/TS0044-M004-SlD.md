@@ -4,4 +4,4 @@
 
 | manufacturerName | upstream model | DPs (ZHA) | sources |
 |---|---|---|---|
-| `Slacky-DIY` | TS0044-z-SlD |  | [z2m@ee7f024](https://www.zigbee2mqtt.io/devices/TS0044-z-SlD.html) [zhc@ed29f80](https://github.com/Koenkk/zigbee-herdsman-converters/blob/ed29f80014f11cd3234e0e7371d1aace44e08982/src/devices/slacky_diy.ts#L4704) |
+| `Slacky-DIY` | TS0044-z-SlD |  | [z2m@7be5ec4](https://www.zigbee2mqtt.io/devices/TS0044-z-SlD.html) [zhc@fd62d6d](https://github.com/Koenkk/zigbee-herdsman-converters/blob/fd62d6d770f4319ac5b266b01b2b89844831d0ee/src/devices/slacky_diy.ts#L4927) |

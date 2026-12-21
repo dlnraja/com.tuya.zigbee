@@ -23,3 +23,5 @@
 - 2026-11-16 weekly upstream (P3345): 19 exact couples placed on master and pinned (4 more parked by the parasite budget), 5 wrong-class couples moved with evidence (l8bfzlcd, 1di7ujzp, lbhh5o6z x2, iik0pquw), 17 leads parked, see UPSTREAM_WEEKLY_2026-11-16.md
 - 2026-11-24 content 69dc3d0e0de5: 88 files updated, 94 total
 - 2026-11-24 kb-daily (P3405): matrix refreshed (3730 upstream couples; master absent 579 / complete 951), DP catalogue zero-loss keep rule (growth +70 couples parked: 180 KB budget), 8 absent + 3 wrong-class couples parked (payload caps full), see UPSTREAM_DAILY_2026-11-24.md
+- 2026-12-21 content 36d66b3afbe8: 89 files updated, 95 total
+- 2026-12-21 kb-refresh: 15 mirrors + zhc-pkg 26.144.0 refreshed; matrix 3802 upstream couples (master complete 962->1083, absent 588); 16 new absent couples parked (payload caps full); DP catalogue held (191443 > 180000 B budget), see UPSTREAM_DAILY_2026-12-21.md

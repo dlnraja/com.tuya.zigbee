@@ -26,28 +26,28 @@ Scanned 2026-10-24 (Europe/Paris) for how they handle unknown commands, fallback
 
 | project | branch | licence | pointer | used for |
 |---|---|---|---|---|
-| [Koenkk/zigbee-herdsman-converters](https://github.com/Koenkk/zigbee-herdsman-converters) | master | MIT | da28bc1 (2026-12-06) | tuya.ts private commands, tuyaDatapoints names, magic packet, mcuSyncTime |
-| [Koenkk/zigbee-herdsman](https://github.com/Koenkk/zigbee-herdsman) | master | MIT | 342ee26 (2026-12-07 pull) | manuSpecificTuya cluster commands |
+| [Koenkk/zigbee-herdsman-converters](https://github.com/Koenkk/zigbee-herdsman-converters) | master | MIT | fd62d6d (2026-12-19, pkg 26.144.0) | tuya.ts private commands, tuyaDatapoints names, magic packet, mcuSyncTime |
+| [Koenkk/zigbee-herdsman](https://github.com/Koenkk/zigbee-herdsman) | master | MIT | 3ea0469 (2026-12-21 pull) | manuSpecificTuya cluster commands |
 | [Koenkk/zigbee2mqtt](https://github.com/Koenkk/zigbee2mqtt) | master | GPL-3.0 | pushed 2026-10-24 (checked 2026-10-25) | ideas only |
-| [zigpy/zha-device-handlers](https://github.com/zigpy/zha-device-handlers) | dev | Apache-2.0 | 1c6d1dc (2026-12-07 pull) | Tuya private clusters, TSN dedup, rotate_type |
+| [zigpy/zha-device-handlers](https://github.com/zigpy/zha-device-handlers) | dev | Apache-2.0 | e8729f6 (2026-12-21 pull) | Tuya private clusters, TSN dedup, rotate_type |
 | [zigpy/zha](https://github.com/zigpy/zha) | dev | Apache-2.0 | 6decce1ed4 (2026-10-24, deps only) | quirks v2 behaviour |
-| [dresden-elektronik/deconz-rest-plugin](https://github.com/dresden-elektronik/deconz-rest-plugin) | master | BSD-3-Clause | pushed 2026-09-10 | DDF read functions, refresh.interval |
-| [make-all/tuya-local](https://github.com/make-all/tuya-local) | main | MIT | 576fe31 (2026-12-07 pull) | unknown DP exposure, DP refresh |
+| [dresden-elektronik/deconz-rest-plugin](https://github.com/dresden-elektronik/deconz-rest-plugin) | master | BSD-3-Clause | 23fcd76 (2026-12-21 pull) | DDF read functions, refresh.interval |
+| [make-all/tuya-local](https://github.com/make-all/tuya-local) | main | MIT | d3d3cd8 (2026-12-21 pull) | unknown DP exposure, DP refresh |
 | [rospogrigio/localtuya](https://github.com/rospogrigio/localtuya) | master | GPL-3.0 | pushed 2026-01-29 | ideas only |
 | [xZetsubou/hass-localtuya](https://github.com/xZetsubou/hass-localtuya) | master | GPL-3.0 | pushed 2026-10-21 | ideas only |
-| [jasonacox/tinytuya](https://github.com/jasonacox/tinytuya) | master | MIT | pushed 2026-10-13 | DP_QUERY / UPDATEDPS |
-| [kkossev/Hubitat](https://github.com/kkossev/Hubitat) | development | none stated | pushed 2026-10-20 | ideas only (no licence: nothing reused) |
-| [SmartThingsCommunity/SmartThingsEdgeDrivers](https://github.com/SmartThingsCommunity/SmartThingsEdgeDrivers) | main | Apache-2.0 | 71bea06957 (2026-11-03) | sub-driver chain, health check |
-| [ioBroker/ioBroker.zigbee](https://github.com/ioBroker/ioBroker.zigbee) | master | MIT | pushed 2026-10-16 | polling option |
+| [jasonacox/tinytuya](https://github.com/jasonacox/tinytuya) | master | MIT | 113611d (2026-12-21 pull) | DP_QUERY / UPDATEDPS |
+| [kkossev/Hubitat](https://github.com/kkossev/Hubitat) | development | none stated | 8333167 (2026-12-21 pull) | ideas only (no licence: nothing reused) |
+| [SmartThingsCommunity/SmartThingsEdgeDrivers](https://github.com/SmartThingsCommunity/SmartThingsEdgeDrivers) | main | Apache-2.0 | f285bd0 (2026-12-21 pull) | sub-driver chain, health check |
+| [ioBroker/ioBroker.zigbee](https://github.com/ioBroker/ioBroker.zigbee) | master | MIT | 0d5309d (2026-12-21 pull) | polling option |
 | [domoticz/domoticz](https://github.com/domoticz/domoticz) | development | GPL-3.0 | pushed 2026-10-19 | ideas only |
-| [zigbeefordomoticz/Domoticz-Zigbee](https://github.com/zigbeefordomoticz/Domoticz-Zigbee) | stable9 | GPL-3.0 | pushed 2026-10-24 (no stable9 commit) | ideas only |
-| [zigbeefordomoticz/z4d-certified-devices](https://github.com/zigbeefordomoticz/z4d-certified-devices) | main | see repo | dcead2ff51 (11.631, 2026-11-23) | certified couples counted in the coverage matrix (facts only) |
+| [zigbeefordomoticz/Domoticz-Zigbee](https://github.com/zigbeefordomoticz/Domoticz-Zigbee) | stable9 | GPL-3.0 | d7d628f (2026-12-21 pull) | ideas only |
+| [zigbeefordomoticz/z4d-certified-devices](https://github.com/zigbeefordomoticz/z4d-certified-devices) | main | see repo | d62294e (2026-12-21 pull) | certified couples counted in the coverage matrix (facts only) |
 | [Mariano-Github/Edge-Drivers-Beta](https://github.com/Mariano-Github/Edge-Drivers-Beta) | main | see repo | 88f56fd204 (2026-11-24) | couples counted in the coverage matrix (facts only) |
-| [arendst/Tasmota](https://github.com/arendst/Tasmota) | development | GPL-3.0 | 568220d (2026-11-03, changelogs only) | raw unknown attribute logging (idea) |
+| [arendst/Tasmota](https://github.com/arendst/Tasmota) | development | GPL-3.0 | 0406f5e (2026-12-21 pull) | raw unknown attribute logging (idea) |
 | [esphome/esphome](https://github.com/esphome/esphome) | dev | see repo | b90e1e43a3 (2026-10-24, components/tuya) | Tuya DP query at boot (idea) |
-| [Koenkk/zigbee-OTA](https://github.com/Koenkk/zigbee-OTA) | master | GPL-3.0 | df5e8e13f0 (2026-10-25, index.json unchanged) | OTA index |
+| [Koenkk/zigbee-OTA](https://github.com/Koenkk/zigbee-OTA) | master | GPL-3.0 | 4acfcd2 (2026-12-21 pull) | OTA index |
 | [blakadder/zigbee](https://github.com/blakadder/zigbee) | master | MIT | d96e8aaf72 | white-label models |
-| [JohanBendz/com.tuya.zigbee](https://github.com/JohanBendz/com.tuya.zigbee) | SDK3 | see repo | 328d24e (v0.2.76); issues updated to 2026-11-02 read (#1549) | issue #619 DP101/DP102; #1534 `_TZ3000_pd9mpyh4` TS0044 interview |
+| [JohanBendz/com.tuya.zigbee](https://github.com/JohanBendz/com.tuya.zigbee) | SDK3 | see repo | 67c25a6 (2026-12-21 pull); issues updated to 2026-11-02 read (#1549) | issue #619 DP101/DP102; #1534 `_TZ3000_pd9mpyh4` TS0044 interview |
 
 Forum topics scanned for unknown commands: Homey Community 140352 and 26439 (anonymised, facts only).
 
