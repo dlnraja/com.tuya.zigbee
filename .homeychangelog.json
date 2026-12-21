@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.325": {
+    "en": "Fixed: curtains and blinds & lights and dimmers (TS0501B, ZG-204ZV). Plus 1 other change in the app core.",
+    "fr": "Corrigé : rideaux et volets & éclairages et variateurs (TS0501B, ZG-204ZV). Et 1 autre changement dans le cœur de l'app."
+  },
   "1.0.324": {
     "en": "Changed: dedup EF00 RX retransmissions & throttle sound_sensor_tuya measure_noise writes.",
     "fr": "Modifié : dedup EF00 RX retransmissions & throttle sound_sensor_tuya measure_noise writes."
