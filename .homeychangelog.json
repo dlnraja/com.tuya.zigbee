@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.326": {
+    "en": "Fixed: general reliability (TS011F): backport TuyaZigBeeLightDevice dim fallback (P3661, #2351, P3663, #559).",
+    "fr": "Corrigé : fiabilité générale (TS011F) : backport TuyaZigBeeLightDevice dim fallback (P3661, #2351, P3663, #559)."
+  },
   "1.0.325": {
     "en": "Fixed: curtains and blinds & lights and dimmers (TS0501B, ZG-204ZV). Plus 1 other change in the app core.",
     "fr": "Corrigé : rideaux et volets & éclairages et variateurs (TS0501B, ZG-204ZV). Et 1 autre changement dans le cœur de l'app."
