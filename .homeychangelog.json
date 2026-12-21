@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.324": {
+    "en": "Changed: dedup EF00 RX retransmissions & throttle sound_sensor_tuya measure_noise writes.",
+    "fr": "Modifié : dedup EF00 RX retransmissions & throttle sound_sensor_tuya measure_noise writes."
+  },
   "1.0.323": {
     "en": "Changed: add and pin Zbeacon DS01 on doorwindowsensor_4.",
     "fr": "Modifié : add and pin Zbeacon DS01 on doorwindowsensor_4."
