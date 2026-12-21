@@ -40,15 +40,16 @@ describe('P3648 MixedCase brand survival, sacred-pin parity and CI guard', () =>
       { input: ['_TZ3000_ABC12345', '_tz3000_abc12345', '_TZ3000_abc12345'], expectKept: ['_TZ3000_abc12345', '_tz3000_abc12345'] },
     ];
     for (const tc of cases) {
-      const out = limitCaseForms(tc.input, 2);
+      const out = limitCaseForms(tc.input, 2, { preferMixedBrands: true });
       assert.strictEqual(out.length, 2, `expected 2 forms for ${tc.input.join(',')}, got ${out.join(',')}`);
       for (const expected of tc.expectKept) {
         assert.ok(out.includes(expected), `expected "${expected}" in [${out.join(',')}] for input [${tc.input.join(',')}]`);
       }
     }
-    assert.ok(rankCaseVariant('Zbeacon', true) < rankCaseVariant('zbeacon', true));
-    assert.ok(rankCaseVariant('eWeLink', true) < rankCaseVariant('EWeLink', true));
-    assert.ok(rankCaseVariant('LoraTap', true) < rankCaseVariant('Loratap', true));
+    assert.ok(rankCaseVariant('Zbeacon', true, { preferMixedBrands: true }) < rankCaseVariant('zbeacon', true, { preferMixedBrands: true }));
+    assert.ok(rankCaseVariant('eWeLink', true, { preferMixedBrands: true }) < rankCaseVariant('EWeLink', true, { preferMixedBrands: true }));
+    assert.ok(rankCaseVariant('LoraTap', true, { preferMixedBrands: true }) < rankCaseVariant('Loratap', true, { preferMixedBrands: true }));
+    assert.deepStrictEqual(limitCaseForms(['hobeian', 'Hobeian', 'HOBEIAN'], 2), ['HOBEIAN', 'hobeian']);
   });
 
   it('retains exact MixedCase wire brands in simulated publish payload across all Zbeacon and watched brand drivers', () => {
@@ -108,18 +109,22 @@ describe('P3648 MixedCase brand survival, sacred-pin parity and CI guard', () =>
     assert.strictEqual(res.suspect.length, 0, `CASE-SUSPECT: ${JSON.stringify(res.suspect)}`);
 
     // Verify checkAddedManufacturers detects a simulated drop and passes on surviving entries
-    const fakePay = { drivers: [{ id: 'doorwindowsensor_4', zigbee: { manufacturerName: ['ZBEACON'], productId: ['DS01'] } }] };
+    const dwDriver = (MANIFEST.drivers || []).find((d) => d.id === 'doorwindowsensor_4');
+    const dwMfrs = (dwDriver && dwDriver.zigbee && dwDriver.zigbee.manufacturerName) || [];
+    const probeMfr = dwMfrs.includes('Zbeacon') ? 'Zbeacon' : 'ZBEACON';
+    const wrongCase = probeMfr === 'Zbeacon' ? 'ZBEACON' : 'zbeacon';
+    const fakePay = { drivers: [{ id: 'doorwindowsensor_4', zigbee: { manufacturerName: [wrongCase], productId: ['DS01'] } }] };
     const drDrop = gate.checkAddedManufacturers({
       root: ROOT,
       manifest: MANIFEST,
-      added: [{ driverId: 'doorwindowsensor_4', mfr: 'Zbeacon' }],
+      added: [{ driverId: 'doorwindowsensor_4', mfr: probeMfr }],
       payload: fakePay,
     });
     assert.strictEqual(drDrop.dropped.length, 1);
     const drOk = gate.checkAddedManufacturers({
       root: ROOT,
       manifest: MANIFEST,
-      added: [{ driverId: 'doorwindowsensor_4', mfr: 'Zbeacon' }],
+      added: [{ driverId: 'doorwindowsensor_4', mfr: probeMfr }],
       payload: PAYLOAD,
     });
     assert.strictEqual(drOk.dropped.length, 0);

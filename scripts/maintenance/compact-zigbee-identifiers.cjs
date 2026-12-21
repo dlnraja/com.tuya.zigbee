@@ -424,7 +424,7 @@ function comboCount(driver) {
 const TUYA_CANON_RE = /^_[A-Z0-9]+_[a-z0-9]+$/;
 const CAMEL_BRAND_RE = /^[a-z].*[A-Z]/;
 const INNER_CAP_BRAND_RE = /[a-z][A-Z]/;
-function rankCaseVariant(v, isBrandPair) {
+function rankCaseVariant(v, isBrandPair, opts) {
   const isLower = v === v.toLowerCase();
   const isUpper = v === v.toUpperCase();
   if (String(v).startsWith('_')) {
@@ -438,13 +438,17 @@ function rankCaseVariant(v, isBrandPair) {
     ? (CAMEL_BRAND_RE.test(v) ? 0 : (INNER_CAP_BRAND_RE.test(v) ? 1 : 2))
     : 3;
   if (isBrandPair) {
-    // WHY(P2671+P3648): brand interviews report either UPPERCASE (HOBEIAN, SONOFF)
-    // or MixedCase (Zbeacon, eWeLink, LoraTap, eWeLight, Hobeian, Sonoff, Bosch).
-    // Prefer UPPERCASE (0) and MixedCase (1..3, camelCase/PascalCase first) ahead of
-    // synthetic lowercase (4) so both real wire forms survive limit=2.
+    // WHY(P2671/P3609+P3648/P3653): default limitCaseForms preserves the P2671/P3609
+    // UPPERCASE -> lowercase -> MixedCase contract, while publish compaction passes
+    // { preferMixedBrands: true } so real MixedCase wire brands (Zbeacon, eWeLink,
+    // LoraTap, eWeLight, Hobeian, Sonoff, Bosch) survive limit=2 alongside UPPERCASE.
     if (isUpper) { return 0; }
-    if (isMixed) { return 1 + mixedRank; }
-    return 4;
+    if (opts && opts.preferMixedBrands) {
+      if (isMixed) { return 1 + mixedRank; }
+      return 4;
+    }
+    if (isLower) { return 1; }
+    return 2 + mixedRank;
   }
   if (isMixed) { return mixedRank; }
   if (isLower) { return 3; }
@@ -475,7 +479,7 @@ function isPreferredMixedBrand(v, mfrs) {
   return v === best;
 }
 
-function limitCaseForms(manufacturers, maxForms = DEFAULT_MAX_CASE_FORMS) {
+function limitCaseForms(manufacturers, maxForms = DEFAULT_MAX_CASE_FORMS, opts = {}) {
   const limit = Math.max(1, Number(maxForms) || DEFAULT_MAX_CASE_FORMS);
   const groups = new Map();
   for (const value of manufacturers || []) {
@@ -492,8 +496,8 @@ function limitCaseForms(manufacturers, maxForms = DEFAULT_MAX_CASE_FORMS) {
     const hasUpper = variants.some((v) => v === v.toUpperCase());
     const isBrandPair = !k.startsWith('_') && hasLower && hasUpper;
     const sorted = [...variants].sort((a, b) => {
-      const ra = rankCaseVariant(a, isBrandPair);
-      const rb = rankCaseVariant(b, isBrandPair);
+      const ra = rankCaseVariant(a, isBrandPair, opts);
+      const rb = rankCaseVariant(b, isBrandPair, opts);
       if (ra !== rb) { return ra - rb; }
       return a < b ? -1 : a > b ? 1 : 0;
     });
@@ -862,7 +866,7 @@ function compactZigbeeIdentifiers(manifest, opts = {}) {
       }
 
       // WHY(P2252): cap CASE forms so Athom raw cartesian stays near group budget
-      nextManufacturers = limitCaseForms(nextManufacturers, maxCaseForms);
+      nextManufacturers = limitCaseForms(nextManufacturers, maxCaseForms, { preferMixedBrands: true });
       // If still over raw budget, cut more groups — never drop sacred keys
       while (
         nextManufacturers.length * nextProducts.length > maxDriverCombos
@@ -900,7 +904,7 @@ function compactZigbeeIdentifiers(manifest, opts = {}) {
       afterTotal += after;
     } else {
       // Still cap CASE forms on under-budget drivers (Athom raw cartesian)
-      let emitMfrs = limitCaseForms(manufacturers, maxCaseForms);
+      let emitMfrs = limitCaseForms(manufacturers, maxCaseForms, { preferMixedBrands: true });
       let emitProducts = nextProducts;
       while (
         emitMfrs.length * emitProducts.length > maxDriverCombos
