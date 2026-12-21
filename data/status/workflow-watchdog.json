@@ -1,36 +1,12 @@
 {
-  "at": "2026-12-20T10:46:18.722Z",
+  "at": "2026-12-21T12:54:14.618Z",
   "checked": 72,
   "findings": [
     {
-      "kind": "repeated-failure",
-      "sig": "ci-6b7f6cfbf7a6",
-      "wf": ".github/workflows/autonomous-review.yml",
-      "detail": "7 failures in 72 h: Autonomous review failed on fix/p3626-manifest-budget (critical tests / Full critical suite: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-351d901e2c87",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "10 failures in 72 h: Node 22 runtime tests failed on feat/autonomy-coverage-p3623 (test / Full suite on Node 22: no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-a614dec56b7b",
-      "wf": ".github/workflows/pr-gate.yml",
-      "detail": "5 failures in 72 h: 🚦 PR Gate failed on fix/p3626-zg204zl-pairing-productid (🚦 Version + Sacred Couple + routing / 🧪 Critical routing tests (mocha): no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-57f650364735",
-      "wf": ".github/workflows/node22-tests.yml",
-      "detail": "5 failures in 72 h: Node 22 runtime tests failed on master (strict / node:test strict (P3057-3): no-log)"
-    },
-    {
-      "kind": "repeated-failure",
-      "sig": "ci-c6d1ad4d0e56",
-      "wf": ".github/workflows/ci-self-check.yml",
-      "detail": "7 failures in 72 h: CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) failed on fix/p3622-harvest-bare-pid (self-check / Manifest budget + parasite combos (P3243 — Athom refuses any never-published driver, likely a size limit): no-log)"
+      "kind": "stale",
+      "sig": "cf8d8a652784",
+      "wf": "diag-autoreply-bastien.yml",
+      "detail": "no scheduled run for 19 h (expected <= 18 h)"
     }
   ]
 }

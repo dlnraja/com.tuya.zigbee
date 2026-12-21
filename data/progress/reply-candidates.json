@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T10:46:46.121Z",
+  "generated": "2026-12-21T12:54:42.196Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,7 +26,7 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 55
+    "issues": 39
   },
   "candidates": [],
   "skipped": [
@@ -35,11 +35,48 @@
       "about": "volet, énergie, batterie",
       "author": "vladivdv-bot",
       "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/840",
-      "commit": "edc931687a",
-      "commitAt": "2026-12-19T22:41:35Z",
+      "commit": "d60d0e6e5c",
+      "commitAt": "2026-12-21T11:37:09Z",
+      "ci": "red",
+      "lastAuthor": "dlnraja",
+      "reason": "CI red"
+    },
+    {
+      "issue": 683,
+      "about": "appairage — `_TZE200_rhgsbacq` `TS0601`",
+      "author": "ericnobel",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/683",
+      "commit": "d60d0e6e5c",
+      "commitAt": "2026-12-21T11:37:09Z",
+      "ci": "red",
+      "lastAuthor": "dlnraja",
+      "reason": "CI red"
+    },
+    {
+      "issue": 767,
+      "about": "non classé",
+      "author": "jocke-sve-62",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/767",
+      "commit": "d60d0e6e5c",
+      "commitAt": "2026-12-21T11:37:09Z",
+      "ci": "red",
+      "lastAuthor": "dlnraja",
+      "reason": "CI red"
+    },
+    {
+      "issue": 844,
+      "about": "contact, appairage",
+      "author": "prpoth",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/844",
+      "commit": "13d66db521",
+      "commitAt": "2026-12-20T20:14:33Z",
       "ci": "green",
       "lastAuthor": "dlnraja",
       "reason": "last message is from the owner"
+    },
+    {
+      "issue": 2338,
+      "reason": "not found"
     },
     {
       "issue": 846,
@@ -174,34 +211,7 @@
       "reason": "pull request"
     },
     {
-      "issue": 767,
-      "about": "non classé",
-      "author": "jocke-sve-62",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/767",
-      "commit": "ac65596e42",
-      "commitAt": "2026-12-16T10:07:03Z",
-      "ci": "red",
-      "lastAuthor": "dlnraja",
-      "reason": "CI red"
-    },
-    {
       "issue": 810,
-      "reason": "pull request"
-    },
-    {
-      "issue": 809,
-      "reason": "pull request"
-    },
-    {
-      "issue": 808,
-      "reason": "pull request"
-    },
-    {
-      "issue": 807,
-      "reason": "pull request"
-    },
-    {
-      "issue": 804,
       "reason": "pull request"
     }
   ]

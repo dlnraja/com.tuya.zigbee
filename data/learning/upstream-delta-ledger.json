@@ -2009,6 +2009,54 @@
    "ref": "578d74c0e0",
    "title": "Atorch DT20HBW: add Juwei CW24 product, fix remaining energy and warning, add counters (#6315)",
    "url": "https://github.com/make-all/tuya-local/commit/578d74c0e0aeda948f003d395b363231fe9f1542"
+  },
+  {
+   "at": "2026-12-21T12:53:00.482Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "33f328e83e",
+   "title": "Tuya Zigbee TRVs and Thermostats 3.7.0 (dev. branch): TV02 TRV profile, profile map size limit fixed",
+   "url": "https://github.com/kkossev/Hubitat/commit/33f328e83e4a2f38fda393d4a658aa2fd951eb7a"
+  },
+  {
+   "at": "2026-12-21T12:53:00.482Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "8333167c4b",
+   "title": "Tuya LCD Display with a Clock: update Hubitat extension metadata (hub code version 518)",
+   "url": "https://github.com/kkossev/Hubitat/commit/8333167c4b1cadbe38d3eca0d1997e0b23656640"
+  },
+  {
+   "at": "2026-12-21T12:53:00.482Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "2464a18644",
+   "title": "Tuya Zigbee Valve 1.8.4: SWV-ZN/ZF2 duration unit, rate reset, ZFE/ZFU daily waterConsumed and byte-",
+   "url": "https://github.com/kkossev/Hubitat/commit/2464a18644a3a4c91dc9dbd36f01a459cdfe5374"
+  },
+  {
+   "at": "2026-12-21T12:53:00.482Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "acb39b53c5",
+   "title": "Tuya Zigbee Valve: release 1.8.3 (GiEX waterConsumed unit from PR #156)",
+   "url": "https://github.com/kkossev/Hubitat/commit/acb39b53c5a35347fd66ac9290229062fd5e7be6"
+  },
+  {
+   "at": "2026-12-21T12:53:00.482Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "58a59e274c",
+   "title": "Answer Tuya gateway status requests in tank monitor driver",
+   "url": "https://github.com/kkossev/Hubitat/commit/58a59e274c88a623da6118af41a85c21a05a9f2f"
+  },
+  {
+   "at": "2026-12-21T12:53:00.482Z",
+   "source": "ha-core-rel",
+   "kind": "release",
+   "ref": "2026.12.3",
+   "title": "2026.12.3",
+   "url": "https://github.com/home-assistant/core/releases/tag/2026.12.3"
   }
  ]
 }
