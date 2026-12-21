@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T09:44:10.906Z",
+  "generated": "2026-12-21T11:11:00.874Z",
   "source": "data/leads/johan-canonical-index.json",
   "repo": "JohanBendz/com.tuya.zigbee",
   "note": "Acceptance view, structured fields only. missing-couple = identity cited upstream with no home driver here (verify real hardware before adding, W4). behaviour = needs physical test, not a pairing gap.",
@@ -14942,6 +14942,13 @@
       "objectives": [],
       "coverage": [
         {
+          "mfr": "_TZ3000_o9f2zqln",
+          "pid": "TS0207",
+          "drivers": [
+            "rain_sensor"
+          ]
+        },
+        {
           "mfr": "_TZ3000_mmkbptmx",
           "pid": "TS0004",
           "drivers": [
@@ -14953,13 +14960,6 @@
           "pid": "TS0726",
           "drivers": [
             "wall_switch_4gang_1way"
-          ]
-        },
-        {
-          "mfr": "_TZ3000_s6ma1nh4",
-          "pid": "TS0004",
-          "drivers": [
-            "switch_4gang"
           ]
         }
       ],
