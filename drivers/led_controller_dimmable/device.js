@@ -124,12 +124,13 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
     const ms = Math.max(50, Number(timeoutMs) || ZCL_CMD_TIMEOUT_MS);
     let timer = null;
     const timeoutPromise = new Promise((_, reject) => {
+      // WHY(P3659): keep timeout timer ref'd until .finally() clears it; unref() drains
+      // Node 22 node:test event loop before the awaited Promise settles.
       timer = safeSetTimeout(this, () => {
         const err = new Error(`Timeout after ${ms}ms (${label})`);
         err.code = 'ZCL_TIMEOUT';
         reject(err);
       }, ms);
-      if (timer && typeof timer.unref === 'function') { timer.unref(); }
     });
     const workPromise = Promise.resolve().then(() => fn());
     workPromise.catch(() => {});
@@ -158,6 +159,8 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
     this._clearDimDebounce();
     return new Promise((resolve, reject) => {
       this._dimDebounceResolve = resolve;
+      // WHY(P3659): keep debounce timer ref'd (cleared on next drag, fire, or onDeleted);
+      // unref() drains Node 22 node:test event loop before the awaited Promise settles.
       const timer = safeSetTimeout(this, () => {
         this._dimDebounceTimer = null;
         this._dimDebounceResolve = null;
@@ -167,7 +170,6 @@ class LEDControllerDimmableDevice extends TuyaZigbeeDevice {
         }
         this._executeDim(value).then(resolve, reject);
       }, debounceMs);
-      if (timer && typeof timer.unref === 'function') { timer.unref(); }
       this._dimDebounceTimer = timer;
     });
   }
