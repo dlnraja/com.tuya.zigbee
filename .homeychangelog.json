@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1727": {
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
+    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+  },
   "9.0.1726": {
-    "en": "Changed: pin Zbeacon DS01 on doorwindowsensor_4 so it survives publish compaction.",
-    "fr": "Modifié : pin Zbeacon DS01 on doorwindowsensor_4 so it survives publish compaction."
+    "en": "Changed: pin Zbeacon DS01 on doorwindowsensor_4 so it survives publish compaction."
   },
   "9.0.1725": {
     "en": "Fixed: general reliability (TS0042). Behind the scenes: tests and publishing checks."
@@ -966,8 +969,5 @@
   },
   "9.0.1708": {
     "en": "Fixed: general reliability (ZG-106Z). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1707": {
-    "en": "New: device support (TS0505B, TS0502B) and energy meters. Fixed: general reliability (ZG-106Z) and device settings. Behind the scenes: tests and publishing checks."
   }
 }
