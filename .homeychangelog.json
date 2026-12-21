@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1730": {
+    "en": "Fixed: general reliability (TS011F). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : fiabilité générale (TS011F). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1729": {
-    "en": "Fixed: thermostats & curtains and blinds (ZG-204ZV, TS0222). Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : thermostats & rideaux et volets (ZG-204ZV, TS0222). En coulisses : tests et contrôles de publication."
+    "en": "Fixed: thermostats & curtains and blinds (ZG-204ZV, TS0222). Behind the scenes: tests and publishing checks."
   },
   "9.0.1728": {
     "en": "Fixed: lights and dimmers, memory and timers (TS0501B), Flow cards and crash fixes. Plus 6 other changes in the app core. Behind the scenes: tests and publishing checks."
@@ -966,8 +969,5 @@
   "9.0.1711": {
     "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #804).",
     "fr": "Corrigé : niveau de batterie (TS0601) : dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin (P3617, #804)."
-  },
-  "9.0.1710": {
-    "en": "New: energy meters & device settings. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
   }
 }
