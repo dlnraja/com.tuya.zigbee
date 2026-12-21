@@ -336,6 +336,33 @@ function checkSnapshot(source, man, sourced, file) {
   return { missing, checked };
 }
 
+function alignFirmwareUpdates(man) {
+  for (const driver of man.drivers || []) {
+    const fw = driver && driver.firmwareUpdates;
+    if (!fw || !Array.isArray(fw.updates)) { continue; }
+    const pids = new Set((driver.zigbee && driver.zigbee.productId) || []);
+    const zigbeeMfrs = (driver.zigbee && driver.zigbee.manufacturerName) || [];
+    const mfrByLc = new Map(zigbeeMfrs.map((m) => [lc(clean(m)), String(m)]));
+    const kept = [];
+    for (const update of fw.updates) {
+      const dev = update && update.device;
+      if (!dev) { kept.push(update); continue; }
+      if (Array.isArray(dev.productId)) {
+        dev.productId = dev.productId.filter((p) => pids.has(p));
+      }
+      if (Array.isArray(dev.manufacturerName)) {
+        dev.manufacturerName = dev.manufacturerName
+          .filter((m) => mfrByLc.has(lc(clean(m))))
+          .map((m) => mfrByLc.get(lc(clean(m))) || m);
+      }
+      const emptyPids = Array.isArray(dev.productId) && dev.productId.length === 0;
+      const emptyMfrs = Array.isArray(dev.manufacturerName) && dev.manufacturerName.length === 0;
+      if (!emptyPids && !emptyMfrs) { kept.push(update); }
+    }
+    if (kept.length === 0) { delete driver.firmwareUpdates; } else { fw.updates = kept; }
+  }
+}
+
 function sourcedPassFile(source, destAppJson, opts = {}) {
   const repoRoot = opts.repoRoot || path.join(__dirname, '..', '..');
   const man = JSON.parse(fs.readFileSync(destAppJson, 'utf8'));
@@ -345,6 +372,7 @@ function sourcedPassFile(source, destAppJson, opts = {}) {
   const snapDoc = opts.ratchet ? null : readJson(snapshotFile(repoRoot, opts.branch) || '');
   const ratchet = opts.ratchet || new Set(snapDoc && Array.isArray(snapDoc.couples) ? snapDoc.couples : []);
   const r = sourcedPass(source, man, { ...opts, repoRoot, sourced, sacred, ratchet });
+  alignFirmwareUpdates(man);
   const sacredMissing = [];
   const exact = new Set();
   for (const d of man.drivers || []) if (zig(d)) for (const m of d.zigbee.manufacturerName) for (const p of d.zigbee.productId) exact.add(`${d.id}#${m}#${uc(p)}`);
@@ -355,7 +383,7 @@ function sourcedPassFile(source, destAppJson, opts = {}) {
   return { ...r, driversBefore, driversAfter: (man.drivers || []).length, sacredMissing, strongIn: st.inPayload.length, strongInSource: st.strongInSource, strongKeys: st.inPayload, snapshotMissing: snap.missing, snapshotChecked: snap.checked };
 }
 
-module.exports = { strongStats, snapshotFile, checkSnapshot, sourcedPassFile, canonicalMfr, canonicalPid, keyOf, loadSourcedCouples, sacredExact, dedupeForms, restoreSourced, sourcedPass, presentKeys, wireKeys, total };
+module.exports = { alignFirmwareUpdates, strongStats, snapshotFile, checkSnapshot, sourcedPassFile, canonicalMfr, canonicalPid, keyOf, loadSourcedCouples, sacredExact, dedupeForms, restoreSourced, sourcedPass, presentKeys, wireKeys, total };
 
 // CLI: node scripts/maintenance/publish-sourced-restore.cjs --snapshot <payload app.json> <branch>
 //      node scripts/maintenance/publish-sourced-restore.cjs --check <payload app.json> <branch>
