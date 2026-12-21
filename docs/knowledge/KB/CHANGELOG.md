@@ -25,3 +25,4 @@
 - 2026-11-24 kb-daily (P3405): matrix refreshed (3730 upstream couples; master absent 579 / complete 951), DP catalogue zero-loss keep rule (growth +70 couples parked: 180 KB budget), 8 absent + 3 wrong-class couples parked (payload caps full), see UPSTREAM_DAILY_2026-11-24.md
 - 2026-12-21 content 36d66b3afbe8: 89 files updated, 95 total
 - 2026-12-21 kb-refresh: 15 mirrors + zhc-pkg 26.144.0 refreshed; matrix 3802 upstream couples (master complete 962->1083, absent 588); 16 new absent couples parked (payload caps full); DP catalogue held (191443 > 180000 B budget), see UPSTREAM_DAILY_2026-12-21.md
+- 2026-12-21 content c78bb6ee39a9: 1 files updated, 95 total
