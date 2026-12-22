@@ -3559,6 +3559,12 @@
       "pid": "TS0203",
       "driverId": "contact_sensor",
       "note": "P3664 GH#848 Mikeverlaan WOOX R7047 Smart Door/Window Sensor (TS0203, battery IAS Zone contact sensor)"
+    },
+    {
+      "mfr": "_TZE28C1000000_1co7rppm",
+      "pid": "TS0601",
+      "driverId": "switch_dimmer_1gang",
+      "note": "P3672 2026-12-22: promoted from provisional-couples.json (zhc tuya.ts#L8687 fd62d6d, Nova Digital SWDZ-1-B 1-gang touch dimmer; DP1 state, DP2 brightness 10..1000, DP3 minBright %*10, DP4 lightType 0/1/2, DP14 powerOn 0/1/2 exact match with switch_dimmer_1gang)."
     }
   ]
 }
