@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1734] - 2026-12-22
+## [9.0.1735] - 2026-12-22
+
+Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1734] - 2026-12-22
 
 Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices.
 ---

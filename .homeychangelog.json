@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1736": {
+    "en": "New: device support (TS0601, ZG-205Z). Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : prise en charge des appareils (TS0601, ZG-205Z). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1735": {
-    "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : capteurs d'ambiance & niveau de batterie. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1734": {
     "en": "Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices."
@@ -964,8 +967,5 @@
   },
   "9.0.1717": {
     "en": "v9.0.1717: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1716": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
