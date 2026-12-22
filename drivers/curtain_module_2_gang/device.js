@@ -10,7 +10,7 @@ const { ZigBeeDevice } = require('homey-zigbeedriver');
 const UnifiedSwitchBase = require('../../lib/devices/UnifiedSwitchBase');
 const { Cluster, debug, CLUSTER } = require("zigbee-clusters");
 const TuyaWindowCoveringCluster = require("../../lib/TuyaWindowCoveringCluster");
-const { mapValueRange } = require("../../lib/util");
+const { mapValueRange } = require("../../lib/util/index");
 const { trackCover } = require("../../lib/covers/CoverIdleSettle");
 
 Cluster.addCluster(TuyaWindowCoveringCluster);

@@ -9,7 +9,7 @@ const { ZigBeeDevice } = require('homey-zigbeedriver');
 const UnifiedSwitchBase = require('../../lib/devices/UnifiedSwitchBase');
 const { debug, CLUSTER } = require("zigbee-clusters");
 
-const { mapValueRange, calculateLevelControlTransitionTime } = require("../../lib/util");
+const { mapValueRange, calculateLevelControlTransitionTime } = require("../../lib/util/index");
 
 class dimmer_1_gang extends UnifiedSwitchBase {
     async onNodeInit({ zclNode }) {

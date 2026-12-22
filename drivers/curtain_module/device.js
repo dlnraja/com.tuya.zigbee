@@ -7,7 +7,7 @@ const { safeFlowCard } = require('../../lib/flow/FlowCardPresence');
 const TuyaZigbeeDevice = require('../../lib/tuya/TuyaZigbeeDevice');
 const { Cluster, debug, CLUSTER } = require("zigbee-clusters");
 const TuyaWindowCoveringCluster = require("../../lib/TuyaWindowCoveringCluster");
-const { mapValueRange } = require('../../lib/util');
+const { mapValueRange } = require('../../lib/util/index');
 const { trackCover } = require('../../lib/covers/CoverIdleSettle');
 
 Cluster.addCluster(TuyaWindowCoveringCluster);
