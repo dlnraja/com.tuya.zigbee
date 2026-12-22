@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.332": {
+    "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : capteurs d'ambiance & niveau de batterie. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "1.0.331": {
     "en": "Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices.",
     "fr": "Modifié : stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices."
