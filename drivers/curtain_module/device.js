@@ -5,7 +5,7 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const TuyaZigbeeDevice = require("../../lib/tuya/TuyaZigbeeDevice");
 const { Cluster, CLUSTER } = require("zigbee-clusters");
 const TuyaWindowCoveringCluster = require("../../lib/TuyaWindowCoveringCluster");
-const { mapValueRange } = require('../../lib/util');
+const { mapValueRange } = require('../../lib/util/index');
 const { safeSetTimeout, safeClearTimeout } = require('../../lib/utils/safe-timers');
 const { trackCover } = require('../../lib/covers/CoverIdleSettle');
 
