@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.331": {
+    "en": "Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices.",
+    "fr": "Modifié : stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices."
+  },
   "1.0.330": {
     "en": "Fixed: battery reporting: stop sleepy-battery TX drain on reboot & silence (P3668).",
     "fr": "Corrigé : niveau de batterie : stop sleepy-battery TX drain on reboot & silence (P3668)."
