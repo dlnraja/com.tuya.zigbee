@@ -94,7 +94,8 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       '_tze200_wqashyqo', '_tze284_awepdiwi', '_tze284_ga1maeof',
       '_tze284_myd45weu', '_tze284_oitavov2', '_tze284_2nhqasjh',
       '_tze284_aao3yzhs', '_tze284_tgrzpqf4', '_tze284_0ints6wl',
-      '_tze200_npj9bug3', '_tze200_myd45weu', '_tze204_myd45weu',
+      // WHY(P3674 / GH#850): _TZE204_myd45weu|TS0601 is Z2M TS0601_soil / QT-07S (DP3/DP5/DP9/DP14/DP15), not ZG-303Z
+      '_tze200_npj9bug3', '_tze200_myd45weu',
       // Weekly upstream 2026-11-16: HYSYIOT HS303Z, same Z2M ZG-303Z definition as _TZE200_wqashyqo
       '_tzd200_7khnomgh',
     ];
@@ -292,6 +293,16 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       } catch (_e) { /* soft */ }
     }
 
+    // WHY(P3674 / GH#850): TuyaUnifiedDevice.onNodeInit does not call super.onNodeInit(),
+    // so TuyaZigbeeProfileOverlay (ZCL Time server 0x000A + EF00 0x24 time sync) and the
+    // Z2M configureMagicPacket (genBasic read incl. 0xFFFE) never ran for soil sensors.
+    // Attach the passive overlay and run the 6h-cooled magic packet best-effort here.
+    try { require('../../lib/tuya/TuyaZigbeeProfileOverlay').attach(this); } catch (_e) { /* optional */ }
+    try {
+      const { sendTuyaMagicPacket } = require('../../lib/zigbee/TuyaMagicPacket');
+      sendTuyaMagicPacket(this, zclNode, 1, { force: false }).catch(() => {});
+    } catch (_e) { /* optional */ }
+
     // v5.5.564: Schedule a delayed DP query for battery devices that may not
     // report immediately after pairing (fix for _TZE284_oitavov2 binding issues)
     this.homey.setTimeout(() => {
@@ -350,6 +361,19 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
     const st = this.__soilGuard;
     if (!st) {return;}
     Promise.resolve(this.setStoreValue?.('p3021c_soil_guard', { scale10: st.scale10 })).catch(() => { });
+  }
+
+  // WHY(P3674 / GH#850): TuyaEF00Manager calls _forwardToBatteryManager(14, 1) even
+  // after _handleDP skipped DP14 via SoilDpGuards while DP15 % is live, emitting raw
+  // enum 1 as a batteryDP event. Honor the same P3021c guard before forwarding.
+  _shouldSkipBatteryForward(dp, value) {
+    if (Number(dp) !== 14) { return false; }
+    try {
+      const g = this._soilGuards.guardAux(14, value, this._soilGuardState());
+      return !!(g && g.action === 'skip');
+    } catch (_e) {
+      return false;
+    }
   }
 
   _handleDP(dpId, value) {
@@ -675,7 +699,13 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
 
   async onEndDeviceAnnounce() {
     this.log('[REJOIN] Device announced itself');
-    await this.requestAllDPs().catch(() => {});
+    // WHY(P3674 / GH#850): SoilSensorDevice previously overrode onEndDeviceAnnounce()
+    // without calling super, skipping TuyaUnifiedDevice._sendDataQueryOnWake() and
+    // TuyaZigbeeDevice's 0xFFFE magic packet re-enchant + overlay onRejoin + re-bind.
+    if (typeof super.onEndDeviceAnnounce === 'function') {
+      await super.onEndDeviceAnnounce().catch(() => {});
+    }
+    await this.requestAllDPs({ awake: true }).catch(() => {});
   }
 }
 
