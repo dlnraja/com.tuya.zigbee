@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T12:54:42.196Z",
+  "generated": "2026-12-22T12:37:27.777Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,36 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 39
+    "issues": 37
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 848,
+      "about": "contact, demande — `TS0203`",
+      "author": "Mikeverlaan",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/848",
+      "commit": "17657318c3",
+      "commitAt": "2026-12-21T20:25:46Z",
+      "ci": "green",
+      "lastAuthor": "dlnraja",
+      "reason": "last message is from the owner"
+    },
+    {
+      "issue": 2351,
+      "reason": "not found"
+    },
+    {
+      "issue": 559,
+      "about": "non classé",
+      "author": "Lalla80111",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/559",
+      "commit": "81e3d30e66",
+      "commitAt": "2026-12-21T18:19:35Z",
+      "ci": "green",
+      "lastAuthor": "dlnraja",
+      "reason": "last message is from the owner"
+    },
     {
       "issue": 840,
       "about": "volet, énergie, batterie",
@@ -192,26 +218,6 @@
     },
     {
       "issue": 817,
-      "reason": "pull request"
-    },
-    {
-      "issue": 816,
-      "reason": "pull request"
-    },
-    {
-      "issue": 815,
-      "reason": "pull request"
-    },
-    {
-      "issue": 814,
-      "reason": "pull request"
-    },
-    {
-      "issue": 813,
-      "reason": "pull request"
-    },
-    {
-      "issue": 810,
       "reason": "pull request"
     }
   ]

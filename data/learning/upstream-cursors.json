@@ -25,7 +25,7 @@
   },
   "deconz": {
    "last": "23fcd7679c5e7d04a537e6d82621f6fb3808e3ad",
-   "checkedAt": "2026-12-20T10:45:03.062Z",
+   "checkedAt": "2026-12-22T12:35:41.780Z",
    "kind": "commits",
    "what": "dresden-elektronik/deconz-rest-plugin",
    "changedAt": "2026-12-20T10:45:03.062Z"
@@ -63,11 +63,11 @@
    "what": "athombv/homey-apps-sdk-issues"
   },
   "tuya-local": {
-   "last": "49439103bc465f6b99dd70203b4863e10f295c22",
-   "checkedAt": "2026-12-20T10:45:03.062Z",
+   "last": "d2640dcb34b1d2b602a461148e7106936c4753f7",
+   "checkedAt": "2026-12-22T12:35:41.780Z",
    "kind": "commits",
    "what": "make-all/tuya-local",
-   "changedAt": "2026-12-20T10:45:03.062Z"
+   "changedAt": "2026-12-22T12:35:41.780Z"
   },
   "localtuya": {
    "last": "59c95cd06c2696afc98f6bc52d5fa060f3c517da",
@@ -125,11 +125,11 @@
    "backoffUntil": "2026-12-28T12:53:00.482Z"
   },
   "r-tuya": {
-   "checkedAt": "2026-12-14T22:21:08.449Z",
+   "checkedAt": "2026-12-22T12:35:41.780Z",
    "kind": "reddit",
    "what": "r/tuya",
    "lastError": "403",
-   "backoffUntil": "2026-12-21T22:21:08.449Z"
+   "backoffUntil": "2026-12-29T12:35:41.780Z"
   }
  },
  "forum": {
@@ -217,5 +217,5 @@
    }
   }
  },
- "updatedAt": "2026-12-21T12:53:00.482Z"
+ "updatedAt": "2026-12-22T12:35:41.780Z"
 }
