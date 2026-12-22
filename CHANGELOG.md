@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1731] - 2026-12-22
+## [9.0.1732] - 2026-12-22
+
+Changed: disambiguate lib/util/index cross-platform imports & clear TuyaZigBeeLightDevice lint debt.
+---
+
+ [9.0.1731] - 2026-12-22
 
 Fixed: general reliability (TS0203). Behind the scenes: tests and publishing checks.
 ---
