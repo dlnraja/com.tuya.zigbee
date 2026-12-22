@@ -1,53 +1,60 @@
-# Routine feed (generated 2026-12-21T21:46:18.163Z, run 50906398519, hash 912c2fbf7897)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50906398519
+# Routine feed (generated 2026-12-22T12:53:41.598Z, run 51062085849, hash 67db8686b814)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51062085849
 
 ## CI (latest run per workflow; red only)
-- master: tip ac2db076d6 by github-actions[bot] at 2026-12-21T20:54:51.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
-  - commit 215074cc7e github-actions[bot] 2026-12-21T20:52:32.000Z: v9.0.1731: 479 drivers, 4419 FPs [skip ci]
-  - commit 17657318c3 github-actions[bot] 2026-12-21T20:25:46.000Z: fix(contact): P3664 add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (#848) (+test)
-  - commit 6f8ed56e08 github-actions[bot] 2026-12-21T19:24:37.000Z: v9.0.1730: 479 drivers, 4418 FPs [skip ci]
-  - commit 81e3d30e66 github-actions[bot] 2026-12-21T18:19:35.000Z: fix(light,energy): P3661 TuyaZigBeeLightDevice dim fallback + markAppCommand (#2351), P3663 TS011F ZclScaleAu~
-- stable-v5: tip 85d6dfa9cf by github-actions[bot] at 2026-12-21T21:16:49.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
-  - commit 2c21d97bf5 github-actions[bot] 2026-12-21T20:25:52.000Z: fix(stable): P3664 add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (#848) (+test)
-  - commit d2393eec1d github-actions[bot] 2026-12-21T19:03:35.000Z: fix(lint): satisfy no-empty in stable-v5 TuyaZigBeeLightDevice P3661 fallback
-  - commit c5d1269b98 github-actions[bot] 2026-12-21T18:57:06.000Z: fix(stable): backport P3661 TuyaZigBeeLightDevice dim fallback (#2351) + P3663 TS011F zero-debounce (#559) (+~
-- bastien-home: tip 93fe50947b by github-actions[bot] at 2026-12-21T20:48:17.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
-  - commit 81e2da26dd github-actions[bot] 2026-12-21T20:25:58.000Z: fix(bastien): P3664 add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (#848) (+test)
-  - commit 938d851937 github-actions[bot] 2026-12-21T18:57:11.000Z: fix(bastien): backport P3661 TuyaZigBeeLightDevice dim fallback (#2351) + P3663 TS011F zero-debounce (#559) (~
+- master: tip 9d73c76a1d by github-actions[bot] at 2026-12-22T12:52:00.000Z; in progress 4; red 0; fresh non-automation commit <2h: YES
+  - commit 9d73c76a1d github-actions[bot] 2026-12-22T12:52:00.000Z: chore(resilience): inventory + critical-first audit [skip ci]
+  - commit ffa6b13fe1 github-actions[bot] 2026-12-22T12:43:07.000Z: v9.0.1735: 479 drivers, 4419 FPs [skip ci]
+  - commit 4ebe7ffcdb github-actions[bot] 2026-12-22T12:07:48.000Z: test: P3671c keep strictEqual assertion count (undefined) for semantic review
+  - commit e3fa697cd6 github-actions[bot] 2026-12-22T11:52:30.000Z: fix(ci): P3671b use internal:true DP102 convention to keep P3135 ratchet green (+test)
+- stable-v5: tip cc2b17207c by github-actions[bot] at 2026-12-22T12:40:18.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
+  - commit 4d88fc261e github-actions[bot] 2026-12-22T12:08:13.000Z: test(stable): P3671c keep strictEqual assertion count (undefined) for semantic review
+  - commit 7a840605f1 github-actions[bot] 2026-12-22T11:52:56.000Z: fix(stable,ci): P3671b use internal:true DP102 convention to keep P3135 ratchet green (+test)
+  - commit 8eaca7ebc4 github-actions[bot] 2026-12-22T11:37:40.000Z: fix(stable,battery,contact): P3671 stop sleepy boot ZCL reads, wake time-sync & pay2byax DP102 lux/battery ov~
+  - commit 68012a85a7 github-actions[bot] 2026-12-22T10:32:12.000Z: fix(stable,time): P3670 stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices (+test)
+- bastien-home: tip 3e83e4f4a6 by github-actions[bot] at 2026-12-22T12:41:00.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
+  - commit b79a3dd8df github-actions[bot] 2026-12-22T12:07:17.000Z: test(bastien): P3671c keep strictStrictEqual assertion count (undefined) for semantic review
+  - commit 0e1cff75c2 github-actions[bot] 2026-12-22T11:52:04.000Z: fix(bastien,ci): P3671b use internal:true DP102 convention to keep P3135 ratchet green (+test)
+  - commit b12f5fbc8f github-actions[bot] 2026-12-22T11:36:47.000Z: fix(bastien,battery,contact): P3671 stop sleepy boot ZCL reads, wake time-sync & pay2byax DP102 lux/battery o~
+  - commit 675f65ce77 github-actions[bot] 2026-12-22T10:31:51.000Z: fix(bastien,time): P3670 stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices (+test)
 
-## Publish: master Auto-Publish runs 24h 8 (success 8, other publish runs 10), Test write-backs 24h 0, in progress 0, slot free
-- 2026-12-21T20:26:05.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 50891460459)
-- 2026-12-21T20:25:59.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 50891442165)
-- 2026-12-21T20:25:59.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 50891442197)
-- 2026-12-21T20:25:54.000Z Auto-Publish on Push master push by dlnraja: success (run 50891425411)
-- 2026-12-21T20:25:54.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 50891425493)
-- 2026-12-21T19:03:43.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 50876087456)
-- 2026-12-21T19:03:43.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 50876087715)
-- 2026-12-21T18:57:21.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 50874897187)
-- 2026-12-21T18:57:15.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 50874880401)
-- 2026-12-21T18:57:15.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: cancelled (run 50874880458)
+## Publish: master Auto-Publish runs 24h 8 (success 6, other publish runs 10), Test write-backs 24h 0, in progress 0, slot free
+- 2026-12-22T12:23:19.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by dlnraja: in_progress (run 51056482062)
+- 2026-12-22T12:23:17.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by dlnraja: success (run 51056476449)
+- 2026-12-22T12:08:23.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51053544531)
+- 2026-12-22T12:07:57.000Z Auto-Publish on Push master push by dlnraja: success (run 51053462851)
+- 2026-12-22T12:07:57.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51053462720)
+- 2026-12-22T11:53:06.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51050612493)
+- 2026-12-22T11:53:06.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: cancelled (run 51050612071)
+- 2026-12-22T11:52:40.000Z Auto-Publish on Push master push by dlnraja: cancelled (run 51050527401)
+- 2026-12-22T11:52:40.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51050527443)
+- 2026-12-22T11:52:14.000Z Publish Zigbee Bastien bastien-home push by dlnraja: cancelled (run 51050445589)
 
-## GitHub (since 2026-12-21T20:24:10.615Z)
+## GitHub (since 2026-12-21T21:46:18.163Z)
 - open PRs 0: none
-- issue #848 upd open by Mikeverlaan: Device Request - Contact sensor - WOOX R7047 / Tuya TS0203 - unsupported fingerprint
-- comment on #848 by dlnraja (owner) 2026-12-21T21:24:34.000Z ids _TZ3000_sok8bqck TS0203
+- issue #559 upd open by Lalla80111: Smartplug
+- issue #767 upd open by jocke-sve-62: [DEVICE]
+- issue #847 upd closed by github-actions[bot]: Autonomy weekly digest
+- comment on #767 by dlnraja (owner) 2026-12-22T06:19:04.000Z ids _TZ3000_7y90pany TS0222
+- comment on #767 by jocke-sve-62 2026-12-22T06:13:53.000Z ids _TZ3000_7y90pany TS0222
+- comment on #847 by dlnraja (owner) 2026-12-22T00:13:07.000Z
+- comment on #559 by dlnraja (owner) 2026-12-21T20:14:53.000Z ids _TZ3210_w0qqde0g TS011F
 
-## Forum 140352: highest #2357, previous feed #2357, new 0; last 8 below (NEW = past the previous feed)
-- #2350 Seba 2026-12-21T12:20:29.676Z
-- #2351 Seba 2026-12-21T12:55:31.449Z ids TS0502B answered
-- #2352 Seba 2026-12-21T13:02:24.142Z
-- #2353 dlnraja 2026-12-21T13:13:21.216Z ids _TZ3000_mmgw5laj _TZ3210_zdrhqmo0 TS0042 TS0502B
+## Forum 140352: highest #2361, previous feed #2357, new 4; last 8 below (NEW = past the previous feed)
 - #2354 Seba 2026-12-21T13:20:58.134Z
 - #2355 Victor_Bicknese 2026-12-21T14:56:40.622Z answered
 - #2356 dlnraja 2026-12-21T18:06:40.228Z ids _TZE204_r6kfl9ta
 - #2357 dlnraja 2026-12-21T18:07:03.264Z ids _TZE284_1wnh8bqp TS0601
+- #2358 NEW Stian_Bjorno 2026-12-21T22:52:35.420Z
+- #2359 NEW dlnraja 2026-12-22T06:19:05.818Z ids _TZ3210_zdrhqmo0 TS0502B
+- #2360 NEW Peter_van_Werkhoven 2026-12-22T09:05:17.725Z img3
+- #2361 NEW Seba 2026-12-22T11:36:27.591Z
 
 ## Athom builds
-- com.dlnraja.tuya.zigbee.bastien: latest 1.0.327 test ; failed in list 0
-- com.dlnraja.tuya.zigbee: latest 9.0.1731 test ; failed in list 0
-- com.dlnraja.tuya.zigbee.stable: latest 5.12.644 test ; failed in list 0
+- com.dlnraja.tuya.zigbee.bastien: latest 1.0.332 test ; failed in list 0
+- com.dlnraja.tuya.zigbee: latest 9.0.1735 test ; failed in list 0
+- com.dlnraja.tuya.zigbee.stable: latest 5.12.648 draft ; failed in list 0
 
 ## Automation watchdog
-- file written 2026-12-21T12:54:14.618Z; findings 1
-- stale diag-autoreply-bastien.yml: no scheduled run for 19 h (expected <= 18 h)
-- personal-data guard (autonomy-watchdog run 50811669186 at 2026-12-21T13:30:55.000Z): bastien-home=success, master=success, stable-v5=success
+- file written 2026-12-22T12:36:56.756Z; findings 0
+- personal-data guard (autonomy-watchdog run 51059158555 at 2026-12-22T12:36:52.000Z): master=success, stable-v5=success, bastien-home=success
