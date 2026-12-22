@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1734": {
+    "en": "Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices.",
+    "fr": "Modifié : stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices."
+  },
   "9.0.1733": {
-    "en": "Fixed: battery reporting. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : niveau de batterie. En coulisses : tests et contrôles de publication."
+    "en": "Fixed: battery reporting. Behind the scenes: tests and publishing checks."
   },
   "9.0.1732": {
     "en": "Changed: disambiguate lib/util/index cross-platform imports & clear TuyaZigBeeLightDevice lint debt."
@@ -964,8 +967,5 @@
   },
   "9.0.1715": {
     "en": "Changed: pacer test suite timeout 60000."
-  },
-  "9.0.1714": {
-    "en": "Fixed: climate sensors and pairing and device recognition (ZG-204ZL, TS0601). Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks."
   }
 }
