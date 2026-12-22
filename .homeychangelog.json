@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1735": {
+    "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : capteurs d'ambiance & niveau de batterie. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1734": {
-    "en": "Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices.",
-    "fr": "Modifié : stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices."
+    "en": "Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices."
   },
   "9.0.1733": {
     "en": "Fixed: battery reporting. Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1716": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1715": {
-    "en": "Changed: pacer test suite timeout 60000."
   }
 }
