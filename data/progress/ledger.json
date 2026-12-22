@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22T13:17:47.950Z",
+ "updated": "2026-12-22T14:31:33.325Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -609,6 +609,30 @@
    "counts": {
     "dps": 0,
     "diag": 1,
+    "fixCommits": 1
+   }
+  },
+  "autopilot-issue:848": {
+   "status": "deferred",
+   "date": "2026-12-22",
+   "hash": "74e3eb1a6e9d6b68",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "already-supported",
+   "author": "Mikeverlaan",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/848",
+   "mfrs": [
+    "_TZ3000_sok8bqck"
+   ],
+   "pids": [
+    "TS0203"
+   ],
+   "drivers": [
+    "contact_sensor"
+   ],
+   "counts": {
+    "dps": 0,
+    "diag": 0,
     "fixCommits": 1
    }
   },
