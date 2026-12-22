@@ -3,18 +3,24 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "8890c9fdf2",
+    "sha": "5d6cdadbea",
     "by": "github-actions[bot]",
-    "at": "2026-12-22T16:59:56.000Z",
-    "subject": "chore(version): v9.0.1738 written back after Test [skip ci]"
+    "at": "2026-12-22T18:55:21.000Z",
+    "subject": "chore(ledger): Athom Test v9.0.1739 recorded [skip ci]"
    },
-   "workflows_seen": 36,
-   "in_progress": 1,
+   "workflows_seen": 38,
+   "in_progress": 2,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 13,
+    "noise_automation_commits": 8,
     "non_automation": [
+     {
+      "sha": "ff810ed0f6",
+      "by": "github-actions[bot]",
+      "at": "2026-12-22T18:53:23.000Z",
+      "subject": "v9.0.1739: 479 drivers, 4421 FPs [skip ci]"
+     },
      {
       "sha": "77664954fd",
       "by": "dlnraja",
@@ -50,18 +56,6 @@
       "by": "github-actions[bot]",
       "at": "2026-12-22T14:16:11.000Z",
       "subject": "v9.0.1736: 479 drivers, 4420 FPs [skip ci]"
-     },
-     {
-      "sha": "e7d89b056d",
-      "by": "dlnraja",
-      "at": "2026-12-22T13:50:17.000Z",
-      "subject": "feat(dimmer): P3672 promote _TZE28C1000000_1co7rppm TS0601 to switch_dimmer_1gang (+sync ZG-205Z/A)"
-     },
-     {
-      "sha": "9d73c76a1d",
-      "by": "github-actions[bot]",
-      "at": "2026-12-22T12:52:00.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
      }
     ],
     "fresh_2h": true
@@ -75,11 +69,11 @@
     "subject": "fix(stable,switch): P3666 sync power_on_behavior previous memory & route flow actions (+test)"
    },
    "workflows_seen": 13,
-   "in_progress": 0,
+   "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 2,
+    "noise_automation_commits": 0,
     "non_automation": [
      {
       "sha": "0209a1048e",
@@ -103,7 +97,7 @@
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 3,
+    "noise_automation_commits": 1,
     "non_automation": [
      {
       "sha": "26a0264ba3",
@@ -125,6 +119,26 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 51139419311,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "queued",
+    "conclusion": null,
+    "at": "2026-12-22T18:42:58.000Z"
+   },
+   {
+    "run_id": 51139412071,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-22T18:42:56.000Z"
+   },
    {
     "run_id": 51118478956,
     "workflow": "Publish Zigbee Bastien",
@@ -344,32 +358,12 @@
     "status": "completed",
     "conclusion": "cancelled",
     "at": "2026-12-22T11:52:14.000Z"
-   },
-   {
-    "run_id": 51047730647,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-22T11:37:51.000Z"
-   },
-   {
-    "run_id": 51047730687,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "cancelled",
-    "at": "2026-12-22T11:37:51.000Z"
    }
   ],
   "master": {
    "auto_publish_runs_24h": 12,
    "auto_publish_success_24h": 10,
-   "other_master_publish_runs_24h": 14,
+   "other_master_publish_runs_24h": 13,
    "in_progress": 0,
    "test_writebacks_24h": 1,
    "test_writebacks_48h": [
@@ -384,104 +378,32 @@
   }
  },
  "github": {
-  "since": "2026-12-22T12:53:41.598Z",
+  "since": "2026-12-22T18:08:36.751Z",
   "open_prs": [],
-  "changed_issues": [
-   {
-    "number": 850,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "gorper",
-    "title": "Bug report - [ TS601 do not report properly]",
-    "comments": 0
-   },
-   {
-    "number": 849,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "Upstream watch digest",
-    "comments": 0
-   }
-  ],
+  "changed_issues": [],
   "new_comments": []
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2364,
-  "last_posted_at": "2026-12-22T16:39:20.377Z",
-  "prev_highest": 2361,
+  "highest_post": 2365,
+  "last_posted_at": "2026-12-22T18:13:31.883Z",
+  "prev_highest": 2364,
   "new_since_prev": [
    {
-    "n": 2362,
+    "n": 2365,
     "by": "Seba",
-    "at": "2026-12-22T13:25:25.016Z",
+    "at": "2026-12-22T18:13:31.883Z",
     "reply_to": null,
-    "mfrs": [
-     "_TZ3000_rsqqkdxv"
-    ],
-    "pids": [
-     "TS0041"
-    ],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2363,
-    "by": "dlnraja",
-    "at": "2026-12-22T14:55:56.097Z",
-    "reply_to": 2360,
-    "mfrs": [
-     "_TZE200_pay2byax"
-    ],
-    "pids": [
-     "TS0601"
-    ],
-    "models": [
-     "ZG-102ZL"
-    ],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2364,
-    "by": "Peter_van_Werkhoven",
-    "at": "2026-12-22T16:39:20.377Z",
-    "reply_to": 2363,
     "mfrs": [],
     "pids": [],
     "models": [],
-    "images": 1,
+    "images": 0,
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
    }
   ],
   "recent": [
-   {
-    "n": 2357,
-    "by": "dlnraja",
-    "at": "2026-12-21T18:07:03.264Z",
-    "reply_to": 2346,
-    "mfrs": [
-     "_TZE284_1wnh8bqp"
-    ],
-    "pids": [
-     "TS0601"
-    ],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
    {
     "n": 2358,
     "by": "Stian_Bjorno",
@@ -586,9 +508,22 @@
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2365,
+    "by": "Seba",
+    "at": "2026-12-22T18:13:31.883Z",
+    "reply_to": null,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-22T18:08:36.751Z"
+  "checked_before": "2026-12-22T19:59:03.864Z"
  },
  "athom": {
   "available": true,
@@ -608,11 +543,11 @@
    },
    "com.dlnraja.tuya.zigbee": {
     "latest": {
-     "id": 3813,
-     "version": "9.0.1738",
+     "id": 3814,
+     "version": "9.0.1739",
      "state": "test",
      "channel": null,
-     "at": "2026-12-22T16:55:40.276Z"
+     "at": "2026-12-22T18:52:54.342Z"
     },
     "failed": 0,
     "listed": 8,
@@ -646,13 +581,13 @@
    "bastien-home": "success"
   }
  },
- "generated_at": "2026-12-22T18:08:36.751Z",
+ "generated_at": "2026-12-22T19:59:03.864Z",
  "source": {
-  "run_id": "51131451439",
+  "run_id": "51155300256",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "8890c9fdf2",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51131451439",
+  "workflow_sha": "5d6cdadbea",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51155300256",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -660,5 +595,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "3987b2377a35"
+ "content_hash": "f99220a3bcff"
 }
