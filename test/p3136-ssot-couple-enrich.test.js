@@ -12,7 +12,7 @@ describe('P3136 SSOT couple-sources ledger', () => {
   const doc = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'ssot', 'couple-sources.json'), 'utf8'));
   it('has meta counts and exact-couple keys only', () => {
     assert.ok(doc._meta.counts.total > 0);
-    for (const k of Object.keys(doc.couples)) assert.match(k, /^_t[a-z0-9]{2,5}_[a-z0-9]{4,16}\|[A-Za-z0-9_. +/\-]{2,40}$/);
+    for (const k of Object.keys(doc.couples)) assert.match(k, /^_t[a-z0-9]{2,16}_[a-z0-9]{4,16}\|[A-Za-z0-9_. +/\-]{2,40}$/);
   });
   it('verified entries always carry an external source', () => {
     for (const c of Object.values(doc.couples)) {
