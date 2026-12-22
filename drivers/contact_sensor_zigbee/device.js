@@ -57,6 +57,8 @@ class ContactSensorDevice extends UnifiedSensorBase {
       9: { setting: 'sensitivity' },
       10: { setting: 'report_interval' },
       101: { capability: 'measure_luminance', divisor: 1 },
+      // P3671 / P3669 (forum #2360, diag 23607d1e): _TZE200_pay2byax / ZG-102ZL DP102 is illuminance_interval (min)
+      102: { capability: null, internal: true, type: 'illuminance_interval' },
     };
   }
 
