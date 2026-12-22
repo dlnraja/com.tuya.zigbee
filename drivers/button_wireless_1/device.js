@@ -52,6 +52,17 @@ class Button1GangDevice extends ButtonDevice {
     this.buttonCount = 1;
     this.gangCount = 1;
 
+    // WHY(P3676 / forum 140352 #2368 @Seba, Z2M PR #4742, Z2M #10120):
+    // Send Tuya magic packet immediately during initial pairing (isFirstInit) while the
+    // sleepy TS0041 button RX window is still open, before super.onNodeInit delays.
+    const isFirstPair = typeof this.isFirstInit === 'function' && this.isFirstInit() === true;
+    if (isFirstPair) {
+      try {
+        const { sendTuyaMagicPacket } = require('../../lib/zigbee/TuyaMagicPacket');
+        sendTuyaMagicPacket(this, zclNode, 1, { force: true, allowSleepySendFrame: true }).catch(() => { /* soft */ });
+      } catch (_e) { /* soft */ }
+    }
+
     try {
       const mfr = this.getSetting?.('zb_manufacturer_name')
         || zclNode?.manufacturerName
@@ -105,7 +116,7 @@ class Button1GangDevice extends ButtonDevice {
     // WHY(P2316/P2630/P2685): magic once - cooldown inside TuyaMagicPacket (no force storm)
     try {
       const { sendTuyaMagicPacket } = require('../../lib/zigbee/TuyaMagicPacket');
-      sendTuyaMagicPacket(this, zclNode, 1, { force: true }).catch(() => {});
+      sendTuyaMagicPacket(this, zclNode, 1, { force: true, allowSleepySendFrame: isFirstPair }).catch(() => { /* soft */ });
     } catch (_e) { /* soft */ }
 
     try {
