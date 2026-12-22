@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1739": {
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
+    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+  },
   "9.0.1738": {
-    "en": "New: device support (TS0041). Fixed: general reliability (TS0041) and Flow cards & memory and timers. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : prise en charge des appareils (TS0041). Corrigé : fiabilité générale (TS0041) et cartes Flow & mémoire et minuteries. En coulisses : tests et contrôles de publication."
+    "en": "New: device support (TS0041). Fixed: general reliability (TS0041) and Flow cards & memory and timers. Behind the scenes: tests and publishing checks."
   },
   "9.0.1737": {
     "en": "Fixed: pairing and device recognition (TS0601). Behind the scenes: tests and publishing checks.",
@@ -965,11 +968,5 @@
   },
   "9.0.1720": {
     "en": "Fixed: crash fixes. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1719": {
-    "en": "Fixed: general reliability (ZG-204Z). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1718": {
-    "en": "Fixed: memory and timers and battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
   }
 }
