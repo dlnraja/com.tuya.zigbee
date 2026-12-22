@@ -240,16 +240,16 @@
     "fr": "Modifié : stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices."
   },
   "5.12.646": {
-    "en": "Fixed: battery reporting: stop sleepy-battery TX drain on reboot & silence (P3668).",
-    "fr": "Corrigé : niveau de batterie : stop sleepy-battery TX drain on reboot & silence (P3668)."
+    "en": "Fixed: battery reporting: stop sleepy-battery TX drain on reboot & silence.",
+    "fr": "Corrigé : niveau de batterie : stop sleepy-battery TX drain on reboot & silence."
   },
   "5.12.645": {
     "en": "Changed: disambiguate lib/util/index imports, clear TuyaZigBeeLightDevice lint debt & capability....",
     "fr": "Modifié : disambiguate lib/util/index imports, clear TuyaZigBeeLightDevice lint debt & capability...."
   },
   "5.12.644": {
-    "en": "Fixed: general reliability (TS0203): add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (P3664, #848).",
-    "fr": "Corrigé : fiabilité générale (TS0203) : add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (P3664, #848)."
+    "en": "Fixed: general reliability (TS0203): add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor.",
+    "fr": "Corrigé : fiabilité générale (TS0203) : add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor."
   },
   "5.12.643": {
     "en": "Changed: satisfy no-empty in stable-v5 TuyaZigBeeLightDevice fallback.",
@@ -272,16 +272,16 @@
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
   },
   "5.12.638": {
-    "en": "Fixed: general reliability (TS0042): pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction (P3646, #2338).",
-    "fr": "Corrigé : fiabilité générale (TS0042) : pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction (P3646, #2338)."
+    "en": "Fixed: general reliability (TS0042): pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction.",
+    "fr": "Corrigé : fiabilité générale (TS0042) : pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction."
   },
   "5.12.637": {
     "en": "Changed: guard TuyaDPDataLogger on _dpProfileExclusive & throttle chatty DP store/inference bursts.",
     "fr": "Modifié : guard TuyaDPDataLogger on _dpProfileExclusive & throttle chatty DP store/inference bursts."
   },
   "5.12.636": {
-    "en": "Fixed: battery reporting: stop remaining periodic and boot TX to sleepy battery sensors (P3638).",
-    "fr": "Corrigé : niveau de batterie : stop remaining periodic and boot TX to sleepy battery sensors (P3638)."
+    "en": "Fixed: battery reporting: stop remaining periodic and boot TX to sleepy battery sensors.",
+    "fr": "Corrigé : niveau de batterie : stop remaining periodic and boot TX to sleepy battery sensors."
   },
   "5.12.635": {
     "en": "Fixed: battery reporting (TS0601): dedicated TUYA_PIR_24GHZ_JUZAGO6I battery profile + pin.",
