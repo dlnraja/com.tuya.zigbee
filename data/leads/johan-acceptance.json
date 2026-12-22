@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T11:11:00.874Z",
+  "generated": "2026-12-22T10:45:47.257Z",
   "source": "data/leads/johan-canonical-index.json",
   "repo": "JohanBendz/com.tuya.zigbee",
   "note": "Acceptance view, structured fields only. missing-couple = identity cited upstream with no home driver here (verify real hardware before adding, W4). behaviour = needs physical test, not a pairing gap.",
@@ -14928,7 +14928,7 @@
           "mfr": "_TZE284_1wnh8bqp",
           "pid": "TS0601",
           "drivers": [
-            "button_wireless_2"
+            "climate_sensor"
           ]
         }
       ],

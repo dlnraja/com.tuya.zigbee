@@ -1,7 +1,7 @@
 {
   "note": "Deep-read sweep of ALL issues+PRs (open/closed, all comments) of JohanBendz/com.tuya.zigbee and dlnraja/com.tuya.zigbee. Per-item status lives in data/progress/ledger.json (keys johan-issue:N / dlnraja-issue:N); this file only holds the cursor. Order: Johan ascending, then dlnraja ascending. Never skip, only defer.",
   "ledger": "data/progress/ledger.json",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "done": {
     "JohanBendz": [
       797,
@@ -1295,7 +1295,21 @@
       1287,
       1288,
       1289,
-      1290
+      1290,
+      1291,
+      1292,
+      1293,
+      1294,
+      1295,
+      1296,
+      1297,
+      1299,
+      1300,
+      1301,
+      1302,
+      1303,
+      1304,
+      1305
     ],
     "dlnraja": [
       1,
@@ -1972,12 +1986,27 @@
       672,
       673,
       674,
-      675
+      675,
+      676,
+      677,
+      678,
+      679,
+      680,
+      681,
+      682,
+      683,
+      684,
+      685,
+      686,
+      687,
+      688,
+      689,
+      690
     ]
   },
   "next": {
-    "JohanBendz": 1291,
-    "dlnraja": 676
+    "JohanBendz": 1306,
+    "dlnraja": 691
   },
   "batchSize": 25,
   "howTo": "node scripts/progress/ledger-cli.js next johan-issue 25 ; read thread + all comments ; implement per constitution ; node scripts/progress/ledger-cli.js record johan-issue:N done <commit> <note> ; bump next here",
