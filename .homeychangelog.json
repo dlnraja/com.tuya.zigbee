@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.330": {
+    "en": "Fixed: battery reporting: stop sleepy-battery TX drain on reboot & silence (P3668).",
+    "fr": "Corrigé : niveau de batterie : stop sleepy-battery TX drain on reboot & silence (P3668)."
+  },
   "1.0.329": {
     "en": "Fixed: Flow cards & memory and timers: sync power_on_behavior previous<->memory & route flow actions (P3666).",
     "fr": "Corrigé : cartes Flow & mémoire et minuteries : sync power_on_behavior previous<->memory & route flow actions (P3666)."
