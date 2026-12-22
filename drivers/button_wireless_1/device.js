@@ -98,6 +98,10 @@ class Button1GangDevice extends ButtonDevice {
       }
     } catch (_e) { /* soft */ }
 
+    try {
+      this._installRsqqkdxvOnOffSceneHandler(zclNode);
+    } catch (_e) { /* soft */ }
+
     // WHY(P2316/P2630/P2685): magic once - cooldown inside TuyaMagicPacket (no force storm)
     try {
       const { sendTuyaMagicPacket } = require('../../lib/zigbee/TuyaMagicPacket');
@@ -120,7 +124,7 @@ class Button1GangDevice extends ButtonDevice {
       if (/mrpevh8p|5bpeda8u|b4awzgct/i.test(mfr) && typeof this.setEnergy === 'function') {
         await this.setEnergy({ batteries: ['CR2450'] }).catch(() => {});
         this.log('[BUTTON_WIRELESS_1] P2470 energy lock CR2450 (SH-SC07)');
-      } else if (/axpdxqgu|filhl5b7/i.test(mfr) && typeof this.setEnergy === 'function') {
+      } else if (/axpdxqgu|filhl5b7|rsqqkdxv/i.test(mfr) && typeof this.setEnergy === 'function') {
         // WHY(P2638): Moes Star Ring / ZT-YK01 class - CR2032 (SmartHomeScene); not CR2450 SH-SC07
         await this.setEnergy({ batteries: ['CR2032'] }).catch(() => {});
         this.log('[BUTTON_WIRELESS_1] P2638 energy lock CR2032 (Moes Star Ring / axpdxqgu)');
@@ -175,6 +179,107 @@ class Button1GangDevice extends ButtonDevice {
     this.log('[BUTTON_WIRELESS_1] P2630/P2684/P2734 ready (TS0041 0xFD / bi-dir Flow Bouton 1)');
   }
 
+  /**
+   * WHY(P3673 / forum 140352 #2362 @Seba, Z2M #10120, Hubitat PR #43):
+   * _TZ3000_rsqqkdxv + TS0041 has inputClusters [0, 3, 1, 32], outputClusters [25, 6]
+   * (no 0xEF00, no 0xE000) and sends standard ZCL genOnOff (0x0006) client->server
+   * commands instead of Tuya 0xFD:
+   *   0x02 (commandToggle) -> single
+   *   0x01 (commandOn)     -> double
+   *   0x00 (commandOff)    -> long (hold)
+   * Couple-locked on BOTH manufacturerName AND productId; installs parallel Layer 2
+   * (OnOffBoundCluster dispatchStandard:true) + Layer 1 (raw wrapHandleFrame) with dedup.
+   */
+  _isRsqqkdxvTs0041(zclNode) {
+    const mfr = String(
+      this.getSetting?.('zb_manufacturer_name')
+      || zclNode?.manufacturerName
+      || this.getData?.()?.manufacturerName
+      || '',
+    ).trim();
+    const pid = String(
+      this.getSetting?.('zb_model_id')
+      || zclNode?.modelId
+      || this.getData?.()?.productId
+      || '',
+    ).trim();
+    return /^_tz3000_rsqqkdxv$/i.test(mfr) && /^ts0041$/i.test(pid);
+  }
+
+  _installRsqqkdxvOnOffSceneHandler(zclNode) {
+    if (!zclNode || !this._isRsqqkdxvTs0041(zclNode)) {return false;}
+    const self = this;
+    const emit = (pressType, pathTag) => {
+      const now = Date.now();
+      self._rsqqkdxvDedup = self._rsqqkdxvDedup || {};
+      const last = self._rsqqkdxvDedup[pressType] || 0;
+      if (now - last < 120) {return;}
+      self._rsqqkdxvDedup[pressType] = now;
+      self.log('[BUTTON_WIRELESS_1] P3673 _TZ3000_rsqqkdxv ' + pathTag + ' -> ' + pressType);
+      if (typeof self._triggerPhysicalFlow === 'function') {
+        self._triggerPhysicalFlow(1, pressType, { path: pathTag });
+      }
+    };
+
+    // Layer 2: OnOffBoundCluster with dispatchStandard:true on EP1
+    try {
+      const OnOffBoundCluster = require('../../lib/clusters/OnOffBoundCluster');
+      const { PRESS_MAP } = require('../../lib/utils/TuyaPressTypeMap');
+      const ep1 = zclNode?.endpoints?.[1];
+      if (ep1) {
+        const bc = new OnOffBoundCluster({
+          dispatchStandard: true,
+          onToggle: (payload) => {
+            if (payload && payload.cmdId === 0xFC) {
+              const dir = payload.direction;
+              const pt = dir === 1 ? 'rotate_left' : dir === 2 ? 'rotate_stop' : 'rotate_right';
+              emit(pt, 'level_step');
+              return;
+            }
+            emit('single', 'zcl_onoff');
+          },
+          onSetOn: (payload) => {
+            if (payload && (payload.cmdId === 0xFD || payload.scene !== undefined)) {
+              const pt = PRESS_MAP[payload.scene] || payload.press || 'single';
+              emit(pt, 'tuya_fd');
+              return;
+            }
+            emit('double', 'zcl_onoff');
+          },
+          onSetOff: () => emit('long', 'zcl_onoff'),
+        });
+        bc._device = this;
+        if (!ep1.bindings) {ep1.bindings = {};}
+        ep1.bindings.onOff = bc;
+      }
+    } catch (e) {
+      this.log('[BUTTON_WIRELESS_1] P3673 OnOffBoundCluster soft-fail:', e.message);
+    }
+
+    // Layer 1: raw cluster-6 standard ZCL frame catcher (parallel fallback if binding bypassed)
+    try {
+      const { wrapHandleFrame } = require('../../lib/utils/BidirectionalButtonState');
+      const CMD_MAP = { 0x02: 'single', 0x01: 'double', 0x00: 'long' };
+      wrapHandleFrame(zclNode, 'p3673-rsqqkdxv-onoff', (args, next) => {
+        try {
+          const cId = args[1];
+          const f = args[2];
+          if (cId === 6 || cId === 0x0006) {
+            const json = typeof f?.toJSON === 'function' ? f.toJSON() : f;
+            const mfrSpec = Boolean(f?.frameControl?.manufacturerSpecific ?? json?.frameControl?.manufacturerSpecific);
+            const cmd = f?.cmdId ?? f?.commandId ?? f?.command?.id ?? json?.cmdId ?? json?.commandId;
+            if (!mfrSpec && Object.prototype.hasOwnProperty.call(CMD_MAP, cmd)) {
+              emit(CMD_MAP[cmd], 'raw');
+            }
+          }
+        } catch (_e) { /* keep RX */ }
+        return next(...args);
+      });
+    } catch (e) {
+      this.log('[BUTTON_WIRELESS_1] P3673 raw catcher soft-fail:', e.message);
+    }
+    return true;
+  }
 }
 
 module.exports = Button1GangDevice;
