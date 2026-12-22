@@ -142,7 +142,7 @@ describe('P3671 sleepy-battery boot/wake TX guards & pay2byax DP102 fix', () => 
     for (const Cls of [ContactSensorDevice, ContactSensorZigbeeDevice]) {
       const getter = Object.getOwnPropertyDescriptor(Cls.prototype, 'dpMappings').get;
       const map = getter.call({});
-      assert.ok(!map[102].capability);
+      assert.strictEqual(map[102].capability, undefined);
       assert.strictEqual(map[102].internal, true);
       assert.strictEqual(map[102].type, 'illuminance_interval');
 
