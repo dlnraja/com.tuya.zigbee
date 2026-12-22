@@ -2,35 +2,35 @@
   "changelog": [],
   "1.0.332": {
     "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : capteurs d'ambiance & niveau de batterie. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Corrigé : capteurs d'ambiance & niveau de batterie. Et 1 autre changement dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.331": {
     "en": "Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices.",
     "fr": "Modifié : stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices."
   },
   "1.0.330": {
-    "en": "Fixed: battery reporting: stop sleepy-battery TX drain on reboot & silence (P3668).",
-    "fr": "Corrigé : niveau de batterie : stop sleepy-battery TX drain on reboot & silence (P3668)."
+    "en": "Fixed: battery reporting: stop sleepy-battery TX drain on reboot & silence.",
+    "fr": "Corrigé : niveau de batterie : stop sleepy-battery TX drain on reboot & silence."
   },
   "1.0.329": {
-    "en": "Fixed: Flow cards & memory and timers: sync power_on_behavior previous<->memory & route flow actions (P3666).",
-    "fr": "Corrigé : cartes Flow & mémoire et minuteries : sync power_on_behavior previous<->memory & route flow actions (P3666)."
+    "en": "Fixed: Flow cards & memory and timers: sync power_on_behavior previous<->memory & route flow actions.",
+    "fr": "Corrigé : cartes Flow & mémoire et minuteries : sync power_on_behavior previous<->memory & route flow actions."
   },
   "1.0.328": {
     "en": "Changed: disambiguate lib/util/index cross-platform imports & clear TuyaZigBeeLightDevice lint debt.",
     "fr": "Modifié : disambiguate lib/util/index cross-platform imports & clear TuyaZigBeeLightDevice lint debt."
   },
   "1.0.327": {
-    "en": "Fixed: general reliability (TS0203): add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (P3664, #848).",
-    "fr": "Corrigé : fiabilité générale (TS0203) : add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor (P3664, #848)."
+    "en": "Fixed: general reliability (TS0203): add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor.",
+    "fr": "Corrigé : fiabilité générale (TS0203) : add and pin WOOX R7047 _TZ3000_sok8bqck TS0203 on contact_sensor."
   },
   "1.0.326": {
-    "en": "Fixed: general reliability (TS011F): backport TuyaZigBeeLightDevice dim fallback (P3661, #2351, P3663, #559).",
-    "fr": "Corrigé : fiabilité générale (TS011F) : backport TuyaZigBeeLightDevice dim fallback (P3661, #2351, P3663, #559)."
+    "en": "Fixed: general reliability (TS011F): backport TuyaZigBeeLightDevice dim fallback.",
+    "fr": "Corrigé : fiabilité générale (TS011F) : backport TuyaZigBeeLightDevice dim fallback."
   },
   "1.0.325": {
     "en": "Fixed: curtains and blinds & lights and dimmers (TS0501B, ZG-204ZV). Plus 1 other change in the app core.",
-    "fr": "Corrigé : rideaux et volets & éclairages et variateurs (TS0501B, ZG-204ZV). Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : rideaux et volets & éclairages et variateurs (TS0501B, ZG-204ZV). Et 1 autre changement dans le coeur de l'app."
   },
   "1.0.324": {
     "en": "Changed: dedup EF00 RX retransmissions & throttle sound_sensor_tuya measure_noise writes.",
@@ -41,8 +41,8 @@
     "fr": "Modifié : add and pin Zbeacon DS01 on doorwindowsensor_4."
   },
   "1.0.322": {
-    "en": "Fixed: general reliability (TS0042): pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction (P3646, #2338).",
-    "fr": "Corrigé : fiabilité générale (TS0042) : pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction (P3646, #2338)."
+    "en": "Fixed: general reliability (TS0042): pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction.",
+    "fr": "Corrigé : fiabilité générale (TS0042) : pin _TZ3000_mmgw5laj TS0042 so it survives publish compaction."
   },
   "1.0.321": {
     "en": "Changed: guard TuyaDPDataLogger on _dpProfileExclusive & throttle chatty DP store/inference bursts.",
