@@ -203,7 +203,15 @@ async onInit() {
           if (!args.device) {return false;}
           const validValues = ['off', 'on', 'previous'];
           const behavior = validValues.includes(args.behavior) ? args.behavior : 'previous';
-          await args.device.setCapabilityValue('power_on_behavior', behavior).catch(() => {});
+          // P3666: route through capability listener so hardware (0x8002/E001/0x4003/DP14) and settings update
+          if (typeof args.device.triggerCapabilityListener === 'function') {
+            await args.device.triggerCapabilityListener('power_on_behavior', behavior);
+          }
+          if (typeof args.device.safeSetCapabilityValue === 'function') {
+            await args.device.safeSetCapabilityValue('power_on_behavior', behavior).catch(() => {});
+          } else if (typeof args.device.setCapabilityValue === 'function') {
+            await args.device.setCapabilityValue('power_on_behavior', behavior).catch(() => {});
+          }
           this.log('[FLOW] Action set_power_on_behavior triggered:', behavior);
           return true;
         });
