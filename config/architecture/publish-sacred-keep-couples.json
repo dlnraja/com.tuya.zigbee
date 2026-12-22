@@ -2659,6 +2659,12 @@
       "pid": "TS0203",
       "driverId": "contact_sensor",
       "note": "P3664 GH#848 Mikeverlaan WOOX R7047 Smart Door/Window Sensor (TS0203, battery IAS Zone contact sensor)"
+    },
+    {
+      "mfr": "_TZ3000_rsqqkdxv",
+      "pid": "TS0041",
+      "driverId": "button_wireless_1",
+      "note": "P3673 2026-12-22: Homey forum 140352 #2362 (@Seba) + Hubitat PR #43 (sbohrer/kkossev) + Z2M #10120 (matkedzierski/Chronial) + SmartThings obmaz + HA Battery Notes CR2032. Standard ZCL genOnOff 0x02=single, 0x01=double, 0x00=long."
     }
   ]
 }
