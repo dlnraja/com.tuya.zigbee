@@ -6,23 +6,9 @@
 require('../_support/homey-stub');
 const { describe, it } = require('../_support/dual-runner');
 const assert = require('assert');
-const Module = require('module');
 const path = require('path');
 
-// On case-insensitive filesystems (Windows), require('./util') in lib/TuyaZigBeeLightDevice.js
-// resolves to lib/Util.js instead of lib/util/index.js. Shim only when calculateLevelControlTransitionTime is missing.
-const lightPath = path.join(__dirname, '..', '..', 'lib', 'TuyaZigBeeLightDevice.js');
-const utilIndexPath = path.join(__dirname, '..', '..', 'lib', 'util', 'index.js');
-const origLoad = Module._load;
-Module._load = function patchedLoad(request, parent, isMain) {
-  const loaded = origLoad.apply(this, arguments);
-  if (request === './util' && parent && parent.filename === lightPath && (!loaded || typeof loaded.calculateLevelControlTransitionTime !== 'function')) {
-    return origLoad.call(this, utilIndexPath, parent, isMain);
-  }
-  return loaded;
-};
-const TuyaZigBeeLightDevice = require(lightPath);
-Module._load = origLoad;
+const TuyaZigBeeLightDevice = require(path.join(__dirname, '..', '..', 'lib', 'TuyaZigBeeLightDevice.js'));
 const { CLUSTER } = require('zigbee-clusters');
 
 function makeLight({

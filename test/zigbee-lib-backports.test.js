@@ -28,7 +28,7 @@ const buf = Buffer.alloc(4); T.ATTRIBUTES.time.type.toBuffer(buf, 812345678, 0);
 out.utcRoundTrip = T.ATTRIBUTES.time.type.fromBuffer(buf, 0);
 out.utcNow2000 = bp.zigbeeUtcNow(Date.UTC(2000, 0, 1, 0, 1, 0));
 const U = require('homey-zigbeedriver').Util;
-const L = require('./lib/util');
+const L = require('./lib/util/index');
 out.dur = [U.calculateLevelControlTransitionTime({ duration: NaN }), U.calculateLevelControlTransitionTime({ duration: Infinity }),
   U.calculateLevelControlTransitionTime({ duration: 500 }), U.calculateColorControlTransitionTime({ duration: NaN }),
   L.calculateLevelControlTransitionTime({ duration: NaN }), L.calculateColorControlTransitionTime({ duration: Infinity }),
