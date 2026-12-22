@@ -86,9 +86,19 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          const validValues = ['off', 'on', 'previous'];
-          const behavior = validValues.includes(args.behavior) ? args.behavior : 'previous';
-          await args.device.setCapabilityValue('power_on_behavior', behavior).catch(() => {});
+          const raw = args.mode || args.behavior;
+          const validValues = ['off', 'on', 'previous', 'memory'];
+          const behavior = validValues.includes(raw) ? raw : 'previous';
+          const capBehavior = behavior === 'memory' ? 'previous' : behavior;
+          // P3666: route through capability listener -> hardware TX + setting sync
+          if (typeof args.device.triggerCapabilityListener === 'function') {
+            await args.device.triggerCapabilityListener('power_on_behavior', capBehavior);
+          }
+          if (typeof args.device.safeSetCapabilityValue === 'function') {
+            await args.device.safeSetCapabilityValue('power_on_behavior', capBehavior).catch(() => { /* soft */ });
+          } else if (typeof args.device.setCapabilityValue === 'function') {
+            await args.device.setCapabilityValue('power_on_behavior', capBehavior).catch(() => { /* soft */ });
+          }
           this.log('[FLOW] Action set_power_on_behavior triggered:', behavior);
           return true;
         });
