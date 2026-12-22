@@ -88,16 +88,18 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          // Flow schema uses mode ids: off|on|memory (not previous).
+          // Flow schema uses mode ids: off|on|memory (not previous); capability enum uses off|on|previous.
           const validValues = ['off', 'on', 'memory'];
           const behavior = validValues.includes(args.mode) ? args.mode : 'memory';
-          // WHY: route through capability listener -> DP14 TX + L14 hardening when available.
+          const capBehavior = behavior === 'memory' ? 'previous' : behavior;
+          // P3666: route through capability listener -> hardware TX + setting sync + valid capability enum.
           if (typeof args.device.triggerCapabilityListener === 'function') {
-            await args.device.triggerCapabilityListener('power_on_behavior', behavior);
-          } else if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('power_on_behavior', behavior);
-          } else {
-            await args.device.setCapabilityValue('power_on_behavior', behavior).catch(() => {});
+            await args.device.triggerCapabilityListener('power_on_behavior', capBehavior);
+          }
+          if (typeof args.device.safeSetCapabilityValue === 'function') {
+            await args.device.safeSetCapabilityValue('power_on_behavior', capBehavior).catch(() => {});
+          } else if (typeof args.device.setCapabilityValue === 'function') {
+            await args.device.setCapabilityValue('power_on_behavior', capBehavior).catch(() => {});
           }
           this.log('[FLOW] Action set_power_on_behavior triggered:', behavior);
           return true;
