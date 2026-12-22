@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.333": {
+    "en": "New: device support (TS0041). Fixed: general reliability (TS0041). Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : prise en charge des appareils (TS0041). Corrigé : fiabilité générale (TS0041). En coulisses : tests et contrôles de publication."
+  },
   "1.0.332": {
     "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "Corrigé : capteurs d'ambiance & niveau de batterie. Et 1 autre changement dans le coeur de l'app. En coulisses : tests et contrôles de publication."
