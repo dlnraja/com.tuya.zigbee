@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T15:16:49.409Z",
+  "updated": "2026-12-22T20:07:22.485Z",
   "threads": {
     "21313": {
       "lastPost": 2825,
@@ -17122,7 +17122,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -27863,12 +27863,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 31
       }
     },
@@ -29035,12 +29033,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 32
       }
     },
@@ -46342,7 +46338,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -50212,7 +50208,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -51000,12 +50996,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 31
       }
     },
@@ -51508,12 +51502,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 32
       }
     },
@@ -57710,7 +57702,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -60173,7 +60165,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -62658,7 +62650,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -65121,7 +65113,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -67584,7 +67576,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -70047,7 +70039,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -77626,7 +77618,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -86696,7 +86688,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -86712,12 +86704,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 31
       }
     },
@@ -86731,12 +86721,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 32
       }
     },
@@ -93483,7 +93471,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -94739,12 +94727,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 31
       }
     },
@@ -95247,12 +95233,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 32
       }
     },
@@ -97367,12 +97351,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 31
       }
     },
@@ -97386,12 +97368,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 32
       }
     },
@@ -108142,7 +108122,7 @@
         "confidence": 0,
         "couples": [],
         "candidates": [],
-        "sources": 13
+        "sources": 14
       },
       "note": "Wi-Fi lead (queue item 4): EV charger charge-mode enum on DP14 (now / schedule / percentage / energy / delay) seen through Tuya Local; wifi_ev_charger has no mode picker for it yet.",
       "triagedAt": "2026-10-25T07:55:52.522Z",
@@ -109398,12 +109378,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 31
       }
     },
@@ -109906,12 +109884,10 @@
       "why": "request-no-identity",
       "crossResearch": {
         "at": "2026-12-22",
-        "verdict": "lead",
-        "confidence": 0.2,
+        "verdict": "no-action",
+        "confidence": 0,
         "couples": [],
-        "candidates": [
-          "https://www.zigbee2mqtt.io/devices/SNZB-09P.html"
-        ],
+        "candidates": [],
         "sources": 32
       }
     },
