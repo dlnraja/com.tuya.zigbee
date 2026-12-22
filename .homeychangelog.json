@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1737": {
+    "en": "Fixed: pairing and device recognition (TS0601). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : appairage et reconnaissance des appareils (TS0601). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1736": {
-    "en": "New: device support (TS0601, ZG-205Z). Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : prise en charge des appareils (TS0601, ZG-205Z). En coulisses : tests et contrôles de publication."
+    "en": "New: device support (TS0601, ZG-205Z). Behind the scenes: tests and publishing checks."
   },
   "9.0.1735": {
     "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1718": {
     "en": "Fixed: memory and timers and battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1717": {
-    "en": "v9.0.1717: Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
