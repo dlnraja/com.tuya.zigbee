@@ -3583,6 +3583,12 @@
       "pid": "HS118Z",
       "driverId": "rain_sensor",
       "note": "P3698 forum 140352 #2376 (@JohanP): HYSYIOT/HS118Z rain+illuminance sensor (whitelabel of HOBEIAN ZG-223Z). Pin so publish compaction never drops the couple."
+    },
+    {
+      "mfr": "_TZD200_sjjp9bti",
+      "pid": "TS0202",
+      "driverId": "pir_mmwave_sensor",
+      "note": "P3685 2026-12-23: HYSYIOT HS208Z PIR + 24GHz mmWave + Temp/Hum/Lux/Vibration (JohanBendz#1617 interview ep1 [0,3,1,1280,1026,1029,1024,57346,61184]; zhc tuya.ts HS208Z PR#13363 olegos37; Z2M#33597 emattias DP105 motion_state; ZHA#5350 MarcosPepe)."
     }
   ]
 }

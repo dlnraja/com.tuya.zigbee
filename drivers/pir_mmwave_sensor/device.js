@@ -64,6 +64,12 @@ class pir_mmwave_sensor extends TuyaZigbeeDevice {
     this.transactionID = 0;
     this.printNode();
 
+    // P3685: HYSYIOT HS208Z (_TZD200_sjjp9bti / TS0202) exposes temp/humidity/vibration via EF00
+    // (zhc tuya.ts HS208Z PR#13363 olegos37; JohanBendz#1617 interview; ZHA#5350 MarcosPepe).
+    if (this._isHs208z()) {
+      await this._ensureHs208zCapabilities();
+    }
+
     if (this.isFirstInit()) {
       const reportingPayload = [
         {
@@ -145,10 +151,88 @@ class pir_mmwave_sensor extends TuyaZigbeeDevice {
     }
   }
 
+  _isHs208z() {
+    const mfr = String(
+      (typeof this.getData === 'function' && this.getData()?.manufacturerName)
+      || (typeof this.getSetting === 'function' && this.getSetting('zb_manufacturer_name'))
+      || (typeof this.getStoreValue === 'function' && this.getStoreValue('manufacturerName'))
+      || ''
+    ).toLowerCase();
+    if (mfr === '_tzd200_sjjp9bti') { return true; }
+    const model = String(
+      (typeof this.getData === 'function' && this.getData()?.modelId)
+      || (typeof this.getSetting === 'function' && this.getSetting('zb_product_id'))
+      || ''
+    ).toUpperCase();
+    return model === 'HS208Z';
+  }
+
+  async _ensureHs208zCapabilities() {
+    for (const cap of ['measure_temperature', 'measure_humidity', 'alarm_tamper']) {
+      if (typeof this.hasCapability === 'function' && !this.hasCapability(cap) && typeof this.addCapability === 'function') {
+        try { await this.addCapability(cap); } catch (eCap) { this.log(`[PIR-MMWAVE] addCapability ${cap} skipped:`, eCap.message); }
+      }
+    }
+  }
+
+  _setCapSafe(cap, val) {
+    if (this.hasCapability && !this.hasCapability(cap)) { return; }
+    const errHandler = this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } });
+    this.safeSetCapabilityValue(cap, val).catch(errHandler);
+  }
+
+  _processHs208zDp(dp, measuredValue) {
+    if (dp === 105 && typeof measuredValue === 'number') {
+      // Z2M#33597 (emattias): DP105 motion_state (0=none, 1=move, 2=Micro-move, 3=static)
+      this._setCapSafe('alarm_motion', measuredValue >= 1 && measuredValue <= 3);
+      return;
+    }
+    if (dp === 110 && typeof measuredValue === 'number') {
+      const signed = measuredValue > 0x7FFFFFFF ? measuredValue - 0x100000000 : measuredValue;
+      const temp = Math.round((signed / 10) * 10) / 10;
+      if (temp >= -40 && temp <= 85) { this._setCapSafe('measure_temperature', temp); }
+      return;
+    }
+    if (dp === 111 && typeof measuredValue === 'number' && measuredValue >= 0 && measuredValue <= 100) {
+      this._setCapSafe('measure_humidity', measuredValue);
+      return;
+    }
+    if (dp === 11 && typeof measuredValue === 'number' && measuredValue >= 0) {
+      this._setCapSafe('measure_luminance', measuredValue);
+      return;
+    }
+    if (dp === 102) {
+      this._setCapSafe('alarm_tamper', measuredValue === true || measuredValue === 1);
+      return;
+    }
+    if (dp === 4 && typeof measuredValue === 'number' && measuredValue >= 0 && measuredValue <= 100) {
+      this._setCapSafe('measure_battery', measuredValue);
+      const batteryThreshold = this.getSetting('batteryThreshold') || 20;
+      this._setCapSafe('alarm_battery', measuredValue < batteryThreshold);
+      return;
+    }
+    if (dp === 3 && typeof measuredValue === 'number') {
+      this._setCapSafe('alarm_battery', measuredValue === 0);
+      return;
+    }
+    this.log(`[HS208Z] Tuya DP${dp} = ${measuredValue}`);
+  }
+
+  async _applyHs208zSetting(key, value) {
+    const map = {
+      fading_time: [12, dataTypes.value, Math.max(30, Math.min(120, Number(value) || 30))],
+      motion_detection_sensitivity: [123, dataTypes.value, Math.max(1, Math.min(10, Number(value) || 5))],
+      illuminance_interval: [101, dataTypes.value, Math.max(1, Math.min(60, Number(value) || 10))],
+      indicator: [107, dataTypes.bool, value ? 1 : 0],
+    };
+    const entry = map[key];
+    if (entry) { await this.writeTuyaData(entry[0], entry[1], entry[2]); }
+  }
+
   onZoneStatusAttributeReport(status) {
     if (this._destroyed) { return; }
     this.log('Motion status: ', status.alarm1);
-    this.safeSetCapabilityValue('alarm_motion', status.alarm1).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
+    this.safeSetCapabilityValue('alarm_motion', status.alarm1).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
   }
 
   handleBatteryPercentageReport(batteryPercentageRemaining) {
@@ -160,39 +244,43 @@ class pir_mmwave_sensor extends TuyaZigbeeDevice {
     });
     if (batteryLevel == null) { return; }
     this.log('Battery raw:', batteryPercentageRemaining, '->', batteryLevel, '%');
-    this.safeSetCapabilityValue('measure_battery', batteryLevel).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
-    this.safeSetCapabilityValue('alarm_battery', batteryLevel < batteryThreshold).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
+    this.safeSetCapabilityValue('measure_battery', batteryLevel).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
+    this.safeSetCapabilityValue('alarm_battery', batteryLevel < batteryThreshold).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
   }
 
   onIlluminanceMeasuredAttributeReport(measuredValue) {
     const luxValue = Math.round(Math.pow(10, (measuredValue - 1) / 10000));
     this.log('measure_luminance | Illuminance (lux):', luxValue);
-    this.safeSetCapabilityValue('measure_luminance', luxValue).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
+    this.safeSetCapabilityValue('measure_luminance', luxValue).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
   }
 
   async processResponse(data) {
     const dp = data.dp;
     const measuredValue = getDataValue(data);
     this.log('Tuya DP:', dp, 'Value:', measuredValue);
+    if (this._isHs208z()) {
+      this._processHs208zDp(dp, measuredValue);
+      return;
+    }
 
     switch (dp) {
       case 1:
         if (typeof measuredValue === 'boolean') {
-          this.safeSetCapabilityValue('alarm_motion', measuredValue).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
+          this.safeSetCapabilityValue('alarm_motion', measuredValue).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
         } else if (typeof measuredValue === 'number') {
-          this.safeSetCapabilityValue('alarm_motion', measuredValue === 1).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
+          this.safeSetCapabilityValue('alarm_motion', measuredValue === 1).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
         }
         break;
       case 106:
         if (typeof measuredValue === 'number') {
-          this.safeSetCapabilityValue('measure_luminance', measuredValue).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
+          this.safeSetCapabilityValue('measure_luminance', measuredValue).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
         }
         break;
       case 110:
         if (typeof measuredValue === 'number') {
-          this.safeSetCapabilityValue('measure_battery', measuredValue).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
+          this.safeSetCapabilityValue('measure_battery', measuredValue).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
           const batteryThreshold = this.getSetting('batteryThreshold') || 20;
-          this.safeSetCapabilityValue('alarm_battery', measuredValue < batteryThreshold).catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} }));
+          this.safeSetCapabilityValue('alarm_battery', measuredValue < batteryThreshold).catch(this._boundError || ((e) => { try { this.error(e); } catch (_e) { /* ignore */ } }));
         }
         break;
       default:
@@ -205,6 +293,10 @@ class pir_mmwave_sensor extends TuyaZigbeeDevice {
     this.log('Settings changed:', changedKeys);
     for (const key of changedKeys) {
       const value = newSettings[key];
+      if (this._isHs208z()) {
+        await this._applyHs208zSetting(key, value);
+        continue;
+      }
       switch (key) {
         case 'fading_time':
           await this.writeTuyaData(102, dataTypes.value, value);
@@ -266,7 +358,7 @@ class pir_mmwave_sensor extends TuyaZigbeeDevice {
     this._destroyed = true;
     if (this.batteryInterval) {
       try { safeClearInterval(this, this.batteryInterval); } catch (_) {
-        try { clearInterval(this.batteryInterval); } catch (__) {}
+        try { clearInterval(this.batteryInterval); } catch (_e2) { /* ignore */ }
       }
       this.batteryInterval = null;
     }
