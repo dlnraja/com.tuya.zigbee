@@ -2,6 +2,10 @@
 
 Human-readable log. Machine state: `data/progress/ledger.json` (read it before working, record after; helper `scripts/lib/ledger.js`, CLI `scripts/progress/ledger-cli.js`). Linked checkpoints: `data/leads/resume-checkpoint.json`, `data/leads/deep-read-checkpoint.json`, `data/leads/johan-deep-read-log.json`. Newest entries first. Times Europe/Paris.
 
+
+## 2026-12-23
+- **P3678** (master, stable-v5, bastien-home) Break self-sustaining Tuya `dataQuery` (0x03) re-arm loop on `drivers/sirentemphumidsensor/device.js`, `drivers/siren_sirentemphumidsensor/device.js`, and `drivers/air_purifier_siren/device.js` (source: `JohanBendz/com.tuya.zigbee#1668`, confirmed in 0.4.4 candidate #1669). Removed redundant 500 ms `queryAll()` timers from `onTuyaTimeSync` and `onMcuVersionResponse`; added 60 s `DATA_QUERY_COOLDOWN_MS`, coalesced `_scheduleQueryAll(1200)` on `onoff` writes, and `_clearQueryAllTimer()` in `onDeleted()`. Unit test `test/p3678-siren-dataquery-rearm-guard.test.js` 6/6 green on all 3 branches (+0 B `app.json`).
+- **P3678b** (master) Doc coverage batch 1 (Queue item 5): added `docs/knowledge/KB/CI_SCRIPTS_AND_GATES_BATCH1.md` covering the first 32 undocumented `scripts/ci/` and `tools/ci/` files from `DOC_COVERAGE.md`, linked in `KB/INDEX.md` and `scripts/kb/build-homey-kb.js`.
 ## 2026-11-07
 - **P3267** App diagnostic route recorded. The 18:18 Paris in-app report arrived in the developer notification for `.bastien` 1.0.229. Stdout 17:42–18:16 stays at heap 34 MB with no new crash. Button RX is present; no new battery line. Not a validation of unshipped code. Doc: `docs/rules/APP_DIAGNOSTIC_ROUTING.md`.
 - **P3266** Bastien house view ~18:12 Paris: app memory 64.65 MB is not the V8 heap; 1.12 GB system free does not refute a per-app OOM. TS0043 tile 100% with an empty 7-day graph is not stamped as a fresh report. A stored percent is restored only when `last_battery_from_report` is set. The tile value is not cleared.
