@@ -1,6 +1,15 @@
 {
  "runs": [
   {
+   "at": "2026-12-23T22:48:25.886Z",
+   "newMfrs": 3,
+   "sample": [
+    "_tze204_zxst6zh2",
+    "_tze204_hi5qczzt",
+    "_tze200_hi5qczzt"
+   ]
+  },
+  {
    "at": "2026-12-23T19:48:48.561Z",
    "newMfrs": 1,
    "sample": [
@@ -175,18 +184,6 @@
    "newMfrs": 1,
    "sample": [
     "_tz3000_sbnmv2rr"
-   ]
-  },
-  {
-   "at": "2026-12-10T20:21:14.166Z",
-   "newMfrs": 6,
-   "sample": [
-    "_tyst12_xjxt08px",
-    "_tz3210_pz9zmxjj",
-    "_tz3290_mayan6ep",
-    "_tz3290_au0ygnao",
-    "_tz3000_qkixdnon",
-    "_tze284_n4ekmbve"
    ]
   }
  ]
