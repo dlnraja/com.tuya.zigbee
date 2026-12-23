@@ -192,6 +192,8 @@ describe('P3687 - Flow handlers & dimmable_recessed_led rapid OFF->ON / echo fix
     dev.log = () => { /* noop */ };
     dev.error = () => { /* noop */ };
     dev._onOffSupersedeGraceMs = 40;
+    // P3682c preempt timer: Homey-managed timer on device, wait() fallback otherwise.
+    dev.homey = { setTimeout: (fn, ms) => setTimeout(fn, ms), clearTimeout: (id) => clearTimeout(id) };
     dev.markAppCommand = (g, v) => { marked.push([g, v]); };
     dev.setCapabilityValue = async () => { /* noop */ };
     Object.defineProperty(dev, 'onOffCluster', {
@@ -319,7 +321,7 @@ describe('P3687 - Flow handlers & dimmable_recessed_led rapid OFF->ON / echo fix
       assert.ok(!/globalThis\.(set|clear)Timeout\s*\(/.test(src), `${f}: globalThis timer counts as raw-timer`);
       assert.ok(!/(?<![.\w])(set|clear)Timeout\s*\(/.test(src), `${f}: bare timer`);
     }
-    const light = fs.readFileSync(path.join(ROOT, 'lib/TuyaZigBeeLightDevice.js'), 'utf8');
-    assert.ok(light.includes("require('./utils/nativeTimer')"), 'light device must use nativeTimer gateway');
+    const bp = fs.readFileSync(path.join(ROOT, 'lib/zigbee/ZigbeeLibBackports.js'), 'utf8');
+    assert.ok(bp.includes("require('../utils/nativeTimer')"), 'dim read-back timeout must use nativeTimer gateway');
   });
 });
