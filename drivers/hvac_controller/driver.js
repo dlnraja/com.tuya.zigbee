@@ -2,6 +2,7 @@
 'use strict';
 
 const { Driver } = require('homey');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class HvacControllerDriver extends Driver {
 
@@ -16,38 +17,38 @@ class HvacControllerDriver extends Driver {
 
       this.homey.flow.getActionCard('hvac_controller_set_target_temperature')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('target_temperature', args.temperature).catch(() => {});
+        await setActuatorCapability(args.device, 'target_temperature', args.temperature);
         return true;
       });
       this.homey.flow.getActionCard('hvac_controller_set_temperature')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('temperature', args.temperature).catch(() => {});
+        await setActuatorCapability(args.device, 'target_temperature', args.temperature);
         return true;
       });
       this.homey.flow.getActionCard('hvac_controller_set_mode')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('mode', args.mode).catch(() => {});
+        await setActuatorCapability(args.device, 'mode', args.mode);
         return true;
       });
       this.homey.flow.getActionCard('hvac_controller_set_fan_speed')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('fan_speed', args.fan_speed).catch(() => {});
+        await setActuatorCapability(args.device, 'fan_speed', args.fan_speed);
         return true;
       });
       this.homey.flow.getActionCard('hvac_controller_turn_on')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', true).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', true);
         return true;
       });
       this.homey.flow.getActionCard('hvac_controller_turn_off')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', false).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', false);
         return true;
       });
       this.homey.flow.getActionCard('hvac_controller_toggle')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
         const v = args.device.getCapabilityValue('onoff');
-        await args.device.setCapabilityValue('onoff', !v).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', !v);
         return true;
       });
   }

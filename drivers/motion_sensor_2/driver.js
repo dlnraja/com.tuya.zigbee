@@ -2,6 +2,7 @@
 'use strict';
 
 const { Driver } = require('homey');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class MotionSensor2Driver extends Driver {
 
@@ -16,7 +17,7 @@ class MotionSensor2Driver extends Driver {
 
       this.homey.flow.getActionCard('motion_sensor_2_reset_alarm')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('alarm', args).catch(() => {});
+        await setActuatorCapability(args.device, 'alarm', args);
         return true;
       });
   }

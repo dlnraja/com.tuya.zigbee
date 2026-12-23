@@ -2,6 +2,7 @@
 'use strict';
 
 const { Driver } = require('homey');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class FloorHeatingThermostatDriver extends Driver {
 
@@ -16,22 +17,22 @@ class FloorHeatingThermostatDriver extends Driver {
 
       this.homey.flow.getActionCard('floor_heating_thermostat_set_target_temperature')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('target_temperature', args.temperature).catch(() => {});
+        await setActuatorCapability(args.device, 'target_temperature', args.temperature);
         return true;
       });
       this.homey.flow.getActionCard('floor_heating_thermostat_set_temperature')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('temperature', args.temperature).catch(() => {});
+        await setActuatorCapability(args.device, 'target_temperature', args.temperature);
         return true;
       });
       this.homey.flow.getActionCard('floor_heating_thermostat_turn_on')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', true).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', true);
         return true;
       });
       this.homey.flow.getActionCard('floor_heating_thermostat_turn_off')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', false).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', false);
         return true;
       });
   }

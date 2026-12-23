@@ -2,6 +2,7 @@
 'use strict';
 
 const { Driver } = require('homey');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class RgbBulbE14Driver extends Driver {
 
@@ -16,33 +17,39 @@ class RgbBulbE14Driver extends Driver {
 
       this.homey.flow.getActionCard('rgb_bulb_e14_turn_on_4d6f2')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', true).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', true);
         return true;
       });
       this.homey.flow.getActionCard('rgb_bulb_e14_turn_off_c1955')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', false).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', false);
         return true;
       });
       this.homey.flow.getActionCard('rgb_bulb_e14_toggle_23078')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
         const v = args.device.getCapabilityValue('onoff');
-        await args.device.setCapabilityValue('onoff', !v).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', !v);
         return true;
       });
       this.homey.flow.getActionCard('rgb_bulb_e14_set_brightness_1a06d')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('brightness', args.brightness).catch(() => {});
+        const raw = Number(args.brightness);
+        if (!Number.isFinite(raw)) {return false;}
+        const dim = Math.max(0, Math.min(1, raw > 1 ? raw / 100 : raw));
+        await setActuatorCapability(args.device, 'dim', dim);
         return true;
       });
       this.homey.flow.getActionCard('rgb_bulb_e14_set_color_44444')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('color', args.color).catch(() => {});
+        await setActuatorCapability(args.device, 'color', args.color);
         return true;
       });
       this.homey.flow.getActionCard('rgb_bulb_e14_set_color_44444_temperature')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('color_temperature', args.temperature).catch(() => {});
+        const raw = Number(args.temperature);
+        if (!Number.isFinite(raw)) {return false;}
+        const ct = Math.max(0, Math.min(1, raw > 1 ? raw / 100 : raw));
+        await setActuatorCapability(args.device, 'light_temperature', ct);
         return true;
       });
   }
