@@ -52,7 +52,9 @@ jobs:
   improve:
     name: 🔄 Weekly self-improvement
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # P3680: npm test (~19 min) plus the .githooks/pre-push full mocha suite run by
+    # verified-git-push.sh (~19 min) exceed 30 min; the hook stays on, budget raised.
+    timeout-minutes: 60
 
     steps:
       - name: 📥 Checkout
