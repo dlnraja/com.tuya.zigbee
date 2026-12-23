@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1746": {
+    "en": "Fixed: memory and timers and lights and dimmers & Flow cards. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : mémoire et minuteries et éclairages et variateurs & cartes Flow. Et 2 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1745": {
-    "en": "Fixed: sirens. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : sirènes. En coulisses : tests et contrôles de publication."
+    "en": "Fixed: sirens. Behind the scenes: tests and publishing checks."
   },
   "9.0.1744": {
     "en": "Changed: route alarm_contact/alarm_water through setCapabilityValue overrides."
@@ -965,8 +968,5 @@
   },
   "9.0.1727": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1726": {
-    "en": "Changed: pin Zbeacon DS01 on doorwindowsensor_4 so it survives publish compaction."
   }
 }
