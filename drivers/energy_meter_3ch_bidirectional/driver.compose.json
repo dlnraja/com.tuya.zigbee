@@ -218,7 +218,9 @@
       "_TZE20C1000000_p3g8xiug",
       "_tze20c1000000_p3g8xiug",
       "_TZE20C1000000_P3G8XIUG",
-      "_tze20c1000000_P3G8XIUG"
+      "_tze20c1000000_P3G8XIUG",
+      "_TZE20C1000000_9segdjw4",
+      "_tze20c1000000_9segdjw4"
     ],
     "productId": [
       "TS0601"
@@ -244,6 +246,6 @@
     }
   },
   "metadata": {
-    "source": "zigbee-herdsman-converters tuya.ts TS0601_3ch_bidirectional_meter (_TZE20C1000000_p3g8xiug): DP16 relay, DP1/2 energy and produced energy /100, DP9 power /10, DP101 voltage /10, DP131 temperature /10, DP102-104 current A-C /1000, DP105-107 power A-C /10, DP108-110 power factor A-C /100, DP125-130 energy and reverse energy A-C /100. Reimplemented and credited (P3039), no upstream code copied."
+    "source": "zigbee-herdsman-converters tuya.ts TS0601_3ch_bidirectional_meter (_TZE20C1000000_p3g8xiug): DP16 relay, DP1/2 energy and produced energy /100, DP9 power /10, DP101 voltage /10, DP131 temperature /10, DP102-104 current A-C /1000, DP105-107 power A-C /10, DP108-110 power factor A-C /100, DP125-130 energy and reverse energy A-C /100. Reimplemented and credited (P3039), no upstream code copied. Also Nova Digital MS-TRI-ZB (_TZE20C1000000_9segdjw4, zhc nova_digital.ts#L356 fd62d6d): same DP1/2/9/16/101-107/131, DP56-61 per-channel energy /100, raw DP108-110 power factor (P3683)."
   }
 }

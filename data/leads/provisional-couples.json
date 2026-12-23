@@ -153,15 +153,19 @@
    "mfr": "_TZ3218_sfjr4fnz",
    "pid": "TS0002",
    "host": null,
-   "status": "unconfirmed",
-   "confidence": 0.5,
+   "status": "promoted",
+   "confidence": 0.95,
    "item": "weekly-upstream-2026-11-30",
    "evidence": "zhc engo.ts @0d29896 (window f368dcd..0d29896)",
    "refs": [
-    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/engo.ts"
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/engo.ts",
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/fd62d6d770f4319ac5b266b01b2b89844831d0ee/src/devices/engo.ts#L816",
+    "https://www.zigbee2mqtt.io/devices/EREL-16ZB.html"
    ],
-   "why": "ENGO EREL-16ZB relay; own definition, no sibling on our drivers | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
-   "since": "2026-11-30"
+   "why": "ENGO EREL-16ZB 1x16A single-endpoint (ep 1) smart relay; promoted in P3683 to wall_switch_1gang_1way (ep 1 only, onoff only, TS0002 already in productId) so it avoids 2-gang TS0002 missing-ep2 failures.",
+   "since": "2026-11-30",
+   "driver": "wall_switch_1gang_1way",
+   "at": "2026-12-23"
   },
   {
    "mfr": "_TZD200_sjq0qok6",
@@ -287,15 +291,19 @@
    "mfr": "_TZE20C1000000_9segdjw4",
    "pid": "TS0601",
    "host": null,
-   "status": "unconfirmed",
-   "confidence": 0.5,
+   "status": "promoted",
+   "confidence": 0.95,
    "item": "weekly-upstream-2026-11-30",
    "evidence": "zhc nova_digital.ts @0d29896 (window f368dcd..0d29896)",
    "refs": [
-    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/nova_digital.ts"
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/nova_digital.ts",
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/fd62d6d770f4319ac5b266b01b2b89844831d0ee/src/devices/nova_digital.ts#L356",
+    "https://www.zigbee2mqtt.io/devices/MS-TRI-ZB.html"
    ],
-   "why": "Nova Digital MS-TRI-ZB 3-channel bidirectional meter; needs a relay-less per-channel profile | not hosted: not a valid manufacturerName",
-   "since": "2026-11-30"
+   "why": "Nova Digital MS-TRI-ZB 3-channel bidirectional meter with DP16 relay (not relay-less); sibling _TZE20C1000000_p3g8xiug already on energy_meter_3ch_bidirectional. Promoted in P3683 with per-mfr DP56-61 energy /100 and raw DP108-110 PF override.",
+   "since": "2026-11-30",
+   "driver": "energy_meter_3ch_bidirectional",
+   "at": "2026-12-23"
   },
   {
    "mfr": "_TZE28C1000000_1co7rppm",

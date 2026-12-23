@@ -3595,6 +3595,18 @@
       "pid": "HS118Z",
       "driverId": "rain_sensor",
       "note": "P3698 forum #2376 (@JohanP) + zhc hobeian.ts PR #13301 + ZHA PR #6009: HYSYIOT HS118Z rainwater/light sensor (ZG-223Z whitelabel)"
+    },
+    {
+      "mfr": "_TZE20C1000000_9segdjw4",
+      "pid": "TS0601",
+      "driverId": "energy_meter_3ch_bidirectional",
+      "note": "P3683 2026-12-23: promoted from provisional-couples.json (zhc nova_digital.ts#L356 fd62d6d, Nova Digital MS-TRI-ZB 3-ch bidirectional meter with DP16 relay; DP1/2/9/16/101-107/131 match p3g8xiug, per-mfr override for DP56-61 energy /100 and raw DP108-110 PF)."
+    },
+    {
+      "mfr": "_TZ3218_sfjr4fnz",
+      "pid": "TS0002",
+      "driverId": "wall_switch_1gang_1way",
+      "note": "P3683 2026-12-23: promoted from provisional-couples.json (zhc engo.ts#L816 fd62d6d, ENGO EREL-16ZB 1x16A smart relay with single endpoint ep 1; Z2M warns generic 2-gang TS0002 fails on missing ep 2)."
     }
   ]
 }
