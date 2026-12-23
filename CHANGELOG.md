@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1743] - 2026-12-23
+## [9.0.1744] - 2026-12-23
+
+Changed: route alarm_contact/alarm_water through setCapabilityValue overrides.
+---
+
+ [9.0.1743] - 2026-12-23
 
 Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
 ---
