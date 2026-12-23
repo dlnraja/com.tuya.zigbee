@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.338": {
+    "en": "Changed: stop sleepy ReportingPlan 5-min fallback polling & non-firstInit boot bind/report TX.",
+    "fr": "Modifié : stop sleepy ReportingPlan 5-min fallback polling & non-firstInit boot bind/report TX."
+  },
   "1.0.337": {
     "en": "Changed: break dataQuery re-arm loop on timeSync/mcuVersion & rate-limit queryAll.",
     "fr": "Modifié : break dataQuery re-arm loop on timeSync/mcuVersion & rate-limit queryAll."
