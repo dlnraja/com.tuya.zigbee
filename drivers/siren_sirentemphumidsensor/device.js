@@ -146,6 +146,8 @@ class SirenTimeBoundCluster extends BoundCluster {
   }
 }
 
+const DATA_QUERY_COOLDOWN_MS = 60 * 1000;
+
 class sensortemphumidsensor extends TuyaSpecificClusterDevice {
   async onNodeInit({ zclNode }) {
     ZclBatteryMonitor.attach(this, zclNode);
@@ -167,7 +169,7 @@ class sensortemphumidsensor extends TuyaSpecificClusterDevice {
 
     this.registerCapabilityListener('onoff', async value => {
       await this.writeBool(dataPoints.ALARM, value);
-      this.homey.setTimeout(() => { if (this._destroyed) {return;} this.queryAll().catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} })); }, 1200);
+      this._scheduleQueryAll(1200);
     });
 
     this.homey.setTimeout(() => { if (this._destroyed) {return;} this.bootstrap().catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} })); }, 5000);
@@ -223,11 +225,45 @@ class sensortemphumidsensor extends TuyaSpecificClusterDevice {
     } catch (error) { this.error('Failed to send Tuya mcuVersionRequest', error); }
   }
 
-  async queryAll() {
+  _scheduleQueryAll(delayMs = 1200) {
+    if (this._destroyed) {return;}
+    if (this._queryAllTimer) {
+      try { this.homey.clearTimeout(this._queryAllTimer); } catch (_) { /* ignore */ }
+      this._queryAllTimer = null;
+    }
+    this._queryAllTimer = this.homey.setTimeout(() => {
+      this._queryAllTimer = null;
+      if (this._destroyed) {return;}
+      this.queryAll().catch(this._boundError || ((e) => { try { this.error(e); } catch (_) { /* ignore */ } }));
+    }, delayMs);
+  }
+
+  _clearQueryAllTimer() {
+    if (this._queryAllTimer) {
+      try { this.homey.clearTimeout(this._queryAllTimer); } catch (_) { /* ignore */ }
+      this._queryAllTimer = null;
+    }
+  }
+
+  async queryAll(force = false) {
+    if (this._destroyed) {return;}
+    const now = Date.now();
+    if (!force && this._lastDataQueryAt && (now - this._lastDataQueryAt) < DATA_QUERY_COOLDOWN_MS) {
+      this.log?.('Skipping Tuya dataQuery (cooldown)');
+      return;
+    }
     try {
       const tuyaCluster = this.zclNode?.endpoints?.[1]?.clusters?.tuya;
-      if (tuyaCluster && typeof tuyaCluster.dataQuery === 'function') {await tuyaCluster.dataQuery({});}
-    } catch (error) { this.error('Failed to send Tuya dataQuery', error); }
+      if (!tuyaCluster || typeof tuyaCluster.dataQuery !== 'function') {
+        this.log?.('Tuya dataQuery not available');
+        return;
+      }
+      this._lastDataQueryAt = now;
+      this.log?.('Sending Tuya dataQuery (0x03)');
+      await tuyaCluster.dataQuery({});
+    } catch (error) {
+      this.error('Failed to send Tuya dataQuery', error);
+    }
   }
 
   async onTuyaTimeSync(data) {
@@ -239,12 +275,10 @@ class sensortemphumidsensor extends TuyaSpecificClusterDevice {
         localTime: localSeconds,
         sequenceNumber: data?.sequenceNumber ?? data?.payloadSize ?? 0,
       });
-      this.homey.setTimeout(() => { if (this._destroyed) {return;} this.queryAll().catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} })); }, 500);
     } catch (error) { this.error('Failed to respond to Tuya timeSync request', error); }
   }
 
   async onMcuVersionResponse(data) {
-    this.homey.setTimeout(() => { if (this._destroyed) {return;} this.queryAll().catch(this._boundError || ((e) => { try { this.error(e); } catch (_) {} })); }, 500);
   }
 
   async processTuyaMessage(source, data) {
@@ -284,6 +318,11 @@ class sensortemphumidsensor extends TuyaSpecificClusterDevice {
     if (typeof this._updateLastSeen === 'function') {this._updateLastSeen();}
     if (this._dataRecoveryManager) {this._dataRecoveryManager?.forceRecovery?.();}
   }
+  onDeleted() {
+    this._clearQueryAllTimer();
+    if (typeof super.onDeleted === 'function') {super.onDeleted();}
+  }
+
 }
 
 module.exports = sensortemphumidsensor;
