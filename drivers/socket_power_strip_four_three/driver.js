@@ -2,6 +2,7 @@
 'use strict';
 
 const { Driver } = require('homey');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class SocketPowerStripFourThreeDriver extends Driver {
 
@@ -16,18 +17,18 @@ class SocketPowerStripFourThreeDriver extends Driver {
 
       this.homey.flow.getActionCard('socket_power_strip_four_three_turn_on')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', true).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', true);
         return true;
       });
       this.homey.flow.getActionCard('socket_power_strip_four_three_turn_off')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', false).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', false);
         return true;
       });
       this.homey.flow.getActionCard('socket_power_strip_four_three_toggle')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
         const v = args.device.getCapabilityValue('onoff');
-        await args.device.setCapabilityValue('onoff', !v).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', !v);
         return true;
       });
   }

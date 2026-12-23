@@ -2,6 +2,7 @@
 'use strict';
 
 const { Driver } = require('homey');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class DoublePowerPoint2Driver extends Driver {
 
@@ -16,18 +17,18 @@ class DoublePowerPoint2Driver extends Driver {
 
       this.homey.flow.getActionCard('double_power_point_2_turn_on')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', true).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', true);
         return true;
       });
       this.homey.flow.getActionCard('double_power_point_2_turn_off')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await args.device.setCapabilityValue('onoff', false).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', false);
         return true;
       });
       this.homey.flow.getActionCard('double_power_point_2_toggle')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
         const v = args.device.getCapabilityValue('onoff');
-        await args.device.setCapabilityValue('onoff', !v).catch(() => {});
+        await setActuatorCapability(args.device, 'onoff', !v);
         return true;
       });
   }
