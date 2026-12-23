@@ -1,49 +1,60 @@
-# Routine feed (generated 2026-12-22T19:59:03.864Z, run 51155300256, hash f99220a3bcff)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51155300256
+# Routine feed (generated 2026-12-23T12:34:18.514Z, run 51332891856, hash c70d4cb04311)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51332891856
 
 ## CI (latest run per workflow; red only)
-- master: tip 5d6cdadbea by github-actions[bot] at 2026-12-22T18:55:21.000Z; in progress 2; red 0; fresh non-automation commit <2h: YES
-  - commit ff810ed0f6 github-actions[bot] 2026-12-22T18:53:23.000Z: v9.0.1739: 479 drivers, 4421 FPs [skip ci]
-  - commit 77664954fd dlnraja 2026-12-22T16:37:38.000Z: fix(ssot): P3673b mark _TZ3000_rsqqkdxv|TS0041 sources external (p3136 verified-source invariant)
-  - commit 5e014b8b40 dlnraja 2026-12-22T16:37:38.000Z: feat(button): P3673 add _TZ3000_rsqqkdxv TS0041 on button_wireless_1 (+ZCL OnOff 0x02/0x01/0x00 handler, SSOT~
-  - commit ffa85acc8a dlnraja 2026-12-22T15:59:57.000Z: fix(switch): P3666 sync power_on_behavior previous memory & route flow actions (+test)
-- stable-v5: tip 0209a1048e by dlnraja at 2026-12-22T14:56:38.000Z; in progress 1; red 0; fresh non-automation commit <2h: no
-  - commit 0209a1048e dlnraja 2026-12-22T14:56:38.000Z: fix(stable,switch): P3666 sync power_on_behavior previous memory & route flow actions (+test)
-- bastien-home: tip 827e2e02a9 by github-actions[bot] at 2026-12-22T17:28:58.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
-  - commit 26a0264ba3 dlnraja 2026-12-22T16:03:11.000Z: fix(ssot): P3673b mark _TZ3000_rsqqkdxv|TS0041 sources external (p3136 verified-source invariant)
-  - commit 930cb052a1 dlnraja 2026-12-22T15:03:29.000Z: feat(button): P3673 add _TZ3000_rsqqkdxv TS0041 on button_wireless_1 (+ZCL OnOff 0x02/0x01/0x00 handler, SSOT~
+- master: tip 48ca987188 by github-actions[bot] at 2026-12-23T12:31:58.000Z; in progress 4; red 0; fresh non-automation commit <2h: YES
+  - commit 48ca987188 github-actions[bot] 2026-12-23T12:31:58.000Z: chore(resilience): inventory + critical-first audit [skip ci]
+  - commit edfc615147 github-actions[bot] 2026-12-23T12:13:49.000Z: docs(kb): P3679b document remaining 10 lib modules & harvest workflow (100% lib/workflow doc coverage) + JOUR~
+  - commit e57c0fb699 github-actions[bot] 2026-12-23T12:13:49.000Z: fix(contact,water): P3679 route alarm_contact/alarm_water through setCapabilityValue overrides (+test)
+  - commit 3364560910 github-actions[bot] 2026-12-23T11:18:58.000Z: v9.0.1743: 479 drivers, 4421 FPs [skip ci]
+- stable-v5: tip ff1ed21e8c by github-actions[bot] at 2026-12-23T12:12:52.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
+  - commit ff1ed21e8c github-actions[bot] 2026-12-23T12:12:52.000Z: fix(stable,contact,water): P3679 route alarm_contact/alarm_water through setCapabilityValue overrides (+test)
+  - commit 5f7880d1a2 dlnraja 2026-12-23T09:09:31.000Z: fix(767): P3677 stop sleepy ReportingPlan 5-min fallback polling & non-firstInit boot bind/report TX (+test)
+  - commit 0949f8ed32 dlnraja 2026-12-23T08:15:00.000Z: fix(siren): P3678 break dataQuery re-arm loop on timeSync/mcuVersion & rate-limit queryAll (+test)
+- bastien-home: tip 58d905c92b by github-actions[bot] at 2026-12-23T12:12:19.000Z; in progress 1; red 0; fresh non-automation commit <2h: YES
+  - commit 58d905c92b github-actions[bot] 2026-12-23T12:12:19.000Z: fix(bastien,contact,water): P3679 route alarm_contact/alarm_water through setCapabilityValue overrides (+test)
+  - commit 06d8db3901 dlnraja 2026-12-23T09:20:26.000Z: fix(767): P3677 stop sleepy ReportingPlan 5-min fallback polling & non-firstInit boot bind/report TX (+test)
+  - commit 0b5da5a154 dlnraja 2026-12-23T08:15:03.000Z: fix(siren): P3678 break dataQuery re-arm loop on timeSync/mcuVersion & rate-limit queryAll (+test)
 
-## Publish: master Auto-Publish runs 24h 12 (success 10, other publish runs 13), Test write-backs 24h 1, in progress 0, slot busy
-- 2026-12-22T18:42:58.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by github-actions[bot]: queued (run 51139419311)
-- 2026-12-22T18:42:56.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 51139412071)
-- 2026-12-22T17:07:11.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 51118478956)
-- 2026-12-22T16:56:13.000Z Auto-Publish on Push master push by dlnraja: success (run 51116002475)
-- 2026-12-22T16:56:13.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51116002253)
-- 2026-12-22T16:27:47.000Z Auto-Publish on Push master push by dlnraja: success (run 51109598670)
-- 2026-12-22T16:27:47.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51109598704)
-- 2026-12-22T15:59:44.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51103115924)
-- 2026-12-22T15:59:44.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 51103115472)
-- 2026-12-22T14:45:36.000Z Auto-Publish on Push master push by dlnraja: success (run 51086259300)
+## Publish: master Auto-Publish runs 24h 12 (success 11, other publish runs 13), Test write-backs 24h 1, in progress 1, slot busy
+- 2026-12-23T12:15:14.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51329739362)
+- 2026-12-23T12:15:14.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: in_progress (run 51329738880)
+- 2026-12-23T12:14:31.000Z Auto-Publish on Push master push by dlnraja: in_progress (run 51329600697)
+- 2026-12-23T12:14:31.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51329601008)
+- 2026-12-23T12:13:48.000Z Publish Zigbee Bastien bastien-home push by dlnraja: in_progress (run 51329462784)
+- 2026-12-23T11:08:33.000Z Auto-Publish on Push master workflow_dispatch by github-actions[bot]: success (run 51317212158)
+- 2026-12-23T09:30:57.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 51298520656)
+- 2026-12-23T09:20:26.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51296511976)
+- 2026-12-23T09:20:26.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 51296512255)
+- 2026-12-23T08:59:06.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 51292411624)
 - Test write-back 8890c9fdf2 2026-12-22T16:59:56.000Z: chore(version): v9.0.1738 written back after Test [skip ci]
 
-## GitHub (since 2026-12-22T18:08:36.751Z)
+## GitHub (since 2026-12-22T19:59:03.864Z)
 - open PRs 0: none
+- issue #767 upd open by jocke-sve-62: [DEVICE]
+- issue #849 upd closed by github-actions[bot]: Upstream watch digest
+- issue #850 upd open by gorper: Bug report - [ TS601 do not report properly]
+- comment on #767 by dlnraja (owner) 2026-12-23T08:43:31.000Z
+- comment on #767 by jocke-sve-62 2026-12-23T07:23:41.000Z ids _TZ3000_7y90pany TS0222
+- comment on #767 by jocke-sve-62 2026-12-23T06:24:01.000Z ids _TZ3000_7y90pany TS0222
+- comment on #849 by dlnraja (owner) 2026-12-22T22:53:35.000Z
+- comment on #850 by dlnraja (owner) 2026-12-22T21:12:46.000Z ids _TZE204_myd45weu TS0601
 
-## Forum 140352: highest #2365, previous feed #2364, new 1; last 8 below (NEW = past the previous feed)
-- #2358 Stian_Bjorno 2026-12-21T22:52:35.420Z
-- #2359 dlnraja 2026-12-22T06:19:05.818Z ids _TZ3210_zdrhqmo0 TS0502B
-- #2360 Peter_van_Werkhoven 2026-12-22T09:05:17.725Z img3 answered
-- #2361 Seba 2026-12-22T11:36:27.591Z
-- #2362 Seba 2026-12-22T13:25:25.016Z ids _TZ3000_rsqqkdxv TS0041
+## Forum 140352: highest #2369, previous feed #2365, new 4; last 8 below (NEW = past the previous feed)
+- #2362 Seba 2026-12-22T13:25:25.016Z ids _TZ3000_rsqqkdxv TS0041 answered
 - #2363 dlnraja 2026-12-22T14:55:56.097Z ids _TZE200_pay2byax TS0601 ZG-102ZL
 - #2364 Peter_van_Werkhoven 2026-12-22T16:39:20.377Z img1
-- #2365 NEW Seba 2026-12-22T18:13:31.883Z
+- #2365 Seba 2026-12-22T18:13:31.883Z
+- #2366 NEW dlnraja 2026-12-22T20:22:11.124Z ids _TZ3000_rsqqkdxv TS0041
+- #2367 NEW Seba 2026-12-22T21:14:01.585Z
+- #2368 NEW Seba 2026-12-22T21:21:42.774Z answered
+- #2369 NEW dlnraja 2026-12-23T00:32:16.721Z ids _TZ3000_rsqqkdxv TS0041
 
 ## Athom builds
-- com.dlnraja.tuya.zigbee.bastien: latest 1.0.333 test ; failed in list 0
-- com.dlnraja.tuya.zigbee: latest 9.0.1739 test ; failed in list 0
-- com.dlnraja.tuya.zigbee.stable: latest 5.12.648 test ; failed in list 0
+- com.dlnraja.tuya.zigbee.bastien: latest 1.0.339 test ; failed in list 0
+- com.dlnraja.tuya.zigbee: latest 9.0.1743 test ; failed in list 0
+- com.dlnraja.tuya.zigbee.stable: latest 5.12.653 draft ; failed in list 0
 
 ## Automation watchdog
-- file written 2026-12-22T12:36:56.756Z; findings 0
-- personal-data guard (autonomy-watchdog run 51059158555 at 2026-12-22T12:36:52.000Z): master=success, stable-v5=success, bastien-home=success
+- file written 2026-12-23T12:12:56.429Z; findings 0
+- personal-data guard (autonomy-watchdog run 51329333313 at 2026-12-23T12:13:08.000Z): bastien-home=success, stable-v5=success, master=success
