@@ -75,7 +75,7 @@ jobs:
   promote-master:
     name: Bastien → master (autonomous)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     outputs:
       applied: ${{ steps.promote.outputs.applied }}
     steps:
@@ -144,7 +144,7 @@ jobs:
         github.event.inputs.stable != 'false'
       )
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Checkout master (promote script + report)
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
