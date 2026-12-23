@@ -47,7 +47,8 @@ jobs:
   tidy:
     name: 🧹 Tidy repository root
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # P3682: verified-git-push.sh runs .githooks/pre-push full mocha suite (~15-20 min); hook stays on, budget raised.
+    timeout-minutes: 45
 
     steps:
       - name: 📥 Checkout
