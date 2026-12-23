@@ -3,6 +3,7 @@
 
 const { Driver } = require('homey');
 const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
+const { mapTemperatureToHueSaturation } = require('../../lib/util/color');
 
 class RgbSpotGU10Driver extends Driver {
 
@@ -41,15 +42,54 @@ class RgbSpotGU10Driver extends Driver {
       });
       this.homey.flow.getActionCard('rgb_spot_gu10_set_color_4098b')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await setActuatorCapability(args.device, 'color', args.color);
+        const m = String(args.color || '').trim().match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+        if (!m) {return false;}
+        const r = parseInt(m[1], 16) / 255;
+        const g = parseInt(m[2], 16) / 255;
+        const b = parseInt(m[3], 16) / 255;
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const d = max - min;
+        let h = 0;
+        if (d > 0) {
+          if (max === r) { h = ((g - b) / d + (g < b ? 6 : 0)) / 6; }
+          else if (max === g) { h = ((b - r) / d + 2) / 6; }
+          else { h = ((r - g) / d + 4) / 6; }
+        }
+        const hue = Math.max(0, Math.min(1, h));
+        const sat = Math.max(0, Math.min(1, max === 0 ? 0 : d / max));
+        const dev = args.device;
+        const has = (cap) => typeof dev.hasCapability !== 'function' || dev.hasCapability(cap);
+        if (typeof dev.hasCapability === 'function' && dev.hasCapability('light_mode')) {
+          await setActuatorCapability(dev, 'light_mode', 'color');
+        }
+        if (has('light_hue')) { await setActuatorCapability(dev, 'light_hue', hue); }
+        if (has('light_saturation')) { await setActuatorCapability(dev, 'light_saturation', sat); }
         return true;
       });
       this.homey.flow.getActionCard('rgb_spot_gu10_set_color_4098b_temperature')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
         const raw = Number(args.temperature);
         if (!Number.isFinite(raw)) {return false;}
-        const ct = Math.max(0, Math.min(1, raw > 1 ? raw / 100 : raw));
-        await setActuatorCapability(args.device, 'light_temperature', ct);
+        // P3688: cards send 2700..6500 K; light_temperature is 0..1 (0 = 6500 K cool, 1 = 2700 K warm)
+        let ct = raw;
+        if (raw >= 1000) { ct = (6500 - raw) / (6500 - 2700); }
+        else if (raw > 1) { ct = raw / 100; }
+        ct = Math.max(0, Math.min(1, ct));
+        const dev = args.device;
+        if (typeof dev.hasCapability === 'function' && !dev.hasCapability('light_temperature') && dev.hasCapability('light_hue')) {
+          // RGB-only light: emulate white temperature through hue/saturation
+          const hs = mapTemperatureToHueSaturation(ct) || {};
+          await setActuatorCapability(dev, 'light_hue', Math.max(0, Math.min(1, Number(hs.hue) || 0)));
+          if (dev.hasCapability('light_saturation')) {
+            await setActuatorCapability(dev, 'light_saturation', Math.max(0, Math.min(1, Number(hs.saturation) || 0)));
+          }
+          return true;
+        }
+        if (typeof dev.hasCapability === 'function' && dev.hasCapability('light_mode')) {
+          await setActuatorCapability(dev, 'light_mode', 'temperature');
+        }
+        await setActuatorCapability(dev, 'light_temperature', ct);
         return true;
       });
   }

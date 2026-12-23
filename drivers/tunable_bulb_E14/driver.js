@@ -3,6 +3,7 @@
 
 const { Driver } = require('homey');
 const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
+const { mapTemperatureToHueSaturation } = require('../../lib/util/color');
 
 class TunableBulbE14Driver extends Driver {
 
@@ -43,8 +44,25 @@ class TunableBulbE14Driver extends Driver {
         if (!args.device) {return false;}
         const raw = Number(args.temperature);
         if (!Number.isFinite(raw)) {return false;}
-        const ct = Math.max(0, Math.min(1, raw > 1 ? raw / 100 : raw));
-        await setActuatorCapability(args.device, 'light_temperature', ct);
+        // P3688: cards send 2700..6500 K; light_temperature is 0..1 (0 = 6500 K cool, 1 = 2700 K warm)
+        let ct = raw;
+        if (raw >= 1000) { ct = (6500 - raw) / (6500 - 2700); }
+        else if (raw > 1) { ct = raw / 100; }
+        ct = Math.max(0, Math.min(1, ct));
+        const dev = args.device;
+        if (typeof dev.hasCapability === 'function' && !dev.hasCapability('light_temperature') && dev.hasCapability('light_hue')) {
+          // RGB-only light: emulate white temperature through hue/saturation
+          const hs = mapTemperatureToHueSaturation(ct) || {};
+          await setActuatorCapability(dev, 'light_hue', Math.max(0, Math.min(1, Number(hs.hue) || 0)));
+          if (dev.hasCapability('light_saturation')) {
+            await setActuatorCapability(dev, 'light_saturation', Math.max(0, Math.min(1, Number(hs.saturation) || 0)));
+          }
+          return true;
+        }
+        if (typeof dev.hasCapability === 'function' && dev.hasCapability('light_mode')) {
+          await setActuatorCapability(dev, 'light_mode', 'temperature');
+        }
+        await setActuatorCapability(dev, 'light_temperature', ct);
         return true;
       });
   }

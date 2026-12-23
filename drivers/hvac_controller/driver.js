@@ -27,7 +27,7 @@ class HvacControllerDriver extends Driver {
       });
       this.homey.flow.getActionCard('hvac_controller_set_mode')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await setActuatorCapability(args.device, 'mode', args.mode);
+        await setActuatorCapability(args.device, 'thermostat_mode', args.mode);
         return true;
       });
       this.homey.flow.getActionCard('hvac_controller_set_fan_speed')?.registerRunListener(async (args) => {

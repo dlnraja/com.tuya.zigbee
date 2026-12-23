@@ -33,7 +33,7 @@
  *       // Actions
  *       this.homey.flow.getActionCard('<id>')?.registerRunListener(async (args) => {
  *         if (!args.device) return false;
- *         await args.device.setCapabilityValue('<cap>', <value>).catch(() => {});
+ *         await args.device.setCapabilityValue('<cap>', <value>).catch(() => undefined);
  *         return true;
  *       });
  *     }
@@ -59,13 +59,21 @@ const APPLY = ARGS.includes('--apply');
 const SINGLE = (ARGS.find(a => a.startsWith('--driver=')) || '').split('=')[1] || null;
 const VERBOSE = ARGS.includes('--verbose') || ARGS.includes('-v');
 const PREVIEW = ARGS.includes('--preview');
+const REGENERATE = ARGS.includes('--regenerate');
+
+/**
+ * P3688: strip 5-char hex deduplication suffixes (e.g. _44444) from flow card IDs for pattern matching.
+ */
+function normalizeCardId(id) {
+  return String(id || '').replace(/_[0-9a-f]{5}(?=_|$)/g, '');
+}
 
 /**
  * Map a flow card ID + args → capability setter/getter.
  * Returns { capability, op, value, type } or null if can't infer.
  */
 function inferCard(card) {
-  const id = card.id || '';
+  const id = normalizeCardId(card.id || '');
   const args = card.args || [];
   // Contact / door / window open state (never map to onoff) — FIRST
   if (/alarm_contact_active|contact_open|is_open|door.*open|window.*open|sensor_opened/.test(id)
@@ -86,6 +94,10 @@ function inferCard(card) {
     return { capability: 'onoff', value: false, type: 'condition' };
   }
   // Common patterns
+  // P3688: reset alarm action (must be matched before generic set_\w+ so "reset_alarm" does not match "set_alarm")
+  if (/(?:^|_)reset_alarm$/i.test(id)) {
+    return { capability: 'alarm_reset', value: false, type: 'action' };
+  }
   // Cover open / close
   if (/move_open|_open$|open_cover|cover_open/i.test(id) && !/is_open|contact|door|window/.test(id)) {
     return { capability: 'windowcoverings_set', value: 1, type: 'action' };
@@ -150,6 +162,19 @@ function inferCard(card) {
   if (/toggle/i.test(id) && !/contact|alarm|tamper/.test(id)) {
     return { capability: 'onoff', value: 'toggle', type: 'action' };
   }
+  // P3688: explicit set_* mappings using real Homey SDK3 capability names and scales
+  if (/(?:^|_)set_color_temperature$/i.test(id) && args.length > 0) {
+    return { capability: 'light_temperature', value: 'args', argName: args[0].name, scale: 'kelvin01', type: 'action' };
+  }
+  if (/(?:^|_)set_color$/i.test(id) && args.length > 0) {
+    return { capability: 'light_color_hex', value: 'args', argName: args[0].name, scale: 'hex_hs', type: 'action' };
+  }
+  if (/(?:^|_)set_mode$/i.test(id) && args.length > 0) {
+    return { capability: 'thermostat_mode', value: 'args', argName: args[0].name, type: 'action' };
+  }
+  if (/(?:^|_)set_(?:target_)?temperature$/i.test(id) && args.length > 0) {
+    return { capability: 'target_temperature', value: 'args', argName: args[0].name, type: 'action' };
+  }
   // set_dim / set_brightness / set_position
   const setMatch = id.match(/set_(\w+)$/);
   if (setMatch) {
@@ -208,7 +233,82 @@ function buildHandlers(flowData) {
     const inferred = inferCard(card);
     const cardId = card.id;
     if (inferred && inferred.type !== 'action') continue;
-    if (inferred && inferred.capability && inferred.value !== 'toggle') {
+    if (inferred && inferred.capability === 'alarm_reset') {
+      // P3688: a sensor alarm reset clears the local alarm state (no Zigbee TX on IAS/Tuya sensors)
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push(`        if (!args.device) {return false;}`);
+      lines.push(`        const caps = ['alarm_motion', 'alarm_contact', 'alarm_generic', 'alarm_tamper'];`);
+      lines.push(`        for (const cap of caps) {`);
+      lines.push(`          if (typeof args.device.hasCapability === 'function' && !args.device.hasCapability(cap)) {continue;}`);
+      lines.push(`          if (typeof args.device.safeSetCapabilityValue === 'function') {`);
+      lines.push(`            await args.device.safeSetCapabilityValue(cap, false).catch(() => undefined);`);
+      lines.push(`          } else if (typeof args.device.setCapabilityValue === 'function') {`);
+      lines.push(`            const setValue = args.device.setCapabilityValue.bind(args.device);`);
+      lines.push(`            await setValue(cap, false).catch(() => undefined);`);
+      lines.push(`          }`);
+      lines.push(`        }`);
+      lines.push(`        return true;`);
+      lines.push(`      });`);
+    } else if (inferred && inferred.capability === 'light_color_hex') {
+      // P3688: Homey color args are #RRGGBB; SDK3 lights use light_hue + light_saturation (0..1)
+      const argExpr = `args.${inferred.argName || 'color'}`;
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push(`        if (!args.device) {return false;}`);
+      lines.push(`        const m = String(${argExpr} || '').trim().match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);`);
+      lines.push(`        if (!m) {return false;}`);
+      lines.push(`        const r = parseInt(m[1], 16) / 255;`);
+      lines.push(`        const g = parseInt(m[2], 16) / 255;`);
+      lines.push(`        const b = parseInt(m[3], 16) / 255;`);
+      lines.push(`        const max = Math.max(r, g, b);`);
+      lines.push(`        const min = Math.min(r, g, b);`);
+      lines.push(`        const d = max - min;`);
+      lines.push(`        let h = 0;`);
+      lines.push(`        if (d > 0) {`);
+      lines.push(`          if (max === r) { h = ((g - b) / d + (g < b ? 6 : 0)) / 6; }`);
+      lines.push(`          else if (max === g) { h = ((b - r) / d + 2) / 6; }`);
+      lines.push(`          else { h = ((r - g) / d + 4) / 6; }`);
+      lines.push(`        }`);
+      lines.push(`        const hue = Math.max(0, Math.min(1, h));`);
+      lines.push(`        const sat = Math.max(0, Math.min(1, max === 0 ? 0 : d / max));`);
+      lines.push(`        const dev = args.device;`);
+      lines.push(`        const has = (cap) => typeof dev.hasCapability !== 'function' || dev.hasCapability(cap);`);
+      lines.push(`        if (typeof dev.hasCapability === 'function' && dev.hasCapability('light_mode')) {`);
+      lines.push(`          await setActuatorCapability(dev, 'light_mode', 'color');`);
+      lines.push(`        }`);
+      lines.push(`        if (has('light_hue')) { await setActuatorCapability(dev, 'light_hue', hue); }`);
+      lines.push(`        if (has('light_saturation')) { await setActuatorCapability(dev, 'light_saturation', sat); }`);
+      lines.push(`        return true;`);
+      lines.push(`      });`);
+    } else if (inferred && inferred.scale === 'kelvin01') {
+      // P3688: cards send 2700..6500 K; light_temperature is 0..1 (0 = 6500 K cool, 1 = 2700 K warm)
+      const argExpr = `args.${inferred.argName || 'temperature'}`;
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push(`        if (!args.device) {return false;}`);
+      lines.push(`        const raw = Number(${argExpr});`);
+      lines.push(`        if (!Number.isFinite(raw)) {return false;}`);
+      lines.push(`        let ct = raw;`);
+      lines.push(`        if (raw >= 1000) { ct = (6500 - raw) / (6500 - 2700); }`);
+      lines.push(`        else if (raw > 1) { ct = raw / 100; }`);
+      lines.push(`        ct = Math.max(0, Math.min(1, ct));`);
+      lines.push(`        const dev = args.device;`);
+      lines.push(`        if (typeof dev.hasCapability === 'function' && !dev.hasCapability('light_temperature') && dev.hasCapability('light_hue')) {`);
+      lines.push(`          // RGB-only light: emulate white temperature through hue/saturation`);
+      lines.push(`          const hs = mapTemperatureToHueSaturation(ct) || {};`);
+      lines.push(`          if (typeof dev.hasCapability !== 'function' || dev.hasCapability('light_hue')) {`);
+      lines.push(`            await setActuatorCapability(dev, 'light_hue', Math.max(0, Math.min(1, Number(hs.hue) || 0)));`);
+      lines.push(`          }`);
+      lines.push(`          if (dev.hasCapability('light_saturation')) {`);
+      lines.push(`            await setActuatorCapability(dev, 'light_saturation', Math.max(0, Math.min(1, Number(hs.saturation) || 0)));`);
+      lines.push(`          }`);
+      lines.push(`          return true;`);
+      lines.push(`        }`);
+      lines.push(`        if (typeof dev.hasCapability === 'function' && dev.hasCapability('light_mode')) {`);
+      lines.push(`          await setActuatorCapability(dev, 'light_mode', 'temperature');`);
+      lines.push(`        }`);
+      lines.push(`        await setActuatorCapability(dev, 'light_temperature', ct);`);
+      lines.push(`        return true;`);
+      lines.push(`      });`);
+    } else if (inferred && inferred.capability && inferred.value !== 'toggle') {
       const val = inferred.value === 'args' && (card.args || []).length > 0
         ? `args.${card.args[0].name}`
         : inferred.value;
@@ -254,9 +354,12 @@ function generateDriver(driverName, flowData) {
     .join('') + 'Driver';
   const handlers = buildHandlers(flowData);
   const needsActuatorHelper = handlers.includes('setActuatorCapability(');
-  const helperImport = needsActuatorHelper
+  const needsColorUtil = handlers.includes('mapTemperatureToHueSaturation(');
+  const helperImport = (needsActuatorHelper
     ? "const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');\n"
-    : '';
+    : '') + (needsColorUtil
+    ? "const { mapTemperatureToHueSaturation } = require('../../lib/util/color');\n"
+    : '');
   return `// Auto-generated by tools/ci/generate-flow-handlers.js - review before commit.
 'use strict';
 
@@ -284,9 +387,12 @@ function processDriver(driverName) {
   if (!fs.existsSync(driverPath)) return { skipped: true, reason: 'no driver.js' };
   const flowData = JSON.parse(fs.readFileSync(flowPath, 'utf8'));
   const driverJs = fs.readFileSync(driverPath, 'utf8');
-  // Skip drivers that already have flow code
-  if (driverJs.includes('registerRunListener')) return { skipped: true, reason: 'already has listener' };
-  if (driverJs.length > 200) return { skipped: true, reason: 'driver.js too large' };
+  // Skip drivers that already have flow code (unless --regenerate on an auto-generated driver.js)
+  const isAutoGenerated = driverJs.includes('Auto-generated by tools/ci/generate-flow-handlers.js');
+  if (!(REGENERATE && isAutoGenerated)) {
+    if (driverJs.includes('registerRunListener')) return { skipped: true, reason: 'already has listener' };
+    if (driverJs.length > 200) return { skipped: true, reason: 'driver.js too large' };
+  }
   const actions = (flowData.actions || []).length;
   const conditions = (flowData.conditions || []).length;
   if (actions === 0 && conditions === 0) return { skipped: true, reason: 'no actions/conditions' };
