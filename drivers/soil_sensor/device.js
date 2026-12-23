@@ -314,9 +314,11 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
     }, 5000);
   }
 
-  _updateWaterAlarm() {
+  _updateWaterAlarm(moistureOverride = null) {
     if (this._destroyed) {return;}
-    const moisture = this.getCapabilityValue('measure_humidity.soil');
+    const moisture = typeof moistureOverride === 'number' && Number.isFinite(moistureOverride)
+      ? moistureOverride
+      : this.getCapabilityValue('measure_humidity.soil');
     const threshold = this.getSetting('soil_warning_threshold') || 30;
     if (moisture !== null && this.hasCapability('alarm_water')) {
       const alarm = moisture < threshold;
@@ -525,8 +527,13 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       // DP3 through it. Wire it up: a jump > 40 with no recent temperature
       // activity is smoothed to last +/- 10 instead of hitting the capability
       // and the soil_wet flow. First reading passes through unchanged.
+      // WHY(P3681 / GH#850): P3537 jump-smoothing targets SGS01Z (_TZE284_aao3yzhs)
+      // single-frame glitches; on QT-07S (_TZE204_myd45weu) and other probes a real
+      // watering or water-cup test jumps 0% -> 97% (or 97% -> 0%) at steady room
+      // temperature. ZHA (zhaquirks/tuya/tuya_sensor.py) and Z2M (TS0601_soil)
+      // pass DP3 directly without clamping.
       let validatedMoisture = normalizedMoisture;
-      if (this._soilInference) {
+      if (this._soilInference && this.isAao3yzhsVariant) {
         const currentTemp = this.getCapabilityValue?.('measure_temperature') ?? null;
         const v = this._soilInference.validateMoisture(normalizedMoisture, currentTemp);
         if (v !== null && Number.isFinite(v)) {validatedMoisture = v;}
@@ -547,7 +554,7 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
           }
         } catch (_e) { /* fail-open: inference keeps its own value */ }
       }).catch(() => { });
-      this._updateWaterAlarm();
+      this._updateWaterAlarm(validatedMoisture);
       this._triggerMoistureFlows(validatedMoisture);
       return;
     }
