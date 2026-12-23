@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.340": {
+    "en": "Fixed: memory and timers, lights and dimmers & Flow cards and sirens. Plus 1 other change in the app core.",
+    "fr": "Corrigé : mémoire et minuteries, éclairages et variateurs & cartes Flow et sirènes. Et 1 autre changement dans le cœur de l'app."
+  },
   "1.0.339": {
     "en": "Changed: route alarm_contact/alarm_water through setCapabilityValue overrides.",
     "fr": "Modifié : route alarm_contact/alarm_water through setCapabilityValue overrides."
