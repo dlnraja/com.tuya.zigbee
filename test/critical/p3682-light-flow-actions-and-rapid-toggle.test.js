@@ -175,6 +175,10 @@ describe('P3682 light flow actions & rapid off->on preemption', () => {
     const capSets = [];
     const dev = {
       _onOffSupersedeGraceMs: 30,
+      homey: {
+        setTimeout: (fn, ms) => setTimeout(fn, ms),
+        clearTimeout: (id) => clearTimeout(id),
+      },
       log() {},
       error() {},
       markAppCommand() {},
