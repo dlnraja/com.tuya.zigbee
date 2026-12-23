@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T12:57:35.729Z",
+ "updated": "2026-12-23T14:15:52.013Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -633,6 +633,31 @@
    "counts": {
     "dps": 0,
     "diag": 0,
+    "fixCommits": 1
+   }
+  },
+  "autopilot-issue:850": {
+   "status": "deferred",
+   "date": "2026-12-23",
+   "hash": "e720dc1558176675",
+   "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
+   "by": "repo-autopilot",
+   "kind": "already-supported",
+   "author": "gorper",
+   "link": "https://github.com/dlnraja/com.tuya.zigbee/issues/850",
+   "mfrs": [
+    "_TZE204_myd45weu",
+    "_TZE284_aao3yzhs"
+   ],
+   "pids": [
+    "TS0601"
+   ],
+   "drivers": [
+    "soil_sensor"
+   ],
+   "counts": {
+    "dps": 5,
+    "diag": 3,
     "fixCommits": 1
    }
   },
@@ -60050,19 +60075,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-19",
-   "hash": "fd5692af993e21a2",
+   "date": "2026-12-23",
+   "hash": "f7c83179614d9532",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
     "branchesDeleted": 0,
-    "issues": 8,
+    "issues": 9,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "50488449035"
+   "lastChangeRun": "51352847193"
   }
  }
 }
