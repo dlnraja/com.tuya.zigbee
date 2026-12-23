@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.337": {
+    "en": "Changed: break dataQuery re-arm loop on timeSync/mcuVersion & rate-limit queryAll.",
+    "fr": "Modifié : break dataQuery re-arm loop on timeSync/mcuVersion & rate-limit queryAll."
+  },
   "1.0.336": {
     "en": "Fixed: lights and dimmers & pairing and device recognition (TS0041).",
     "fr": "Corrigé : éclairages et variateurs & appairage et reconnaissance des appareils (TS0041)."
