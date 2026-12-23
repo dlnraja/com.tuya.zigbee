@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.654": {
+  "5.12.655": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.654": {
+    "en": "Fixed: memory and timers: remove globalThis.setTimeout fallback in TuyaZigBeeLightDevice using wait (P3682c).",
+    "fr": "Corrigé : mémoire et minuteries : remove globalThis.setTimeout fallback in TuyaZigBeeLightDevice using wait (P3682c)."
   },
   "5.12.653": {
     "en": "Changed: route alarm_contact/alarm_water through setCapabilityValue overrides.",
