@@ -314,9 +314,11 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
     }, 5000);
   }
 
-  _updateWaterAlarm() {
+  _updateWaterAlarm(moistureOverride) {
     if (this._destroyed) {return;}
-    const moisture = this.getCapabilityValue('measure_humidity.soil');
+    const moisture = typeof moistureOverride === 'number' && Number.isFinite(moistureOverride)
+      ? moistureOverride
+      : this.getCapabilityValue('measure_humidity.soil');
     const threshold = this.getSetting('soil_warning_threshold') || 30;
     if (moisture !== null && this.hasCapability('alarm_water')) {
       const alarm = moisture < threshold;
@@ -525,8 +527,12 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       // DP3 through it. Wire it up: a jump > 40 with no recent temperature
       // activity is smoothed to last +/- 10 instead of hitting the capability
       // and the soil_wet flow. First reading passes through unchanged.
+      // WHY(P3681 / GH #850 @gorper, _TZE204_myd45weu diag 295f3f9f):
+      // Scope SoilMoistureInference jump-clamping strictly to _TZE284_aao3yzhs (SGS01Z, P3537/P3556).
+      // Other soil probes (e.g. _TZE204_myd45weu QT-07S) report genuine 0% <-> 97% step changes
+      // at constant temperature and must pass DP3 straight through (matches Z2M TS0601_soil & ZHA).
       let validatedMoisture = normalizedMoisture;
-      if (this._soilInference) {
+      if (this._soilInference && this.isAao3yzhsVariant) {
         const currentTemp = this.getCapabilityValue?.('measure_temperature') ?? null;
         const v = this._soilInference.validateMoisture(normalizedMoisture, currentTemp);
         if (v !== null && Number.isFinite(v)) {validatedMoisture = v;}
@@ -540,14 +546,16 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       // inference on the value actually displayed once it has settled.
       this.safeSetCapabilityValue(targetCap, validatedMoisture).then(() => {
         try {
-          const displayed = this.getCapabilityValue?.(targetCap);
-          if (typeof displayed === 'number' && Number.isFinite(displayed)
-            && Math.abs(displayed - validatedMoisture) > 2) {
-            this._soilInference?.resyncMoisture(displayed);
+          if (this.isAao3yzhsVariant) {
+            const displayed = this.getCapabilityValue?.(targetCap);
+            if (typeof displayed === 'number' && Number.isFinite(displayed)
+              && Math.abs(displayed - validatedMoisture) > 2) {
+              this._soilInference?.resyncMoisture(displayed);
+            }
           }
         } catch (_e) { /* fail-open: inference keeps its own value */ }
       }).catch(() => { });
-      this._updateWaterAlarm();
+      this._updateWaterAlarm(validatedMoisture);
       this._triggerMoistureFlows(validatedMoisture);
       return;
     }
