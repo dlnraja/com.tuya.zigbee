@@ -2,7 +2,6 @@
 'use strict';
 
 const { Driver } = require('homey');
-const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class MotionSensor2Driver extends Driver {
 
@@ -17,7 +16,17 @@ class MotionSensor2Driver extends Driver {
 
       this.homey.flow.getActionCard('motion_sensor_2_reset_alarm')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await setActuatorCapability(args.device, 'alarm', args);
+        // P3688: reset clears the local sensor alarm state (no Zigbee TX on IAS/Tuya sensors)
+        const caps = ['alarm_motion', 'alarm_contact', 'alarm_generic', 'alarm_tamper'];
+        for (const cap of caps) {
+          if (typeof args.device.hasCapability === 'function' && !args.device.hasCapability(cap)) {continue;}
+          if (typeof args.device.safeSetCapabilityValue === 'function') {
+            await args.device.safeSetCapabilityValue(cap, false).catch(() => undefined);
+          } else if (typeof args.device.setCapabilityValue === 'function') {
+            const setValue = args.device.setCapabilityValue.bind(args.device);
+            await setValue(cap, false).catch(() => undefined);
+          }
+        }
         return true;
       });
   }
