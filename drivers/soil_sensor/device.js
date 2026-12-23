@@ -571,7 +571,10 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       // ratchets +10/report invisibly while the tile stays frozen. The write
       // lands (or is dropped) before the promise resolves, so resync the
       // inference on the value actually displayed once it has settled.
-      this.safeSetCapabilityValue(targetCap, validatedMoisture).then(() => {
+      // WHY(P3684 / GH#850): _normalizeSoilMoisture already enforces [0, 100];
+      // bypass L14 SanityFilter median-outlier rejection on non-SGS01Z probes so a
+      // single watering/water-cup step (0% -> 97% or 97% -> 0%) lands immediately.
+      this.safeSetCapabilityValue(targetCap, validatedMoisture, { skipSanityFilter: !this.isAao3yzhsVariant }).then(() => {
         try {
           const displayed = this.getCapabilityValue?.(targetCap);
           if (typeof displayed === 'number' && Number.isFinite(displayed)
