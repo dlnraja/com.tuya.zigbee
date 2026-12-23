@@ -1,11 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-22T12:35:41.689Z",
+ "watermark": "2026-12-23T12:11:43.384Z",
  "seen": [
-  "ci-fail:46145966211:1",
-  "ci-fail:46145966036:1",
-  "ci-fail:46142337055:1",
-  "ci-fail:46142336993:1",
   "ci-fail:46142294654:1",
   "ci-fail:46142294810:1",
   "ci-fail:46142294650:1",
@@ -601,15 +597,19 @@
   "ci-fail:51047730594:1",
   "ci-fail:51047645774:1",
   "ci-fail:51047565074:2",
-  "ci-fail:50874880433:1"
+  "ci-fail:50874880433:1",
+  "watchdog-run:2026-12-22",
+  "automation-loop:2026-12-22",
+  "self-maintain:2026-12-23",
+  "ci-fail:51074179397:1"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 56,
+   "ok": 57,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 56,
+   "okStreak": 57,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-22T12:35:27.991Z",
+   "lastAt": "2026-12-23T12:11:40.032Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -817,11 +817,11 @@
    "hint": "backoff"
   },
   "workflow-watchdog": {
-   "ok": 10,
+   "ok": 11,
    "fail": 0,
    "transient": 0,
    "warn": 45,
-   "okStreak": 10,
+   "okStreak": 11,
    "failStreak": 0,
    "last": [
     "warn",
@@ -833,17 +833,17 @@
     "warn",
     "warn",
     "warn",
-    "warn"
+    "ok"
    ],
-   "lastAt": "2026-12-21T12:54:14.610Z",
+   "lastAt": "2026-12-22T12:36:56.751Z",
    "hint": "relax"
   },
   "automation-loop": {
-   "ok": 55,
+   "ok": 56,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 55,
+   "okStreak": 56,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-21T12:54:43.102Z",
+   "lastAt": "2026-12-22T12:37:28.817Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
@@ -1064,12 +1064,11 @@
   "autonomous-review.yml": {
    "ok": 1,
    "fail": 104,
-   "transient": 13,
+   "transient": 14,
    "warn": 7,
    "okStreak": 0,
    "failStreak": 16,
    "last": [
-    "fail",
     "fail",
     "fail",
     "transient",
@@ -1078,9 +1077,10 @@
     "transient",
     "transient",
     "transient",
+    "transient",
     "transient"
    ],
-   "lastAt": "2026-12-22T12:35:34.485Z",
+   "lastAt": "2026-12-23T12:11:43.384Z",
    "hint": "backoff"
   },
   "capability-coherence.yml": {

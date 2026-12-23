@@ -2057,6 +2057,54 @@
    "ref": "2026.12.3",
    "title": "2026.12.3",
    "url": "https://github.com/home-assistant/core/releases/tag/2026.12.3"
+  },
+  {
+   "at": "2026-12-23T12:11:43.505Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "0bd4a1d728",
+   "title": "fix: AVATTO TS0601_thermostat_14: expose `state` to turn the valve on and off (#14223)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/0bd4a1d72815dd79a58e79adb0bb7db349b401a1"
+  },
+  {
+   "at": "2026-12-23T12:11:43.505Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "b1ed917840",
+   "title": "fix: Tuya TO-Q-SA1: fix voltage, current and power reports stopping (#14221)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/b1ed917840594aa1367899aa6818ad27917b9315"
+  },
+  {
+   "at": "2026-12-23T12:11:43.505Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "14f511a9ba",
+   "title": "feat: Heiman HS1CA-M, eWeLink SNZB-05 and Tuya TS0205: expose battery voltage in mV (#14215)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/14f511a9ba4a2b31c57105458639938ddcea0829"
+  },
+  {
+   "at": "2026-12-23T12:11:43.505Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "0af2dcf56d",
+   "title": "fix(detect): Detect `_TZE284_dq8bu0pt` as Moes SFL02-Z-4 (#14209)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/0af2dcf56d28531d1bea5e98cda23bbcd252e62e"
+  },
+  {
+   "at": "2026-12-23T12:11:43.505Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "782cbbd39a",
+   "title": "feat: ZigbeeTLc ZG-204ZL-z, ZG-204ZV*-z, ZG-204ZS-z and TS202PIR1-z: expose `motion_led` to control ",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/782cbbd39ab5cddb106a84628ffc7bd8cb049d20"
+  },
+  {
+   "at": "2026-12-23T12:11:43.505Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.145.0",
+   "title": "v26.145.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.145.0"
   }
  ]
 }
