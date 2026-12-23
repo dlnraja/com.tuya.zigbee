@@ -4,46 +4,21 @@
  * generate-flow-handlers.js
  * =============================================================================
  * Auto-generates `registerRunListener` blocks for drivers whose `driver.flow.compose.json`
- * declares action/condition cards but whose `driver.js` is empty.
+ * declares action/condition cards but whose `driver.js` is empty (or previously generated).
  *
  * Strategy:
  *   1. Scan all drivers/.../driver.flow.compose.json
- *   2. For each, if driver.js is < 200 bytes AND flow file has actions/conditions,
- *      generate a generic registerRunListener block matching the card IDs.
- *   3. The generated block calls the corresponding capability (action or getter).
+ *   2. For each, if driver.js is < 200 bytes (or --regenerate on an auto-generated driver.js)
+ *      AND flow file has actions/conditions, generate registerRunListener blocks matching the card IDs.
+ *   3. Action handlers invoke `triggerCapabilityListener` (NOT `setCapabilityValue`) so Homey SDK3
+ *      actually runs the device capability listener and transmits the Zigbee command.
  *   4. Dry-run by default; use --apply to write.
  *
- * Generated template (per driver):
- *
- *   'use strict';
- *   const { Driver } = require('homey');
- *
- *   class XxxDriver extends Driver {
- *     async onInit() {
- *       await super.onInit();
- *       if (this._flowCardsRegistered) return;
- *       this._flowCardsRegistered = true;
- *
- *       // Conditions
- *       this.homey.flow.getConditionCard('<id>')?.registerRunListener(async (args) => {
- *         if (!args.device) return false;
- *         return args.device.getCapabilityValue('<cap>') <op> <value>;
- *       });
- *
- *       // Actions
- *       this.homey.flow.getActionCard('<id>')?.registerRunListener(async (args) => {
- *         if (!args.device) return false;
- *         await args.device.setCapabilityValue('<cap>', <value>).catch(() => {});
- *         return true;
- *       });
- *     }
- *   }
- *   module.exports = XxxDriver;
- *
  * Usage:
- *   node tools/ci/generate-flow-handlers.js                  # dry-run
- *   node tools/ci/generate-flow-handlers.js --apply          # write to driver.js
- *   node tools/ci/generate-flow-handlers.js --driver=switch_1_gang  # single
+ *   node tools/ci/generate-flow-handlers.js                          # dry-run
+ *   node tools/ci/generate-flow-handlers.js --apply                  # write empty driver.js files
+ *   node tools/ci/generate-flow-handlers.js --regenerate --apply     # update auto-generated driver.js files
+ *   node tools/ci/generate-flow-handlers.js --driver=switch_1_gang   # single driver
  */
 
 'use strict';
@@ -56,18 +31,68 @@ const DRIVERS = path.join(ROOT, 'drivers');
 
 const ARGS = process.argv.slice(2);
 const APPLY = ARGS.includes('--apply');
-const SINGLE = (ARGS.find(a => a.startsWith('--driver=')) || '').split('=')[1] || null;
+const REGENERATE = ARGS.includes('--regenerate');
+const SINGLE = (ARGS.find((a) => a.startsWith('--driver=')) || '').split('=')[1] || null;
 const VERBOSE = ARGS.includes('--verbose') || ARGS.includes('-v');
 const PREVIEW = ARGS.includes('--preview');
 
 /**
- * Map a flow card ID + args → capability setter/getter.
- * Returns { capability, op, value, type } or null if can't infer.
+ * Strip 5-char hex deduplication suffixes (e.g. _1a06d) from flow card IDs for pattern matching.
+ */
+function normalizeCardId(id) {
+  return String(id || '').replace(/_[0-9a-f]{5}(?=_|$)/g, '');
+}
+
+/**
+ * Normalize brightness/dim arg (0..100 % or 0..1) into Homey `dim` (0..1).
+ */
+function normalizeDimValue(raw) {
+  const n = Number(raw);
+  if (!Number.isFinite(n)) { return null; }
+  return Math.max(0, Math.min(1, n > 1 ? n / 100 : n));
+}
+
+/**
+ * Normalize color temperature arg (2700..6500 K or 0..1) into Homey `light_temperature` (0=cool..1=warm).
+ */
+function normalizeColorTemperatureValue(raw) {
+  const n = Number(raw);
+  if (!Number.isFinite(n)) { return null; }
+  return Math.max(0, Math.min(1, n > 1 ? (6500 - n) / (6500 - 2700) : n));
+}
+
+/**
+ * Convert #RRGGBB hex string into Homey { hue, saturation } in 0..1.
+ */
+function hexToHomeyHS(hex) {
+  const m = String(hex || '').trim().match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!m) { return null; }
+  const r = parseInt(m[1], 16) / 255;
+  const g = parseInt(m[2], 16) / 255;
+  const b = parseInt(m[3], 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  let h = 0;
+  if (d > 0) {
+    if (max === r) { h = ((g - b) / d + (g < b ? 6 : 0)) / 6; }
+    else if (max === g) { h = ((b - r) / d + 2) / 6; }
+    else { h = ((r - g) / d + 4) / 6; }
+  }
+  const s = max === 0 ? 0 : d / max;
+  return { hue: Math.max(0, Math.min(1, h)), saturation: Math.max(0, Math.min(1, s)) };
+}
+
+/**
+ * Map a flow card ID + args -> capability setter/getter.
+ * Returns { capability, op, value, argName, scale, type } or null if can't infer.
  */
 function inferCard(card) {
-  const id = card.id || '';
+  const rawId = card.id || '';
+  const id = normalizeCardId(rawId);
   const args = card.args || [];
-  // Contact / door / window open state (never map to onoff) — FIRST
+
+  // Contact / door / window open state (never map to onoff) - FIRST
   if (/alarm_contact_active|contact_open|is_open|door.*open|window.*open|sensor_opened/.test(id)
       && !/turn_on|set_/.test(id)) {
     return { capability: 'alarm_contact', value: true, type: 'condition' };
@@ -85,7 +110,10 @@ function inferCard(card) {
   if (/_is_off$|^is_off$/.test(id)) {
     return { capability: 'onoff', value: false, type: 'condition' };
   }
-  // Common patterns
+  // Reset alarm action (must be matched before generic set_\w+ so "reset_alarm" does not match "set_alarm")
+  if (/(?:^|_)reset_alarm$/i.test(id)) {
+    return { capability: 'alarm_reset', value: false, type: 'action' };
+  }
   // Cover open / close
   if (/move_open|_open$|open_cover|cover_open/i.test(id) && !/is_open|contact|door|window/.test(id)) {
     return { capability: 'windowcoverings_set', value: 1, type: 'action' };
@@ -134,7 +162,7 @@ function inferCard(card) {
   if (/alarm_water_active|water_detected|leak_detected/.test(id)) {
     return { capability: 'alarm_water', value: true, type: 'condition' };
   }
-  if (/alarm_motion_active|has_presence|motion_detected/.test(id)) {
+  if (/alarm_motion_active|has_presence|has_motion|motion_detected/.test(id)) {
     return { capability: 'alarm_motion', value: true, type: 'condition' };
   }
   if (/contact_open|door_open|window_open/.test(id) && !/turn_on|set_/.test(id)) {
@@ -150,10 +178,29 @@ function inferCard(card) {
   if (/toggle/i.test(id) && !/contact|alarm|tamper/.test(id)) {
     return { capability: 'onoff', value: 'toggle', type: 'action' };
   }
-  // set_dim / set_brightness / set_position
-  const setMatch = id.match(/set_(\w+)$/);
-  if (setMatch) {
-    return { capability: setMatch[1], value: 'args', argName: args[0]?.name, type: 'action' };
+  // Explicit set_* mappings using real Homey SDK3 capability names & scales
+  if (/(?:^|_)set_(?:brightness|dim)$/i.test(id) && args.length > 0) {
+    return { capability: 'dim', value: 'args', argName: args[0].name, scale: 'percent01', type: 'action' };
+  }
+  if (/(?:^|_)set_color_temperature$/i.test(id) && args.length > 0) {
+    return { capability: 'light_temperature', value: 'args', argName: args[0].name, scale: 'kelvin01', type: 'action' };
+  }
+  if (/(?:^|_)set_color$/i.test(id) && args.length > 0) {
+    return { capability: 'light_color_hex', value: 'args', argName: args[0].name, scale: 'hex_hs', type: 'action' };
+  }
+  if (/(?:^|_)set_(?:target_)?temperature$/i.test(id) && args.length > 0) {
+    return { capability: 'target_temperature', value: 'args', argName: args[0].name, type: 'action' };
+  }
+  if (/(?:^|_)set_mode$/i.test(id) && args.length > 0) {
+    return { capability: 'thermostat_mode', value: 'args', argName: args[0].name, type: 'action' };
+  }
+  if (/(?:^|_)set_position$/i.test(id) && args.length > 0) {
+    return { capability: 'windowcoverings_set', value: 'args', argName: args[0].name, scale: 'percent01', type: 'action' };
+  }
+  // Generic set_<cap> (only when card actually declares an argument, and bounded by word start)
+  const setMatch = id.match(/(?:^|_)set_(\w+)$/);
+  if (setMatch && args.length > 0) {
+    return { capability: setMatch[1], value: 'args', argName: args[0].name, type: 'action' };
   }
   // X_above / X_below
   const aboveBelow = id.match(/^(.+?)_(above|below|over|under)$/);
@@ -172,64 +219,138 @@ function inferCard(card) {
   return null;
 }
 
+function pushTriggerCall(lines, cap, valExpr) {
+  lines.push(`        if (typeof args.device.hasCapability === 'function' && !args.device.hasCapability('${cap}')) { return false; }`);
+  lines.push(`        if (typeof args.device.triggerCapabilityListener === 'function') {`);
+  lines.push(`          await args.device.triggerCapabilityListener('${cap}', ${valExpr}, {});`);
+  lines.push(`        } else if (typeof args.device.setCapabilityValue === 'function') {`);
+  lines.push(`          await args.device.setCapabilityValue('${cap}', ${valExpr});`);
+  lines.push(`        }`);
+}
+
 function buildHandlers(flowData) {
   const lines = [];
-  lines.push("      // === AUTO-GENERATED FLOW HANDLERS ===");
-  lines.push("      // Generated by tools/ci/generate-flow-handlers.js");
-  lines.push("      // Edit if you need custom behaviour.");
+  lines.push('      // === AUTO-GENERATED FLOW HANDLERS ===');
+  lines.push('      // Generated by tools/ci/generate-flow-handlers.js');
+  lines.push('      // Edit if you need custom behaviour.');
   lines.push('');
 
   // Conditions
-  for (const card of (flowData.conditions || [])) {
+  const conditions = flowData.conditions || [];
+  for (const card of conditions) {
     const inferred = inferCard(card);
     const cardId = card.id;
-    const handlerName = cardId.replace(/[^A-Za-z0-9]/g, '_');
-    if (inferred && inferred.type !== 'condition') continue;
+    if (inferred && inferred.type !== 'condition') { continue; }
     if (inferred && inferred.capability) {
       const op = inferred.op || '===';
       const val = inferred.value === 'args' && (card.args || []).length > 0
         ? `args.${card.args[0].name}`
-        : 'true';
+        : JSON.stringify(inferred.value !== undefined ? inferred.value : true);
       lines.push(`      this.homey.flow.getConditionCard('${cardId}')?.registerRunListener(async (args) => {`);
-      lines.push(`        if (!args.device) return false;`);
+      lines.push('        if (!args.device) { return false; }');
       lines.push(`        return args.device.getCapabilityValue('${inferred.capability}') ${op} ${val};`);
-      lines.push(`      });`);
+      lines.push('      });');
     } else {
-      // Generic: just check device exists
       lines.push(`      this.homey.flow.getConditionCard('${cardId}')?.registerRunListener(async (args) => {`);
-      lines.push(`        if (!args.device) return false;`);
+      lines.push('        if (!args.device) { return false; }');
       lines.push(`        return true; // TODO: implement condition for ${cardId}`);
-      lines.push(`      });`);
+      lines.push('      });');
     }
   }
 
   // Actions
-  for (const card of (flowData.actions || [])) {
+  const actions = flowData.actions || [];
+  for (const card of actions) {
     const inferred = inferCard(card);
     const cardId = card.id;
-    if (inferred && inferred.type !== 'action') continue;
-    if (inferred && inferred.capability && inferred.value !== 'toggle') {
+    if (inferred && inferred.type !== 'action') { continue; }
+    if (inferred && inferred.capability === 'alarm_reset') {
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push('        if (!args.device) { return false; }');
+      lines.push("        const caps = ['alarm_motion', 'alarm_contact', 'alarm_generic', 'alarm_tamper'];");
+      lines.push('        for (const cap of caps) {');
+      lines.push("          if (typeof args.device.hasCapability === 'function' && args.device.hasCapability(cap)) {");
+      lines.push("            if (typeof args.device.setCapabilityValue === 'function') { await args.device.setCapabilityValue(cap, false); }");
+      lines.push('          }');
+      lines.push('        }');
+      lines.push('        return true;');
+      lines.push('      });');
+    } else if (inferred && inferred.capability === 'light_color_hex') {
+      const argExpr = `args.${inferred.argName || 'color'}`;
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push('        if (!args.device) { return false; }');
+      lines.push(`        const m = String(${argExpr} || '').trim().match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);`);
+      lines.push('        if (!m) { return false; }');
+      lines.push('        const r = parseInt(m[1], 16) / 255;');
+      lines.push('        const g = parseInt(m[2], 16) / 255;');
+      lines.push('        const b = parseInt(m[3], 16) / 255;');
+      lines.push('        const max = Math.max(r, g, b);');
+      lines.push('        const min = Math.min(r, g, b);');
+      lines.push('        const d = max - min;');
+      lines.push('        let h = 0;');
+      lines.push('        if (d > 0) {');
+      lines.push('          if (max === r) { h = ((g - b) / d + (g < b ? 6 : 0)) / 6; }');
+      lines.push('          else if (max === g) { h = ((b - r) / d + 2) / 6; }');
+      lines.push('          else { h = ((r - g) / d + 4) / 6; }');
+      lines.push('        }');
+      lines.push('        const s = max === 0 ? 0 : d / max;');
+      lines.push("        if (typeof args.device.hasCapability !== 'function' || args.device.hasCapability('light_hue')) {");
+      lines.push("          if (typeof args.device.triggerCapabilityListener === 'function') { await args.device.triggerCapabilityListener('light_hue', Math.max(0, Math.min(1, h)), {}); }");
+      lines.push("          else if (typeof args.device.setCapabilityValue === 'function') { await args.device.setCapabilityValue('light_hue', Math.max(0, Math.min(1, h))); }");
+      lines.push('        }');
+      lines.push("        if (typeof args.device.hasCapability !== 'function' || args.device.hasCapability('light_saturation')) {");
+      lines.push("          if (typeof args.device.triggerCapabilityListener === 'function') { await args.device.triggerCapabilityListener('light_saturation', Math.max(0, Math.min(1, s)), {}); }");
+      lines.push("          else if (typeof args.device.setCapabilityValue === 'function') { await args.device.setCapabilityValue('light_saturation', Math.max(0, Math.min(1, s))); }");
+      lines.push('        }');
+      lines.push('        return true;');
+      lines.push('      });');
+    } else if (inferred && inferred.scale === 'percent01') {
+      const argExpr = `args.${inferred.argName}`;
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push('        if (!args.device) { return false; }');
+      lines.push(`        const raw = Number(${argExpr});`);
+      lines.push('        if (!Number.isFinite(raw)) { return false; }');
+      lines.push('        const val = Math.max(0, Math.min(1, raw > 1 ? raw / 100 : raw));');
+      pushTriggerCall(lines, inferred.capability, 'val');
+      lines.push('        return true;');
+      lines.push('      });');
+    } else if (inferred && inferred.scale === 'kelvin01') {
+      const argExpr = `args.${inferred.argName}`;
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push('        if (!args.device) { return false; }');
+      lines.push(`        const raw = Number(${argExpr});`);
+      lines.push('        if (!Number.isFinite(raw)) { return false; }');
+      lines.push('        const val = Math.max(0, Math.min(1, raw > 1 ? (6500 - raw) / (6500 - 2700) : raw));');
+      pushTriggerCall(lines, inferred.capability, 'val');
+      lines.push('        return true;');
+      lines.push('      });');
+    } else if (inferred && inferred.capability && inferred.value !== 'toggle') {
       const val = inferred.value === 'args' && (card.args || []).length > 0
         ? `args.${card.args[0].name}`
-        : inferred.value;
+        : JSON.stringify(inferred.value);
       lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
-      lines.push(`        if (!args.device) return false;`);
-      lines.push(`        await args.device.setCapabilityValue('${inferred.capability}', ${val}).catch(() => {});`);
-      lines.push(`        return true;`);
-      lines.push(`      });`);
+      lines.push('        if (!args.device) { return false; }');
+      pushTriggerCall(lines, inferred.capability, val);
+      lines.push('        return true;');
+      lines.push('      });');
     } else if (inferred && inferred.value === 'toggle') {
       lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
-      lines.push(`        if (!args.device) return false;`);
+      lines.push('        if (!args.device) { return false; }');
+      lines.push(`        if (typeof args.device.hasCapability === 'function' && !args.device.hasCapability('${inferred.capability}')) { return false; }`);
       lines.push(`        const v = args.device.getCapabilityValue('${inferred.capability}');`);
-      lines.push(`        await args.device.setCapabilityValue('${inferred.capability}', !v).catch(() => {});`);
-      lines.push(`        return true;`);
-      lines.push(`      });`);
+      lines.push("        if (typeof args.device.triggerCapabilityListener === 'function') {");
+      lines.push(`          await args.device.triggerCapabilityListener('${inferred.capability}', !v, {});`);
+      lines.push("        } else if (typeof args.device.setCapabilityValue === 'function') {");
+      lines.push(`          await args.device.setCapabilityValue('${inferred.capability}', !v);`);
+      lines.push('        }');
+      lines.push('        return true;');
+      lines.push('      });');
     } else {
       lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
-      lines.push(`        if (!args.device) return false;`);
-      lines.push(`        this.log?.('[FLOW] Unmapped action ${cardId} — no-op');`);
-      lines.push(`        return true;`);
-      lines.push(`      });`);
+      lines.push('        if (!args.device) { return false; }');
+      lines.push(`        this.log?.('[FLOW] Unmapped action ${cardId} - no-op');`);
+      lines.push('        return true;');
+      lines.push('      });');
     }
   }
 
@@ -239,10 +360,10 @@ function buildHandlers(flowData) {
 function generateDriver(driverName, flowData) {
   const className = driverName
     .split(/[_-]/)
-    .map(s => s.charAt(0).toUpperCase() + s.slice(1))
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
     .join('') + 'Driver';
   const handlers = buildHandlers(flowData);
-  return `// Auto-generated by tools/ci/generate-flow-handlers.js — review before commit.
+  return `// Auto-generated by tools/ci/generate-flow-handlers.js - review before commit.
 'use strict';
 
 const { Driver } = require('homey');
@@ -251,7 +372,7 @@ class ${className} extends Driver {
 
   async onInit() {
     await super.onInit();
-    if (this._flowCardsRegistered) return;
+    if (this._flowCardsRegistered) { return; }
     this._flowCardsRegistered = true;
 
 ${handlers}
@@ -265,23 +386,26 @@ module.exports = ${className};
 function processDriver(driverName) {
   const flowPath = path.join(DRIVERS, driverName, 'driver.flow.compose.json');
   const driverPath = path.join(DRIVERS, driverName, 'driver.js');
-  if (!fs.existsSync(flowPath)) return { skipped: true, reason: 'no flow compose' };
-  if (!fs.existsSync(driverPath)) return { skipped: true, reason: 'no driver.js' };
+  if (!fs.existsSync(flowPath)) { return { skipped: true, reason: 'no flow compose' }; }
+  if (!fs.existsSync(driverPath)) { return { skipped: true, reason: 'no driver.js' }; }
   const flowData = JSON.parse(fs.readFileSync(flowPath, 'utf8'));
   const driverJs = fs.readFileSync(driverPath, 'utf8');
-  // Skip drivers that already have flow code
-  if (driverJs.includes('registerRunListener')) return { skipped: true, reason: 'already has listener' };
-  if (driverJs.length > 200) return { skipped: true, reason: 'driver.js too large' };
+  const isAutoGenerated = driverJs.includes('tools/ci/generate-flow-handlers.js');
+  // Skip custom drivers unless regenerating previously auto-generated files
+  if (!REGENERATE || !isAutoGenerated) {
+    if (driverJs.includes('registerRunListener')) { return { skipped: true, reason: 'already has listener' }; }
+    if (driverJs.length > 200) { return { skipped: true, reason: 'driver.js too large' }; }
+  }
   const actions = (flowData.actions || []).length;
   const conditions = (flowData.conditions || []).length;
-  if (actions === 0 && conditions === 0) return { skipped: true, reason: 'no actions/conditions' };
+  if (actions === 0 && conditions === 0) { return { skipped: true, reason: 'no actions/conditions' }; }
   const generated = generateDriver(driverName, flowData);
   return { skipped: false, generated, actions, conditions };
 }
 
 function main() {
-  const drivers = fs.readdirSync(DRIVERS).filter(d => {
-    try { return fs.statSync(path.join(DRIVERS, d)).isDirectory(); } catch { return false; }
+  const drivers = fs.readdirSync(DRIVERS).filter((d) => {
+    try { return fs.statSync(path.join(DRIVERS, d)).isDirectory(); } catch (_err) { return false; }
   });
   let processed = 0;
   let skipped = 0;
@@ -292,7 +416,7 @@ function main() {
       const r = processDriver(d);
       if (r.skipped) {
         skipped++;
-        if (VERBOSE) console.log(`⏭  ${d}: ${r.reason}`);
+        if (VERBOSE) { console.log(`[SKIP] ${d}: ${r.reason}`); }
         continue;
       }
       if (PREVIEW) {
@@ -304,20 +428,32 @@ function main() {
       }
       if (APPLY) {
         fs.writeFileSync(path.join(DRIVERS, d, 'driver.js'), r.generated);
-        console.log(`✅ ${d}: ${r.actions} actions / ${r.conditions} conditions — driver.js generated`);
+        console.log(`[OK] ${d}: ${r.actions} actions / ${r.conditions} conditions - driver.js generated`);
       } else {
         console.log(`[DRY] ${d}: would generate ${r.actions} actions / ${r.conditions} conditions`);
       }
       processed++;
     } catch (e) {
-      console.error(`❌ ${d}: ${e.message}`);
+      console.error(`[ERR] ${d}: ${e.message}`);
       errors++;
     }
   }
-  console.log(`\n${APPLY ? '✅ Applied' : '🔍 Dry-run'}: ${processed} drivers, ${skipped} skipped, ${errors} errors`);
+  console.log(`\n${APPLY ? '[APPLIED]' : '[DRY-RUN]'}: ${processed} drivers, ${skipped} skipped, ${errors} errors`);
   if (!APPLY && processed > 0) {
     console.log('Run with --apply to write driver.js files.');
   }
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = {
+  normalizeCardId,
+  normalizeDimValue,
+  normalizeColorTemperatureValue,
+  hexToHomeyHS,
+  inferCard,
+  buildHandlers,
+  generateDriver,
+};
