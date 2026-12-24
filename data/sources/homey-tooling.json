@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-10-29T16:14:42.645Z",
+  "checkedAt": "2026-12-24T16:37:10.491Z",
   "packages": {
     "homey": {
-      "version": "4.6.2",
+      "version": "4.7.0",
       "node": ">=24"
     },
     "homey-lib": {
-      "version": "2.53.0",
+      "version": "3.0.0",
       "node": ">=12.13.0"
     },
     "homey-zigbeedriver": {
