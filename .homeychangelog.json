@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.341": {
+    "en": "Fixed: sirens: allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850).",
+    "fr": "Corrigé : sirènes : allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850)."
+  },
   "1.0.340": {
     "en": "Fixed: memory and timers, lights and dimmers & Flow cards and sirens. Plus 1 other change in the app core.",
     "fr": "Corrigé : mémoire et minuteries, éclairages et variateurs & cartes Flow et sirènes. Et 1 autre changement dans le cœur de l'app."
