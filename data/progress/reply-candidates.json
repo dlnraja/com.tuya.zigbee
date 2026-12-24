@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T12:13:18.745Z",
+  "generated": "2026-12-24T12:21:33.986Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,7 +26,7 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 23
+    "issues": 18
   },
   "candidates": [],
   "skipped": [
@@ -35,11 +35,11 @@
       "about": "`TS601`",
       "author": "gorper",
       "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/850",
-      "commit": "9824ba794d",
-      "commitAt": "2026-12-22T20:22:08Z",
-      "ci": "green",
+      "commit": "d4519d76a7",
+      "commitAt": "2026-12-24T09:04:37Z",
+      "ci": "pending",
       "lastAuthor": "dlnraja",
-      "reason": "last message is from the owner"
+      "reason": "CI pending"
     },
     {
       "issue": 848,
@@ -97,7 +97,7 @@
       "commit": "d60d0e6e5c",
       "commitAt": "2026-12-21T11:37:09Z",
       "ci": "red",
-      "lastAuthor": "dlnraja",
+      "lastAuthor": "jocke-sve-62",
       "reason": "CI red"
     },
     {
@@ -149,26 +149,6 @@
     },
     {
       "issue": 837,
-      "reason": "pull request"
-    },
-    {
-      "issue": 836,
-      "reason": "pull request"
-    },
-    {
-      "issue": 835,
-      "reason": "pull request"
-    },
-    {
-      "issue": 834,
-      "reason": "pull request"
-    },
-    {
-      "issue": 833,
-      "reason": "pull request"
-    },
-    {
-      "issue": 832,
       "reason": "pull request"
     }
   ]

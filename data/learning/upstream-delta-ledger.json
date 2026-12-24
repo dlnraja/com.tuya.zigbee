@@ -2105,6 +2105,70 @@
    "ref": "v26.145.0",
    "title": "v26.145.0",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.145.0"
+  },
+  {
+   "at": "2026-12-24T12:20:03.927Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "065bde0daf",
+   "title": "feat: ZigbeeTLc ZG-204ZS-z: expose `radar_enable` and illuminance settings (#14246)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/065bde0dafec95de5ac988fc3227f1bcd43bcf05"
+  },
+  {
+   "at": "2026-12-24T12:20:03.927Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "75d109f8fb",
+   "title": "feat: SONOFF TRV-ZBT: expose `valve_opening` on firmware 1.1.6 and later (#14235)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/75d109f8fb8ac7ded7856e6b964603176419bd08"
+  },
+  {
+   "at": "2026-12-24T12:20:03.927Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "ce6818ec7f",
+   "title": "feat: Tuya QS-Zigbee-SEC02-U: expose `indicator_mode` (#14217)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/ce6818ec7f610a97cdc3be6a2c0e021c91b1f9d2"
+  },
+  {
+   "at": "2026-12-24T12:20:03.927Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "f6c59581d7",
+   "title": "fix(detect): Detect `_TZE204_zxst6zh2` as Nous D3Z (#14244)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/f6c59581d750e71062723fee51d7ba6acdefd79a"
+  },
+  {
+   "at": "2026-12-24T12:20:03.927Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "4e0b2700c3",
+   "title": "feat: ZigbeeTLc ZG-204ZV-z, ZG-204ZV1-z, ZG-204ZV2-z and ZG-204ZV2-TH-z: expose illuminance, calibra",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/4e0b2700c38041b19dce2bf086b032bf56ea515e"
+  },
+  {
+   "at": "2026-12-24T12:20:03.927Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "755ecac2ae",
+   "title": "feat(add): TS0201-Wing-z (#14248)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/755ecac2ae24da7611a588be092550e92e3b1bdd"
+  },
+  {
+   "at": "2026-12-24T12:20:03.927Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "7ca54a1d21",
+   "title": "fix: ZigbeeTLc: report `measurement_interval` range and default correctly (#14250)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/7ca54a1d213d00de79b347f3b633c6e4090ac4d4"
+  },
+  {
+   "at": "2026-12-24T12:20:03.927Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.146.0",
+   "title": "v26.146.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.146.0"
   }
  ]
 }
