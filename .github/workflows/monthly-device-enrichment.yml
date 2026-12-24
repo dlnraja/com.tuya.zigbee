@@ -50,7 +50,7 @@ jobs:
   scrape-and-enrich:
     name: 🔍 Scrape Community & Enrich
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       AI_FORCE_LOCAL: "true"
       AI_ALLOW_REMOTE: "false"
