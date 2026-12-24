@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.342": {
+    "en": "Changed: preserve window.Homey global and add 5s ready fallback.",
+    "fr": "Modifié : preserve window.Homey global and add 5s ready fallback."
+  },
   "1.0.341": {
     "en": "Fixed: sirens: allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850).",
     "fr": "Corrigé : sirènes : allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850)."
