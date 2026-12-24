@@ -667,7 +667,7 @@
     <textarea id="iotOut" rows="6" style="width:100%" readonly></textarea>
   </div>
   <script type="text/javascript">
-    var Homey = null;
+    var Homey = (typeof window !== 'undefined' && window.Homey) ? window.Homey : null;
     var tuyaSecretConfigured = false;
     var smartThingsSecretConfigured = false;
     var __settingsBooted = false;
@@ -1217,13 +1217,14 @@
     }
     try { setTimeout(__trySettingsReadyFallback, 800); } catch (eSchedFb1) {}
     try { setTimeout(__trySettingsReadyFallback, 2500); } catch (eSchedFb2) {}
+    try { setTimeout(__trySettingsReadyFallback, 5000); } catch (eSchedFb3) {}
   </script>
   <script type="text/javascript">
     /* P3578: IoT inference settings (Latin-1 only, no external calls). */
     (function () {
       function $(id) { return document.getElementById(id); }
       function out(x) { $('iotOut').value = typeof x === 'string' ? x : JSON.stringify(x, null, 2); }
-      function api(m, p, b, cb) { if (typeof Homey === 'undefined' || !Homey.api) { out('Homey API unavailable'); return; } Homey.api(m, p, b || {}, function (err, res) { if (err) { out('Error: ' + (err.message || err)); return; } cb(res); }); }
+      function api(m, p, b, cb) { if (typeof Homey === 'undefined' || !Homey || !Homey.api) { out('Homey API unavailable'); return; } Homey.api(m, p, b || {}, function (err, res) { if (err) { out('Error: ' + (err.message || err)); return; } cb(res); }); }
       function refresh() {
         api('GET', '/iot-inference', {}, function (res) {
           var lines = [];
@@ -1266,6 +1267,6 @@
       }
       if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', bind); document.addEventListener('DOMContentLoaded', bindQ); } else { bind(); bindQ(); }
     })();
-  <\/script>
+  </script>
 </body>
 </html>
