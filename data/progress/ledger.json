@@ -61642,6 +61642,12 @@
     "leadsAdded": 0
    },
    "lastChangeRun": "51797649107"
+  },
+  "ci-fail:ssot-couple-enrich:validate-shape:bad-key-long-prefix": {
+   "status": "done",
+   "date": "2026-12-24",
+   "by": "grok-bot",
+   "note": "SSOT Couple Enrich run 51579591898 Validate shape failed on _tze28c1000000_rzdkn5rx|TS0601 (41 long-prefix keys rejected by stale {2,5} regex missed by P3672b); widened to {2,16} in workflow (+ID_RE on stable/bastien) + p3692 test; attempts 1/3"
   }
  }
 }
