@@ -92,7 +92,9 @@ class CurtainMotorDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedC
     ).toLowerCase();
     return mfr.includes('fodv6bkr') || mfr.includes('libht6ua')
       || mfr.includes('icka1clh') || mfr.includes('zah67ekd')
-      || mfr.includes('3mzb0sdz');
+      || mfr.includes('3mzb0sdz')
+      // WHY(P3693): Sygonix SY-6872860 (_TZE284_hva0ao7p|TS0601, zhc sygonix.ts#L15 fd62d6d)
+      || mfr.includes('hva0ao7p');
   }
 
   /** WHY(P2514): ZM16B AKE tubular - position report DP8 / set DP9 (not DP2/3). */

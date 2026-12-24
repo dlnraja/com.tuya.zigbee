@@ -3607,6 +3607,18 @@
       "pid": "TS0002",
       "driverId": "wall_switch_1gang_1way",
       "note": "P3683 2026-12-23: promoted from provisional-couples.json (zhc engo.ts#L816 fd62d6d, ENGO EREL-16ZB 1x16A smart relay with single endpoint ep 1; Z2M warns generic 2-gang TS0002 fails on missing ep 2)."
+    },
+    {
+      "mfr": "_TZE204_lnsk1ead",
+      "pid": "TS0601",
+      "driverId": "energy_meter_din",
+      "note": "P3693 2026-12-24: promoted from provisional-couples.json (zhc movesmart.ts#L11 fd62d6d, MoveSmart MS-JT-63 DIN rail switch with metering; DP1 energy /100, DP6 phaseVariant3 24-bit current/power, DP16 relay RX+TX, other DPs ignored cleanly)."
+    },
+    {
+      "mfr": "_TZE284_hva0ao7p",
+      "pid": "TS0601",
+      "driverId": "curtain_motor_2",
+      "note": "P3693 2026-12-24: promoted from provisional-couples.json (zhc sygonix.ts#L15 fd62d6d, Sygonix SY-6872860 battery tubular motor; DP1 state 0=open/1=stop/2=close, DP2 target pos, DP3 actual pos, DP5 motor direction, DP13 battery; hosted on curtain_motor_2 TS0601 continuation to save combos)."
     }
   ]
 }

@@ -263,29 +263,37 @@
    "mfr": "_TZE204_lnsk1ead",
    "pid": "TS0601",
    "host": null,
-   "status": "unconfirmed",
-   "confidence": 0.5,
+   "status": "promoted",
+   "confidence": 0.95,
    "item": "weekly-upstream-2026-11-30",
    "evidence": "zhc movesmart.ts @0d29896 (window f368dcd..0d29896)",
    "refs": [
-    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/movesmart.ts"
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/movesmart.ts",
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/fd62d6d770f4319ac5b266b01b2b89844831d0ee/src/devices/movesmart.ts#L11",
+    "https://www.zigbee2mqtt.io/devices/MS-JT-63.html"
    ],
-   "why": "MoveSmart MS-JT-63 DIN meter, new vendor file; needs the jt63 frame (DP1 kWh/100, DP6 phase, DP16 relay) | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
-   "since": "2026-11-30"
+   "why": "MoveSmart MS-JT-63 DIN rail switch with metering; promoted in P3693 to energy_meter_din with exact per-mfr msjt63 DP handler (DP1 energy /100, DP6 phaseVariant3, DP16 relay RX+TX).",
+   "since": "2026-11-30",
+   "driver": "energy_meter_din",
+   "at": "2026-12-24"
   },
   {
    "mfr": "_TZE284_hva0ao7p",
    "pid": "TS0601",
    "host": null,
-   "status": "unconfirmed",
-   "confidence": 0.5,
+   "status": "promoted",
+   "confidence": 0.95,
    "item": "weekly-upstream-2026-11-30",
    "evidence": "zhc sygonix.ts @0d29896 (window f368dcd..0d29896)",
    "refs": [
-    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/sygonix.ts"
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/sygonix.ts",
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/fd62d6d770f4319ac5b266b01b2b89844831d0ee/src/devices/sygonix.ts#L15",
+    "https://www.zigbee2mqtt.io/devices/SY-6872860.html"
    ],
-   "why": "Sygonix SY-6872860 tubular motor, new vendor file; cover DP map to check | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
-   "since": "2026-11-30"
+   "why": "Sygonix SY-6872860 battery tubular motor; promoted in P3693 to curtain_motor_2 (TS0601 continuation of curtain_motor, +6 combos only) via _isBatteryTubularRoller + BATTERY_COVER_MFR_RE (DP1 state, DP2/DP3 pos, DP5 direction, DP13 battery).",
+   "since": "2026-11-30",
+   "driver": "curtain_motor_2",
+   "at": "2026-12-24"
   },
   {
    "mfr": "_TZE20C1000000_9segdjw4",

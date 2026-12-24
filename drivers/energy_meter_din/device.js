@@ -21,6 +21,10 @@ const { ensureAndSet } = require('../../lib/helpers/LateCapability');
 // DP102 A [b1b2]/1000, DP103 W [b1b2]/10, DP113 kWh /100, DP105 °C (late capability, 0 manifest bytes).
 // WHY: the generic plug map read DP101-103 as power factor / alert settings and never showed V/A/W/kWh.
 const HOCH_RE = /^_tze(200|284)_hkdl5fmv$/i;
+// P3693: MoveSmart MS-JT-63 (_TZE204_lnsk1ead|TS0601, zhc movesmart.ts#L11 fd62d6d):
+// DP1 energy /100 kWh, DP6 phaseVariant3 (24-bit current/power), DP16 relay, DP10 fault,
+// DP18 meter_id, DP23 power_outage_memory, DP102/104/107/127/134 config/status (ignored).
+const MS_JT63_RE = /^_tze204_lnsk1ead$/i;
 const DIN1_SCALARS = {
   din1: { 1: { cap: 'meter_power', div: 100 }, 16: { cap: 'onoff', bool: true }, 103: { cap: 'measure_power', div: 1 }, 105: { cap: 'measure_frequency', div: 100 } },
   spm01gt: { 1: { cap: 'meter_power', div: 100 }, 32: { cap: 'measure_frequency', div: 100 } },
@@ -53,6 +57,17 @@ function decodeHoch(dp, raw) {
     return Number.isFinite(num) ? { cap: nm[0], value: num / nm[1] } : null;
   }
   return HOCH_IGNORED.has(dp) ? { cap: null } : null;
+}
+
+function decodeMsJt63Phase(raw) {
+  let buf = null;
+  if (Buffer.isBuffer(raw)) {buf = raw;} else if (typeof raw === 'string') {buf = Buffer.from(raw, 'base64');} else if (Array.isArray(raw)) {buf = Buffer.from(raw);}
+  if (!buf || buf.length < 8) {return null;}
+  return {
+    voltage: ((buf[0] << 8) | buf[1]) / 10,
+    current: ((buf[2] << 16) | (buf[3] << 8) | buf[4]) / 1000,
+    power: (buf[5] << 16) | (buf[6] << 8) | buf[7],
+  };
 }
 
 function decodeDin2Phase(raw) {
@@ -97,7 +112,7 @@ class EnergyMeterDinDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifie
   _dinVariant() {
     if (this._dinVar !== undefined) {return this._dinVar;}
     const mfr = String(this.getSetting?.('zb_manufacturer_name') || this.getStore?.()?.manufacturerName || this.getData?.()?.manufacturerName || '').trim();
-    this._dinVar = DIN2_RE.test(mfr) ? 'din2' : DIN1_RE.test(mfr) ? 'din1' : SPM01GT_RE.test(mfr) ? 'spm01gt' : HOCH_RE.test(mfr) ? 'hoch' : null;
+    this._dinVar = DIN2_RE.test(mfr) ? 'din2' : DIN1_RE.test(mfr) ? 'din1' : SPM01GT_RE.test(mfr) ? 'spm01gt' : HOCH_RE.test(mfr) ? 'hoch' : MS_JT63_RE.test(mfr) ? 'msjt63' : null;
     return this._dinVar;
   }
 
@@ -106,6 +121,7 @@ class EnergyMeterDinDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifie
     const v = this._dinVariant();
     if (v === 'din1' || v === 'spm01gt') {return this._handleDin1DP(v, Number(dpId), rawValue);}
     if (v === 'hoch') {return this._handleHochDP(Number(dpId), rawValue);}
+    if (v === 'msjt63') {return this._handleMsJt63DP(Number(dpId), rawValue);}
     return super._handleDP(dpId, rawValue);
   }
 
@@ -168,13 +184,30 @@ class EnergyMeterDinDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifie
     }
   }
 
+  _handleMsJt63DP(dp, raw) {
+    const num = typeof raw === 'number' ? raw : Buffer.isBuffer(raw) && raw.length <= 4 ? raw.readUIntBE(0, raw.length) : Number(raw);
+    if (dp === 1 && Number.isFinite(num) && num >= 0) {
+      this._din2Set('meter_power', num / 100);
+    } else if (dp === 6) {
+      const p = decodeMsJt63Phase(raw);
+      if (!p) {return;}
+      this._din2Set('measure_voltage', p.voltage);
+      this._din2Set('measure_current', p.current);
+      this._din2Set('measure_power', p.power);
+    } else if (dp === 16) {
+      this._din2Set('onoff', raw === true || num === 1);
+    } else {
+      this.log(`[EnergyMeterDin] MS-JT-63 DP${dp} ignored`);
+    }
+  }
+
   _din2Set(cap, value) {
     if (!this.hasCapability(cap)) {return;}
     Promise.resolve(this.safeSetCapabilityValue(cap, value)).catch(() => {});
   }
 
   async _setOnOff(value) {
-    if ((this._isDin2() || this._dinVariant() === 'din1') && this.tuyaEF00Manager) {
+    if ((this._isDin2() || this._dinVariant() === 'din1' || this._dinVariant() === 'msjt63') && this.tuyaEF00Manager) {
       return this.tuyaEF00Manager.sendDP(16, value ? 1 : 0, 'bool');
     }
     return super._setOnOff(value);
@@ -198,5 +231,6 @@ module.exports = EnergyMeterDinDevice;
 module.exports.decodeDin2Phase = decodeDin2Phase;
 module.exports.decodeDin1Phase = decodeDin1Phase;
 module.exports.decodeHoch = decodeHoch;
+module.exports.decodeMsJt63Phase = decodeMsJt63Phase;
 return module.exports;
 });
