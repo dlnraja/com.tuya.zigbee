@@ -3,30 +3,24 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "57d8bd7b19",
+    "sha": "2ca5b52319",
     "by": "github-actions[bot]",
-    "at": "2026-12-24T15:31:51.000Z",
-    "subject": "chore(ledger): Athom Test v9.0.1751 recorded [skip ci]"
+    "at": "2026-12-24T19:24:09.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
    },
-   "workflows_seen": 62,
-   "in_progress": 2,
-   "red": [
-    {
-     "workflow": "SSOT Couple Enrich",
-     "run_id": 51579591898,
-     "sha": "00b372a8b6",
-     "on_tip": false,
-     "created_at": "2026-12-24T11:54:28.000Z",
-     "event": "schedule",
-     "actor": "dlnraja",
-     "failed_job": "Commit ledger (gated)",
-     "failed_step": "Validate shape then commit"
-    }
-   ],
+   "workflows_seen": 55,
+   "in_progress": 1,
+   "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 8,
+    "noise_automation_commits": 7,
     "non_automation": [
+     {
+      "sha": "92522cf9d0",
+      "by": "github-actions[bot]",
+      "at": "2026-12-24T18:27:42.000Z",
+      "subject": "v9.0.1752: 479 drivers, 4421 FPs [skip ci]"
+     },
      {
       "sha": "27673546bd",
       "by": "github-actions[bot]",
@@ -44,31 +38,31 @@
       "by": "github-actions[bot]",
       "at": "2026-12-24T14:22:44.000Z",
       "subject": "fix(flow): P3688 map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermostat_m~"
-     },
-     {
-      "sha": "b6ea34304d",
-      "by": "github-actions[bot]",
-      "at": "2026-12-24T12:40:06.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
      }
     ],
-    "fresh_2h": false
+    "fresh_2h": true
    }
   },
   "stable-v5": {
    "tip": {
-    "sha": "bc9a939fcd",
+    "sha": "6f955062aa",
     "by": "github-actions[bot]",
-    "at": "2026-12-24T15:59:41.000Z",
-    "subject": "chore(version): v5.12.656 written back after Test [skip ci]"
+    "at": "2026-12-24T16:36:36.000Z",
+    "subject": "fix(flow): P3688 map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac th~"
    },
    "workflows_seen": 12,
-   "in_progress": 0,
+   "in_progress": 1,
    "red": [],
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 1,
     "non_automation": [
+     {
+      "sha": "6f955062aa",
+      "by": "github-actions[bot]",
+      "at": "2026-12-24T16:36:36.000Z",
+      "subject": "fix(flow): P3688 map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermostat_m~"
+     },
      {
       "sha": "fd0888e586",
       "by": "github-actions[bot]",
@@ -107,6 +101,36 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 51649000224,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-24T19:02:00.000Z"
+   },
+   {
+    "run_id": 51648999988,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "in_progress",
+    "conclusion": null,
+    "at": "2026-12-24T19:02:00.000Z"
+   },
+   {
+    "run_id": 51642005325,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-24T18:16:04.000Z"
+   },
    {
     "run_id": 51611601319,
     "workflow": "?? Auto-Fix + Publish Pipeline",
@@ -316,42 +340,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-23T22:38:57.000Z"
-   },
-   {
-    "run_id": 51410968334,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-23T18:48:19.000Z"
-   },
-   {
-    "run_id": 51410968401,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-23T18:48:19.000Z"
-   },
-   {
-    "run_id": 51410824521,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-23T18:47:36.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 11,
-   "auto_publish_success_24h": 11,
-   "other_master_publish_runs_24h": 12,
+   "auto_publish_runs_24h": 8,
+   "auto_publish_success_24h": 8,
+   "other_master_publish_runs_24h": 8,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -360,16 +354,16 @@
   }
  },
  "github": {
-  "since": "2026-12-24T12:42:09.301Z",
+  "since": "2026-12-24T17:53:38.733Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 852,
+    "number": 853,
     "pr": false,
     "new": true,
     "state": "open",
     "by": "github-actions[bot]",
-    "title": "Upstream watch digest",
+    "title": "[crash] cf37a4b19f (review)",
     "comments": 0
    }
   ],
@@ -377,15 +371,15 @@
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2372,
-  "last_posted_at": "2026-12-24T13:22:15.808Z",
-  "prev_highest": 2371,
+  "highest_post": 2373,
+  "last_posted_at": "2026-12-24T19:29:31.295Z",
+  "prev_highest": 2372,
   "new_since_prev": [
    {
-    "n": 2372,
-    "by": "Victor_Bicknese",
-    "at": "2026-12-24T13:22:15.808Z",
-    "reply_to": null,
+    "n": 2373,
+    "by": "Jocke_Wallen",
+    "at": "2026-12-24T19:29:31.295Z",
+    "reply_to": 2372,
     "mfrs": [],
     "pids": [],
     "models": [],
@@ -396,19 +390,6 @@
    }
   ],
   "recent": [
-   {
-    "n": 2364,
-    "by": "Peter_van_Werkhoven",
-    "at": "2026-12-22T16:39:20.377Z",
-    "reply_to": 2363,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 1,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
    {
     "n": 2366,
     "by": "dlnraja",
@@ -507,9 +488,22 @@
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2373,
+    "by": "Jocke_Wallen",
+    "at": "2026-12-24T19:29:31.295Z",
+    "reply_to": 2372,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-24T17:53:38.733Z"
+  "checked_before": "2026-12-24T19:37:33.260Z"
  },
  "athom": {
   "available": true,
@@ -529,11 +523,11 @@
    },
    "com.dlnraja.tuya.zigbee": {
     "latest": {
-     "id": 3826,
-     "version": "9.0.1751",
+     "id": 3827,
+     "version": "9.0.1752",
      "state": "test",
      "channel": null,
-     "at": "2026-12-24T15:26:09.904Z"
+     "at": "2026-12-24T18:27:13.154Z"
     },
     "failed": 0,
     "listed": 8,
@@ -541,11 +535,11 @@
    },
    "com.dlnraja.tuya.zigbee.stable": {
     "latest": {
-     "id": 529,
-     "version": "5.12.656",
-     "state": "test",
+     "id": 530,
+     "version": "5.12.657",
+     "state": "draft",
      "channel": null,
-     "at": "2026-12-24T15:59:30.793Z"
+     "at": "2026-12-24T19:21:29.483Z"
     },
     "failed": 0,
     "listed": 8,
@@ -567,13 +561,13 @@
    "stable-v5": "success"
   }
  },
- "generated_at": "2026-12-24T17:53:38.733Z",
+ "generated_at": "2026-12-24T19:37:33.260Z",
  "source": {
-  "run_id": "51638234513",
+  "run_id": "51654042698",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "57d8bd7b19",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51638234513",
+  "workflow_sha": "2ca5b52319",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51654042698",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -581,5 +575,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "cee7c828f1ea"
+ "content_hash": "227dfc16c452"
 }
