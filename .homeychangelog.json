@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.656": {
+  "5.12.657": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.656": {
+    "en": "Changed: preserve window.Homey global and add 5s ready fallback.",
+    "fr": "Modifié : preserve window.Homey global and add 5s ready fallback."
   },
   "5.12.655": {
     "en": "Fixed: sirens: allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850).",
