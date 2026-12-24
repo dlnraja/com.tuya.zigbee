@@ -616,7 +616,7 @@
   </div>
 
   <script type="text/javascript">
-    var Homey = null;
+    var Homey = (typeof window !== 'undefined' && window.Homey) ? window.Homey : null;
     var tuyaSecretConfigured = false;
     var smartThingsSecretConfigured = false;
     var __settingsBooted = false;
@@ -1148,6 +1148,7 @@
     }
     try { setTimeout(__trySettingsReadyFallback, 800); } catch (eSchedFb1) {}
     try { setTimeout(__trySettingsReadyFallback, 2500); } catch (eSchedFb2) {}
+    try { setTimeout(__trySettingsReadyFallback, 5000); } catch (eSchedFb3) {}
   </script>
 </body>
 </html>
