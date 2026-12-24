@@ -314,15 +314,34 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
     }, 5000);
   }
 
-  _updateWaterAlarm(moistureOverride = null) {
+  // WHY(P3687 / GH #850 @gorper): soil_warning_threshold min is 0 in driver.compose.json.
+  // Previous `|| 30` turned explicit 0 into 30, making it impossible to disable the red
+  // alarm_water tile warning. Treat explicit 0 as disabled (alarm = false) and accept
+  // thresholdOverride for immediate onSettings recalculation.
+  _updateWaterAlarm(moistureOverride = null, thresholdOverride = undefined) {
     if (this._destroyed) {return;}
     const moisture = typeof moistureOverride === 'number' && Number.isFinite(moistureOverride)
       ? moistureOverride
       : this.getCapabilityValue('measure_humidity.soil');
-    const threshold = this.getSetting('soil_warning_threshold') || 30;
+    const rawThreshold = thresholdOverride !== undefined
+      ? thresholdOverride
+      : this.getSetting('soil_warning_threshold');
+    const numThreshold = Number(rawThreshold);
+    const threshold = rawThreshold !== null && rawThreshold !== undefined && rawThreshold !== '' && Number.isFinite(numThreshold)
+      ? numThreshold
+      : 30;
     if (moisture !== null && this.hasCapability('alarm_water')) {
-      const alarm = moisture < threshold;
+      const alarm = threshold > 0 && moisture < threshold;
       this.safeSetCapabilityValue('alarm_water', alarm).catch(() => { });
+    }
+  }
+
+  async onSettings({ oldSettings, newSettings, changedKeys }) {
+    if (typeof super.onSettings === 'function') {
+      await super.onSettings({ oldSettings, newSettings, changedKeys });
+    }
+    if (Array.isArray(changedKeys) && changedKeys.includes('soil_warning_threshold')) {
+      this._updateWaterAlarm(null, newSettings?.soil_warning_threshold);
     }
   }
 
