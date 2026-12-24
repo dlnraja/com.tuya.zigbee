@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T13:02:32.301Z",
+ "updated": "2026-12-24T14:18:28.775Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -638,8 +638,8 @@
   },
   "autopilot-issue:850": {
    "status": "deferred",
-   "date": "2026-12-23",
-   "hash": "e720dc1558176675",
+   "date": "2026-12-24",
+   "hash": "db866e2965f1742b",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -657,8 +657,8 @@
    ],
    "counts": {
     "dps": 5,
-    "diag": 3,
-    "fixCommits": 1
+    "diag": 4,
+    "fixCommits": 2
    }
   },
   "autopilot-pr:579": {
@@ -60681,19 +60681,19 @@
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
-   "date": "2026-12-19",
-   "hash": "fd5692af993e21a2",
+   "date": "2026-12-24",
+   "hash": "f7c83179614d9532",
    "note": "run summary: 6 counter(s)",
    "by": "repo-autopilot",
    "counts": {
     "closed": 0,
     "merged": 0,
     "branchesDeleted": 0,
-    "issues": 8,
+    "issues": 9,
     "external": 0,
     "leadsAdded": 0
    },
-   "lastChangeRun": "50488449035"
+   "lastChangeRun": "51602417101"
   }
  }
 }
