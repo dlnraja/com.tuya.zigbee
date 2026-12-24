@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1750": {
+    "en": "Fixed: sirens. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : sirènes. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1749": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1748": {
     "en": "Changed: raise self-improve job timeout to 60 min."
@@ -965,8 +968,5 @@
   },
   "9.0.1731": {
     "en": "Fixed: general reliability (TS0203). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1730": {
-    "en": "Fixed: general reliability (TS011F). Behind the scenes: tests and publishing checks."
   }
 }

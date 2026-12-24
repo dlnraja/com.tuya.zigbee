@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1748] - 2026-12-24
+## [9.0.1749] - 2026-12-24
+
+Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).
+---
+
+ [9.0.1748] - 2026-12-24
 
 Changed: raise self-improve job timeout to 60 min.
 ---
