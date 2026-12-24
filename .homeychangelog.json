@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1748": {
+    "en": "Changed: raise self-improve job timeout to 60 min.",
+    "fr": "Modifié : raise self-improve job timeout to 60 min."
+  },
   "9.0.1747": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1746": {
     "en": "Fixed: memory and timers and lights and dimmers & Flow cards. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks."
@@ -965,8 +968,5 @@
   },
   "9.0.1729": {
     "en": "Fixed: thermostats & curtains and blinds (ZG-204ZV, TS0222). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1728": {
-    "en": "Fixed: lights and dimmers, memory and timers (TS0501B), Flow cards and crash fixes. Plus 6 other changes in the app core. Behind the scenes: tests and publishing checks."
   }
 }
