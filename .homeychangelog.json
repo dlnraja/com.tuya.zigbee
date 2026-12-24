@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.655": {
+  "5.12.656": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.655": {
+    "en": "Fixed: sirens: allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850).",
+    "fr": "Corrigé : sirènes : allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850)."
   },
   "5.12.654": {
     "en": "Fixed: memory and timers: remove globalThis.setTimeout fallback in TuyaZigBeeLightDevice using wait (P3682c).",
