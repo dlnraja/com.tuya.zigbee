@@ -126,7 +126,7 @@ describe('P3681 soil_sensor _TZE204_myd45weu DP3 pass-through & live water alarm
     const src = fs.readFileSync(path.join(ROOT, 'drivers', 'soil_sensor', 'device.js'), 'utf8');
     assert.ok(src.includes('if (this._soilInference && this.isAao3yzhsVariant)'), 'validateMoisture must be gated by isAao3yzhsVariant');
     assert.ok(src.includes('this._updateWaterAlarm(validatedMoisture);'), '_updateWaterAlarm must receive validatedMoisture');
-    assert.ok(src.includes('_updateWaterAlarm(moistureOverride)'), '_updateWaterAlarm must accept moistureOverride');
+    assert.ok(/_updateWaterAlarm\(moistureOverride\b/.test(src), '_updateWaterAlarm must accept moistureOverride');
     assert.ok(src.includes('if (this.isAao3yzhsVariant)'), 'resyncMoisture must also be guarded by isAao3yzhsVariant');
   });
 });
