@@ -23,7 +23,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'data', 'ssot', 'couple-sources.json');
 const arg = (n) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || '').split('=').slice(1).join('=') || null;
-const ID_RE = /^_T[A-Z0-9]{2,5}_[A-Za-z0-9]{4,16}$/;
+const ID_RE = /^_T[A-Z0-9]{2,16}_[A-Za-z0-9]{4,16}$/;
 const PID_RE = /^[A-Za-z0-9_\-]{3,24}$/;
 
 const Z2M_URL = 'https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts';
