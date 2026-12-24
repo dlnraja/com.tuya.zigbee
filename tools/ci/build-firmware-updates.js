@@ -254,7 +254,16 @@ function tightProductIds(entry, driverPids, fileName, img) {
 async function main() {
   const ssot = loadSsot();
   const indexUrl = ssot.sources?.primary?.url || INDEX_URL;
-  let index = JSON.parse(await get(indexUrl));
+  let index;
+  try {
+    index = JSON.parse(await get(indexUrl));
+  } catch (err) {
+    // R9: workflows tolerate a missing source. A network/SSL failure fetching the
+    // OTA index must not redden CI; report an explicit empty dry-run instead.
+    console.warn(`[firmware-updates] primary index unavailable, skipping: ${err.message}`);
+    console.log(`[firmware-updates] mode=${APPLY ? 'APPLY' : 'DRY-RUN'} | drivers: 0 | skipped: 0`);
+    return;
+  }
   // P2544: merge complementary OEM-safe indexes (union by mfrCode+imageType+fileVersion+url)
   const complementary = Array.isArray(ssot.sources?.complementaryIndexes)
     ? ssot.sources.complementaryIndexes
