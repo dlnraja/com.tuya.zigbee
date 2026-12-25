@@ -1,5 +1,6 @@
 'use strict';
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class HybridLightSensorDriver extends ZigBeeDriver {
   async onInit() {
@@ -16,7 +17,7 @@ class HybridLightSensorDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -27,7 +28,7 @@ class HybridLightSensorDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -39,7 +40,7 @@ class HybridLightSensorDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const brightness = args.brightness / 100;
-          await args.device['setCapabilityValue']('dim', brightness).catch(() => {});
+          await setActuatorCapability(args.device, 'dim', brightness).catch(() => {});
           return true;
         });
       }

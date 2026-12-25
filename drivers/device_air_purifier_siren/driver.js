@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 /**
  * v5.5.569: CRITICAL FIX - Flow card run listeners were missing
@@ -76,10 +77,10 @@ class TuyaSirenDriver extends ZigBeeDriver {
           this.log('[FLOW] Action: Turning siren ON');
           try {
             if (device.hasCapability('onoff')) {
-              await device.setCapabilityValue('onoff', true);
+              await setActuatorCapability(device, 'onoff', true);
             }
             if (device.hasCapability('alarm_generic')) {
-              await device.setCapabilityValue('alarm_generic', true);
+              await setActuatorCapability(device, 'alarm_generic', true);
             }
             return true;
           } catch (err) {
@@ -111,10 +112,10 @@ class TuyaSirenDriver extends ZigBeeDriver {
           this.log('[FLOW] Action: Turning siren OFF');
           try {
             if (device.hasCapability('onoff')) {
-              await device.setCapabilityValue('onoff', false);
+              await setActuatorCapability(device, 'onoff', false);
             }
             if (device.hasCapability('alarm_generic')) {
-              await device.setCapabilityValue('alarm_generic', false);
+              await setActuatorCapability(device, 'alarm_generic', false);
             }
             return true;
           } catch (err) {

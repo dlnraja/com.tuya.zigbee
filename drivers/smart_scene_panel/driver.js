@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class SmartScenePanelDriver extends ZigBeeDriver {
   async onInit() {
@@ -12,11 +13,7 @@ class SmartScenePanelDriver extends ZigBeeDriver {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = !!(args.value ?? args.state ?? args.onoff);
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff', v).catch(() => {});
           return true;
         });
       }
@@ -28,11 +25,7 @@ class SmartScenePanelDriver extends ZigBeeDriver {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = !!(args.value ?? args.state ?? args.onoff);
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff.2', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff.2', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff.2', v).catch(() => {});
           return true;
         });
       }
@@ -44,11 +37,7 @@ class SmartScenePanelDriver extends ZigBeeDriver {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = !!(args.value ?? args.state ?? args.onoff);
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff.3', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff.3', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff.3', v).catch(() => {});
           return true;
         });
       }
@@ -60,11 +49,7 @@ class SmartScenePanelDriver extends ZigBeeDriver {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = !!(args.value ?? args.state ?? args.onoff);
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff.4', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff.4', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff.4', v).catch(() => {});
           return true;
         });
       }

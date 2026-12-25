@@ -1,6 +1,7 @@
 'use strict';
 
 const { safeMultiply } = require('../../lib/utils/tuyaUtils.js');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 const { ZigBeeDriver } = require('homey-zigbeedriver');
 
 class PlugSmartDriver extends ZigBeeDriver {
@@ -53,7 +54,7 @@ class PlugSmartDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -64,7 +65,7 @@ class PlugSmartDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -75,7 +76,7 @@ class PlugSmartDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -86,7 +87,7 @@ class PlugSmartDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -109,7 +110,7 @@ class PlugSmartDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }

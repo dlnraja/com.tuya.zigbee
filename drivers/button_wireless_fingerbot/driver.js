@@ -1,5 +1,6 @@
 'use strict';
 const { safeFlowCard } = require('../../lib/flow/FlowCardPresence'); // P3068: undeclared legacy ids -> logged-once no-op
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
 
@@ -54,7 +55,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -65,7 +66,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -77,7 +78,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const current = args.device.getCapabilityValue('onoff');
-          await args.device['setCapabilityValue']('onoff', !current).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', !current).catch(() => {});
           return true;
         });
       }

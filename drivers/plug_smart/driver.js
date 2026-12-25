@@ -1,6 +1,7 @@
 'use strict';
 
 const { safeMultiply } = require('../../lib/utils/tuyaUtils.js');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 const { ZigBeeDriver } = require('homey-zigbeedriver');
 
 class PlugSmartDriver extends ZigBeeDriver {
@@ -13,11 +14,7 @@ async onInit() {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = !args.device.getCapabilityValue('onoff');
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff', v).catch(() => {});
           return true;
         });
       }
@@ -50,7 +47,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -61,7 +58,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -72,7 +69,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -83,7 +80,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -106,7 +103,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -119,7 +116,7 @@ async onInit() {
           if (!args.device) {return false;}
           const validValues = ['off', 'on', 'previous'];
           const behavior = validValues.includes(args.behavior) ? args.behavior : 'previous';
-          await args.device.setCapabilityValue('power_on_behavior', behavior).catch(() => {});
+          await setActuatorCapability(args.device, 'power_on_behavior', behavior).catch(() => {});
           this.log('[FLOW] Action set_power_on_behavior triggered:', behavior);
           return true;
         });

@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 /**
  * v7.5.50: USB 2-Port Relay & Zigbee Repeater Driver
@@ -49,7 +50,7 @@ class SwitchUsbDongleDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
         this.log('[FLOW] [OK] switch_usb_dongle_turn_on_port1');
@@ -64,7 +65,7 @@ class SwitchUsbDongleDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
         this.log('[FLOW] [OK] switch_usb_dongle_turn_off_port1');
@@ -79,7 +80,7 @@ class SwitchUsbDongleDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('onoff.l2', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff.l2', true).catch(() => {});
           return true;
         });
         this.log('[FLOW] [OK] switch_usb_dongle_turn_on_port2');
@@ -94,7 +95,7 @@ class SwitchUsbDongleDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('onoff.l2', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff.l2', false).catch(() => {});
           return true;
         });
         this.log('[FLOW] [OK] switch_usb_dongle_turn_off_port2');
@@ -110,7 +111,7 @@ class SwitchUsbDongleDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = args.device.getCapabilityValue('onoff');
-          await args.device.setCapabilityValue('onoff', !v).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', !v).catch(() => {});
           return true;
         });
         this.log('[FLOW] [OK] switch_usb_dongle_toggle_port1');
@@ -126,7 +127,7 @@ class SwitchUsbDongleDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = args.device.getCapabilityValue('onoff.l2');
-          await args.device.setCapabilityValue('onoff.l2', !v).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff.l2', !v).catch(() => {});
           return true;
         });
         this.log('[FLOW] [OK] switch_usb_dongle_toggle_port2');

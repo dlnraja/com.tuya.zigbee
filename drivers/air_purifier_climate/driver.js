@@ -1,5 +1,6 @@
 'use strict';
 const { safeParse } = require('../../lib/utils/tuyaUtils.js');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
 
@@ -39,7 +40,7 @@ class AirPurifierDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('dim', args.speed * 100);
+          await setActuatorCapability(args.device, 'dim', Number(args.speed) > 1 ? Number(args.speed) / 100 : Number(args.speed));
           return true;
         });
       }
@@ -68,7 +69,7 @@ class AirPurifierDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', !args.device.getCapabilityValue('onoff'));
+          await setActuatorCapability(args.device, 'onoff', !args.device.getCapabilityValue('onoff'));
           return true;
         });
       }
@@ -77,7 +78,7 @@ class AirPurifierDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('dim', args.brightness * 100);
+          await setActuatorCapability(args.device, 'dim', Number(args.brightness) > 1 ? Number(args.brightness) / 100 : Number(args.brightness));
           return true;
         });
       }

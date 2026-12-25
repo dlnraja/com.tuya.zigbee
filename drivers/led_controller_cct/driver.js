@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class LedControllerCctDriver extends ZigBeeDriver {
   /**
@@ -34,11 +35,7 @@ async onInit() {
       if (__card) {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff', true).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff', true).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -49,11 +46,7 @@ async onInit() {
       if (__card) {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff', false).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff', false).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -65,11 +58,7 @@ async onInit() {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = !args.device.getCapabilityValue('onoff');
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff', v).catch(() => {});
           return true;
         });
       }
@@ -82,11 +71,7 @@ async onInit() {
           if (!args.device) {return false;}
           const raw = args.temperature ?? args.brightness ?? args.dim ?? args.value ?? args.speed;
           if (raw === undefined) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('dim', raw).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('dim', raw).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'dim', (() => { const n = Number(raw); return Number.isFinite(n) ? Math.max(0, Math.min(1, n > 1 ? n / 100 : n)) : 0; })()).catch(() => {});
           return true;
         });
       }
