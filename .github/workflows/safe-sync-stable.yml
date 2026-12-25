@@ -6,7 +6,7 @@
 #   posting stays off or ledger-gated.
 # <<< about
 # Safe Sync master → stable-v5 (P52)
-# Triggers: cron: 25 4 * * * + workflow_dispatch | Secrets: GITHUB_TOKEN only
+# Triggers: cron: 29 4 * * * + workflow_dispatch | Secrets: GITHUB_TOKEN only
 # Doc header added 2026-07-29 (workflows genealogy enrichment).
 
 name: Safe Sync master → stable-v5 (P52)
@@ -20,7 +20,7 @@ on:
   schedule:
     # Daily at 04:25 UTC (after the auto-fix-all bot at 03:00; staggered
     # 2026-07-29: was 04:00, collided with activity-monitor + publish-self-heal)
-    - cron: '25 4 * * *'
+    - cron: '29 4 * * *'
   workflow_dispatch:
 
 permissions:

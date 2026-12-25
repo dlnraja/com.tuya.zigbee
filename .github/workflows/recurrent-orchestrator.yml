@@ -6,7 +6,7 @@
 #   posting stays off or ledger-gated.
 # <<< about
 # Recurrent Orchestrator (P32)
-# Triggers: cron: 30 3 * * * + workflow_dispatch | Secrets: GITHUB_TOKEN only
+# Triggers: cron: 37 3 * * * + workflow_dispatch | Secrets: GITHUB_TOKEN only
 # Doc header added 2026-07-29 (workflows genealogy enrichment).
 
 defaults:
@@ -34,7 +34,7 @@ name: Recurrent Orchestrator (P32)
 on:
   schedule:
     # Daily at 03:30 UTC (after shadow-mode at 03:00, before temporal at 06:00)
-    - cron: '30 3 * * *'
+    - cron: '37 3 * * *'
   workflow_dispatch:
     inputs:
       use_ai:
