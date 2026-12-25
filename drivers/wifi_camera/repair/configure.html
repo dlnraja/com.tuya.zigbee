@@ -25,7 +25,8 @@ small{color:#666}
 var H;
 function show(id,t){var e=document.getElementById(id);e.textContent=t;e.style.display='block';}
 function hide(){document.getElementById('err').style.display='none';document.getElementById('ok').style.display='none';}
-function onHomeyReady(Homey){
+var _booted=false;
+function _bootHomey(Homey){if(_booted||!Homey)return;_booted=true;
   H=Homey; Homey.ready();
   document.getElementById('save').onclick=function(){
     hide();
@@ -44,5 +45,7 @@ function onHomeyReady(Homey){
     });
   };
 }
+function onHomeyReady(Homey){_bootHomey(Homey);}
+if(typeof Homey!=='undefined'){_bootHomey(Homey);}else{document.addEventListener('DOMContentLoaded',function(){if(typeof Homey!=='undefined')_bootHomey(Homey);});}
 </script>
 </body></html>

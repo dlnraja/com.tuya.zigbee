@@ -38,7 +38,7 @@ class RainSensorDevice extends UnifiedSensorBase {
     const mfr = typeof this.getSetting === 'function' ? this.getSetting('zb_manufacturer_name') || '' : '';
 
     // -- TS0601 HOBEIAN variants (ZG-223Z) --
-    if (containsCI(mfr, 'u6x1zyv2') || containsCI(mfr, 'jsaqgakf') || containsCI(mfr, '2pddnnrk') || containsCI(mfr, 'gt1gge3x')) {
+    if (containsCI(mfr, 'u6x1zyv2') || containsCI(mfr, 'HYSYIOT') || containsCI(mfr, 'jsaqgakf') || containsCI(mfr, '2pddnnrk') || containsCI(mfr, 'gt1gge3x')) {
       // gt1gge3x: Z2M ZG-223Z sibling (Koenkk/zigbee-herdsman-converters PR #13340, jomders, 2026-10-01)
       return {
         1: { capability: 'alarm_water', transform: (v) => v !== 0 && v !== '0' && v !== false && v !== 'false' && v !== 'normal' },

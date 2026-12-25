@@ -34,7 +34,8 @@ input:focus,select:focus{border-color:#00E6A0;outline:none;box-shadow:0 0 0 2px 
 var H,done=false;
 function show(id,msg){var e=document.getElementById(id);e.textContent=msg;e.style.display='block';}
 function hide(id){document.getElementById(id).style.display='none';}
-function onHomeyReady(Homey){
+var _booted=false;
+function _bootHomey(Homey){if(_booted||!Homey)return;_booted=true;
   H=Homey;Homey.ready();
   Homey.on('nextView',function(){
     if(done)return;
@@ -51,5 +52,7 @@ function onHomeyReady(Homey){
     });
   });
 }
+function onHomeyReady(Homey){_bootHomey(Homey);}
+if(typeof Homey!=='undefined'){_bootHomey(Homey);}else{document.addEventListener('DOMContentLoaded',function(){if(typeof Homey!=='undefined')_bootHomey(Homey);});}
 </script>
 </body></html>

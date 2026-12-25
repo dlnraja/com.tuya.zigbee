@@ -292,7 +292,8 @@
     let selectedBrand = '';
     let allBrands = [];
 
-    function onHomeyReady(Homey) {
+    var _booted=false;
+    function _bootHomey(Homey){if(_booted||!Homey)return;_booted=true;
         window.Homey = Homey;
         Homey.ready();
         
@@ -428,6 +429,8 @@
     function goBack(id) {
         switchScreen(id);
     }
+    function onHomeyReady(Homey){_bootHomey(Homey);}
+    if(typeof Homey!=='undefined'){_bootHomey(Homey);}else{document.addEventListener('DOMContentLoaded',function(){if(typeof Homey!=='undefined')_bootHomey(Homey);});}
 </script>
 </body>
 </html>
