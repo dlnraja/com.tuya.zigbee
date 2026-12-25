@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.344": {
+    "en": "Fixed: smart plugs & climate sensors (TS0002).",
+    "fr": "Corrigé : prises connectées & capteurs d'ambiance (TS0002)."
+  },
   "1.0.343": {
     "en": "Fixed: motion sensors and sirens: map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos...; allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3688, P3687, #850).",
     "fr": "Corrigé : détecteurs de mouvement et sirènes : map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos...; allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3688, P3687, #850)."
