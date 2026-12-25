@@ -3,7 +3,7 @@
 // first. JSON.parse is not replaced. A parse Homey does before app.js
 // cannot appear here.
 
-const { describe, it } = require('node:test');
+const { describe, it } = require('../_support/dual-runner');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
