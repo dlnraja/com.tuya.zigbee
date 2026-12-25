@@ -1614,6 +1614,78 @@
         "git_history": "P3647/P3648 in-place replacement precedent for stable-v5 byte budget",
         "sibling_pids": "_TZ3000_26fmupbb|TS0203, _tz3000_26fmupbb|TS0203, _TZ3000_26FMUPBB|TS0203"
       }
+    },
+    {
+      "couple": "_TZ3000_qaa59zqd|TS0002",
+      "driver": "button_wireless_2",
+      "pr": "P3691",
+      "verdict": "Moved from button_wireless_2 to switch_2gang (Moes ZM-104B-M 2-gang switch module, mains, endpoints l1/l2; wrong class on a battery button driver, dual couple)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0002_basic, whitelabel Moes ZM-104B-M)",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352 (Seba Moes 2-channel switch)",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZ3000_qaa59zqd|TS0002 only attested"
+      }
+    },
+    {
+      "couple": "_tz3000_qaa59zqd|TS0002",
+      "driver": "button_wireless_2",
+      "pr": "P3691",
+      "verdict": "Moved from button_wireless_2 to switch_2gang (Moes ZM-104B-M 2-gang switch module, mains, endpoints l1/l2; wrong class on a battery button driver, dual couple)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0002_basic, whitelabel Moes ZM-104B-M)",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352 (Seba Moes 2-channel switch)",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZ3000_qaa59zqd|TS0002 only attested"
+      }
+    },
+    {
+      "couple": "_TZ3000_QAA59ZQD|TS0002",
+      "driver": "button_wireless_2",
+      "pr": "P3691",
+      "verdict": "Moved from button_wireless_2 to switch_2gang (Moes ZM-104B-M 2-gang switch module, mains, endpoints l1/l2; wrong class on a battery button driver, dual couple)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0002_basic, whitelabel Moes ZM-104B-M)",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352 (Seba Moes 2-channel switch)",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZ3000_qaa59zqd|TS0002 only attested"
+      }
+    },
+    {
+      "couple": "_tz3000_QAA59ZQD|TS0002",
+      "driver": "button_wireless_2",
+      "pr": "P3691",
+      "verdict": "Moved from button_wireless_2 to switch_2gang (Moes ZM-104B-M 2-gang switch module, mains, endpoints l1/l2; wrong class on a battery button driver, dual couple)",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/tuya.ts (TS0002_basic, whitelabel Moes ZM-104B-M)",
+        "zha": "not checked",
+        "deconz": "not checked",
+        "blakadder": "not checked",
+        "hubitat": "not checked",
+        "johan": "not checked",
+        "forum": "https://community.homey.app/t/140352 (Seba Moes 2-channel switch)",
+        "diags": "none",
+        "git_history": "bulk import onto button_wireless_2",
+        "sibling_pids": "_TZ3000_qaa59zqd|TS0002 only attested"
+      }
     }
   ]
 }
