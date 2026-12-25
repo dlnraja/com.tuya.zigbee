@@ -117,7 +117,8 @@
     let senderTransport = null;
     let senders = [];
 
-    function onHomeyReady(Homey) {
+    var _booted=false;
+    function _bootHomey(Homey){if(_booted||!Homey)return;_booted=true;
       HomeyApi = Homey;
       Homey.ready();
       Homey.emit('list_senders', {}, function(err, list) {
@@ -287,6 +288,8 @@
         else HomeyApi.alert('Stored' + (sendAfter ? ' and sent' : ''));
       });
     }
-  </script>
+      function onHomeyReady(Homey){_bootHomey(Homey);}
+    if(typeof Homey!=='undefined'){_bootHomey(Homey);}else{document.addEventListener('DOMContentLoaded',function(){if(typeof Homey!=='undefined')_bootHomey(Homey);});}
+</script>
 </body>
 </html>

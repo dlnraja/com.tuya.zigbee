@@ -199,7 +199,9 @@ Get these from <b>tinytuya wizard</b>, browser extension, or iot.tuya.com API Ex
 </div>
 
 <script>
-var H,done=false,savedSecret=false;
+var H,done=false,savedSecret=false,_booted=false;
+function getH(){if(!H&&typeof Homey!=='undefined')H=Homey;return H;}
+function _emitSafe(evt,payload,cb,onFail){var h=getH();if(!h||typeof h.emit!=='function'){var e=new Error('Homey pairing bridge unavailable. Please close and reopen Add Device.');if(onFail)onFail(e);else if(cb)cb(e);return;}try{h.emit(evt,payload,cb);}catch(ex){if(onFail)onFail(ex);else if(cb)cb(ex);}}
 function manualPayload(){return {device_id:document.getElementById('m_did').value.trim(),local_key:document.getElementById('m_lk').value.trim(),ip:document.getElementById('m_ip').value.trim(),name:document.getElementById('m_name').value.trim(),protocol_version:document.getElementById('m_pv').value,force:!!(document.getElementById('m_force')&&document.getElementById('m_force').checked)}}
 function doManual(){
   hide('man-err');
@@ -207,21 +209,21 @@ function doManual(){
   if(!p.device_id||!p.local_key){show('man-err','Device ID and Local Key required');return}
   if(p.local_key.length<8){show('man-err','Local Key too short (need 16 ascii or 32 hex)');return}
   spin('btn-man');
-  H.emit('configure',p,function(err){
+  _emitSafe('configure',p,function(err){
     unspin('btn-man');
     if(err){show('man-err',(err.message||String(err)));return}
     done=true;goList();
-  });
+  },function(err){unspin('btn-man');show('man-err',(err.message||String(err)));});
 }
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.pnl').forEach(function(p){p.classList.remove('active')});t.classList.add('active');document.getElementById('p-'+t.dataset.t).classList.add('active')})});
 function hide(id){document.getElementById(id).style.display='none'}
 function show(id,msg){var e=document.getElementById(id);e.textContent=msg;e.style.display='block'}
 function showHtml(id,html){var e=document.getElementById(id);e.innerHTML=html;e.style.display='block'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function doTinytuyaImport(){var ok=document.getElementById('tt-ok'),er=document.getElementById('tt-err');ok.textContent='';er.textContent='';var t=(document.getElementById('tt_json').value||'').trim();if(!t){er.textContent='Paste devices.json / snapshot.json first';return}Homey.emit('tinytuya_import',{text:t},function(err,list){if(err){er.textContent=(err&&err.message)||String(err);return}var n=(list&&list.length)||0;if(!n){er.textContent='No device with a local key found';return}ok.textContent=n+' device(s) ready';goList()})}
-function _goListNow(){try{if(H&&typeof H.showView==='function'){H.showView('list_devices')}}catch(e){}}
+function doTinytuyaImport(){var ok=document.getElementById('tt-ok'),er=document.getElementById('tt-err');ok.textContent='';er.textContent='';var t=(document.getElementById('tt_json').value||'').trim();if(!t){er.textContent='Paste devices.json / snapshot.json first';return}try{if(typeof Homey==='undefined'||typeof Homey.emit!=='function'){er.textContent='Homey pairing bridge unavailable.';return;}Homey.emit('tinytuya_import',{text:t},function(err,list){if(err){er.textContent=(err&&err.message)||String(err);return}var n=(list&&list.length)||0;if(!n){er.textContent='No device with a local key found';return}ok.textContent=n+' device(s) ready';goList()})}catch(e){er.textContent=(e&&e.message)||String(e);}}
+function _goListNow(){try{var h=getH();if(h&&typeof h.showView==='function'){h.showView('list_devices')}}catch(e){}}
 /* P2956: optional driver hint (forum 154077 #526/#527). Any error or no hint = go on as before. */
-function goList(){var gone=false;function go(){if(!gone){gone=true;_goListNow()}}var t=setTimeout(go,1500);try{Homey.emit('suggest_driver',{},function(err,r){if(err||!r||!r.hints||!r.hints.length){clearTimeout(t);go();return}clearTimeout(t);var el=document.getElementById('drv-hint');if(!el){el=document.createElement('div');el.id='drv-hint';el.style.cssText='margin:8px 0;padding:8px;border-radius:6px;background:#fff7e0;color:#664d00;font-size:13px';document.body.insertBefore(el,document.body.firstChild)}el.textContent='Tip: '+r.hints.slice(0,3).map(function(h){return h.name+' looks like '+h.suggested}).join('; ')+'. You can also add it with that driver.';setTimeout(go,3500)})}catch(e){clearTimeout(t);go()}}
+function goList(){var gone=false;function go(){if(!gone){gone=true;_goListNow()}}var t=setTimeout(go,1500);try{(getH()||Homey).emit('suggest_driver',{},function(err,r){if(err||!r||!r.hints||!r.hints.length){clearTimeout(t);go();return}clearTimeout(t);var el=document.getElementById('drv-hint');if(!el){el=document.createElement('div');el.id='drv-hint';el.style.cssText='margin:8px 0;padding:8px;border-radius:6px;background:#fff7e0;color:#664d00;font-size:13px';document.body.insertBefore(el,document.body.firstChild)}el.textContent='Tip: '+r.hints.slice(0,3).map(function(h){return h.name+' looks like '+h.suggested}).join('; ')+'. You can also add it with that driver.';setTimeout(go,3500)})}catch(e){clearTimeout(t);go()}}
 function spin(id){var b=document.getElementById(id);b.disabled=true;b.dataset.orig=b.innerHTML;b.innerHTML='<span class="sp"></span>Scanning...'}
 function unspin(id){var b=document.getElementById(id);b.disabled=false;b.innerHTML=b.dataset.orig||'Scan'}
 
@@ -229,7 +231,7 @@ function doAutoPair(){
   hide('auto-err');hide('auto-ok');
   var btn=document.getElementById('btn-auto');
   btn.disabled=true;btn.innerHTML='<span class="sp"></span>Pairing in progress…';
-  H.emit('one_click_auto_pair',{},function(err,r){
+  _emitSafe('one_click_auto_pair',{},function(err,r){
     btn.disabled=false;btn.innerHTML='⚡ Pair all my devices automatically';
     if(err){show('auto-err',err.message||String(err));return}
     if(!r||!r.success){
@@ -244,7 +246,7 @@ function doAutoPair(){
     done=true;
     show('auto-ok','✅ '+r.count+' device(s) ready! Click Next to finish.');
     goList();
-  });
+  },function(err){btn.disabled=false;btn.innerHTML='⚡ Pair all my devices automatically';show('auto-err',err.message||String(err));});
 }
 
 function doEasy(){
@@ -255,13 +257,13 @@ function doEasy(){
   hide('ez-err');hide('ez-ok');
   if(!em||!pw){show('ez-err','Email or phone + password required');return}
   spin('btn-ez');
-  H.emit('login',{mode:'simple',email:em,username:em,password:pw,countryCode:cc,schema:schema,region:reg,autoRegion:autoReg},function(err,r){
+  _emitSafe('login',{mode:'simple',email:em,username:em,password:pw,countryCode:cc,schema:schema,region:reg,autoRegion:autoReg},function(err,r){
     unspin('btn-ez');
     if(err){show('ez-err',err.message||String(err));return}
     if(r&&r.success===false){show('ez-err',r.error||'Login failed');return}
     var extra=r.region?(' (region '+r.region+')'):'';
     done=true;show('ez-ok',(r.count||0)+' devices found'+extra+'! Click Next to select.');
-  });
+  },function(err){unspin('btn-ez');show('ez-err',err.message||String(err));});
 }
 
 function doSmartLife(){
@@ -331,18 +333,18 @@ function doIoT(){
   hide('iot-err');hide('iot-ok');
   if(!aid||(!as&&!savedSecret)){show('iot-err','Access ID and Secret required');return}
   spin('btn-iot');
-  H.emit('login',{mode:'cloud',accessId:aid,accessSecret:as,region:reg},function(err,r){
+  _emitSafe('login',{mode:'cloud',accessId:aid,accessSecret:as,region:reg},function(err,r){
     unspin('btn-iot');
     if(err){show('iot-err',err.message||String(err));return}
     if(r&&r.success===false){show('iot-err',r.error||'Login failed');return}
     done=true;show('iot-ok',(r.count||0)+' devices found! Click Next to select.');
-  });
+  },function(err){unspin('btn-iot');show('iot-err',err.message||String(err));});
 }
 
 function doLanScan(){
   hide('lan-err');hide('lan-ok');
   spin('btn-lan');
-  H.emit('max_discover',{},function(err,r){
+  _emitSafe('max_discover',{},function(err,r){
     unspin('btn-lan');
     if(err){show('lan-err',err.message||String(err));return}
     if(!r||r.success===false){show('lan-err',(r&&r.error)||'LAN scan failed');return}
@@ -375,12 +377,14 @@ function doLanScan(){
     }
     var msg='Found <b>'+(st.total||devices.length)+'</b> (UDP '+(st.udp||0)+' / TCP '+(st.tcpOpen||0)+' / mDNS '+(st.mdns||0)+'). Pick an IP or paste local_key then Next.';
     show('lan-ok',msg);
-  });
+  },function(err){unspin('btn-lan');show('lan-err',err.message||String(err));});
 }
 
-function onHomeyReady(Homey){
+function _bootHomey(Homey){
+  if(_booted||!Homey)return;
+  _booted=true;
   H=Homey;
-  Homey.ready();
+  if(typeof Homey.ready==='function'){try{Homey.ready();}catch(e){}}
   Homey.emit('getSavedCredentials',{},function(err,r){
     if(!err&&r){savedSecret=!!r.hasSecret}
     if(!err&&r&&r.hasSaved){
@@ -400,5 +404,7 @@ function onHomeyReady(Homey){
     H.emit('configure',manualPayload(),function(err){if(err){show('man-err',err.message||String(err))}else{done=true}});
   });
 }
+function onHomeyReady(Homey){_bootHomey(Homey);}
+if(typeof Homey!=='undefined'){_bootHomey(Homey);}else{document.addEventListener('DOMContentLoaded',function(){if(typeof Homey!=='undefined')_bootHomey(Homey);});}
 </script>
 </body></html>

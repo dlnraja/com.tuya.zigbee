@@ -40,7 +40,8 @@ function status(){
     el.textContent=t;
   });
 }
-function onHomeyReady(Homey){
+var _booted=false;
+function _bootHomey(Homey){if(_booted||!Homey)return;_booted=true;
   H=Homey; Homey.ready(); status();
   document.getElementById('probe').onclick=function(){
     hide(); show('ok','Searching (up to 8 s)…');
@@ -67,5 +68,7 @@ function onHomeyReady(Homey){
     });
   };
 }
+function onHomeyReady(Homey){_bootHomey(Homey);}
+if(typeof Homey!=='undefined'){_bootHomey(Homey);}else{document.addEventListener('DOMContentLoaded',function(){if(typeof Homey!=='undefined')_bootHomey(Homey);});}
 </script>
 </body></html>
