@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.660": {
+  "5.12.661": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.660": {
+    "en": "Changed: bespoke Tuya Unified Stable store artwork, shield icon, and 100% aligned driver icons.",
+    "fr": "Modifié : bespoke Tuya Unified Stable store artwork, shield icon, and 100% aligned driver icons."
   },
   "5.12.659": {
     "en": "Changed: use safeSetCapabilityValue only.",
