@@ -3,20 +3,20 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "1be865af8a",
-    "by": "dlnraja",
-    "at": "2026-12-25T17:08:49.000Z",
-    "subject": "fix(settings): P3694 close unclosed P3578 tag in settings/index.html (forum #2372, +test)"
+    "sha": "a86ba061b7",
+    "by": "github-actions[bot]",
+    "at": "2026-12-25T18:51:44.000Z",
+    "subject": "fix(P3698): PhysicalButtonMixin echo helper (Node 22 green), WiFi/IR SDK3 auto-boot (#2375), HYSYIO~"
    },
-   "workflows_seen": 34,
-   "in_progress": 3,
+   "workflows_seen": 28,
+   "in_progress": 2,
    "red": [
     {
      "workflow": "Node 22 runtime tests",
-     "run_id": 51821780038,
-     "sha": "1be865af8a",
+     "run_id": 51832363281,
+     "sha": "a86ba061b7",
      "on_tip": true,
-     "created_at": "2026-12-25T17:26:53.000Z",
+     "created_at": "2026-12-25T18:54:00.000Z",
      "event": "push",
      "actor": "dlnraja",
      "failed_job": "strict",
@@ -25,8 +25,14 @@
    ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 11,
+    "noise_automation_commits": 6,
     "non_automation": [
+     {
+      "sha": "a86ba061b7",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T18:51:44.000Z",
+      "subject": "fix(P3698): PhysicalButtonMixin echo helper (Node 22 green), WiFi/IR SDK3 auto-boot (#2375), HYSYIOT/HS118Z r~"
+     },
      {
       "sha": "1be865af8a",
       "by": "dlnraja",
@@ -68,12 +74,6 @@
       "by": "github-actions[bot]",
       "at": "2026-12-25T13:37:41.000Z",
       "subject": "v9.0.1758: 479 drivers, 4421 FPs [skip ci]"
-     },
-     {
-      "sha": "a964817762",
-      "by": "github-actions[bot]",
-      "at": "2026-12-25T13:21:53.000Z",
-      "subject": "chore(workflows,docs): P3696 harden tight fetch-depth:0 workflows, stagger cron collisions, and close DOC_COV~"
      }
     ],
     "fresh_2h": true
@@ -81,18 +81,36 @@
   },
   "stable-v5": {
    "tip": {
-    "sha": "cacc81d652",
-    "by": "dlnraja",
-    "at": "2026-12-25T17:36:57.000Z",
-    "subject": "fix(stable,ci): P3628 backport tolerate unavailable firmware OTA index (5dbdffe39b)"
+    "sha": "1e34da8dfb",
+    "by": "github-actions[bot]",
+    "at": "2026-12-25T18:49:41.000Z",
+    "subject": "fix(stable,P3698): PhysicalButtonMixin echo helper (Node 22 green), WiFi/IR SDK3 auto-boot (#2375),~"
    },
    "workflows_seen": 13,
-   "in_progress": 2,
-   "red": [],
+   "in_progress": 0,
+   "red": [
+    {
+     "workflow": "Node 22 runtime tests",
+     "run_id": 51832095602,
+     "sha": "1e34da8dfb",
+     "on_tip": true,
+     "created_at": "2026-12-25T18:51:44.000Z",
+     "event": "push",
+     "actor": "dlnraja",
+     "failed_job": "test",
+     "failed_step": "node:test strict (P3057-3)"
+    }
+   ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 2,
+    "noise_automation_commits": 1,
     "non_automation": [
+     {
+      "sha": "1e34da8dfb",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T18:49:41.000Z",
+      "subject": "fix(stable,P3698): PhysicalButtonMixin echo helper (Node 22 green), WiFi/IR SDK3 auto-boot (#2375), HYSYIOT/H~"
+     },
      {
       "sha": "cacc81d652",
       "by": "dlnraja",
@@ -122,24 +140,6 @@
       "by": "github-actions[bot]",
       "at": "2026-12-25T13:47:09.000Z",
       "subject": "feat(stable,assets): P3697 bespoke Tuya Unified Stable store artwork, shield icon, and 100% aligned driver ic~"
-     },
-     {
-      "sha": "6ce1cc579e",
-      "by": "github-actions[bot]",
-      "at": "2026-12-25T13:19:45.000Z",
-      "subject": "fix(stable,ssot): P3696 backport P3694 canonical pid and external URL evidence to ssot-couple-enrich (+test)"
-     },
-     {
-      "sha": "76411c4278",
-      "by": "github-actions[bot]",
-      "at": "2026-12-25T12:48:57.000Z",
-      "subject": "fix(stable,ci): P3695 use cross-platform npm binary in project-resilience-orchestrator (+test)"
-     },
-     {
-      "sha": "4cdbfb58a2",
-      "by": "github-actions[bot]",
-      "at": "2026-12-25T12:11:52.000Z",
-      "subject": "ci(stable,security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml"
      }
     ],
     "fresh_2h": true
@@ -147,30 +147,24 @@
   },
   "bastien-home": {
    "tip": {
-    "sha": "11db55c1c6",
-    "by": "dlnraja",
-    "at": "2026-12-25T17:26:52.000Z",
-    "subject": "fix(bastien,ci): P3628 backport tolerate unavailable firmware OTA index (5dbdffe39b)"
+    "sha": "9fcaeaeb89",
+    "by": "github-actions[bot]",
+    "at": "2026-12-25T19:07:21.000Z",
+    "subject": "chore(version): v1.0.347 written back after Test [skip ci]"
    },
    "workflows_seen": 10,
    "in_progress": 0,
-   "red": [
-    {
-     "workflow": "Node 22 runtime tests",
-     "run_id": 51823003138,
-     "sha": "11db55c1c6",
-     "on_tip": true,
-     "created_at": "2026-12-25T17:36:55.000Z",
-     "event": "push",
-     "actor": "dlnraja",
-     "failed_job": "test",
-     "failed_step": "Full suite on Node 22"
-    }
-   ],
+   "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
+    "noise_automation_commits": 2,
     "non_automation": [
+     {
+      "sha": "e696f9df3d",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T18:48:40.000Z",
+      "subject": "fix(bastien,P3698): PhysicalButtonMixin echo helper (Node 22 green), WiFi/IR SDK3 auto-boot (#2375), HYSYIOT/~"
+     },
      {
       "sha": "11db55c1c6",
       "by": "dlnraja",
@@ -200,24 +194,6 @@
       "by": "github-actions[bot]",
       "at": "2026-12-25T13:45:39.000Z",
       "subject": "feat(bastien,assets): P3697 bespoke Zigbee Bastien store artwork, vector icon, and 100% aligned driver icons ~"
-     },
-     {
-      "sha": "c2b1d3125d",
-      "by": "github-actions[bot]",
-      "at": "2026-12-25T13:18:16.000Z",
-      "subject": "fix(bastien,ssot): P3696 backport P3694 canonical pid and external URL evidence to ssot-couple-enrich (+test)"
-     },
-     {
-      "sha": "4b4426ed39",
-      "by": "github-actions[bot]",
-      "at": "2026-12-25T12:47:33.000Z",
-      "subject": "fix(bastien,ci): P3695 use cross-platform npm binary in project-resilience-orchestrator (+test)"
-     },
-     {
-      "sha": "391c378699",
-      "by": "github-actions[bot]",
-      "at": "2026-12-25T11:59:02.000Z",
-      "subject": "ci(bastien,security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml"
      }
     ],
     "fresh_2h": true
@@ -227,6 +203,86 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 51832363307,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T18:54:00.000Z"
+   },
+   {
+    "run_id": 51832363375,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T18:54:00.000Z"
+   },
+   {
+    "run_id": 51832095697,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T18:51:44.000Z"
+   },
+   {
+    "run_id": 51832095764,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T18:51:44.000Z"
+   },
+   {
+    "run_id": 51831855153,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T18:49:42.000Z"
+   },
+   {
+    "run_id": 51827924306,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T18:17:26.000Z"
+   },
+   {
+    "run_id": 51827921301,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T18:17:24.000Z"
+   },
+   {
+    "run_id": 51827918096,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T18:17:23.000Z"
+   },
    {
     "run_id": 51824265000,
     "workflow": "?? Auto-Fix + Publish Pipeline",
@@ -243,8 +299,8 @@
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "at": "2026-12-25T17:47:20.000Z"
    },
    {
@@ -386,92 +442,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-25T13:22:47.000Z"
-   },
-   {
-    "run_id": 51791455541,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T13:20:34.000Z"
-   },
-   {
-    "run_id": 51791455528,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T13:20:34.000Z"
-   },
-   {
-    "run_id": 51790663339,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T13:14:08.000Z"
-   },
-   {
-    "run_id": 51788331763,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T12:55:10.000Z"
-   },
-   {
-    "run_id": 51788331662,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T12:55:10.000Z"
-   },
-   {
-    "run_id": 51787690986,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T12:49:47.000Z"
-   },
-   {
-    "run_id": 51787690911,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T12:49:47.000Z"
-   },
-   {
-    "run_id": 51784689497,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T12:25:06.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 13,
-   "auto_publish_success_24h": 13,
-   "other_master_publish_runs_24h": 15,
+   "auto_publish_runs_24h": 14,
+   "auto_publish_success_24h": 14,
+   "other_master_publish_runs_24h": 16,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -480,89 +456,32 @@
   }
  },
  "github": {
-  "since": "2026-12-25T12:29:16.768Z",
+  "since": "2026-12-25T17:54:48.455Z",
   "open_prs": [],
-  "changed_issues": [
-   {
-    "number": 855,
-    "pr": false,
-    "new": true,
-    "state": "open",
-    "by": "github-actions[bot]",
-    "title": "Upstream watch digest",
-    "comments": 0
-   }
-  ],
+  "changed_issues": [],
   "new_comments": []
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2377,
-  "last_posted_at": "2026-12-25T16:29:40.180Z",
-  "prev_highest": 2374,
+  "highest_post": 2378,
+  "last_posted_at": "2026-12-25T19:24:35.857Z",
+  "prev_highest": 2377,
   "new_since_prev": [
    {
-    "n": 2375,
-    "by": "Victor_Bicknese",
-    "at": "2026-12-25T13:30:04.035Z",
-    "reply_to": 2374,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 2,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2376,
+    "n": 2378,
     "by": "JohanP",
-    "at": "2026-12-25T13:43:49.397Z",
-    "reply_to": null,
+    "at": "2026-12-25T19:24:35.857Z",
+    "reply_to": 2377,
     "mfrs": [],
     "pids": [],
-    "models": [],
-    "images": 1,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2377,
-    "by": "dlnraja",
-    "at": "2026-12-25T16:29:40.180Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZ3000_rsqqkdxv",
-     "_TZ3210_zdrhqmo0",
-     "_TZ3000_qaa59zqd"
-    ],
-    "pids": [
-     "TS0041",
-     "TS0502B",
-     "TS0002"
-    ],
     "models": [],
     "images": 0,
-    "own": true,
+    "own": false,
     "skip_reply": false,
     "answered_by_owner": false
    }
   ],
   "recent": [
-   {
-    "n": 2370,
-    "by": "Seba",
-    "at": "2026-12-23T15:58:16.723Z",
-    "reply_to": 2369,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
    {
     "n": 2371,
     "by": "Seba",
@@ -661,9 +580,22 @@
     "own": true,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2378,
+    "by": "JohanP",
+    "at": "2026-12-25T19:24:35.857Z",
+    "reply_to": 2377,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-25T17:54:48.455Z"
+  "checked_before": "2026-12-25T19:24:37.931Z"
  },
  "athom": {
   "available": true,
@@ -671,11 +603,11 @@
   "apps": {
    "com.dlnraja.tuya.zigbee.bastien": {
     "latest": {
-     "id": 353,
-     "version": "1.0.346",
+     "id": 354,
+     "version": "1.0.347",
      "state": "test",
      "channel": null,
-     "at": "2026-12-25T14:02:29.540Z"
+     "at": "2026-12-25T19:05:35.797Z"
     },
     "failed": 0,
     "listed": 8,
@@ -721,13 +653,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-25T17:54:48.455Z",
+ "generated_at": "2026-12-25T19:24:37.931Z",
  "source": {
-  "run_id": "51824935790",
+  "run_id": "51835854175",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "1be865af8a",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51824935790",
+  "workflow_sha": "a86ba061b7",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51835854175",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -735,5 +667,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "cf3d477bf95a"
+ "content_hash": "e83a3a651d91"
 }
