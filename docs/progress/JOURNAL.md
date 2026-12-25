@@ -4,6 +4,7 @@ Human-readable log. Machine state: `data/progress/ledger.json` (read it before w
 
 
 ## 2026-12-25
+- **P3692** (master, stable-v5, bastien-home) Fix diag `a721bd7b` (`"Nie dziala"`, `drivers/plug` & `drivers/outdoor_plug`): replaced unbounded `pollInterval: 15000` (5760 wasted Zigbee TX/day per unplugged plug) with Homey-owned `_startOnOffPoll()` using bounded exponential backoff (`60s` base tick, `2/4/8/16 min`, capped at `30 min`), resetting on successful read or `attr.onOff`, and cleaned up in `onDeleted()`. Dual-runner test `test/critical/p3692-plug-onoff-poll-backoff.test.js` (+0 B `app.json`).
 - **P3690** (master) Raise `.github/workflows/gmail-diagnostics.yml` `fetch-diagnostics` `timeout-minutes: 40 -> 60` after run `51721426718` was cancelled inside step 12 (`Commit ledger (gated)`). Triaged latest diagnostics and community updates: (1) Forum `140352` `#2372` iPad/Mac mini Settings error confirmed fixed by `@Victor_Bicknese` in `#2374` (`P3689`, now live in `v9.0.1753` / `v5.12.657` / `v1.0.343`); (2) GitHub `#767` (`@jocke-sve-62`) diag `bc92fdd8-ab71-455c-87d2-f5c3cddd1439` (`v9.0.1749`) verified `0` app/driver errors (steady `13%/24h` TX rate) and answered; (3) diag `a721bd7b` (`v9.0.1748`) verified Zigbee unreachable-only on `plug`/`curtain_module` with `_TZE200_nnrfa68v` already in `drivers/climate_sensor` (+0 B `app.json`).
 
 ## 2026-12-24
