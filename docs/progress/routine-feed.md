@@ -1,65 +1,55 @@
-# Routine feed (generated 2026-12-25T12:29:16.768Z, run 51784925581, hash c55aa1c35539)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51784925581
+# Routine feed (generated 2026-12-25T17:54:48.455Z, run 51824935790, hash cf3d477bf95a)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51824935790
 
 ## CI (latest run per workflow; red only)
-- master: tip e97e357aa5 by github-actions[bot] at 2026-12-25T12:27:40.000Z; in progress 8; red 0; fresh non-automation commit <2h: YES
-  - commit e97e357aa5 github-actions[bot] 2026-12-25T12:27:40.000Z: chore(resilience): inventory + critical-first audit [skip ci]
-  - commit 2f8e6713bb github-actions[bot] 2026-12-25T12:23:44.000Z: fix(ssot): P3694 preserve canonical uppercase pid and verified external URL sources in ssot-couple-enrich (+t~
-  - commit ea8f577455 github-actions[bot] 2026-12-25T12:00:51.000Z: ci(security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml (+JOURNAL)
-  - commit 6581b4bd47 github-actions[bot] 2026-12-25T11:48:47.000Z: v9.0.1756: 479 drivers, 4421 FPs [skip ci]
-- stable-v5: tip f09ecc6946 by github-actions[bot] at 2026-12-25T12:14:00.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
-  - commit 4cdbfb58a2 github-actions[bot] 2026-12-25T12:11:52.000Z: ci(stable,security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml
-  - commit 4767b66113 github-actions[bot] 2026-12-25T11:12:28.000Z: fix(stable,plug): P3692b use safeSetCapabilityValue only (TITAN v5)
-  - commit d11d839bbd github-actions[bot] 2026-12-25T11:01:47.000Z: fix(stable,plug): P3692 replace 15s onOff polling with bounded exponential backoff in plug and outdoor_plug (~
-  - commit e99863e461 github-actions[bot] 2026-12-25T09:55:56.000Z: fix(stable,P3691): Moes TS0002 switch_2gang move, soil DP15 lastDp15At persistence, plug poll backoff (+tests)
-- bastien-home: tip 391c378699 by github-actions[bot] at 2026-12-25T11:59:02.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
-  - commit 391c378699 github-actions[bot] 2026-12-25T11:59:02.000Z: ci(bastien,security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml
-  - commit 79039fea9b github-actions[bot] 2026-12-25T11:10:30.000Z: fix(bastien,plug): P3692b use safeSetCapabilityValue only (TITAN v5)
-  - commit de27f58f1f github-actions[bot] 2026-12-25T10:59:10.000Z: fix(bastien,plug): P3692 replace 15s onOff polling with bounded exponential backoff in plug and outdoor_plug ~
-  - commit f0429836bb github-actions[bot] 2026-12-25T09:54:51.000Z: fix(bastien,P3691): Moes TS0002 switch_2gang move, soil DP15 lastDp15At persistence, plug poll backoff (+test~
+- master: tip 1be865af8a by dlnraja at 2026-12-25T17:08:49.000Z; in progress 3; red 1; fresh non-automation commit <2h: YES
+  - RED Node 22 runtime tests run 51821780038 @1be865af8a (tip)
+  - commit 1be865af8a dlnraja 2026-12-25T17:08:49.000Z: fix(settings): P3694 close unclosed P3578 tag in settings/index.html (forum #2372, +test)
+  - commit dac011a0e5 dlnraja 2026-12-25T16:29:51.000Z: test(P3687): adapt flow/stall regression test to P3682 generator and P3682c preempt timer
+  - commit ace53ce45c dlnraja 2026-12-25T16:29:51.000Z: fix(light): P3687 route dim read-back and preempt timers through lib/utils/nativeTimer (p3068 raw-timer ratch~
+  - commit fbdf59f409 dlnraja 2026-12-25T16:29:51.000Z: fix(flow,light): P3687 route Flow actions via triggerCapabilityListener (74 drivers) & fix dimmable_recessed_~
+- stable-v5: tip cacc81d652 by dlnraja at 2026-12-25T17:36:57.000Z; in progress 2; red 0; fresh non-automation commit <2h: YES
+  - commit cacc81d652 dlnraja 2026-12-25T17:36:57.000Z: fix(stable,ci): P3628 backport tolerate unavailable firmware OTA index (5dbdffe39b)
+  - commit f652332016 dlnraja 2026-12-25T16:48:24.000Z: test(P3687): adapt flow/stall regression test to P3682 generator and P3682c preempt timer
+  - commit 443dbe3416 dlnraja 2026-12-25T16:48:24.000Z: fix(light): P3687 route dim read-back and preempt timers through lib/utils/nativeTimer (p3068 raw-timer ratch~
+  - commit 2a78cd029c dlnraja 2026-12-25T16:48:24.000Z: fix(stable,flow,light): P3687 route Flow actions via triggerCapabilityListener & fix dimmable_recessed_led ra~
+- bastien-home: tip 11db55c1c6 by dlnraja at 2026-12-25T17:26:52.000Z; in progress 0; red 1; fresh non-automation commit <2h: YES
+  - RED Node 22 runtime tests run 51823003138 @11db55c1c6 (tip)
+  - commit 11db55c1c6 dlnraja 2026-12-25T17:26:52.000Z: fix(bastien,ci): P3628 backport tolerate unavailable firmware OTA index (5dbdffe39b)
+  - commit e66821b088 dlnraja 2026-12-25T16:58:16.000Z: test(P3687): adapt flow/stall regression test to P3682 generator and P3682c preempt timer
+  - commit 999e1164a7 dlnraja 2026-12-25T16:58:16.000Z: fix(light): P3687 route dim read-back and preempt timers through lib/utils/nativeTimer (p3068 raw-timer ratch~
+  - commit 17e9e57104 dlnraja 2026-12-25T16:58:16.000Z: fix(bastien,flow,light): P3687 route Flow actions via triggerCapabilityListener (74 drivers) & fix dimmable_r~
 
-## Publish: master Auto-Publish runs 24h 10 (success 9, other publish runs 12), Test write-backs 24h 0, in progress 1, slot busy
-- 2026-12-25T12:25:06.000Z Auto-Publish on Push master push by dlnraja: in_progress (run 51784689497)
-- 2026-12-25T12:25:06.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: in_progress (run 51784689491)
-- 2026-12-25T12:12:42.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51783166543)
-- 2026-12-25T12:12:42.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 51783166528)
-- 2026-12-25T12:02:35.000Z Auto-Publish on Push master push by dlnraja: success (run 51781941773)
-- 2026-12-25T12:02:34.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51781941612)
-- 2026-12-25T11:13:14.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51776050834)
-- 2026-12-25T11:13:14.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 51776050796)
-- 2026-12-25T11:12:29.000Z Auto-Publish on Push master push by dlnraja: success (run 51775954824)
-- 2026-12-25T11:12:29.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51775954795)
+## Publish: master Auto-Publish runs 24h 13 (success 13, other publish runs 15), Test write-backs 24h 0, in progress 0, slot free
+- 2026-12-25T17:47:20.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51824265000)
+- 2026-12-25T17:47:20.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: in_progress (run 51824264989)
+- 2026-12-25T17:26:53.000Z Auto-Publish on Push master push by dlnraja: success (run 51821780009)
+- 2026-12-25T17:26:53.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51821780032)
+- 2026-12-25T17:08:46.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 51819536195)
+- 2026-12-25T16:58:16.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 51818225636)
+- 2026-12-25T16:58:16.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 51818225717)
+- 2026-12-25T16:48:25.000Z Auto-Publish on Push master push by dlnraja: success (run 51817057574)
+- 2026-12-25T16:48:25.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 51817057612)
+- 2026-12-25T13:49:00.000Z Auto-Publish on Push master push by dlnraja: success (run 51794902462)
 
-## GitHub (since 2026-12-24T19:37:33.260Z)
+## GitHub (since 2026-12-25T12:29:16.768Z)
 - open PRs 0: none
-- issue #850 upd open by gorper: Bug report - [ TS601 do not report properly]
-- PR #854 NEW closed by dlnraja: fix(P3691): Moes TS0002 couple, soil DP15 persistence, plug poll backoff
-- issue #767 upd closed by jocke-sve-62: [DEVICE]
-- issue #852 upd closed by github-actions[bot]: Upstream watch digest
-- issue #853 upd closed by github-actions[bot]: [crash] cf37a4b19f (review)
-- comment on #850 by dlnraja (owner) 2026-12-25T10:51:40.000Z ids _TZE204_myd45weu
-- comment on #854 by dlnraja (owner) 2026-12-25T09:54:05.000Z
-- comment on #854 by dlnraja (owner) 2026-12-25T09:45:14.000Z
-- comment on #854 by dlnraja (owner) 2026-12-25T09:42:01.000Z
-- comment on #854 by dlnraja (owner) 2026-12-25T09:38:23.000Z
-- comment on #767 by dlnraja (owner) 2026-12-25T09:25:56.000Z
-- comment on #852 by dlnraja (owner) 2026-12-24T22:39:30.000Z
-- comment on #853 by dlnraja (owner) 2026-12-24T22:39:28.000Z
+- issue #855 NEW open by github-actions[bot]: Upstream watch digest
 
-## Forum 140352: highest #2374, previous feed #2373, new 1; last 8 below (NEW = past the previous feed)
-- #2367 Seba 2026-12-22T21:14:01.585Z
-- #2368 Seba 2026-12-22T21:21:42.774Z answered
-- #2369 dlnraja 2026-12-23T00:32:16.721Z ids _TZ3000_rsqqkdxv TS0041
+## Forum 140352: highest #2377, previous feed #2374, new 3; last 8 below (NEW = past the previous feed)
 - #2370 Seba 2026-12-23T15:58:16.723Z
 - #2371 Seba 2026-12-23T23:52:13.078Z
 - #2372 Victor_Bicknese 2026-12-24T13:22:15.808Z
 - #2373 Jocke_Wallen 2026-12-24T19:29:31.295Z
-- #2374 NEW Victor_Bicknese 2026-12-24T22:28:14.778Z
+- #2374 Victor_Bicknese 2026-12-24T22:28:14.778Z
+- #2375 NEW Victor_Bicknese 2026-12-25T13:30:04.035Z img2
+- #2376 NEW JohanP 2026-12-25T13:43:49.397Z img1
+- #2377 NEW dlnraja 2026-12-25T16:29:40.180Z ids _TZ3000_rsqqkdxv _TZ3210_zdrhqmo0 _TZ3000_qaa59zqd TS0041 TS0502B TS0002
 
 ## Athom builds
-- com.dlnraja.tuya.zigbee.bastien: latest 1.0.345 test ; failed in list 0
-- com.dlnraja.tuya.zigbee: latest 9.0.1756 test ; failed in list 0
-- com.dlnraja.tuya.zigbee.stable: latest 5.12.659 test ; failed in list 0
+- com.dlnraja.tuya.zigbee.bastien: latest 1.0.346 test ; failed in list 0
+- com.dlnraja.tuya.zigbee: latest 9.0.1759 test ; failed in list 0
+- com.dlnraja.tuya.zigbee.stable: latest 5.12.660 test ; failed in list 0
 
 ## Automation watchdog
 - file written 2026-12-25T12:06:24.796Z; findings 0
