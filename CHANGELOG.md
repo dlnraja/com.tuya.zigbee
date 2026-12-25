@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1757] - 2026-12-25
+## [9.0.1758] - 2026-12-25
+
+Changed: use cross-platform npm binary in project-resilience-orchestrator.
+---
+
+ [9.0.1757] - 2026-12-25
 
 Fixed: pairing and device recognition. Behind the scenes: tests and publishing checks.
 ---

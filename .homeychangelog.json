@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1759": {
+    "en": "Changed: bespoke Universal Tuya store artwork, refined vector icon, and coherent category driver....",
+    "fr": "Modifié : bespoke Universal Tuya store artwork, refined vector icon, and coherent category driver...."
+  },
   "9.0.1758": {
-    "en": "Changed: use cross-platform npm binary in project-resilience-orchestrator.",
-    "fr": "Modifié : use cross-platform npm binary in project-resilience-orchestrator."
+    "en": "Changed: use cross-platform npm binary in project-resilience-orchestrator."
   },
   "9.0.1757": {
     "en": "Fixed: pairing and device recognition. Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1740": {
     "en": "Fixed: safety sensors & pairing and device recognition. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1739": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
