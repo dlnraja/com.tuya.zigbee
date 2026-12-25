@@ -1,5 +1,6 @@
 'use strict';
 const { safeFlowCard } = require('../../lib/flow/FlowCardPresence'); // P3068: undeclared legacy ids -> logged-once no-op
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
 
@@ -20,7 +21,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('windowcoverings_set', args.position || args.value || 0).catch(() => {});
+          await setActuatorCapability(args.device, 'windowcoverings_set', args.position || args.value || 0).catch(() => {});
           return true;
         });
       }
@@ -55,7 +56,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('dim', args.brightness || args.value || 1).catch(() => {});
+          await setActuatorCapability(args.device, 'dim', args.brightness || args.value || 1).catch(() => {});
           return true;
         });
       }
@@ -90,7 +91,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('dim', args.brightness || args.value || 1).catch(() => {});
+          await setActuatorCapability(args.device, 'dim', (() => { const n = Number(args.brightness || args.value || 1); return Number.isFinite(n) ? Math.max(0, Math.min(1, n > 1 ? n / 100 : n)) : 0; })()).catch(() => {});
           return true;
         });
       }
@@ -101,7 +102,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('windowcoverings_set', args.position || args.value || 0).catch(() => {});
+          await setActuatorCapability(args.device, 'windowcoverings_set', args.position || args.value || 0).catch(() => {});
           return true;
         });
       }

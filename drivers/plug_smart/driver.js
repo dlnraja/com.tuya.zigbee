@@ -1,5 +1,6 @@
 'use strict';
 const { safeFlowCard } = require('../../lib/flow/FlowCardPresence'); // P3068: undeclared legacy ids -> logged-once no-op
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 const { safeMultiply } = require('../../lib/utils/tuyaUtils.js');
 const { ZigBeeDriver } = require('homey-zigbeedriver');
@@ -101,7 +102,7 @@ async onInit() {
           if (!args.device) {return false;}
           const validValues = ['off', 'on', 'previous'];
           const behavior = validValues.includes(args.behavior) ? args.behavior : 'previous';
-          await args.device.setCapabilityValue('power_on_behavior', behavior).catch(() => {});
+          await setActuatorCapability(args.device, 'power_on_behavior', behavior).catch(() => {});
           this.log('[FLOW] Action set_power_on_behavior triggered:', behavior);
           return true;
         });

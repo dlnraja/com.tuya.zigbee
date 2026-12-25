@@ -1,5 +1,6 @@
 'use strict';
 const { Driver } = require('homey');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 class PetFeederDriver extends Driver {
   /**
    * v7.0.12: Defensive getDeviceById override to prevent crashes during deserialization.
@@ -30,7 +31,7 @@ async onInit() {
     this.log('Pet Feeder driver initialized');
     // v5.13.3: Flow card handlers
     (() => { try { return this.homey.flow.getActionCard('pet_feeder_feed_now'); } catch(e) { return null; } })()?.registerRunListener(async (args, state) => {
-      await args.device['setCapabilityValue']('onoff', true);
+      await setActuatorCapability(args.device, 'onoff', true);
       return true;
     });
   }

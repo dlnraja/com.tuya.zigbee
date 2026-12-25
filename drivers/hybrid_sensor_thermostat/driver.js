@@ -1,5 +1,6 @@
 'use strict';
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class HybridSensorThermostatDriver extends ZigBeeDriver {
   async onInit() {
@@ -18,7 +19,7 @@ class HybridSensorThermostatDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const mode = args.mode || args.value;
-          await args.device.setCapabilityValue('thermostat_mode', mode).catch(() => {});
+          await setActuatorCapability(args.device, 'thermostat_mode', mode).catch(() => {});
           return true;
         });
       }
@@ -30,7 +31,7 @@ class HybridSensorThermostatDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const temp = args.temperature || args.value;
-          await args.device.setCapabilityValue('target_temperature', temp).catch(() => {});
+          await setActuatorCapability(args.device, 'target_temperature', temp).catch(() => {});
           return true;
         });
       }

@@ -1,6 +1,7 @@
 'use strict';
 
 const Homey = require('homey');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class SwitchTempSensorDriver extends Homey.Driver {
   async onInit() {
@@ -14,7 +15,7 @@ class SwitchTempSensorDriver extends Homey.Driver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('target_temperature', args.temperature).catch(() => {});
+          await setActuatorCapability(args.device, 'target_temperature', args.temperature).catch(() => {});
           return true;
         });
       }

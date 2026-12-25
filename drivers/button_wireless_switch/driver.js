@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class TuyaZigbeeDriver extends ZigBeeDriver {
   getDeviceById(id) {
@@ -73,7 +74,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -84,7 +85,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -95,7 +96,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff.gang2', true).catch(() => {});
           return true;
         });
       }
@@ -106,7 +107,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff.gang2', false).catch(() => {});
           return true;
         });
       }
@@ -118,7 +119,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const current = args.device.getCapabilityValue('onoff');
-          await args.device['setCapabilityValue']('onoff', !current).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', !current).catch(() => {});
           return true;
         });
       }
@@ -129,8 +130,8 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          const current = args.device.getCapabilityValue('onoff');
-          await args.device['setCapabilityValue']('onoff', !current).catch(() => {});
+          const current = args.device.getCapabilityValue('onoff.gang2');
+          await setActuatorCapability(args.device, 'onoff.gang2', !current).catch(() => {});
           return true;
         });
       }
@@ -142,7 +143,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const caps = Object.keys(args.device.getCapabilities()).filter(c => c.startsWith('onoff'));
-          for (const cap of caps) { await args.device['setCapabilityValue'](cap, true).catch(() => {}); }
+          for (const cap of caps) { await setActuatorCapability(args.device, cap, true).catch(() => {}); }
           return true;
         });
       }
@@ -154,7 +155,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const caps = Object.keys(args.device.getCapabilities()).filter(c => c.startsWith('onoff'));
-          for (const cap of caps) { await args.device['setCapabilityValue'](cap, false).catch(() => {}); }
+          for (const cap of caps) { await setActuatorCapability(args.device, cap, false).catch(() => {}); }
           return true;
         });
       }
@@ -176,7 +177,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -187,7 +188,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -199,7 +200,7 @@ class TuyaZigbeeDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const current = args.device.getCapabilityValue('onoff');
-          await args.device['setCapabilityValue']('onoff', !current).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', !current).catch(() => {});
           return true;
         });
       }

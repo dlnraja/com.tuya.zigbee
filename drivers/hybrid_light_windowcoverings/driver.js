@@ -1,5 +1,6 @@
 'use strict';
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class HybridLightWindowCoveringsDriver extends ZigBeeDriver {
   async onInit() {
@@ -18,7 +19,7 @@ class HybridLightWindowCoveringsDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('windowcoverings_set', 1).catch(() => {});
+          await setActuatorCapability(args.device, 'windowcoverings_set', 1).catch(() => {});
           return true;
         });
       }
@@ -29,7 +30,7 @@ class HybridLightWindowCoveringsDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('windowcoverings_set', 0).catch(() => {});
+          await setActuatorCapability(args.device, 'windowcoverings_set', 0).catch(() => {});
           return true;
         });
       }
@@ -40,7 +41,7 @@ class HybridLightWindowCoveringsDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('windowcoverings_set', Math.min(1, Math.max(0, Number(args.position) / 100))).catch(() => {});
+          await setActuatorCapability(args.device, 'windowcoverings_set', Math.min(1, Math.max(0, Number(args.position) / 100))).catch(() => {});
           return true;
         });
       }
@@ -51,7 +52,7 @@ class HybridLightWindowCoveringsDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -62,7 +63,7 @@ class HybridLightWindowCoveringsDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }

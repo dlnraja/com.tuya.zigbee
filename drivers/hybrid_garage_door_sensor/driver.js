@@ -1,5 +1,6 @@
 'use strict';
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class HybridGarageDoorSensorDriver extends ZigBeeDriver {
   async onInit() {
@@ -16,7 +17,7 @@ class HybridGarageDoorSensorDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('garagedoor_opener', 'open').catch(() => {});
+          await setActuatorCapability(args.device, 'garagedoor_opener', 'open').catch(() => {});
           return true;
         });
       }
@@ -27,7 +28,7 @@ class HybridGarageDoorSensorDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('garagedoor_opener', 'close').catch(() => {});
+          await setActuatorCapability(args.device, 'garagedoor_opener', 'close').catch(() => {});
           return true;
         });
       }

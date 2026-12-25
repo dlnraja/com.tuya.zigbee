@@ -78,6 +78,10 @@ class ClimateSensorDevice extends UnifiedSensorBase {
       }
     } catch (_e) { /* non-fatal */ }
 
+    // P3703: fan + light wall switches wrongly hosted on this sensor driver (see _fanLightProfile).
+    const fanLightProfile = typeof this._fanLightProfile === 'function' ? this._fanLightProfile() : null;
+    if (fanLightProfile) { await this._setupFanLightSwitch(fanLightProfile); }
+
     // Parent handles standard sensor logic and v8 discovery initialization
     // (IntelligentProtocolDetect HYBRID + HomeyCompensationLayer parallel RX/TX)
     await super.onNodeInit({ zclNode });
@@ -103,6 +107,9 @@ class ClimateSensorDevice extends UnifiedSensorBase {
 
   get dpMappings() {
     const mfr = this._manufacturerName();
+    // P3703: fan + light switches - never decode DP1 (fan on/off) as a temperature.
+    const fanLight = typeof this._fanLightProfile === 'function' ? this._fanLightProfile() : null;
+    if (fanLight) { return fanLight.kind === 'enum3' ? { 1: { internal: true }, 101: { internal: true }, 5: { internal: true } } : { 1: { internal: true }, 4: { internal: true }, 5: { internal: true } }; }
     // P3067: _TZE204/_TZE284_vawy74yh is the Moes ZSS-HM-SSD01 smoke detector (Z2M moes.ts, ZHA
     // tuya_smoke.py, blakadder), not a climate sensor. New pairings go to smoke_sensor; a device already
     // paired here gets DP1 0 = smoke on alarm_smoke (added on first report), never a temperature.
@@ -151,6 +158,8 @@ class ClimateSensorDevice extends UnifiedSensorBase {
    */
   onTuyaDP(dpId, value, dpType) {
     this.log(`[CLIMATE] [IN] DP${dpId} = ${value}`);
+    const fanLightRx = typeof this._fanLightProfile === 'function' ? this._fanLightProfile() : null;
+    if (fanLightRx) { return this._onFanLightDP(fanLightRx, Number(dpId), value); }
 
     const mapping = this.dpMappings[dpId];
     if (mapping) {
@@ -193,6 +202,93 @@ class ClimateSensorDevice extends UnifiedSensorBase {
 
     // Fallback to heuristic discovery
     return super.onTuyaDP(dpId, value, dpType);
+  }
+  /**
+   * P3703: three Tuya fan + light wall switches are listed on this sensor driver
+   * (climate_sensor/driver.compose.json), so paired devices live here and cannot be moved
+   * without breaking couple-removal-guard / existing pairings. Sources:
+   *  - zigbee-herdsman-converters src/devices/tuya.ts TS0601_fan_and_light_switch
+   *    (_TZE200_hmqzfqml, _TZE200_qanl25yu): DP1 state (fan on/off), DP101 fan_speed enum
+   *    0=minimum 1=medium 2=maximum, DP5 status_indication (light switch), DP11 power_on_behavior.
+   *  - same file TS0601_fan_dimmer_and_light_switch (_TZE204_bql5khqx, sibling _TZE204_2jnoy8dj
+   *    already on fan_controller): DP1 state, DP4 fan_speed 0-100 %, DP5 light_switch.
+   * Without this profile DP1 was decoded as measure_temperature and no control reached the device.
+   */
+  _fanLightProfile() {
+    const mfr = String(this._manufacturerName() || '');
+    if (/^_tze200_(hmqzfqml|qanl25yu)$/i.test(mfr)) { return { kind: 'enum3', speedDp: 101 }; }
+    if (/^_tze204_bql5khqx$/i.test(mfr)) { return { kind: 'pct', speedDp: 4 }; }
+    return null;
+  }
+
+  async _setupFanLightSwitch(profile) {
+    for (const cap of ['onoff', 'dim', 'onoff.light']) {
+      if (this.hasCapability(cap)) { continue; }
+      try {
+        await this.addCapability(cap);
+      } catch (e) {
+        this.log(`[CLIMATE-FAN] P3703 could not add ${cap}: ${e.message}`);
+      }
+    }
+    const send = async (dp, value, type) => {
+      const mgr = this.tuyaEF00Manager;
+      if (!mgr || typeof mgr.sendDP !== 'function') {
+        this.log('[CLIMATE-FAN] P3703 no Tuya EF00 manager, TX skipped');
+        return false;
+      }
+      return mgr.sendDP(dp, value, type);
+    };
+    if (this.hasCapability('onoff')) {
+      this.registerCapabilityListener('onoff', async (value) => {
+        await send(1, !!value, 'bool');
+      });
+    }
+    if (this.hasCapability('dim')) {
+      this.registerCapabilityListener('dim', async (value) => {
+        const pct = Math.max(0, Math.min(100, Math.round(Number(value) * 100)));
+        if (profile.kind === 'enum3') {
+          // 1-33 % -> minimum, 34-66 % -> medium, 67-100 % -> maximum; 0 % turns the fan off.
+          if (pct === 0) { await send(1, false, 'bool'); return; }
+          const level = pct <= 33 ? 0 : pct <= 66 ? 1 : 2;
+          await send(profile.speedDp, level, 'enum');
+        } else {
+          await send(profile.speedDp, pct, 'value');
+        }
+        if (pct > 0 && this.hasCapability('onoff') && this.getCapabilityValue('onoff') !== true) {
+          await this.safeSetCapabilityValue('onoff', true).catch(() => {});
+        }
+      });
+    }
+    if (this.hasCapability('onoff.light')) {
+      this.registerCapabilityListener('onoff.light', async (value) => {
+        await send(5, !!value, 'bool');
+      });
+    }
+    this.log(`[CLIMATE-FAN] P3703 fan + light switch profile active (${profile.kind})`);
+  }
+
+  _onFanLightDP(profile, dpId, value) {
+    const asBool = (v) => v === true || v === 1 || v === 'on' || v === 'true';
+    if (dpId === 1) {
+      if (this.hasCapability('onoff')) { return this.safeSetCapabilityValue('onoff', asBool(value)).catch(() => {}); }
+      return undefined;
+    }
+    if (dpId === 5) {
+      if (this.hasCapability('onoff.light')) { return this.safeSetCapabilityValue('onoff.light', asBool(value)).catch(() => {}); }
+      return undefined;
+    }
+    if (dpId === profile.speedDp) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) { return undefined; }
+      let dim;
+      if (profile.kind === 'enum3') {
+        dim = [0.33, 0.66, 1][Math.max(0, Math.min(2, Math.round(n)))];
+      } else {
+        dim = Math.max(0, Math.min(1, n / 100));
+      }
+      if (this.hasCapability('dim')) { return this.safeSetCapabilityValue('dim', dim).catch(() => {}); }
+    }
+    return undefined;
   }
 }
 
