@@ -13,6 +13,20 @@ const { toNumber } = require('../../lib/tuya/PayloadNormalizer');
 // WHY(P2972): some rain firmwares send numeric DPs as raw/bitmap bytes (Buffer, hex, base64, LE).
 // anyNum keeps plain numbers unchanged and returns null (= skip) when nothing numeric is found.
 const anyNum = (max) => (v) => toNumber(v, { max });
+// WHY(P3698): DP1 rainwater (0=none, 1=raining) can arrive as boolean, number, enum string
+// ('none'/'normal'/'dry'/'0'/'false'), or raw Buffer([0]). Plain `v !== 0` treated Buffer([0])
+// and 'none' as truthy, leaving alarm_water stuck true.
+const rainBool = (v) => {
+  if (v === null || v === undefined || v === false || v === 0) {return false;}
+  if (typeof v === 'string') {
+    const s = v.trim().toLowerCase();
+    if (s === '' || s === '0' || s === 'false' || s === 'none' || s === 'normal' || s === 'dry') {return false;}
+    if (s === '1' || s === 'true' || s === 'raining' || s === 'rain' || s === 'wet') {return true;}
+  }
+  const n = toNumber(v, { max: 255 });
+  if (n !== null) {return n > 0;}
+  return Boolean(v);
+};
 const rainMv = (threshold) => (v) => {
   const n = toNumber(v, { max: 100000 });
   return n == null ? v !== 0 && v !== false && v !== '0' : n > threshold;
@@ -36,12 +50,25 @@ class RainSensorDevice extends UnifiedSensorBase {
 
     get dpMappings() {
     const mfr = typeof this.getSetting === 'function' ? this.getSetting('zb_manufacturer_name') || '' : '';
+    const modelId = (typeof this.getSetting === 'function' ? this.getSetting('zb_product_id') || '' : '')
+      || (typeof this.getData === 'function' ? this.getData()?.productId || '' : '');
+
+    // -- HYSYIOT HS118Z (ZG-223Z whitelabel: Z2M hobeian.ts PR #13301 + ZHA PR #6009) --
+    // WHY(P3698): DP1=rainwater(enum 0=none/1=raining), DP102=illuminance(lux), DP104=battery(%).
+    if (containsCI(mfr, 'HYSYIOT') || containsCI(modelId, 'HS118Z')) {
+      return {
+        1: { capability: 'alarm_water', transform: rainBool },
+        102: { capability: 'measure_luminance', divisor: 1, transform: anyNum(100000) },
+        104: { capability: 'measure_battery', divisor: 1, transform: anyNum(100) },
+        4: { capability: 'measure_battery', divisor: 1, transform: anyNum(100) }
+      };
+    }
 
     // -- TS0601 HOBEIAN variants (ZG-223Z) --
     if (containsCI(mfr, 'u6x1zyv2') || containsCI(mfr, 'HYSYIOT') || containsCI(mfr, 'jsaqgakf') || containsCI(mfr, '2pddnnrk') || containsCI(mfr, 'gt1gge3x')) {
       // gt1gge3x: Z2M ZG-223Z sibling (Koenkk/zigbee-herdsman-converters PR #13340, jomders, 2026-10-01)
       return {
-        1: { capability: 'alarm_water', transform: (v) => v !== 0 && v !== '0' && v !== false && v !== 'false' && v !== 'normal' },
+        1: { capability: 'alarm_water', transform: rainBool },
         2: { capability: 'measure_humidity', divisor: 1, transform: anyNum(100000) },
         102: { capability: 'measure_luminance', divisor: 1, transform: anyNum(100000) },
         4: { capability: 'measure_battery', divisor: 1, transform: anyNum(100) },
@@ -217,6 +244,23 @@ class RainSensorDevice extends UnifiedSensorBase {
 
       this.log('[RAIN-IAS] IAS Zone listeners configured');
 
+      // WHY(P3698): sync initial IAS zoneStatus on join/init while awake so alarm_water does not
+      // stay stale/stuck true if an earlier alarm_1 clear notification was missed while asleep.
+      if (typeof iasCluster.readAttributes === 'function') {
+        try {
+          const attrs = await iasCluster.readAttributes(['zoneStatus']);
+          if (attrs && attrs.zoneStatus !== undefined) {
+            const raining = require('../../lib/zigbee/ZoneStatusRx').zoneStatusMotion(attrs.zoneStatus);
+            if (raining !== null && this.hasCapability('alarm_water')) {
+              this.log(`[RAIN-IAS] Initial zoneStatus sync: raining=${raining}`);
+              await this.safeSetCapabilityValue('alarm_water', raining);
+            }
+          }
+        } catch (readErr) {
+          this.log('[RAIN-IAS] Initial zoneStatus read skipped (sleepy):', readErr.message);
+        }
+      }
+
       // v9.7.6: Also try to configure attribute reporting for zoneStatus
       // This ensures the device sends zone status updates periodically
       try {
@@ -236,6 +280,26 @@ class RainSensorDevice extends UnifiedSensorBase {
     }
   }
 
+
+  async onSettings({ oldSettings, newSettings, changedKeys }) {
+    if (typeof super.onSettings === 'function') {
+      await super.onSettings({ oldSettings, newSettings, changedKeys });
+    }
+    const keys = Array.isArray(changedKeys) ? changedKeys : [];
+    const sendDp = typeof this.tuyaEF00Manager?.sendTuyaDP === 'function'
+      ? (dp, type, val) => this.tuyaEF00Manager.sendTuyaDP(dp, type, val)
+      : null;
+    if (!sendDp) {return;}
+    // WHY(P3698): Z2M hobeian.ts + ZHA PR #6009: DP 2 = sensitivity (0-9), DP 101 = illuminance_sampling (1-480 min)
+    if (keys.includes('sensitivity') && Number.isFinite(Number(newSettings?.sensitivity))) {
+      const val = Math.max(0, Math.min(9, Math.round(Number(newSettings.sensitivity))));
+      try { await sendDp(2, 'VALUE', val); } catch (err) { this.log('[RAIN] DP2 sensitivity write deferred (sleepy):', err.message); }
+    }
+    if (keys.includes('illuminance_sampling') && Number.isFinite(Number(newSettings?.illuminance_sampling))) {
+      const val = Math.max(1, Math.min(480, Math.round(Number(newSettings.illuminance_sampling))));
+      try { await sendDp(101, 'VALUE', val); } catch (err) { this.log('[RAIN] DP101 illuminance_sampling write deferred (sleepy):', err.message); }
+    }
+  }
 
   async onDeleted() {
     this._destroyed = true;
