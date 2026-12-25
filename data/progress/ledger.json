@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25T19:30:38.648Z",
+ "updated": "2026-12-25T22:22:13.032Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -7556,6 +7556,15 @@
    "kind": "general",
    "mailDate": "2026-11-30T15:33:30.000Z"
   },
+  "diag:0ada13d09d913505": {
+   "status": "done",
+   "date": "2026-12-25",
+   "hash": "9cdc2c48a431efba",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-12-25T19:05:33.000Z"
+  },
   "diag:0ae734b794356224": {
    "status": "done",
    "date": "2026-10-27",
@@ -13867,6 +13876,15 @@
    "kind": "general",
    "mailDate": "2026-11-30T15:59:38.000Z"
   },
+  "diag:63357bcd3ccb0bea": {
+   "status": "done",
+   "date": "2026-12-25",
+   "hash": "4d2ba6da5de8f276",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-12-25T19:05:35.000Z"
+  },
   "diag:63523c56d7c6a45b": {
    "status": "done",
    "date": "2026-10-25",
@@ -17437,6 +17455,18 @@
    "kind": "general",
    "mailDate": "2026-12-24T18:24:57.000Z"
   },
+  "diag:9653600d63ef8a74": {
+   "status": "pending",
+   "date": "2026-12-25",
+   "hash": "88441252c5dadb83",
+   "note": "device_issue mail; 1 in several drivers",
+   "by": "gmail-diagnostics",
+   "kind": "device_issue",
+   "mailDate": "2026-12-25T20:29:05.000Z",
+   "conflicts": [
+    "_TZ3210_zdrhqmo0"
+   ]
+  },
   "diag:96637d670577ebc6": {
    "status": "done",
    "date": "2026-11-22",
@@ -20575,6 +20605,15 @@
     "moes|ZG-204ZK"
    ]
   },
+  "diag:c36c8d7039d76269": {
+   "status": "done",
+   "date": "2026-12-25",
+   "hash": "a9460e785203f838",
+   "note": "general mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "general",
+   "mailDate": "2026-12-25T19:05:20.000Z"
+  },
   "diag:c372f39fb3cac0de": {
    "status": "done",
    "date": "2026-12-22",
@@ -22079,6 +22118,15 @@
    "by": "fetch-diags",
    "kind": "github",
    "mailDate": "2026-11-02T19:38:10.000Z"
+  },
+  "diag:d809dcab97bb166a": {
+   "status": "done",
+   "date": "2026-12-25",
+   "hash": "4110d02035af6e45",
+   "note": "changelog mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "changelog",
+   "mailDate": "2026-12-25T19:34:51.000Z"
   },
   "diag:d822bd46ae80bb63": {
    "status": "done",
