@@ -83,7 +83,7 @@ describe('P3021c SoilDpGuards (forum #2093)', () => {
     assert.strictEqual(caps.measure_temperature, 21);
     d._handleDP(5, 183);
     assert.strictEqual(caps.measure_temperature, 18.3);
-    assert.deepStrictEqual(store.p3021c_soil_guard, { scale10: true });
+    assert.deepStrictEqual(store.p3021c_soil_guard, { scale10: true, lastDp15At: 0 });
     d._handleDP(5, 88);
     assert.strictEqual(caps.measure_temperature, 8.8);
   });

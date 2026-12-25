@@ -1224,6 +1224,17 @@
       ],
       "why": "P3660 (2026-12-21 forum #2346 Stian_Bjorno): _TZE284_1wnh8bqp and _TZE204_1wnh8bqp (TS0601) are ZT08-style climate/temp/humidity sensors (Z2M tuya.ts / ZHA tuya_sensor.py), not 2-button wireless switches. Moved from button_wireless_2 to climate_sensor.",
       "source": "https://community.homey.app/t/140352/2346 + Z2M tuya.ts"
+    },
+    {
+      "driver": "button_wireless_2",
+      "mfr": [
+        "_TZ3000_qaa59zqd",
+        "_tz3000_qaa59zqd",
+        "_TZ3000_QAA59ZQD",
+        "_tz3000_QAA59ZQD"
+      ],
+      "why": "P3691 (2026-12-25): Moes ZM-104B-M 2-gang switch module (TS0002, Z2M tuya.ts + SmartThings Edge) is a 2-gang mains relay switch, not a 2-button wireless remote. Moved from button_wireless_2 to switch_2gang.",
+      "source": "Z2M tuya.ts TS0002_basic + SmartThings Edge TS0002/_TZ3000_qaa59zqd"
     }
   ]
 }
