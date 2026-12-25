@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.659": {
+  "5.12.660": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.659": {
+    "en": "Changed: use safeSetCapabilityValue only.",
+    "fr": "Modifié : use safeSetCapabilityValue only."
   },
   "5.12.658": {
     "en": "Fixed: smart plugs & climate sensors (TS0002).",
