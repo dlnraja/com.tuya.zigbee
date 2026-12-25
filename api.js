@@ -295,6 +295,25 @@ module.exports = {
    * inside triggers, conditions, and actions of all Flows and Advanced Flows.
    * Dry-run by default. See previewFlowRemap.
    */
+  /**
+   * P2621 / P3695 - WiFi Fix-It inventory + redacted support bundle.
+   * Matches GET /wifi-fix-it called by settings/index.html.
+   */
+  async getWifiFixIt({ homey }) {
+    let WifiFixIt;
+    try {
+      WifiFixIt = require('./lib/wifi/WifiFixIt');
+    } catch (err) {
+      homey.error('[WifiFixIt] module missing:', err);
+      throw new Error('WiFi Fix-It module unavailable');
+    }
+    try {
+      return await WifiFixIt.runFixItChecks(homey, {});
+    } catch (err) {
+      homey.error('[WifiFixIt] failed:', err);
+      throw new Error('WiFi Fix-It failed: ' + err.message);
+    }
+  },
   async replaceDevice({ homey, body }) {
     return flowRemap(homey, body || {}, false);
   },

@@ -113,6 +113,10 @@
       "method": "GET",
       "path": "/wifi-lan-map"
     },
+    "getWifiFixIt": {
+      "method": "GET",
+      "path": "/wifi-fix-it"
+    },
     "previewFlowRemap": {
       "method": "POST",
       "path": "/flow-remap/preview"
