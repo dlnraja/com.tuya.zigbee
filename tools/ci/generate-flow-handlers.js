@@ -308,6 +308,21 @@ function buildHandlers(flowData) {
       lines.push(`        await setActuatorCapability(dev, 'light_temperature', ct);`);
       lines.push(`        return true;`);
       lines.push(`      });`);
+    } else if (cardId === 'hvac_controller_set_fan_speed') {
+      // P3701: hvac_controller has no 'fan_speed' capability; the device writes DP5 (fan enum).
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push(`        if (!args.device) {return false;}`);
+      lines.push(`        // P3701: hvac_controller has no 'fan_speed' capability; the device writes DP5 (fan enum).`);
+      lines.push(`        const dev = args.device;`);
+      lines.push(`        if (typeof dev.setHvacFanSpeed === 'function') {`);
+      lines.push(`          const ok = await dev.setHvacFanSpeed(args.fan_speed);`);
+      lines.push(`          return ok !== false;`);
+      lines.push(`        }`);
+      lines.push(`        const fanCap = ['fan_mode', 'fan_speed'].find((c) => typeof dev.hasCapability === 'function' && dev.hasCapability(c));`);
+      lines.push(`        if (!fanCap) {return false;}`);
+      lines.push(`        await setActuatorCapability(dev, fanCap, args.fan_speed);`);
+      lines.push(`        return true;`);
+      lines.push(`      });`);
     } else if (inferred && inferred.capability && inferred.value !== 'toggle') {
       const val = inferred.value === 'args' && (card.args || []).length > 0
         ? `args.${card.args[0].name}`
