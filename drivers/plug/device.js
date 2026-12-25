@@ -59,10 +59,7 @@ class plug extends TuyaZigbeeDevice {
       try {
         const data = await onOff.readAttributes(['onOff']);
         if (data && typeof data.onOff === 'boolean') {
-          const setter = this.safeSetCapabilityValue
-            ? this.safeSetCapabilityValue('onoff', data.onOff)
-            : this.setCapabilityValue('onoff', data.onOff);
-          await Promise.resolve(setter).catch(() => {});
+          await Promise.resolve(this.safeSetCapabilityValue('onoff', data.onOff)).catch(() => {});
           this._recordOnOffPollOutcome(true);
           return;
         }

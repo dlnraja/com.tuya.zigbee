@@ -74,6 +74,7 @@ describe('P3692 plug & outdoor_plug onOff poll exponential backoff', () => {
       assert.ok(!/pollInterval\s*:\s*15000/.test(src), `${rel} must not use pollInterval: 15000`);
       assert.ok(src.includes('this._stopOnOffPoll()'), `${rel} must stop poll timer in onDeleted()`);
       assert.ok(src.includes('this.homey.setInterval'), `${rel} must use Homey-owned setInterval`);
+      assert.ok(!/\.setCapabilityValue\s*\(/.test(src), `${rel} must use safeSetCapabilityValue (TITAN v5)`);
     }
   });
 
