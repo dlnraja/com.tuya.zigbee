@@ -32,7 +32,15 @@ class HvacControllerDriver extends Driver {
       });
       this.homey.flow.getActionCard('hvac_controller_set_fan_speed')?.registerRunListener(async (args) => {
         if (!args.device) {return false;}
-        await setActuatorCapability(args.device, 'fan_speed', args.fan_speed);
+        // P3701: hvac_controller has no 'fan_speed' capability; the device writes DP5 (fan enum).
+        const dev = args.device;
+        if (typeof dev.setHvacFanSpeed === 'function') {
+          const ok = await dev.setHvacFanSpeed(args.fan_speed);
+          return ok !== false;
+        }
+        const fanCap = ['fan_mode', 'fan_speed'].find((c) => typeof dev.hasCapability === 'function' && dev.hasCapability(c));
+        if (!fanCap) {return false;}
+        await setActuatorCapability(dev, fanCap, args.fan_speed);
         return true;
       });
       this.homey.flow.getActionCard('hvac_controller_turn_on')?.registerRunListener(async (args) => {
