@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="960" height="960" viewBox="0 0 960 960" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="200" y="200" width="560" height="560" rx="60" stroke="black" stroke-width="40" fill="none"/>
-  <circle cx="480" cy="480" r="100" stroke="black" stroke-width="40" fill="none"/>
+  <circle cx="480" cy="480" r="300" stroke="black" stroke-width="40"/>
+  <path d="M350 610 A184 184 0 1 1 610 610" stroke="black" stroke-width="40" stroke-linecap="round" fill="none"/>
+  <line x1="480" y1="480" x2="590" y2="370" stroke="black" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="480" cy="480" r="30" fill="black"/>
 </svg>

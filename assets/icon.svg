@@ -1,26 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <!-- Background circle -->
-  <circle cx="50" cy="50" r="48" fill="#00E6A0"/>
-  <!-- Zigbee symbol - hexagonal network node -->
-  <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Center node -->
-    <circle cx="50" cy="50" r="8" fill="#FFFFFF" stroke="none"/>
-    <!-- Top node -->
-    <circle cx="50" cy="20" r="5" fill="#FFFFFF" stroke="none"/>
-    <!-- Bottom node -->
-    <circle cx="50" cy="80" r="5" fill="#FFFFFF" stroke="none"/>
-    <!-- Left nodes -->
-    <circle cx="22" cy="35" r="5" fill="#FFFFFF" stroke="none"/>
-    <circle cx="22" cy="65" r="5" fill="#FFFFFF" stroke="none"/>
-    <!-- Right nodes -->
-    <circle cx="78" cy="35" r="5" fill="#FFFFFF" stroke="none"/>
-    <circle cx="78" cy="65" r="5" fill="#FFFFFF" stroke="none"/>
-    <!-- Connection lines from center -->
-    <line x1="50" y1="42" x2="50" y2="25"/>
-    <line x1="50" y1="58" x2="50" y2="75"/>
-    <line x1="43" y1="46" x2="27" y2="38"/>
-    <line x1="43" y1="54" x2="27" y2="62"/>
-    <line x1="57" y1="46" x2="73" y2="38"/>
-    <line x1="57" y1="54" x2="73" y2="62"/>
+  <circle cx="50" cy="50" r="46" fill="#008C73"/>
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#00E6A0" stroke-width="2.2" stroke-opacity="0.85"/>
+  
+  <g stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="50.0,26.0 70.8,38.0 70.8,62.0 50.0,74.0 29.2,62.0 29.2,38.0" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-opacity="0.45"/>
+    <line x1="50" y1="50" x2="50.0" y2="26.0"/><line x1="50" y1="50" x2="70.8" y2="38.0"/><line x1="50" y1="50" x2="70.8" y2="62.0"/><line x1="50" y1="50" x2="50.0" y2="74.0"/><line x1="50" y1="50" x2="29.2" y2="62.0"/><line x1="50" y1="50" x2="29.2" y2="38.0"/>
+    <circle cx="50.0" cy="26.0" r="4.4" fill="#FFFFFF" stroke="none"/><circle cx="70.8" cy="38.0" r="4.4" fill="#FFFFFF" stroke="none"/><circle cx="70.8" cy="62.0" r="4.4" fill="#FFFFFF" stroke="none"/><circle cx="50.0" cy="74.0" r="4.4" fill="#FFFFFF" stroke="none"/><circle cx="29.2" cy="62.0" r="4.4" fill="#FFFFFF" stroke="none"/><circle cx="29.2" cy="38.0" r="4.4" fill="#FFFFFF" stroke="none"/>
+    <circle cx="50" cy="50" r="6.2" fill="#FFFFFF" stroke="none"/>
   </g>
 </svg>
