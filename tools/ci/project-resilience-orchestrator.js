@@ -60,7 +60,8 @@ function runNpm(script, timeout = 180000) {
     }
   } catch { /* continue */ }
   // Avoid npm.ps1 execution policy on Windows — call node npm-cli if needed
-  const res = spawnSync('npm.cmd', ['run', script, '--silent'], {
+  const npmBin = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  const res = spawnSync(npmBin, ['run', script, '--silent'], {
     cwd: ROOT,
     encoding: 'utf8',
     timeout,
