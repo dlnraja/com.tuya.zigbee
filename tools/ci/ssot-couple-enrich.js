@@ -172,6 +172,35 @@ function mergeEvidence(oldSources, fresh) {
   return ev;
 }
 
+// P3694: treat explicit external HTTPS evidence (and curated external facts) as strong,
+// matching test/p3136-ssot-couple-enrich.test.js, so nightly refreshes never downgrade
+// verified couples (e.g. P3673 _TZ3000_rsqqkdxv|TS0041) to unverified.
+function isStrongEvidence(sources) {
+  return (sources || []).some((x) =>
+    x && (
+      x.source === 'z2m'
+      || x.source === 'zha'
+      || (x.source === 'repo-knowledge' && x.external)
+      || (x.external === true && typeof x.url === 'string' && /^https?:\/\//.test(x.url))
+      || (x.source === 'curated' && x.external === true)
+    ),
+  );
+}
+
+// P3694: prefer the canonical all-uppercase pid form when case variants appear
+// (e.g. 'ts0041' followed by 'TS0041'); preserve mixed-case ids such as 'lumi.sensor_ht'.
+function preferCanonicalPid(existingPid, incomingPid) {
+  const a = existingPid ? String(existingPid) : '';
+  const b = incomingPid ? String(incomingPid) : '';
+  if (!a) { return b; }
+  if (!b) { return a; }
+  if (a.toLowerCase() !== b.toLowerCase()) { return a; }
+  const aUpper = a === a.toUpperCase();
+  const bUpper = b === b.toUpperCase();
+  if (bUpper && !aUpper) { return b; }
+  return a;
+}
+
 function main() {
   const z2m = parseZ2M(arg('z2m') && fs.existsSync(arg('z2m')) ? fs.readFileSync(arg('z2m'), 'utf8') : null);
   const zha = parseZHA(arg('zha'));
@@ -214,7 +243,7 @@ function main() {
         customCapabilities: custom };
     }
     const drivers = c.drivers.map((d) => d.id);
-    const strong = sources.some((x) => x.source === 'z2m' || x.source === 'zha' || (x.source === 'repo-knowledge' && x.external));
+    const strong = isStrongEvidence(sources);
     const status = strong ? 'verified' : sources.length ? 'unverified' : 'none';
     const reason = strong ? undefined : sources.some((x) => x.source === 'johan-app') ? 'johan-listing-only' : 'internal-seed-only';
     // listing-only = Johan driver listing or internal seed only: kept, flagged for review, never removed automatically (t730u).
@@ -225,8 +254,17 @@ function main() {
     }
     if (status === 'verified') verified++; else listingOnly++;
     const ck = lk;
-    if (couples[ck]) { couples[ck].variants = [...new Set([...(couples[ck].variants || []), c.mfr])]; couples[ck].drivers = [...new Set([...couples[ck].drivers, ...drivers])]; continue; }
-    couples[ck] = { mfr: c.mfr, pid: c.pid, status, reason, sources, drivers,
+    if (couples[ck]) {
+      couples[ck].pid = preferCanonicalPid(couples[ck].pid, c.pid);
+      couples[ck].variants = [...new Set([...(couples[ck].variants || []), c.mfr])];
+      couples[ck].drivers = [...new Set([...couples[ck].drivers, ...drivers])];
+      continue;
+    }
+    const initialPid = preferCanonicalPid(
+      old.pid && String(old.pid).toLowerCase() === String(c.pid).toLowerCase() ? old.pid : null,
+      c.pid,
+    );
+    couples[ck] = { mfr: c.mfr, pid: initialPid, status, reason, sources, drivers,
       dps: kn?.dps ? Object.fromEntries(Object.entries(kn.dps).map(([n, v]) => [n, { name: v.name, tuyaType: v.tuyaType, capability: v.capability ?? null }])) : (old.dps || null),
       model: sources.find((s) => s.model)?.model || old.model || null, vendor: sources.find((s) => s.vendor)?.vendor || old.vendor || null,
       firstSeen: old.firstSeen || new Date().toISOString().slice(0, 10) };
@@ -244,4 +282,4 @@ function main() {
   console.log(JSON.stringify(doc._meta.counts));
 }
 if (require.main === module) main();
-module.exports = { parseZ2M, parseZHA, parseJohan, ID_RE, addRemovalTombstones, evidenceKey, mergeEvidence };
+module.exports = { parseZ2M, parseZHA, parseJohan, ID_RE, addRemovalTombstones, evidenceKey, mergeEvidence, isStrongEvidence, preferCanonicalPid };
