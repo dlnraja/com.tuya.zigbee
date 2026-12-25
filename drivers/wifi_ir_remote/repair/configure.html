@@ -16,6 +16,9 @@ small{color:#666}
 <p><small>To change its IP address or key, open the device, then Settings. If it stays offline, remove it and pair it again.</small></p>
 <button id="close">Close</button>
 <script>
-function onHomeyReady(Homey){ Homey.ready(); document.getElementById("close").onclick=function(){ Homey.done(); }; }
+var _booted=false;
+function _bootHomey(Homey){if(_booted||!Homey)return;_booted=true; Homey.ready(); document.getElementById("close").onclick=function(){ Homey.done(); }; }
+function onHomeyReady(Homey){_bootHomey(Homey);}
+if(typeof Homey!=='undefined'){_bootHomey(Homey);}else{document.addEventListener('DOMContentLoaded',function(){if(typeof Homey!=='undefined')_bootHomey(Homey);});}
 </script>
 </body></html>
