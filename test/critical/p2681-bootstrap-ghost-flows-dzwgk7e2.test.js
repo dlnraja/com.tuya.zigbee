@@ -25,7 +25,11 @@ describe('P2681 bootstrap ghost flows + dzwgk7e2 profile', () => {
     assert.ok(/previousState === null \|\| previousState === undefined/.test(src));
     const zclIdx = src.indexOf('  _handleAttributeReport(gang, value, data)');
     assert.ok(zclIdx > 0, 'ZCL handler definition');
-    const zclSlice = src.slice(zclIdx, zclIdx + 4000);
+    // WHY(P3700): P3687 added an app-echo guard inside _handleAttributeReport, pushing
+    // bootstrap seed past char +4000. Bound the slice at the next method instead of a brittle offset.
+    const zclEndRel = src.slice(zclIdx + 10).search(/\n  (?:async )?_[a-zA-Z0-9_]+\(/);
+    const zclEnd = zclEndRel > 0 ? zclIdx + 10 + zclEndRel : zclIdx + 8000;
+    const zclSlice = src.slice(zclIdx, zclEnd);
     assert.ok(/bootstrap seed/.test(zclSlice), 'ZCL path must seed without flow');
     assert.ok(/previousState === null/.test(zclSlice));
     assert.ok(src.includes('[PHYSICAL-DP]') && /PHYSICAL-DP[\s\S]{0,800}bootstrap seed/.test(src));

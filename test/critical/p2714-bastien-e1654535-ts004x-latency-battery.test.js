@@ -36,14 +36,18 @@ describe('P2714 Bastien e1654535 TS004x latency + battery', () => {
     const src = fs.readFileSync(path.join(ROOT, 'lib/mixins/PhysicalButtonMixin.js'), 'utf8');
     const zclStart = src.indexOf('  _handleAttributeReport(gang, value, data) {');
     assert.ok(zclStart > 0);
-    const zcl = src.slice(zclStart, zclStart + 4500);
+    // WHY(P3700): P3687 added an app-echo guard inside _handleAttributeReport, pushing
+    // debounce past char +4500. Bound the slice at the next method instead of a brittle offset.
+    const zclEndRel = src.slice(zclStart + 10).search(/\n  (?:async )?_[a-zA-Z0-9_]+\(/);
+    const zcl = src.slice(zclStart, zclEndRel > 0 ? zclStart + 10 + zclEndRel : zclStart + 8000);
     const seedZ = zcl.indexOf('bootstrap seed');
     const debZ = zcl.indexOf('if (this._isDebounced(gang))');
     assert.ok(seedZ > 0 && debZ > seedZ, 'ZCL: seed before debounce');
 
     const dpStart = src.indexOf('  _handleTuyaDPReport(gang, value) {');
     assert.ok(dpStart > 0);
-    const dp = src.slice(dpStart, dpStart + 2500);
+    const dpEndRel = src.slice(dpStart + 10).search(/\n  (?:async )?_[a-zA-Z0-9_]+\(/);
+    const dp = src.slice(dpStart, dpEndRel > 0 ? dpStart + 10 + dpEndRel : dpStart + 4000);
     const seedD = dp.indexOf('bootstrap seed');
     const debD = dp.indexOf('if (this._isDebounced(gang))');
     assert.ok(seedD > 0 && debD > seedD, 'DP: seed before debounce');
