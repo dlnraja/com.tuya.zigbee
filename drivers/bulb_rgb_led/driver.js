@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 /**
  * P2839 - Align runListeners to driver.flow.compose.json IDs (was hollow bulb_rgb_*).
@@ -88,11 +89,7 @@ class SmartBulbRgbDriver extends ZigBeeDriver {
           const raw = Number(args.brightness);
           if (!Number.isFinite(raw)) {return false;}
           const dim = raw > 1 ? Math.max(0, Math.min(1, raw / 100)) : Math.max(0, Math.min(1, raw));
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('dim', dim).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('dim', dim).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'dim', (() => { const n = Number(dim); return Number.isFinite(n) ? Math.max(0, Math.min(1, n > 1 ? n / 100 : n)) : 0; })()).catch(() => {});
           return true;
         });
       }
@@ -106,11 +103,7 @@ class SmartBulbRgbDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const dim = Math.max(0, Math.min(1, Number(args.brightness) || 0));
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('dim', dim).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('dim', dim).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'dim', dim).catch(() => {});
           return true;
         });
       }

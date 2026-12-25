@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class Dimmer1gangDriver extends ZigBeeDriver {
   getDeviceById(id) {
@@ -63,7 +64,7 @@ class Dimmer1gangDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -74,7 +75,7 @@ class Dimmer1gangDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -86,7 +87,7 @@ class Dimmer1gangDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const current = args.device.getCapabilityValue('onoff');
-          await args.device['setCapabilityValue']('onoff', !current).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', !current).catch(() => {});
           return true;
         });
       }
@@ -97,7 +98,7 @@ class Dimmer1gangDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('dim', args.brightness || args.value || 1).catch(() => {});
+          await setActuatorCapability(args.device, 'dim', args.brightness || args.value || 1).catch(() => {});
           return true;
         });
       }
@@ -108,7 +109,7 @@ class Dimmer1gangDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -119,7 +120,7 @@ class Dimmer1gangDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -131,7 +132,7 @@ class Dimmer1gangDriver extends ZigBeeDriver {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const current = args.device.getCapabilityValue('onoff');
-          await args.device['setCapabilityValue']('onoff', !current).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', !current).catch(() => {});
           return true;
         });
       }
@@ -142,7 +143,7 @@ class Dimmer1gangDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('dim', args.brightness || args.value || 1).catch(() => {});
+          await setActuatorCapability(args.device, 'dim', (() => { const n = Number(args.brightness || args.value || 1); return Number.isFinite(n) ? Math.max(0, Math.min(1, n > 1 ? n / 100 : n)) : 0; })()).catch(() => {});
           return true;
         });
       }

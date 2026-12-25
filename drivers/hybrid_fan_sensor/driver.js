@@ -1,5 +1,6 @@
 'use strict';
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class HybridFanSensorDriver extends ZigBeeDriver {
   async onInit() {
@@ -16,7 +17,7 @@ class HybridFanSensorDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device.setCapabilityValue('dim', args.speed / 100).catch(() => {});
+          await setActuatorCapability(args.device, 'dim', args.speed / 100).catch(() => {});
           return true;
         });
       }

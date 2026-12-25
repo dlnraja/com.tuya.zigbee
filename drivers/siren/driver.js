@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class TuyaSirenDriver extends ZigBeeDriver {
 async onInit() {
@@ -129,7 +130,7 @@ async onInit() {
         card.registerRunListener(async (args) => {
           if (!args.device || args.device._isInitializing || !args.device.getCapabilityValue) {return false;}
           const current = args.device.getCapabilityValue('onoff');
-          await args.device['setCapabilityValue']('onoff', !current).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', !current).catch(() => {});
           return true;
         });
       }

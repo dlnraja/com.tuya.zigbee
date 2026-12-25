@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class ZbbridgeDriver extends ZigBeeDriver {
 async onInit() {
@@ -64,7 +65,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', true).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -75,7 +76,7 @@ async onInit() {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('onoff', false).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -87,7 +88,7 @@ async onInit() {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const current = args.device.getCapabilityValue('onoff');
-          await args.device['setCapabilityValue']('onoff', !current).catch(() => {});
+          await setActuatorCapability(args.device, 'onoff', !current).catch(() => {});
           return true;
         });
       }

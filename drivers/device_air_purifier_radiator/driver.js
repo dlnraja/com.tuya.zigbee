@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class RadiatorValveDriver extends ZigBeeDriver {
   getDeviceById(id) {
@@ -40,7 +41,7 @@ class RadiatorValveDriver extends ZigBeeDriver {
       if (card) {
         card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          await args.device['setCapabilityValue']('target_temperature', args.temperature || args.value).catch(() => {});
+          await setActuatorCapability(args.device, 'target_temperature', args.temperature || args.value).catch(() => {});
           return true;
         });
       }

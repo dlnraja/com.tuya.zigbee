@@ -70,11 +70,7 @@ function listenerSnippet(cardId, meta) {
         __card.registerRunListener(async (args) => {
           if (!args.device) return false;
           const v = !args.device.getCapabilityValue('${meta.capability}');
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('${meta.capability}', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('${meta.capability}', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, '${meta.capability}', v).catch(() => {});
           return true;
         });
       }
@@ -91,11 +87,7 @@ function listenerSnippet(cardId, meta) {
           const raw = args.speed ?? args.brightness ?? args.dim ?? args.value;
           if (raw === undefined) return false;
           const dim = Number(raw) > 1 ? Number(raw) / 100 : Number(raw);
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('dim', dim).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('dim', dim).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'dim', dim).catch(() => {});
           if (typeof args.device._setFanSpeed === 'function') {
             await args.device._setFanSpeed(dim).catch(() => {});
           }
@@ -114,11 +106,7 @@ function listenerSnippet(cardId, meta) {
           if (!args.device) return false;
           const raw = args.temperature ?? args.brightness ?? args.dim ?? args.value ?? args.speed;
           if (raw === undefined) return false;
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('${meta.capability}', raw).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('${meta.capability}', raw).catch(() => {});
-          }
+          await setActuatorCapability(args.device, '${meta.capability}', raw).catch(() => {});
           return true;
         });
       }
@@ -135,11 +123,7 @@ function listenerSnippet(cardId, meta) {
           if (!args.device) return false;
           const cur = Number(args.device.getCapabilityValue('${meta.capability}')) || 0;
           const next = Math.max(0, Math.min(1, cur + (${delta})));
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('${meta.capability}', next).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('${meta.capability}', next).catch(() => {});
-          }
+          await setActuatorCapability(args.device, '${meta.capability}', next).catch(() => {});
           return true;
         });
       }
@@ -154,11 +138,7 @@ function listenerSnippet(cardId, meta) {
         __card.registerRunListener(async (args) => {
           if (!args.device) return false;
           const v = !!(args.value ?? args.state ?? args.onoff);
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('${meta.capability}', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('${meta.capability}', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, '${meta.capability}', v).catch(() => {});
           return true;
         });
       }
@@ -171,11 +151,7 @@ function listenerSnippet(cardId, meta) {
       if (__card) {
         __card.registerRunListener(async (args) => {
           if (!args.device) return false;
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('${meta.capability}', ${meta.value}).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('${meta.capability}', ${meta.value}).catch(() => {});
-          }
+          await setActuatorCapability(args.device, '${meta.capability}', ${meta.value}).catch(() => {});
           return true;
         });
       }
@@ -234,7 +210,15 @@ for (const id of (ONLY ? [...ONLY] : PRIORITY)) {
     report.push({ id, skip: 'ok' });
     continue;
   }
-  const next = ensureOnInit(src, inject);
+  let next = ensureOnInit(src, inject);
+  if (next && /setActuatorCapability\(/.test(inject) && !/\bsetActuatorCapability\b[^\n]*require\(['"]\.\.\/\.\.\/lib\/flow\/ActuatorFlowHelper/.test(next)) {
+    const imp = "const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');";
+    if (/require\(['"]\.\.\/\.\.\/lib\/flow\/ActuatorFlowHelper['"]\)/.test(next)) {
+      next = next.replace(/const \{([^}]*)\}\s*=\s*require\((['"])\.\.\/\.\.\/lib\/flow\/ActuatorFlowHelper\2\)/, (all, inner, q) => `const {${inner.replace(/\s+$/, '')}, setActuatorCapability } = require(${q}../../lib/flow/ActuatorFlowHelper${q})`);
+    } else {
+      next = next.replace(/^('use strict';\r?\n)/m, `$1${imp}\n`);
+    }
+  }
   if (!next) {
     report.push({ id, error: 'inject failed' });
     continue;

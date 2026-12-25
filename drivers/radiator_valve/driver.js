@@ -1,6 +1,7 @@
 'use strict';
 
 const BaseZigBeeDriver = require('../../lib/drivers/BaseZigBeeDriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 class RadiatorValveDriver extends BaseZigBeeDriver {
 async onInit() {
@@ -13,11 +14,7 @@ async onInit() {
           if (!args.device) {return false;}
           const raw = args.temperature ?? args.brightness ?? args.dim ?? args.value ?? args.speed;
           if (raw === undefined) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('target_temperature', raw).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('target_temperature', raw).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'target_temperature', raw).catch(() => {});
           return true;
         });
       }
@@ -30,11 +27,7 @@ async onInit() {
           if (!args.device) {return false;}
           const raw = args.temperature ?? args.brightness ?? args.dim ?? args.value ?? args.speed;
           if (raw === undefined) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('target_temperature', raw).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('target_temperature', raw).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'target_temperature', raw).catch(() => {});
           return true;
         });
       }

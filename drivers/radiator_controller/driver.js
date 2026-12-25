@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDriver } = require('homey-zigbeedriver');
+const { setActuatorCapability } = require('../../lib/flow/ActuatorFlowHelper');
 
 /**
  * v5.5.476: FIXED - Removed non-existent flow card registrations
@@ -29,11 +30,7 @@ class RadiatorControllerDriver extends ZigBeeDriver {
       if (__card) {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff', true).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff', true).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff', true).catch(() => {});
           return true;
         });
       }
@@ -44,11 +41,7 @@ class RadiatorControllerDriver extends ZigBeeDriver {
       if (__card) {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff', false).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff', false).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff', false).catch(() => {});
           return true;
         });
       }
@@ -60,11 +53,7 @@ class RadiatorControllerDriver extends ZigBeeDriver {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
           const v = !args.device.getCapabilityValue('onoff');
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('onoff', v).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('onoff', v).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'onoff', v).catch(() => {});
           return true;
         });
       }
@@ -77,11 +66,7 @@ class RadiatorControllerDriver extends ZigBeeDriver {
           if (!args.device) {return false;}
           const raw = args.temperature ?? args.brightness ?? args.dim ?? args.value ?? args.speed;
           if (raw === undefined) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('target_temperature', raw).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('target_temperature', raw).catch(() => {});
-          }
+          await setActuatorCapability(args.device, 'target_temperature', raw).catch(() => {});
           return true;
         });
       }
@@ -92,13 +77,10 @@ class RadiatorControllerDriver extends ZigBeeDriver {
       if (__card) {
         __card.registerRunListener(async (args) => {
           if (!args.device) {return false;}
-          const raw = args.temperature ?? args.brightness ?? args.dim ?? args.value ?? args.speed;
-          if (raw === undefined) {return false;}
-          if (typeof args.device.safeSetCapabilityValue === 'function') {
-            await args.device.safeSetCapabilityValue('target_temperature', raw).catch(() => {});
-          } else {
-            await args.device.setCapabilityValue('target_temperature', raw).catch(() => {});
-          }
+          // P3703: the offset arg is a calibration, never a target_temperature setpoint.
+          const offset = Number(args.offset);
+          if (!Number.isFinite(offset)) {return false;}
+          if (typeof args.device._setTemperatureOffset === 'function') { await args.device._setTemperatureOffset(offset); }
           return true;
         });
       }
