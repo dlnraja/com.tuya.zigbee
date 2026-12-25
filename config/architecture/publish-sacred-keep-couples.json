@@ -3571,6 +3571,12 @@
       "pid": "TS0041",
       "driverId": "button_wireless_1",
       "note": "P3673 2026-12-22: Homey forum 140352 #2362 (@Seba) + Hubitat PR #43 (sbohrer/kkossev) + Z2M #10120 (matkedzierski/Chronial) + SmartThings obmaz + HA Battery Notes CR2032. Standard ZCL genOnOff 0x02=single, 0x01=double, 0x00=long."
+    },
+    {
+      "mfr": "_TZ3000_qaa59zqd",
+      "pid": "TS0002",
+      "driverId": "switch_2gang",
+      "note": "P3691 2026-12-25: Moes ZM-104B-M 2-gang switch module, zhc tuya.ts TS0002_basic whitelabel + SmartThings Edge TS0002/_TZ3000_qaa59zqd two switches. Moved out of button_wireless_2 (wrong class, dual couple) into switch_2gang; pin so publish compaction never drops it."
     }
   ]
 }

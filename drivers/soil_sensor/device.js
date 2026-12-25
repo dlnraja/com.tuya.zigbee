@@ -381,7 +381,10 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
   _persistSoilGuard() {
     const st = this.__soilGuard;
     if (!st) {return;}
-    Promise.resolve(this.setStoreValue?.('p3021c_soil_guard', { scale10: st.scale10 })).catch(() => { });
+    // WHY(P3691 / GH#850): persist lastDp15At too, so after an app restart a DP14
+    // battery-state enum arriving before the next DP15 % cannot overwrite the
+    // true percentage (the read side in SoilDpGuards.newState already reloads it).
+    Promise.resolve(this.setStoreValue?.('p3021c_soil_guard', { scale10: st.scale10, lastDp15At: st.lastDp15At || 0 })).catch(() => { });
   }
 
   // WHY(P3674 / GH#850): TuyaEF00Manager calls _forwardToBatteryManager(14, 1) even
@@ -434,7 +437,11 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
     // enum while DP15 = battery %, DP5 = °C×10 learned stickily (see lib/sensors/SoilDpGuards.js).
     try {
       const st = this._soilGuardState();
+      const prevDp15At = st.lastDp15At;
       const g = this._soilGuards.guardAux(dp, parsedValue, st);
+      // WHY(P3691 / GH#850): a valid DP15 % stamps lastDp15At in guardAux; persist it
+      // immediately so the DP14-enum guard survives an app restart.
+      if (dp === 15 && st.lastDp15At && st.lastDp15At !== prevDp15At) {this._persistSoilGuard();}
       if (g && g.action === 'skip') {
         // WHY(P3536 / diag redacted): P3021c skips DP14 while DP15 is live, but the
         // P3192 workaround reads _aaoBattState, which is written only by the DP14
