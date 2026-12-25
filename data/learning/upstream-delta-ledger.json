@@ -2169,6 +2169,14 @@
    "ref": "v26.146.0",
    "title": "v26.146.0",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.146.0"
+  },
+  {
+   "at": "2026-12-25T12:05:12.087Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "6f9eaebee1",
+   "title": "fix(et_f32_thermostat): fix scaling and temperature unit handling",
+   "url": "https://github.com/make-all/tuya-local/commit/6f9eaebee1e7342e3cc496bc44a8ebbfb34b1b12"
   }
  ]
 }
