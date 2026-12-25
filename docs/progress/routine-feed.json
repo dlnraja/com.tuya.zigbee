@@ -3,41 +3,65 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "2ca5b52319",
+    "sha": "e97e357aa5",
     "by": "github-actions[bot]",
-    "at": "2026-12-24T19:24:09.000Z",
-    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
+    "at": "2026-12-25T12:27:40.000Z",
+    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
    },
-   "workflows_seen": 55,
-   "in_progress": 1,
+   "workflows_seen": 34,
+   "in_progress": 8,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 7,
+    "noise_automation_commits": 12,
     "non_automation": [
      {
-      "sha": "92522cf9d0",
+      "sha": "e97e357aa5",
       "by": "github-actions[bot]",
-      "at": "2026-12-24T18:27:42.000Z",
-      "subject": "v9.0.1752: 479 drivers, 4421 FPs [skip ci]"
+      "at": "2026-12-25T12:27:40.000Z",
+      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
      },
      {
-      "sha": "27673546bd",
+      "sha": "2f8e6713bb",
       "by": "github-actions[bot]",
-      "at": "2026-12-24T15:26:53.000Z",
-      "subject": "v9.0.1751: 479 drivers, 4421 FPs [skip ci]"
+      "at": "2026-12-25T12:23:44.000Z",
+      "subject": "fix(ssot): P3694 preserve canonical uppercase pid and verified external URL sources in ssot-couple-enrich (+t~"
      },
      {
-      "sha": "932d6abe08",
+      "sha": "ea8f577455",
       "by": "github-actions[bot]",
-      "at": "2026-12-24T15:07:26.000Z",
-      "subject": "fix(settings): P3689 fix unclosed tag breaking app settings load and preserve window.Homey (forum #2372, +tes~"
+      "at": "2026-12-25T12:00:51.000Z",
+      "subject": "ci(security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml (+JOURNAL)"
      },
      {
-      "sha": "f735f18b47",
+      "sha": "6581b4bd47",
       "by": "github-actions[bot]",
-      "at": "2026-12-24T14:22:44.000Z",
-      "subject": "fix(flow): P3688 map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermostat_m~"
+      "at": "2026-12-25T11:48:47.000Z",
+      "subject": "v9.0.1756: 479 drivers, 4421 FPs [skip ci]"
+     },
+     {
+      "sha": "328457316b",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T11:11:45.000Z",
+      "subject": "fix(plug): P3692b use safeSetCapabilityValue only (TITAN v5)"
+     },
+     {
+      "sha": "dba8bfadc8",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T11:00:42.000Z",
+      "subject": "fix(plug): P3692 replace 15s onOff polling with bounded exponential backoff in plug and outdoor_plug (diag a7~"
+     },
+     {
+      "sha": "8d4ec93913",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T10:42:17.000Z",
+      "subject": "v9.0.1755: 479 drivers, 4421 FPs [skip ci]"
+     },
+     {
+      "sha": "33a6cfa22f",
+      "by": "dlnraja",
+      "at": "2026-12-25T10:14:54.000Z",
+      "subject": "fix(P3691): Moes TS0002 couple, soil DP15 persistence, plug poll backoff (#854)"
      }
     ],
     "fresh_2h": true
@@ -45,56 +69,86 @@
   },
   "stable-v5": {
    "tip": {
-    "sha": "6f955062aa",
+    "sha": "f09ecc6946",
     "by": "github-actions[bot]",
-    "at": "2026-12-24T16:36:36.000Z",
-    "subject": "fix(flow): P3688 map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac th~"
+    "at": "2026-12-25T12:14:00.000Z",
+    "subject": "chore(version): v5.12.659 written back after Test [skip ci]"
    },
-   "workflows_seen": 12,
-   "in_progress": 1,
-   "red": [],
-   "commits": {
-    "window_h": 6,
-    "noise_automation_commits": 1,
-    "non_automation": [
-     {
-      "sha": "6f955062aa",
-      "by": "github-actions[bot]",
-      "at": "2026-12-24T16:36:36.000Z",
-      "subject": "fix(flow): P3688 map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermostat_m~"
-     },
-     {
-      "sha": "fd0888e586",
-      "by": "github-actions[bot]",
-      "at": "2026-12-24T15:08:24.000Z",
-      "subject": "fix(stable,settings): P3689 preserve window.Homey global and add 5s ready fallback (forum #2372)"
-     }
-    ],
-    "fresh_2h": false
-   }
-  },
-  "bastien-home": {
-   "tip": {
-    "sha": "9567cb49d9",
-    "by": "github-actions[bot]",
-    "at": "2026-12-24T15:27:42.000Z",
-    "subject": "chore(version): v1.0.342 written back after Test [skip ci]"
-   },
-   "workflows_seen": 9,
+   "workflows_seen": 13,
    "in_progress": 0,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
+    "noise_automation_commits": 2,
     "non_automation": [
      {
-      "sha": "543517b3bc",
+      "sha": "4cdbfb58a2",
       "by": "github-actions[bot]",
-      "at": "2026-12-24T15:05:43.000Z",
-      "subject": "fix(bastien,settings): P3689 preserve window.Homey global and add 5s ready fallback (forum #2372)"
+      "at": "2026-12-25T12:11:52.000Z",
+      "subject": "ci(stable,security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml"
+     },
+     {
+      "sha": "4767b66113",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T11:12:28.000Z",
+      "subject": "fix(stable,plug): P3692b use safeSetCapabilityValue only (TITAN v5)"
+     },
+     {
+      "sha": "d11d839bbd",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T11:01:47.000Z",
+      "subject": "fix(stable,plug): P3692 replace 15s onOff polling with bounded exponential backoff in plug and outdoor_plug (~"
+     },
+     {
+      "sha": "e99863e461",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T09:55:56.000Z",
+      "subject": "fix(stable,P3691): Moes TS0002 switch_2gang move, soil DP15 lastDp15At persistence, plug poll backoff (+tests)"
      }
     ],
-    "fresh_2h": false
+    "fresh_2h": true
+   }
+  },
+  "bastien-home": {
+   "tip": {
+    "sha": "391c378699",
+    "by": "github-actions[bot]",
+    "at": "2026-12-25T11:59:02.000Z",
+    "subject": "ci(bastien,security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml"
+   },
+   "workflows_seen": 10,
+   "in_progress": 0,
+   "red": [],
+   "commits": {
+    "window_h": 6,
+    "noise_automation_commits": 2,
+    "non_automation": [
+     {
+      "sha": "391c378699",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T11:59:02.000Z",
+      "subject": "ci(bastien,security): P3693 use shallow checkout (fetch-depth 50) + lazy fallback in secret-scan.yml"
+     },
+     {
+      "sha": "79039fea9b",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T11:10:30.000Z",
+      "subject": "fix(bastien,plug): P3692b use safeSetCapabilityValue only (TITAN v5)"
+     },
+     {
+      "sha": "de27f58f1f",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T10:59:10.000Z",
+      "subject": "fix(bastien,plug): P3692 replace 15s onOff polling with bounded exponential backoff in plug and outdoor_plug ~"
+     },
+     {
+      "sha": "f0429836bb",
+      "by": "github-actions[bot]",
+      "at": "2026-12-25T09:54:51.000Z",
+      "subject": "fix(bastien,P3691): Moes TS0002 switch_2gang move, soil DP15 lastDp15At persistence, plug poll backoff (+test~"
+     }
+    ],
+    "fresh_2h": true
    }
   }
  },
@@ -102,284 +156,387 @@
  "publishes": {
   "runs_48h": [
    {
-    "run_id": 51649000224,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-24T19:02:00.000Z"
-   },
-   {
-    "run_id": 51648999988,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
+    "run_id": 51784689497,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "in_progress",
     "conclusion": null,
-    "at": "2026-12-24T19:02:00.000Z"
+    "at": "2026-12-25T12:25:06.000Z"
    },
    {
-    "run_id": 51642005325,
-    "workflow": "Auto-Publish on Push",
+    "run_id": 51784689491,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-24T18:16:04.000Z"
+    "event": "push",
+    "by": "dlnraja",
+    "status": "in_progress",
+    "conclusion": null,
+    "at": "2026-12-25T12:25:06.000Z"
    },
    {
-    "run_id": 51611601319,
+    "run_id": 51783166543,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T15:09:13.000Z"
+    "at": "2026-12-25T12:12:42.000Z"
    },
    {
-    "run_id": 51611601302,
+    "run_id": 51783166528,
     "workflow": "?? Publish Stable to Test",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T15:09:13.000Z"
+    "at": "2026-12-25T12:12:42.000Z"
    },
    {
-    "run_id": 51611465269,
+    "run_id": 51781941773,
     "workflow": "Auto-Publish on Push",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T15:08:25.000Z"
+    "at": "2026-12-25T12:02:35.000Z"
    },
    {
-    "run_id": 51611465073,
+    "run_id": 51781941612,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T15:08:25.000Z"
+    "at": "2026-12-25T12:02:34.000Z"
    },
    {
-    "run_id": 51611276508,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-24T15:07:16.000Z"
-   },
-   {
-    "run_id": 51609858243,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-24T14:59:03.000Z"
-   },
-   {
-    "run_id": 51609858177,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-24T14:59:03.000Z"
-   },
-   {
-    "run_id": 51594339689,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-24T13:25:27.000Z"
-   },
-   {
-    "run_id": 51572377640,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-24T11:09:22.000Z"
-   },
-   {
-    "run_id": 51551889831,
+    "run_id": 51776050834,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T09:06:12.000Z"
+    "at": "2026-12-25T11:13:14.000Z"
    },
    {
-    "run_id": 51551889919,
+    "run_id": 51776050796,
     "workflow": "?? Publish Stable to Test",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T09:06:12.000Z"
+    "at": "2026-12-25T11:13:14.000Z"
    },
    {
-    "run_id": 51551755480,
+    "run_id": 51775954824,
     "workflow": "Auto-Publish on Push",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T09:05:25.000Z"
+    "at": "2026-12-25T11:12:29.000Z"
    },
    {
-    "run_id": 51551755456,
+    "run_id": 51775954795,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T09:05:25.000Z"
+    "at": "2026-12-25T11:12:29.000Z"
    },
    {
-    "run_id": 51551540450,
+    "run_id": 51775838305,
     "workflow": "Publish Zigbee Bastien",
     "branch": "bastien-home",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T09:04:10.000Z"
+    "at": "2026-12-25T11:11:35.000Z"
    },
    {
-    "run_id": 51548369482,
+    "run_id": 51774684952,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T11:02:34.000Z"
+   },
+   {
+    "run_id": 51774684981,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T11:02:34.000Z"
+   },
+   {
+    "run_id": 51774592308,
     "workflow": "Auto-Publish on Push",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T08:44:41.000Z"
+    "at": "2026-12-25T11:01:49.000Z"
    },
    {
-    "run_id": 51548369519,
+    "run_id": 51774592148,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T08:44:41.000Z"
+    "at": "2026-12-25T11:01:48.000Z"
    },
    {
-    "run_id": 51526101201,
+    "run_id": 51774447072,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T11:00:43.000Z"
+   },
+   {
+    "run_id": 51768868534,
     "workflow": "Auto-Publish on Push",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T06:23:30.000Z"
+    "at": "2026-12-25T10:14:57.000Z"
    },
    {
-    "run_id": 51526101226,
+    "run_id": 51768868491,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T06:23:30.000Z"
+    "at": "2026-12-25T10:14:57.000Z"
    },
    {
-    "run_id": 51515816564,
+    "run_id": 51766583809,
     "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
+    "branch": "stable-v5",
+    "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-24T05:13:49.000Z"
+    "at": "2026-12-25T09:56:43.000Z"
    },
    {
-    "run_id": 51468212575,
+    "run_id": 51766583728,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T09:56:43.000Z"
+   },
+   {
+    "run_id": 51766493130,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T09:55:57.000Z"
+   },
+   {
+    "run_id": 51763237360,
     "workflow": "Auto-Publish on Push",
     "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-23T23:56:36.000Z"
-   },
-   {
-    "run_id": 51455242257,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
+    "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-23T22:38:57.000Z"
+    "at": "2026-12-25T09:30:00.000Z"
+   },
+   {
+    "run_id": 51763237357,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T09:30:00.000Z"
+   },
+   {
+    "run_id": 51744061353,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-25T07:02:09.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 8,
-   "auto_publish_success_24h": 8,
-   "other_master_publish_runs_24h": 8,
-   "in_progress": 0,
+   "auto_publish_runs_24h": 10,
+   "auto_publish_success_24h": 9,
+   "other_master_publish_runs_24h": 12,
+   "in_progress": 1,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
    "note": "a Test write-back commit is the evidence of an Athom upload; run success alone is not",
-   "slot_heuristic": "free"
+   "slot_heuristic": "busy"
   }
  },
  "github": {
-  "since": "2026-12-24T17:53:38.733Z",
+  "since": "2026-12-24T19:37:33.260Z",
   "open_prs": [],
   "changed_issues": [
    {
+    "number": 850,
+    "pr": false,
+    "new": false,
+    "state": "open",
+    "by": "gorper",
+    "title": "Bug report - [ TS601 do not report properly]",
+    "comments": 10
+   },
+   {
+    "number": 854,
+    "pr": true,
+    "new": true,
+    "state": "closed",
+    "by": "dlnraja",
+    "title": "fix(P3691): Moes TS0002 couple, soil DP15 persistence, plug poll backoff",
+    "comments": 4
+   },
+   {
+    "number": 767,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "jocke-sve-62",
+    "title": "[DEVICE]",
+    "comments": 22
+   },
+   {
+    "number": 852,
+    "pr": false,
+    "new": false,
+    "state": "closed",
+    "by": "github-actions[bot]",
+    "title": "Upstream watch digest",
+    "comments": 1
+   },
+   {
     "number": 853,
     "pr": false,
-    "new": true,
-    "state": "open",
+    "new": false,
+    "state": "closed",
     "by": "github-actions[bot]",
     "title": "[crash] cf37a4b19f (review)",
-    "comments": 0
+    "comments": 1
    }
   ],
-  "new_comments": []
+  "new_comments": [
+   {
+    "number": 850,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-25T10:51:40.000Z",
+    "mfrs": [
+     "_TZE204_myd45weu"
+    ],
+    "pids": []
+   },
+   {
+    "number": 854,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-25T09:54:05.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 854,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-25T09:45:14.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 854,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-25T09:42:01.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 854,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-25T09:38:23.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 767,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-25T09:25:56.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 852,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-24T22:39:30.000Z",
+    "mfrs": [],
+    "pids": []
+   },
+   {
+    "number": 853,
+    "by": "dlnraja",
+    "own": true,
+    "at": "2026-12-24T22:39:28.000Z",
+    "mfrs": [],
+    "pids": []
+   }
+  ]
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2373,
-  "last_posted_at": "2026-12-24T19:29:31.295Z",
-  "prev_highest": 2372,
+  "highest_post": 2374,
+  "last_posted_at": "2026-12-24T22:28:14.778Z",
+  "prev_highest": 2373,
   "new_since_prev": [
    {
-    "n": 2373,
-    "by": "Jocke_Wallen",
-    "at": "2026-12-24T19:29:31.295Z",
-    "reply_to": 2372,
+    "n": 2374,
+    "by": "Victor_Bicknese",
+    "at": "2026-12-24T22:28:14.778Z",
+    "reply_to": 2373,
     "mfrs": [],
     "pids": [],
     "models": [],
@@ -390,23 +547,6 @@
    }
   ],
   "recent": [
-   {
-    "n": 2366,
-    "by": "dlnraja",
-    "at": "2026-12-22T20:22:11.124Z",
-    "reply_to": 2362,
-    "mfrs": [
-     "_TZ3000_rsqqkdxv"
-    ],
-    "pids": [
-     "TS0041"
-    ],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
    {
     "n": 2367,
     "by": "Seba",
@@ -501,9 +641,22 @@
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2374,
+    "by": "Victor_Bicknese",
+    "at": "2026-12-24T22:28:14.778Z",
+    "reply_to": 2373,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-24T19:37:33.260Z"
+  "checked_before": "2026-12-25T12:29:16.768Z"
  },
  "athom": {
   "available": true,
@@ -511,11 +664,11 @@
   "apps": {
    "com.dlnraja.tuya.zigbee.bastien": {
     "latest": {
-     "id": 349,
-     "version": "1.0.342",
+     "id": 352,
+     "version": "1.0.345",
      "state": "test",
      "channel": null,
-     "at": "2026-12-24T15:25:37.623Z"
+     "at": "2026-12-25T11:19:28.904Z"
     },
     "failed": 0,
     "listed": 8,
@@ -523,11 +676,11 @@
    },
    "com.dlnraja.tuya.zigbee": {
     "latest": {
-     "id": 3827,
-     "version": "9.0.1752",
+     "id": 3831,
+     "version": "9.0.1756",
      "state": "test",
      "channel": null,
-     "at": "2026-12-24T18:27:13.154Z"
+     "at": "2026-12-25T11:47:51.787Z"
     },
     "failed": 0,
     "listed": 8,
@@ -535,11 +688,11 @@
    },
    "com.dlnraja.tuya.zigbee.stable": {
     "latest": {
-     "id": 530,
-     "version": "5.12.657",
-     "state": "draft",
+     "id": 532,
+     "version": "5.12.659",
+     "state": "test",
      "channel": null,
-     "at": "2026-12-24T19:21:29.483Z"
+     "at": "2026-12-25T12:13:50.587Z"
     },
     "failed": 0,
     "listed": 8,
@@ -548,26 +701,26 @@
   }
  },
  "watchdog": {
-  "at": "2026-12-24T12:21:14.944Z",
+  "at": "2026-12-25T12:06:24.796Z",
   "count": 0,
   "top": []
  },
  "personal_data_guard": {
-  "run_id": 51583893582,
-  "at": "2026-12-24T12:21:18.000Z",
+  "run_id": 51782478614,
+  "at": "2026-12-25T12:07:00.000Z",
   "jobs": {
-   "master": "success",
+   "stable-v5": "success",
    "bastien-home": "success",
-   "stable-v5": "success"
+   "master": "success"
   }
  },
- "generated_at": "2026-12-24T19:37:33.260Z",
+ "generated_at": "2026-12-25T12:29:16.768Z",
  "source": {
-  "run_id": "51654042698",
+  "run_id": "51784925581",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "2ca5b52319",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51654042698",
+  "workflow_sha": "2f8e6713bb",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51784925581",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -575,5 +728,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "227dfc16c452"
+ "content_hash": "c55aa1c35539"
 }
