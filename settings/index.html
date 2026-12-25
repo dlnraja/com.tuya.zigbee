@@ -914,6 +914,27 @@
     /* --- Flow Repair Frontend Handler --- */
     var activeDevicesList = [];
 
+    function formatSettingsApiError(err, fallback) {
+      var raw = '';
+      if (err) {
+        if (typeof err === 'string') raw = err;
+        else raw = err.message || err.error || err.description || String(err);
+      }
+      var status = err && (err.statusCode || err.status);
+      if (status === 403 || /missing[_ ]scopes|insufficient permission|forbidden/i.test(raw)) {
+        return 'Permission denied (Missing Scopes) - requires owner account or app access';
+      }
+      return raw ? (fallback + ': ' + raw) : fallback;
+    }
+
+    function setSelectErrorOption(sel, text) {
+      if (!sel) return;
+      sel.innerHTML = '';
+      var opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = text;
+      sel.appendChild(opt);
+    }
     function populateDevices() {
       if (!Homey) return;
 
@@ -937,8 +958,9 @@
         clearTimeout(timer);
         if (err) {
           console.error('Failed to get devices:', err);
-          if (oldSel) oldSel.innerHTML = '<option value="">Error loading devices</option>';
-          if (newSel) newSel.innerHTML = '<option value="">Error loading devices</option>';
+          var devErrText = formatSettingsApiError(err, 'Error loading devices');
+          setSelectErrorOption(oldSel, devErrText);
+          setSelectErrorOption(newSel, devErrText);
           return;
         }
 
@@ -1059,7 +1081,11 @@
       Homey.api('GET', '/flow-remap/candidates', {}, function (err, res) {
         var box = el('flow-remap-candidates');
         if (!box) return;
-        if (err || !res) return;
+        if (err) {
+          box.textContent = formatSettingsApiError(err, 'Cannot load re-pair candidates');
+          return;
+        }
+        if (!res) return;
         var pairs = (res.candidates || []);
         if (!pairs.length) {
           box.textContent = 'No obvious re-pair pairs (same IEEE or same manufacturer+product on two devices) in this app right now.';
