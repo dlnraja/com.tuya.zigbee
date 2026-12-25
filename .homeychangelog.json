@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1755": {
+    "en": "Fixed: smart plugs & climate sensors (TS0002). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : prises connectées & capteurs d'ambiance (TS0002). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1754": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   },
   "9.0.1753": {
     "en": "Fixed: pairing and device recognition. Behind the scenes: tests and publishing checks."
@@ -965,8 +968,5 @@
   },
   "9.0.1736": {
     "en": "New: device support (TS0601, ZG-205Z). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1735": {
-    "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
   }
 }
