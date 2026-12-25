@@ -324,6 +324,17 @@ function buildHandlers(flowData) {
       pushTriggerCall(lines, inferred.capability, 'val');
       lines.push('        return true;');
       lines.push('      });');
+    if (cardId === 'hvac_controller_set_fan_speed') {
+      // P3701: hvac_controller has no 'fan_speed' capability; the device writes DP5 (fan enum).
+      lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
+      lines.push(`        if (!args.device) return false;`);
+      lines.push(`        const dev = args.device;`);
+      lines.push(`        if (typeof dev.setHvacFanSpeed === 'function') {`);
+      lines.push(`          const ok = await dev.setHvacFanSpeed(args.fan_speed);`);
+      lines.push(`          return ok !== false;`);
+      lines.push(`        }`);
+      lines.push(`        return false;`);
+      lines.push(`      });`);
     } else if (inferred && inferred.capability && inferred.value !== 'toggle') {
       const val = inferred.value === 'args' && (card.args || []).length > 0
         ? `args.${card.args[0].name}`
