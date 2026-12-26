@@ -35,13 +35,14 @@ function loadWallCurtainProto() {
       this._settings = { movetime: 30, reverse: false, calibration_mode: false, invert_position: false };
       this._caps = new Set(['windowcoverings_set', 'windowcoverings_state']);
       this._logs = [];
+      this._removedCaps = [];
     }
     log(...args) { this._logs.push(args.join(' ')); }
     getSetting(k) { return this._settings[k]; }
     async setSettings(obj) { Object.assign(this._settings, obj); }
     hasCapability(c) { return this._caps.has(c); }
     async addCapability(c) { this._caps.add(c); }
-    async removeCapability(c) { this._caps.delete(c); }
+    async removeCapability(c) { this._removedCaps.push(c); }
     async onSettings() {}
   }
 
@@ -141,7 +142,7 @@ runnerDescribe('P3705: TS130F wall_curtain_switch onSettings (movetime, calibrat
     assert.strictEqual(dev._settings.reverse, true);
   });
 
-  runnerIt('writes motorReversal and toggles windowcoverings_state via has_state', async () => {
+  runnerIt('writes motorReversal and adds windowcoverings_state via has_state without ever removing it', async () => {
     const { Cls } = loadWallCurtainProto();
     const writes = [];
     const dev = new Cls();
@@ -161,9 +162,21 @@ runnerDescribe('P3705: TS130F wall_curtain_switch onSettings (movetime, calibrat
     assert.deepStrictEqual(writes, [{ motorReversal: 'On' }]);
 
     await dev.onSettings({ oldSettings: { has_state: true }, newSettings: { has_state: false }, changedKeys: ['has_state'] });
-    assert.strictEqual(dev.hasCapability('windowcoverings_state'), false);
+    assert.strictEqual(dev.hasCapability('windowcoverings_state'), true);
+    assert.deepStrictEqual(dev._removedCaps, []);
 
+    const absent = new Cls();
+    absent._caps.delete('windowcoverings_state');
+    await absent._configureStateCapability(false);
+    assert.strictEqual(absent.hasCapability('windowcoverings_state'), false);
+    await absent.onSettings({ oldSettings: { has_state: true }, newSettings: { has_state: false }, changedKeys: ['has_state'] });
+    assert.strictEqual(absent.hasCapability('windowcoverings_state'), false);
+
+    await absent.onSettings({ oldSettings: { has_state: false }, newSettings: { has_state: true }, changedKeys: ['has_state'] });
+    assert.strictEqual(absent.hasCapability('windowcoverings_state'), true);
     await dev.onSettings({ oldSettings: { has_state: false }, newSettings: { has_state: true }, changedKeys: ['has_state'] });
     assert.strictEqual(dev.hasCapability('windowcoverings_state'), true);
+    assert.deepStrictEqual(dev._removedCaps, []);
+    assert.deepStrictEqual(absent._removedCaps, []);
   });
 });
