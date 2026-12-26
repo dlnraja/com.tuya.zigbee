@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-26T10:35:41.706Z",
+ "updated": "2026-12-26T12:14:20.484Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -10323,6 +10323,29 @@
    "kind": "general",
    "mailDate": "2026-10-20T13:58:26.000Z"
   },
+  "diag:31bfee48db8640f8": {
+   "status": "done",
+   "date": "2026-12-26",
+   "hash": "fac171596f7fc184",
+   "note": "interview mail; 1 couple(s); nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "interview",
+   "mailDate": "2026-12-26T10:34:44.000Z",
+   "appVersion": "9.0.1760",
+   "logIdShort": "543b5e9e",
+   "couples": [
+    "_TZ3000_mmgw5laj|TS0042"
+   ],
+   "drivers": [
+    "illuminance_sensor",
+    "button_wireless_2",
+    "switch_2gang",
+    "button_wireless_1",
+    "wall_dimmer_tuya",
+    "wall_curtain_switch",
+    "dimmable_recessed_led"
+   ]
+  },
   "diag:31ce9bd595d4fb51": {
    "status": "done",
    "date": "2026-12-16",
@@ -17042,6 +17065,19 @@
    "kind": "general",
    "mailDate": "2026-12-22T09:34:56.000Z"
   },
+  "diag:918cbe0f65d775af": {
+   "status": "pending",
+   "date": "2026-12-26",
+   "hash": "24870bb0076a5d86",
+   "note": "diagnostic mail; 1 in several drivers; 1 error line(s)",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-26T11:18:56.000Z",
+   "conflicts": [
+    "_TZ3210_zdrhqmo0"
+   ],
+   "errors": 1
+  },
   "diag:91a30362607f8bd5": {
    "status": "done",
    "date": "2026-12-25",
@@ -17602,6 +17638,16 @@
    "by": "tuya-deep-diag",
    "kind": "bug_report",
    "mailDate": "2026-10-19T15:56:38.000Z",
+   "errors": 1
+  },
+  "diag:9782e93620cf7ef6": {
+   "status": "pending",
+   "date": "2026-12-26",
+   "hash": "fbe5c73f37d595a4",
+   "note": "diagnostic mail; 1 error line(s)",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-26T11:29:35.000Z",
    "errors": 1
   },
   "diag:97cee65d9219248e": {
@@ -19071,6 +19117,25 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-10-25T15:27:48.000Z"
+  },
+  "diag:ade3965f7292b294": {
+   "status": "pending",
+   "date": "2026-12-26",
+   "hash": "3a27a8ad9c27d524",
+   "note": "device_issue mail; 2 couple(s); 1 identity(ies) not in any driver; 1 in several drivers",
+   "by": "gmail-diagnostics",
+   "kind": "device_issue",
+   "mailDate": "2026-12-26T09:54:54.000Z",
+   "couples": [
+    "_TZE200_khzbklyh|TS0601",
+    "HOBEIAN|ZG-302ZM-1CH"
+   ],
+   "unsupported": [
+    "ZG-302ZM-1CH"
+   ],
+   "conflicts": [
+    "HOBEIAN"
+   ]
   },
   "diag:adf9622bd47b44c2": {
    "status": "done",
