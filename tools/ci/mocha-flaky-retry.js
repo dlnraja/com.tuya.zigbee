@@ -84,4 +84,5 @@ function main(argv) {
 }
 
 module.exports = { failingTitles, flakyFilesFor, cleanStale, FLAKY, STALE };
-if (require.main === module) {process.exit(main(process.argv.slice(2)));}
+// P3707: set exitCode so large (>64KB) stdout drains completely on CI pipes before exit.
+if (require.main === module) {process.exitCode = main(process.argv.slice(2));}

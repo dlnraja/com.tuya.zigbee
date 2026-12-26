@@ -207,7 +207,9 @@ describe('P3275 parse breadcrumbs', () => {
     assert.equal(timed.text.includes('timed out'), false);
   });
 
-  it('looking up many real couples keeps the shard ceiling and still resolves a house button', () => {
+  it('looking up many real couples keeps the shard ceiling and still resolves a house button', function () {
+    // P3707: under full-suite --expose-gc heap pressure, 48 shard loads trigger >100 synchronous BootBudget.maybeGc() sweeps (>10s on CI).
+    if (this && typeof this.timeout === 'function') {this.timeout(60000);}
     const db = require('../../lib/tuya/DeviceFingerprintDB');
     const dir = db.FP_SHARDS_DIR;
     const files = fs.readdirSync(dir).filter((name) => name.endsWith('.json') && name !== 'manifest.json');

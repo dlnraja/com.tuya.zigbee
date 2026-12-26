@@ -38,7 +38,9 @@ describe('P3702 DeviceFingerprintDB lookup heap churn guard', () => {
     assert.ok(ci && ci.driver === 'switch_4gang' && ci.matchType === 'exact_ci');
   });
 
-  it('48 real shard lookups stay well below the 25MB heap ceiling even under >50MB live heap', () => {
+  it('48 real shard lookups stay well below the 25MB heap ceiling even under >50MB live heap', function () {
+    // P3707: under full-suite --expose-gc heap pressure, 48 shard loads trigger >100 synchronous BootBudget.maybeGc() sweeps (>10s on CI).
+    if (this && typeof this.timeout === 'function') {this.timeout(60000);}
     const dir = tuyaDb.FP_SHARDS_DIR;
     const files = fs.readdirSync(dir).filter((name) => name.endsWith('.json') && name !== 'manifest.json');
     const couples = [];
