@@ -30,6 +30,14 @@ describe('P3702 DeviceFingerprintDB lookup heap churn guard', () => {
     assert.ok(fullFallback && fullFallback.matchType === 'productId_default');
   });
 
+  it('lookup works when destructured from the module exports', () => {
+    const { lookup } = compoundDb;
+    const result = lookup('_TZE200_aqnazj70', 'TS0601');
+    assert.ok(result && result.driver === 'switch_4gang' && result.matchType === 'exact');
+    const ci = lookup('_TzE200_AqNaZj70', 'ts0601');
+    assert.ok(ci && ci.driver === 'switch_4gang' && ci.matchType === 'exact_ci');
+  });
+
   it('48 real shard lookups stay well below the 25MB heap ceiling even under >50MB live heap', () => {
     const dir = tuyaDb.FP_SHARDS_DIR;
     const files = fs.readdirSync(dir).filter((name) => name.endsWith('.json') && name !== 'manifest.json');
