@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-26T13:40:05.666Z",
+ "updated": "2026-12-26T18:22:03.662Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -61540,8 +61540,8 @@
   },
   "workflow-run:fleet-intelligent-enrich": {
    "status": "done",
-   "date": "2026-12-25",
-   "hash": "ada28f7f38c18ba4",
+   "date": "2026-12-26",
+   "hash": "f3155d10c0139116",
    "note": "run summary: 10 counter(s)",
    "by": "fleet-intelligent-enrich",
    "counts": {
@@ -61550,13 +61550,13 @@
     "baseline.mfrEntries": 18969,
     "baseline.pidEntries": 3321,
     "final.driverCount": 479,
-    "final.mfrEntries": 18969,
+    "final.mfrEntries": 18973,
     "final.pidEntries": 3321,
     "delta.drivers": 0,
-    "delta.mfrs": 0,
+    "delta.mfrs": 4,
     "delta.pids": 0
    },
-   "lastChangeRun": "51836128286"
+   "lastChangeRun": "51988452236"
   },
   "workflow-run:repo-autopilot": {
    "status": "done",
