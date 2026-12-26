@@ -177,4 +177,19 @@ describe('P3701 hvac_controller_set_fan_speed', () => {
     const src = fs.readFileSync(gen, 'latin1');
     assert.ok(src.includes("cardId === 'hvac_controller_set_fan_speed'"));
   });
+  it('P3706 device uses only safeSetCapabilityValue (TITAN v5)', async () => {
+    const src = fs.readFileSync(path.join(ROOT, 'drivers', 'hvac_controller', 'device.js'), 'latin1');
+    assert.ok(!/this\.setCapabilityValue\s*\(/.test(src), 'drivers/hvac_controller/device.js must use safeSetCapabilityValue (TITAN v5)');
+    const Cls = loadDeviceClass();
+    const { dev, triggers } = makeHvacDevice(Cls);
+    const safe = [];
+    const raw = [];
+    dev.hasCapability = (cap) => cap === 'fan_mode';
+    dev.safeSetCapabilityValue = async (cap, value) => { safe.push([cap, value]); };
+    dev.setCapabilityValue = async (cap, value) => { raw.push([cap, value]); };
+    await dev._publishHvacFanSpeed('high');
+    assert.deepStrictEqual(safe, [['fan_mode', 'high']]);
+    assert.deepStrictEqual(raw, []);
+    assert.strictEqual(triggers.length, 1);
+  });
 });
