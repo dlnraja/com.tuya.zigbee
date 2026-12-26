@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1760": {
+    "en": "Fixed: Wi-Fi devices & IR remotes, device settings, memory and timers and Flow cards. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : appareils Wi-Fi & télécommandes IR, réglages des appareils, mémoire et minuteries et cartes Flow. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1759": {
-    "en": "Changed: bespoke Universal Tuya store artwork, refined vector icon, and coherent category driver....",
-    "fr": "Modifié : bespoke Universal Tuya store artwork, refined vector icon, and coherent category driver...."
+    "en": "Changed: bespoke Universal Tuya store artwork, refined vector icon, and coherent category driver."
   },
   "9.0.1758": {
     "en": "Changed: use cross-platform npm binary in project-resilience-orchestrator."
@@ -964,8 +967,5 @@
   },
   "9.0.1741": {
     "en": "Fixed: thermostats & climate sensors (ZG-204ZV). Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1740": {
-    "en": "Fixed: safety sensors & pairing and device recognition. Behind the scenes: tests and publishing checks."
   }
 }
