@@ -2177,6 +2177,14 @@
    "ref": "6f9eaebee1",
    "title": "fix(et_f32_thermostat): fix scaling and temperature unit handling",
    "url": "https://github.com/make-all/tuya-local/commit/6f9eaebee1e7342e3cc496bc44a8ebbfb34b1b12"
+  },
+  {
+   "at": "2026-12-26T11:37:04.137Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "981368692a",
+   "title": "fix(detect): Detect `_TZE2841000000_r3szw0xr` as Tuya TS0601_cover_11 (#14012)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/981368692af35be94a673d5a5f592a818fa99870"
   }
  ]
 }

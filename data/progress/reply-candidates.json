@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T12:06:39.968Z",
+  "generated": "2026-12-26T11:38:31.834Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,17 +26,40 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 14
+    "issues": 15
   },
   "candidates": [],
   "skipped": [
     {
-      "issue": 854,
+      "issue": 856,
       "reason": "pull request"
+    },
+    {
+      "issue": 557,
+      "about": "non classé",
+      "author": "dlnraja",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/557",
+      "commit": "02ef55f469",
+      "commitAt": "2026-12-26T02:34:50Z",
+      "ci": "green",
+      "lastAuthor": "github-actions[bot]",
+      "reason": "last message from a bot"
+    },
+    {
+      "issue": 2375,
+      "reason": "not found"
+    },
+    {
+      "issue": 2376,
+      "reason": "not found"
     },
     {
       "issue": 2372,
       "reason": "not found"
+    },
+    {
+      "issue": 854,
+      "reason": "pull request"
     },
     {
       "issue": 850,
@@ -114,18 +137,6 @@
     },
     {
       "issue": 2338,
-      "reason": "not found"
-    },
-    {
-      "issue": 846,
-      "reason": "pull request"
-    },
-    {
-      "issue": 845,
-      "reason": "pull request"
-    },
-    {
-      "issue": 2327,
       "reason": "not found"
     }
   ]
