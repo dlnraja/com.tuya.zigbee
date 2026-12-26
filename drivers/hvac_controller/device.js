@@ -172,8 +172,7 @@ class HVACControllerDevice extends TuyaZigbeeDevice {
     const fanCap = ['fan_mode', 'fan_speed'].find((c) => typeof this.hasCapability === 'function' && this.hasCapability(c));
     if (fanCap) {
       try {
-        if (typeof this.safeSetCapabilityValue === 'function') { await this.safeSetCapabilityValue(fanCap, speed); }
-        else { await this.setCapabilityValue(fanCap, speed); }
+        await this.safeSetCapabilityValue(fanCap, speed);
       } catch (e) { /* capability sync optional */ }
     }
     try {
