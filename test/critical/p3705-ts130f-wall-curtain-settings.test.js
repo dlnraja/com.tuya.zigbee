@@ -47,9 +47,9 @@ function loadWallCurtainProto() {
   }
 
   delete require.cache[require.resolve(devicePath)];
-  Module._load = function (request, parent, isMain) {
-    if (request.endsWith('TuyaZigbeeDevice')) return FakeBase;
-    if (request.endsWith('PhysicalButtonMixin') || request.endsWith('VirtualButtonMixin')) return (Base) => Base;
+  Module._load = function (request) {
+    if (request.endsWith('TuyaZigbeeDevice')) {return FakeBase;}
+    if (request.endsWith('PhysicalButtonMixin') || request.endsWith('VirtualButtonMixin')) {return (Base) => Base;}
     if (request.endsWith('LazyDeviceClass')) {
       return { lazyDeviceClass: (mod, factory) => { mod.exports = factory(); } };
     }
@@ -101,7 +101,7 @@ runnerDescribe('P3705: TS130F wall_curtain_switch onSettings (movetime, calibrat
             windowCovering: {
               writeAttributes: async (attrs) => {
                 writes.push(attrs);
-                if ('calibrationTime' in attrs) throw new Error('Invalid attribute name');
+                if ('calibrationTime' in attrs) {throw new Error('Invalid attribute name');}
                 throw new Error('READ_ONLY');
               },
             },

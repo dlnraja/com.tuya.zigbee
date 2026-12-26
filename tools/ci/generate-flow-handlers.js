@@ -324,7 +324,7 @@ function buildHandlers(flowData) {
       pushTriggerCall(lines, inferred.capability, 'val');
       lines.push('        return true;');
       lines.push('      });');
-    if (cardId === 'hvac_controller_set_fan_speed') {
+    } else if (cardId === 'hvac_controller_set_fan_speed') {
       // P3701: hvac_controller has no 'fan_speed' capability; the device writes DP5 (fan enum).
       lines.push(`      this.homey.flow.getActionCard('${cardId}')?.registerRunListener(async (args) => {`);
       lines.push(`        if (!args.device) return false;`);

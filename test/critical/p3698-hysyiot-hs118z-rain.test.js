@@ -23,7 +23,7 @@ describe('P3698 HYSYIOT HS118Z rain_sensor runtime (stable-v5)', function () {
   it('rain_sensor dpMappings routes HYSYIOT|HS118Z DPs and clears alarm_water on dry payloads', () => {
     const RainSensorDevice = require('../../drivers/rain_sensor/device');
     const mock = Object.create(RainSensorDevice.prototype);
-    mock.getSetting = (k) => (k === 'zb_manufacturer_name' ? 'HYSYIOT' : k === 'zb_product_id' ? 'HS118Z' : '');
+    mock.getSetting = (k) => k === 'zb_manufacturer_name' ? 'HYSYIOT' : k === 'zb_product_id' ? 'HS118Z' : '';
     const map = mock.dpMappings;
 
     assert.strictEqual(map[1].capability, 'alarm_water');
