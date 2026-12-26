@@ -119,9 +119,9 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
       if (!this.hasCapability?.('windowcoverings_state') && typeof this.addCapability === 'function') {
         await this.addCapability('windowcoverings_state').catch(() => {});
       }
-    } else if (this.hasCapability?.('windowcoverings_state') && typeof this.removeCapability === 'function') {
-      await this.removeCapability('windowcoverings_state').catch(() => {});
     }
+    // P3705: when has_state is false, never add windowcoverings_state.
+    // An existing capability is retained; capabilities are never removed.
   }
 
   async onSettings({ oldSettings, newSettings, changedKeys }) {
