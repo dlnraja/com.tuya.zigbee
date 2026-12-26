@@ -197,8 +197,11 @@ describe('White-label catalog + pair UI', () => {
     assert.ok(html.includes('id="sl_uc"'));
     assert.ok(html.includes('id="m_force"'));
     assert.ok(html.includes('doManual()'));
-    assert.ok(html.includes("H.showView('list_devices')"));
-    assert.ok(!/[^.]showView\('list_devices'\)\}catch/.test(html.replace("H.showView('list_devices')", '')));
+    // P3699: P3698 routed showView through getH() (global Homey fallback for SDK3
+    // auto-boot, forum #2375), so the receiver is the local `h`, not the module `H`.
+    assert.ok(html.includes("h.showView('list_devices')"));
+    assert.ok(html.includes('function getH()'));
+    assert.ok(!/[^.]showView\('list_devices'\)\}catch/.test(html.replace("h.showView('list_devices')", '')));
   });
 
   it('driver never returns the saved Access Secret or local keys to webviews', () => {

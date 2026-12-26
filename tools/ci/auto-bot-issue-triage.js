@@ -49,6 +49,19 @@ const BOT_AUTHORS = new Set([
 
 const BOT_TITLE_RE = /^\[Auto\]/i;
 const BOT_LABELS = new Set(['auto-scan', 'auto-fix', 'community-sync', 'bot']);
+// P3699: never auto-close protected tracking issues. #557 carries the daily
+// digest workflow (closing it breaks the digest); the upstream-watch digest
+// (#855, homey 4.7.0 -> 4.8.0) was closed by this triage on 2026-12-25 before
+// its validate-rule check was treated, because every github-actions[bot]
+// issue matched isBotIssue. Protected issues stay open for a human/agent pass.
+const NEVER_CLOSE_NUMBERS = new Set([557]);
+const PROTECTED_TITLE_RE = /upstream watch digest/i;
+
+function isProtectedIssue(issue) {
+  if (!issue) {return false;}
+  if (NEVER_CLOSE_NUMBERS.has(Number(issue.number))) {return true;}
+  return PROTECTED_TITLE_RE.test(String(issue.title || ''));
+}
 const MFR_RE = /_T[YZ][A-Z0-9]{2,5}_[A-Za-z0-9]{4,20}/g;
 
 let appVer = '?';
@@ -175,7 +188,7 @@ async function main() {
     issues = one && !one.pull_request ? [one] : [];
   }
 
-  const bots = issues.filter(isBotIssue).slice(0, MAX);
+  const bots = issues.filter((i) => isBotIssue(i) && !isProtectedIssue(i)).slice(0, MAX);
   console.log(`=== Bot issue triage ===`);
   console.log(`Mode: ${DRY ? 'DRY' : 'LIVE'} | open=${issues.length} | bot=${bots.length} | knownMfrs=${known.size}`);
 
@@ -271,7 +284,11 @@ async function main() {
   if (report.skipped.some((s) => s.reason === 'close-failed')) process.exitCode = 1;
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
+
+module.exports = { isBotIssue, isProtectedIssue, extractMfrs, treatIssue, NEVER_CLOSE_NUMBERS };
