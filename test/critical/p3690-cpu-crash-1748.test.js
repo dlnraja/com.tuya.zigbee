@@ -99,53 +99,88 @@ describe('P3690: CPU crash v9.0.1748 mitigations (plug backoff via P3692, SmartA
   });
 
   it('TuyaZigbeeDevice skips SmartAdapt on routine reboot in diagnostic_only mode but allows forceSmartAdaptation', async () => {
+    // Isolate reboot-guard assertions from heap usage accumulated by the full suite.
+    const BootBudget = require(path.join(ROOT, 'lib', 'performance', 'BootBudget.js'));
+    const originalCritical = BootBudget.isHeapCritical;
+    const originalHeavy = BootBudget.shouldStartHeavyFeatures;
+    BootBudget.isHeapCritical = () => false;
+    BootBudget.shouldStartHeavyFeatures = () => true;
+    try {
+      const TuyaZigbeeDevice = require(path.join(ROOT, 'lib', 'tuya', 'TuyaZigbeeDevice.js'));
+      const logs = [];
+      let waitCalled = false;
+
+      const settings = {
+        enable_smart_adaptation: true,
+        smart_adapt_mode: 'diagnostic_only',
+        smart_adaptation_date: '2026-12-24T07:00:00.000Z',
+      };
+
+      const dev = Object.create(TuyaZigbeeDevice.prototype);
+      dev.getSetting = (k) => settings[k];
+      dev.log = (m) => logs.push(String(m));
+      dev.error = (m) => logs.push('ERR:' + String(m));
+      dev.waitForZclNode = async () => { waitCalled = true; };
+
+      await dev.runIntelligentAdaptation();
+      assert.strictEqual(waitCalled, false, 'routine reboot in diagnostic_only with existing date must skip');
+      assert.ok(logs.some(l => l.includes('Skipped on reboot')), 'expected skip log');
+
+      // First run (no recorded date) must not be skipped by the reboot guard.
+      settings.smart_adaptation_date = undefined;
+      await dev.runIntelligentAdaptation();
+      assert.strictEqual(waitCalled, true, 'first adaptation run must proceed');
+
+      // Non diagnostic_only modes keep running on reboot.
+      waitCalled = false;
+      settings.smart_adaptation_date = '2026-12-24T07:00:00.000Z';
+      settings.smart_adapt_mode = 'auto';
+      await dev.runIntelligentAdaptation();
+      assert.strictEqual(waitCalled, true, 'auto mode must not be skipped on reboot');
+
+      // forceSmartAdaptation passes { force: true } and proceeds past the reboot guard.
+      settings.smart_adapt_mode = 'diagnostic_only';
+      let forcedOpts = null;
+      dev.runIntelligentAdaptation = async (opts) => { forcedOpts = opts; };
+      await dev.forceSmartAdaptation();
+      assert.deepStrictEqual(forcedOpts, { force: true });
+
+      const forced = Object.create(TuyaZigbeeDevice.prototype);
+      let forcedWait = false;
+      forced.getSetting = (k) => settings[k];
+      forced.log = () => { /* noop */ };
+      forced.error = () => { /* noop */ };
+      forced.waitForZclNode = async () => { forcedWait = true; };
+      await forced.runIntelligentAdaptation({ force: true });
+      assert.strictEqual(forcedWait, true, 'force must bypass the reboot guard');
+    } finally {
+      BootBudget.isHeapCritical = originalCritical;
+      BootBudget.shouldStartHeavyFeatures = originalHeavy;
+    }
+  });
+
+  it('TuyaZigbeeDevice still defers a first adaptation when the heap budget is exceeded', async () => {
     const TuyaZigbeeDevice = require(path.join(ROOT, 'lib', 'tuya', 'TuyaZigbeeDevice.js'));
+    const BootBudget = require(path.join(ROOT, 'lib', 'performance', 'BootBudget.js'));
+    const originalCritical = BootBudget.isHeapCritical;
+    const originalHeavy = BootBudget.shouldStartHeavyFeatures;
     const logs = [];
     let waitCalled = false;
-
-    const settings = {
-      enable_smart_adaptation: true,
-      smart_adapt_mode: 'diagnostic_only',
-      smart_adaptation_date: '2026-12-24T07:00:00.000Z',
-    };
-
     const dev = Object.create(TuyaZigbeeDevice.prototype);
-    dev.getSetting = (k) => settings[k];
+    dev.getSetting = (k) => ({ enable_smart_adaptation: true, smart_adapt_mode: 'diagnostic_only' })[k];
     dev.log = (m) => logs.push(String(m));
     dev.error = (m) => logs.push('ERR:' + String(m));
     dev.waitForZclNode = async () => { waitCalled = true; };
-
-    await dev.runIntelligentAdaptation();
-    assert.strictEqual(waitCalled, false, 'routine reboot in diagnostic_only with existing date must skip');
-    assert.ok(logs.some(l => l.includes('Skipped on reboot')), 'expected skip log');
-
-    // First run (no recorded date) must not be skipped by the reboot guard.
-    settings.smart_adaptation_date = undefined;
-    await dev.runIntelligentAdaptation();
-    assert.strictEqual(waitCalled, true, 'first adaptation run must proceed');
-
-    // Non diagnostic_only modes keep running on reboot.
-    waitCalled = false;
-    settings.smart_adaptation_date = '2026-12-24T07:00:00.000Z';
-    settings.smart_adapt_mode = 'auto';
-    await dev.runIntelligentAdaptation();
-    assert.strictEqual(waitCalled, true, 'auto mode must not be skipped on reboot');
-
-    // forceSmartAdaptation passes { force: true } and proceeds past the reboot guard.
-    settings.smart_adapt_mode = 'diagnostic_only';
-    let forcedOpts = null;
-    dev.runIntelligentAdaptation = async (opts) => { forcedOpts = opts; };
-    await dev.forceSmartAdaptation();
-    assert.deepStrictEqual(forcedOpts, { force: true });
-
-    const forced = Object.create(TuyaZigbeeDevice.prototype);
-    let forcedWait = false;
-    forced.getSetting = (k) => settings[k];
-    forced.log = () => { /* noop */ };
-    forced.error = () => { /* noop */ };
-    forced.waitForZclNode = async () => { forcedWait = true; };
-    await forced.runIntelligentAdaptation({ force: true });
-    assert.strictEqual(forcedWait, true, 'force must bypass the reboot guard');
+    BootBudget.isHeapCritical = () => false;
+    BootBudget.shouldStartHeavyFeatures = () => false;
+    try {
+      await dev.runIntelligentAdaptation();
+      assert.strictEqual(waitCalled, false, 'high heap must defer adaptation');
+      assert.ok(logs.some((l) => l.includes('[SMART ADAPT] Deferred')), 'expected heap deferral log');
+    } finally {
+      BootBudget.isHeapCritical = originalCritical;
+      BootBudget.shouldStartHeavyFeatures = originalHeavy;
+    }
   });
 
   it('TuyaZigbeeDevice skips checkDriverMigration when SmartDriverAdaptation returns skipped or no adaptation needed in diagnostic_only', () => {
