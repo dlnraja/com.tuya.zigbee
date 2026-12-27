@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.349": {
+    "en": "Fixed: Wi-Fi devices: fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices (P3710, #2384).",
+    "fr": "Corrigé : appareils Wi-Fi : fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices (P3710, #2384)."
+  },
   "1.0.348": {
     "en": "New: presence radars & motion sensors (TS0202). Fixed: general reliability (TS130F), pairing and device recognition and Wi-Fi devices & Flow cards. Plus 4 other changes in the app core. Behind the scenes: tests and publishing checks.",
     "fr": "Nouveau : radars de présence & détecteurs de mouvement (TS0202). Corrigé : fiabilité générale (TS130F), appairage et reconnaissance des appareils et appareils Wi-Fi & cartes Flow. Et 4 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
