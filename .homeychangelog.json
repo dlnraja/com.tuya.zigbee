@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.350": {
+    "en": "Reliability: 1 small fix in the app core.",
+    "fr": "Fiabilité : 1 petite correction dans le cœur de l'app."
+  },
   "1.0.349": {
     "en": "Fixed: Wi-Fi devices: fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices (P3710, #2384).",
     "fr": "Corrigé : appareils Wi-Fi : fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices (P3710, #2384)."
