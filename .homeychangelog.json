@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1765": {
+    "en": "Fixed: motion sensors and buttons and remotes & Wi-Fi devices (ZG-302ZM). Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : détecteurs de mouvement et boutons et télécommandes & appareils Wi-Fi (ZG-302ZM). En coulisses : tests et contrôles de publication."
+  },
   "9.0.1764": {
-    "en": "Reliability: 1 small fix in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Fiabilité : 1 petite correction dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "Reliability: 1 small fix in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1763": {
     "en": "Fixed: Wi-Fi devices and pairing and device recognition. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1746": {
     "en": "Fixed: memory and timers and lights and dimmers & Flow cards. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1745": {
-    "en": "Fixed: sirens. Behind the scenes: tests and publishing checks."
   }
 }
