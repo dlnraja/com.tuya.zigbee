@@ -63,6 +63,7 @@ runner.describe('P3711 HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh) motion_sensor_swi
     const src = fs.readFileSync(devPath, 'utf8');
     assert.ok(src.includes("101: { capability: 'alarm_motion', type: 'bool' }"), 'DP101 must map to alarm_motion');
     assert.ok(src.includes('_setupMotionIasFallback'), 'must define _setupMotionIasFallback');
+    assert.ok(!src.includes('this.' + 'setCapabilityValue('), 'P3711 must only use safeSetCapabilityValue');
 
     const DeviceClass = loadMotionSwitchClass();
     const proto = DeviceClass.prototype;

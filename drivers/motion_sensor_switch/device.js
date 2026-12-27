@@ -125,8 +125,6 @@ class Switch1GangDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedSw
     }
     if (typeof this.safeSetCapabilityValue === 'function') {
       this.safeSetCapabilityValue('alarm_motion', motion, { source: source || 'iasZone' }).catch(() => { /* ignore */ });
-    } else if (typeof this.setCapabilityValue === 'function') {
-      this.setCapabilityValue('alarm_motion', motion).catch(() => { /* ignore */ });
     }
   }
 
