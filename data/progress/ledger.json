@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T12:28:55.425Z",
+ "updated": "2026-12-27T13:52:18.986Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -638,8 +638,8 @@
   },
   "autopilot-issue:850": {
    "status": "deferred",
-   "date": "2026-12-24",
-   "hash": "db866e2965f1742b",
+   "date": "2026-12-27",
+   "hash": "1fe9b1d52537d28e",
    "note": "already-supported: supported and referenced by a fix commit; owner replies (draft in autopilot report), never auto-closed",
    "by": "repo-autopilot",
    "kind": "already-supported",
@@ -658,7 +658,7 @@
    "counts": {
     "dps": 5,
     "diag": 4,
-    "fixCommits": 2
+    "fixCommits": 3
    }
   },
   "autopilot-pr:579": {
