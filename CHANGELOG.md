@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1762] - 2026-12-27
+## [9.0.1763] - 2026-12-27
+
+Fixed: Wi-Fi devices and pairing and device recognition. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1762] - 2026-12-27
 
 New: presence radars & motion sensors (TS0202). Fixed: general reliability (TS130F), pairing and device recognition and lights and dimmers. Plus 6 other changes in the app core. Behind the scenes: tests and publishing checks.
 ---
