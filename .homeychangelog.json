@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1762": {
+    "en": "New: presence radars & motion sensors (TS0202). Fixed: general reliability (TS130F), pairing and device recognition and lights and dimmers. Plus 6 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : radars de présence & détecteurs de mouvement (TS0202). Corrigé : fiabilité générale (TS130F), appairage et reconnaissance des appareils et éclairages et variateurs. Et 6 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1761": {
-    "en": "Changed: drain mocha-flaky-retry stdout via exitCode on CI pipes.",
-    "fr": "Modifié : drain mocha-flaky-retry stdout via exitCode on CI pipes."
+    "en": "Changed: drain mocha-flaky-retry stdout via exitCode on CI pipes."
   },
   "9.0.1760": {
     "en": "Fixed: Wi-Fi devices & IR remotes, device settings, memory and timers and Flow cards. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1743": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
-  },
-  "9.0.1742": {
-    "en": "Fixed: lights and dimmers & pairing and device recognition (TS0041). Plus 1 other change in the app core. Behind the scenes: tests and publishing checks."
   }
 }

@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1760] - 2026-12-26
+## [9.0.1761] - 2026-12-27
+
+Changed: drain mocha-flaky-retry stdout via exitCode on CI pipes.
+---
+
+ [9.0.1760] - 2026-12-26
 
 Fixed: Wi-Fi devices & IR remotes, device settings, memory and timers and Flow cards. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.
 ---
