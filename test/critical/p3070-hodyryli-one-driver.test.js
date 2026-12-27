@@ -52,7 +52,9 @@ describe('P3070 hodyryli one couple, one driver', () => {
     }
   });
 
-  it('payload view: the couple sits on climate_sensor_zt08 only and the baseline gate stays green', () => {
+  it('payload view: the couple sits on climate_sensor_zt08 only and the baseline gate stays green', function () {
+    // P3713: payload projection takes ~9 s locally, over mocha's 10 s default under CI load (stable run 52136786991). Same budget as master (ce2687b3c3).
+    if (typeof this.timeout === 'function') { this.timeout(60000); }
     const view = sourceToPayload(readJson('app.json'), ROOT, { baseline });
     const owners = (view.drivers || [])
       .filter((d) => d.zigbee && (d.zigbee.manufacturerName || []).includes(MFR) && (d.zigbee.productId || []).includes('TS0601'))
