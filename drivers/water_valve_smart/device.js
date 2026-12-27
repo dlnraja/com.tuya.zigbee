@@ -485,8 +485,13 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
     await this._ensureValvePosition();
     const mgr = this.tuyaEF00Manager || this._tuyaEF00Manager;
     if (mgr && typeof mgr.requestAllDPs === 'function') {
-      const sent = await mgr.requestAllDPs({ readOnly: true, awake: true });
-      return sent === true;
+      if (this.isFrankeverFkV02) {
+        const sent = await mgr.requestAllDPs({ readOnly: true, awake: true });
+        return sent === true;
+      }
+      await mgr.requestAllDPs({ readOnly: true });
+      this.log('[WATER-VALVE] refreshValveStatus dataQuery (read-only, no DP1 command)');
+      return true;
     }
     this.log('[WATER-VALVE] refreshValveStatus skipped: no Tuya EF00 manager');
     return false;
