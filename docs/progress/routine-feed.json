@@ -3,82 +3,107 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "b8486ea41f",
-    "by": "github-actions[bot]",
-    "at": "2026-12-26T14:25:57.000Z",
-    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
+    "sha": "54e3caea15",
+    "by": "dlnraja",
+    "at": "2026-12-27T18:01:52.000Z",
+    "subject": "fix(motion-switch): P3711 use only safeSetCapabilityValue for motion updates"
    },
-   "workflows_seen": 52,
-   "in_progress": 1,
+   "workflows_seen": 29,
+   "in_progress": 3,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 4,
-    "non_automation": [],
-    "fresh_2h": false
+    "noise_automation_commits": 7,
+    "non_automation": [
+     {
+      "sha": "54e3caea15",
+      "by": "dlnraja",
+      "at": "2026-12-27T18:01:52.000Z",
+      "subject": "fix(motion-switch): P3711 use only safeSetCapabilityValue for motion updates"
+     },
+     {
+      "sha": "61d39d70cf",
+      "by": "dlnraja",
+      "at": "2026-12-27T17:34:01.000Z",
+      "subject": "fix(motion-switch,wifi-pair): P3711 HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh) ZCL IAS/OnOff & P3712 Wi-Fi list_~"
+     },
+     {
+      "sha": "bd2bb903ad",
+      "by": "github-actions[bot]",
+      "at": "2026-12-27T16:32:12.000Z",
+      "subject": "v9.0.1764: 479 drivers, 4426 FPs [skip ci]"
+     },
+     {
+      "sha": "a89f5b5cd0",
+      "by": "jangri32",
+      "at": "2026-12-27T16:07:03.000Z",
+      "subject": "Fix missing FrankEver FK_V02 position reports after startup (#858)"
+     },
+     {
+      "sha": "6c079f3a52",
+      "by": "github-actions[bot]",
+      "at": "2026-12-27T15:10:30.000Z",
+      "subject": "v9.0.1763: 479 drivers, 4426 FPs [skip ci]"
+     },
+     {
+      "sha": "c2de1a0ac8",
+      "by": "dlnraja",
+      "at": "2026-12-27T14:44:59.000Z",
+      "subject": "fix(wifi-pair): P3710 fix LAN scan raw + misleading Next hint and guard post-scan list_devices (forum #2384)"
+     },
+     {
+      "sha": "81b92d8ccc",
+      "by": "dlnraja",
+      "at": "2026-12-27T14:41:11.000Z",
+      "subject": "fix(publish): P3709 exclude 12 non-runtime governance/CI JSONs via .homeyignore for P3356 archive headroom"
+     },
+     {
+      "sha": "4ec365921c",
+      "by": "dlnraja",
+      "at": "2026-12-27T14:41:08.000Z",
+      "subject": "fix(ssot): P3708 add verified Z2M URLs for MS-JT-63, MS-TRI-ZB, and HS208Z in couple-sources"
+     }
+    ],
+    "fresh_2h": true
    }
   },
   "stable-v5": {
    "tip": {
-    "sha": "f700acf06f",
+    "sha": "eef6b0201a",
     "by": "dlnraja",
-    "at": "2026-12-26T17:50:36.000Z",
-    "subject": "fix(hvac): P3706 use safeSetCapabilityValue only (TITAN v5)"
+    "at": "2026-12-27T17:19:39.000Z",
+    "subject": "test(stable): P3713 give P3070 payload-view test the 60s budget master already has"
    },
    "workflows_seen": 13,
-   "in_progress": 2,
+   "in_progress": 0,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 0,
+    "noise_automation_commits": 2,
     "non_automation": [
      {
-      "sha": "f700acf06f",
+      "sha": "eef6b0201a",
       "by": "dlnraja",
-      "at": "2026-12-26T17:50:36.000Z",
-      "subject": "fix(hvac): P3706 use safeSetCapabilityValue only (TITAN v5)"
+      "at": "2026-12-27T17:19:39.000Z",
+      "subject": "test(stable): P3713 give P3070 payload-view test the 60s budget master already has"
      },
      {
-      "sha": "a2dcf6b16d",
+      "sha": "b7c319951a",
       "by": "dlnraja",
-      "at": "2026-12-26T17:37:58.000Z",
-      "subject": "fix(fingerprint): P3702b support destructured lookup calls"
+      "at": "2026-12-27T16:08:58.000Z",
+      "subject": "Preserve existing stable refresh behavior for other water valves"
      },
      {
-      "sha": "a1ddb59683",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:15:31.000Z",
-      "subject": "test(P3690): isolate reboot adaptation test from full-suite heap pressure"
+      "sha": "fcd677c89f",
+      "by": "jangri32",
+      "at": "2026-12-27T16:07:55.000Z",
+      "subject": "Fix missing FrankEver FK_V02 position reports after startup (#858)"
      },
      {
-      "sha": "a6a554430d",
+      "sha": "a9579085de",
       "by": "dlnraja",
-      "at": "2026-12-26T17:04:01.000Z",
-      "subject": "fix(ci): correct stable HVAC generator chain and new test lint"
-     },
-     {
-      "sha": "0a98a475c5",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:02:44.000Z",
-      "subject": "fix(stable,ci,ssot): P3692 widen SSOT workflow & ID_RE regex {2,5}->{2,16} (+test)"
-     },
-     {
-      "sha": "e2fe8d9abc",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:02:14.000Z",
-      "subject": "fix(rain_sensor): P3698 HYSYIOT HS118Z runtime DP1 rainBool and IAS initial sync (forum #2376)"
-     },
-     {
-      "sha": "e00cc91af5",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:02:07.000Z",
-      "subject": "fix(flow): P3701 route hvac_controller_set_fan_speed to DP5 fan enum instead of missing fan_speed capability ~"
-     },
-     {
-      "sha": "9e0addd3a5",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:01:28.000Z",
-      "subject": "fix(physical): P3687b move P3687 echo check after bootstrap seed (restore P2681/P2714)"
+      "at": "2026-12-27T14:45:03.000Z",
+      "subject": "fix(wifi-pair): P3710 fix LAN scan raw + misleading Next hint and guard post-scan list_devices (forum #2384)"
      }
     ],
     "fresh_2h": true
@@ -86,68 +111,32 @@
   },
   "bastien-home": {
    "tip": {
-    "sha": "60820c5b0d",
-    "by": "dlnraja",
-    "at": "2026-12-26T17:50:38.000Z",
-    "subject": "fix(hvac): P3706 use safeSetCapabilityValue only (TITAN v5)"
+    "sha": "e1da3ea89f",
+    "by": "github-actions[bot]",
+    "at": "2026-12-27T16:50:33.000Z",
+    "subject": "chore(version): v1.0.350 written back after Test [skip ci]"
    },
    "workflows_seen": 10,
-   "in_progress": 3,
+   "in_progress": 0,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 0,
+    "noise_automation_commits": 2,
     "non_automation": [
      {
-      "sha": "60820c5b0d",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:50:38.000Z",
-      "subject": "fix(hvac): P3706 use safeSetCapabilityValue only (TITAN v5)"
+      "sha": "f036e43572",
+      "by": "jangri32",
+      "at": "2026-12-27T16:09:02.000Z",
+      "subject": "Fix missing FrankEver FK_V02 position reports after startup (#858)"
      },
      {
-      "sha": "06b48da1cd",
+      "sha": "546e548378",
       "by": "dlnraja",
-      "at": "2026-12-26T17:38:03.000Z",
-      "subject": "fix(pir_mmwave): P3685 add lowercase HS208Z manufacturer for pairing"
-     },
-     {
-      "sha": "183197f19f",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:37:58.000Z",
-      "subject": "fix(fingerprint): P3702b support destructured lookup calls"
-     },
-     {
-      "sha": "989b5cc65a",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:15:31.000Z",
-      "subject": "test(P3690): isolate reboot adaptation test from full-suite heap pressure"
-     },
-     {
-      "sha": "77921a09f1",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:04:01.000Z",
-      "subject": "fix(ci): correct stable HVAC generator chain and new test lint"
-     },
-     {
-      "sha": "4eed7000f5",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:02:43.000Z",
-      "subject": "fix(bastien,ci,ssot): P3692 widen SSOT workflow & ID_RE regex {2,5}->{2,16} (+test)"
-     },
-     {
-      "sha": "6a312f4977",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:02:18.000Z",
-      "subject": "fix(rain_sensor): P3698 add HYSYIOT HS118Z fingerprint, fix DP1 rainBool and IAS initial sync (forum #2376)"
-     },
-     {
-      "sha": "c5743bc372",
-      "by": "dlnraja",
-      "at": "2026-12-26T17:01:56.000Z",
-      "subject": "fix(settings,api): P3695 backport GET /wifi-fix-it and clarify 403 Missing Scopes in Flow Repair (+test)"
+      "at": "2026-12-27T14:45:05.000Z",
+      "subject": "fix(wifi-pair): P3710 fix LAN scan raw + misleading Next hint and guard post-scan list_devices (forum #2384)"
      }
     ],
-    "fresh_2h": true
+    "fresh_2h": false
    }
   }
  },
@@ -155,294 +144,286 @@
  "publishes": {
   "runs_48h": [
    {
-    "run_id": 51987752916,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
+    "run_id": 52151426304,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "in_progress",
     "conclusion": null,
-    "at": "2026-12-26T18:10:53.000Z"
+    "at": "2026-12-27T18:19:45.000Z"
    },
    {
-    "run_id": 51986506894,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-26T18:00:47.000Z"
-   },
-   {
-    "run_id": 51986506887,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "in_progress",
-    "conclusion": null,
-    "at": "2026-12-26T18:00:47.000Z"
-   },
-   {
-    "run_id": 51985119594,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-26T17:49:08.000Z"
-   },
-   {
-    "run_id": 51985119451,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-26T17:49:08.000Z"
-   },
-   {
-    "run_id": 51982436050,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-26T17:26:43.000Z"
-   },
-   {
-    "run_id": 51982436096,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-26T17:26:43.000Z"
-   },
-   {
-    "run_id": 51948562745,
+    "run_id": 52151426397,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
-    "event": "schedule",
+    "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-26T12:35:36.000Z"
+    "at": "2026-12-27T18:19:45.000Z"
    },
    {
-    "run_id": 51899645933,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-26T04:56:10.000Z"
-   },
-   {
-    "run_id": 51884743948,
+    "run_id": 52147894053,
     "workflow": "Auto-Publish on Push",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-26T02:34:53.000Z"
+    "at": "2026-12-27T17:51:10.000Z"
    },
    {
-    "run_id": 51884744009,
+    "run_id": 52147894080,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "master",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-26T02:34:53.000Z"
+    "at": "2026-12-27T17:51:10.000Z"
    },
    {
-    "run_id": 51865695490,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T23:41:00.000Z"
-   },
-   {
-    "run_id": 51865692588,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T23:40:59.000Z"
-   },
-   {
-    "run_id": 51858006223,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T22:32:44.000Z"
-   },
-   {
-    "run_id": 51832363307,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T18:54:00.000Z"
-   },
-   {
-    "run_id": 51832363375,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T18:54:00.000Z"
-   },
-   {
-    "run_id": 51832095697,
+    "run_id": 52145395093,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-25T18:51:44.000Z"
+    "at": "2026-12-27T17:30:34.000Z"
    },
    {
-    "run_id": 51832095764,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T18:51:44.000Z"
-   },
-   {
-    "run_id": 51831855153,
+    "run_id": 52138088882,
     "workflow": "Publish Zigbee Bastien",
     "branch": "bastien-home",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-25T18:49:42.000Z"
+    "at": "2026-12-27T16:31:30.000Z"
    },
    {
-    "run_id": 51827924306,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T18:17:26.000Z"
-   },
-   {
-    "run_id": 51827921301,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T18:17:24.000Z"
-   },
-   {
-    "run_id": 51827918096,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-25T18:17:23.000Z"
-   },
-   {
-    "run_id": 51824265000,
+    "run_id": 52136786846,
     "workflow": "?? Auto-Fix + Publish Pipeline",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-25T17:47:20.000Z"
+    "at": "2026-12-27T16:20:58.000Z"
    },
    {
-    "run_id": 51824264989,
+    "run_id": 52136786865,
     "workflow": "?? Publish Stable to Test",
     "branch": "stable-v5",
     "event": "push",
     "by": "dlnraja",
     "status": "completed",
     "conclusion": "success",
-    "at": "2026-12-25T17:47:20.000Z"
+    "at": "2026-12-27T16:20:58.000Z"
+   },
+   {
+    "run_id": 52135044006,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T16:07:06.000Z"
+   },
+   {
+    "run_id": 52135044040,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T16:07:06.000Z"
+   },
+   {
+    "run_id": 52127401001,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T15:05:42.000Z"
+   },
+   {
+    "run_id": 52126163202,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T14:55:43.000Z"
+   },
+   {
+    "run_id": 52126164263,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T14:55:43.000Z"
+   },
+   {
+    "run_id": 52124937307,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T14:45:37.000Z"
+   },
+   {
+    "run_id": 52124937229,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T14:45:37.000Z"
+   },
+   {
+    "run_id": 52110788002,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T12:47:32.000Z"
+   },
+   {
+    "run_id": 52084451664,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "failure",
+    "at": "2026-12-27T08:55:40.000Z"
+   },
+   {
+    "run_id": 52084451674,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T08:55:40.000Z"
+   },
+   {
+    "run_id": 52058433345,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-27T04:44:22.000Z"
+   },
+   {
+    "run_id": 52024330902,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-26T23:22:43.000Z"
+   },
+   {
+    "run_id": 52011319491,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-26T21:29:02.000Z"
+   },
+   {
+    "run_id": 51996620393,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-26T19:24:02.000Z"
+   },
+   {
+    "run_id": 51996620402,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-26T19:24:02.000Z"
+   },
+   {
+    "run_id": 51994445270,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-26T19:06:03.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 4,
+   "auto_publish_runs_24h": 6,
    "auto_publish_success_24h": 4,
-   "other_master_publish_runs_24h": 5,
-   "in_progress": 0,
+   "other_master_publish_runs_24h": 9,
+   "in_progress": 1,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
    "note": "a Test write-back commit is the evidence of an Athom upload; run success alone is not",
-   "slot_heuristic": "free"
+   "slot_heuristic": "busy"
   }
  },
  "github": {
-  "since": "2026-12-25T19:24:37.931Z",
+  "since": "2026-12-26T18:15:20.490Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 856,
+    "number": 858,
     "pr": true,
     "new": true,
     "state": "closed",
-    "by": "dlnraja",
-    "title": "fix(P3699): Node22 strict stale getH assertion + protect #557/upstream from auto-triage",
+    "by": "jangri32",
+    "title": "Fix missing FrankEver FK_V02 position reports after startup",
     "comments": 1
    },
    {
-    "number": 855,
+    "number": 857,
     "pr": false,
-    "new": false,
-    "state": "closed",
+    "new": true,
+    "state": "open",
     "by": "github-actions[bot]",
     "title": "Upstream watch digest",
-    "comments": 1
+    "comments": 0
    }
   ],
   "new_comments": [
    {
-    "number": 856,
+    "number": 858,
     "by": "dlnraja",
     "own": true,
-    "at": "2026-12-26T02:34:54.000Z",
-    "mfrs": [],
-    "pids": []
-   },
-   {
-    "number": 855,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-25T22:38:03.000Z",
+    "at": "2026-12-27T16:42:09.000Z",
     "mfrs": [],
     "pids": []
    }
@@ -450,116 +431,15 @@
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2383,
-  "last_posted_at": "2026-12-26T11:19:32.991Z",
-  "prev_highest": 2378,
+  "highest_post": 2384,
+  "last_posted_at": "2026-12-27T12:34:45.215Z",
+  "prev_highest": 2383,
   "new_since_prev": [
    {
-    "n": 2379,
-    "by": "Seba",
-    "at": "2026-12-25T20:18:54.642Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZ3210_zdrhqmo0",
-     "_TZ3000_qaa59zqd",
-     "_TZ3000_mmgw5laj"
-    ],
-    "pids": [
-     "TS0502B",
-     "TS0002",
-     "TS0042"
-    ],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2380,
-    "by": "dlnraja",
-    "at": "2026-12-26T03:44:18.430Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZ3000_qaa59zqd",
-     "_TZ3210_zdrhqmo0",
-     "_TZ3000_mmgw5laj"
-    ],
-    "pids": [
-     "TS0002",
-     "TS0502B",
-     "TS0042"
-    ],
-    "models": [],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2381,
-    "by": "Marcos_Babalawo",
-    "at": "2026-12-26T09:44:48.222Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZE200_khzbklyh"
-    ],
-    "pids": [
-     "TS0601"
-    ],
-    "models": [
-     "ZG-302ZM"
-    ],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2382,
-    "by": "Seba",
-    "at": "2026-12-26T11:08:54.593Z",
+    "n": 2384,
+    "by": "Victor_Bicknese",
+    "at": "2026-12-27T12:34:45.215Z",
     "reply_to": 2380,
-    "mfrs": [
-     "_TZ3000_qaa59zqd",
-     "_TZ3210_zdrhqmo0",
-     "_TZ3000_mmgw5laj"
-    ],
-    "pids": [
-     "TS0002",
-     "TS0502B",
-     "TS0042"
-    ],
-    "models": [],
-    "images": 1,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2383,
-    "by": "Seba",
-    "at": "2026-12-26T11:19:32.991Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZ3000_1dd0d5yi"
-    ],
-    "pids": [
-     "TS130F"
-    ],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
-  "recent": [
-   {
-    "n": 2376,
-    "by": "JohanP",
-    "at": "2026-12-25T13:43:49.397Z",
-    "reply_to": null,
     "mfrs": [],
     "pids": [],
     "models": [],
@@ -567,7 +447,9 @@
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
-   },
+   }
+  ],
+  "recent": [
    {
     "n": 2377,
     "by": "dlnraja",
@@ -700,9 +582,22 @@
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2384,
+    "by": "Victor_Bicknese",
+    "at": "2026-12-27T12:34:45.215Z",
+    "reply_to": 2380,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 1,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-26T18:15:20.490Z"
+  "checked_before": "2026-12-27T18:32:35.768Z"
  },
  "athom": {
   "available": true,
@@ -710,11 +605,11 @@
   "apps": {
    "com.dlnraja.tuya.zigbee.bastien": {
     "latest": {
-     "id": 354,
-     "version": "1.0.347",
+     "id": 357,
+     "version": "1.0.350",
      "state": "test",
      "channel": null,
-     "at": "2026-12-25T19:05:35.797Z"
+     "at": "2026-12-27T16:48:40.558Z"
     },
     "failed": 0,
     "listed": 8,
@@ -722,11 +617,11 @@
    },
    "com.dlnraja.tuya.zigbee": {
     "latest": {
-     "id": 3835,
-     "version": "9.0.1760",
+     "id": 3838,
+     "version": "9.0.1764",
      "state": "test",
      "channel": null,
-     "at": "2026-12-26T03:06:28.765Z"
+     "at": "2026-12-27T16:31:41.040Z"
     },
     "failed": 0,
     "listed": 8,
@@ -734,11 +629,11 @@
    },
    "com.dlnraja.tuya.zigbee.stable": {
     "latest": {
-     "id": 533,
-     "version": "5.12.660",
+     "id": 536,
+     "version": "5.12.663",
      "state": "test",
      "channel": null,
-     "at": "2026-12-25T14:35:35.023Z"
+     "at": "2026-12-27T17:14:32.585Z"
     },
     "failed": 0,
     "listed": 8,
@@ -747,26 +642,26 @@
   }
  },
  "watchdog": {
-  "at": "2026-12-26T11:38:14.843Z",
+  "at": "2026-12-27T11:44:36.194Z",
   "count": 0,
   "top": []
  },
  "personal_data_guard": {
-  "run_id": 51942170450,
-  "at": "2026-12-26T11:37:26.000Z",
+  "run_id": 52103425508,
+  "at": "2026-12-27T11:43:56.000Z",
   "jobs": {
+   "master": "success",
    "stable-v5": "success",
-   "bastien-home": "success",
-   "master": "success"
+   "bastien-home": "success"
   }
  },
- "generated_at": "2026-12-26T18:15:20.490Z",
+ "generated_at": "2026-12-27T18:32:35.768Z",
  "source": {
-  "run_id": "51988103093",
+  "run_id": "52152777928",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "b8486ea41f",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/51988103093",
+  "workflow_sha": "54e3caea15",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52152777928",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -774,5 +669,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "b43d3990c360"
+ "content_hash": "76df9ff58c2f"
 }
