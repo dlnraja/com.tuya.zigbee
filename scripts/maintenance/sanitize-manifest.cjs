@@ -255,6 +255,25 @@ function sanitizeManifestFile(manifestPath, options = {}) {
     log(`${label}: normalized ${flowIdsNormalized} invalid Flow card id(s).`);
   }
 
+  // P3712: documentation-only PID conflict notes remain in drivers/*/driver.compose.json.
+  // Omit duplicate copies from the compiled manifest to keep the stable manifest within budget.
+  let pidNotes = 0;
+  for (const d of getDrivers(manifest)) {
+    if (!d || !Array.isArray(d._pidConflictNotes)) { continue; }
+    if (!d._pidConflictNotes.every(n => typeof n === 'string' && n.startsWith('// PID-CONFLICT-NOTE'))) { continue; }
+    const composePath = path.join(APP_ROOT, 'drivers', String(d.id || ''), 'driver.compose.json');
+    let source = null;
+    try { source = JSON.parse(fs.readFileSync(composePath, 'utf8'))._pidConflictNotes; } catch (_) { /* keep note if source is unavailable */ }
+    if (JSON.stringify(source) === JSON.stringify(d._pidConflictNotes)) {
+      delete d._pidConflictNotes;
+      pidNotes++;
+    }
+  }
+  if (pidNotes > 0) {
+    changes += pidNotes;
+    log(label + ': omitted ' + pidNotes + ' documentation-only _pidConflictNotes (kept in driver compose).');
+  }
+
   // 6) Drop the generator comment from build/publish manifests only
   //    (keep the tracked root app.json stable).
   const isTrackedRootManifest = path.resolve(manifestPath) === path.join(APP_ROOT, 'app.json');
