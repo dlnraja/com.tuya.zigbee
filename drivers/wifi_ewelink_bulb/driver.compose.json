@@ -7,7 +7,12 @@
     "es": "Bombilla eWeLink (SONOFF B02/B05)"
   },
   "class": "light",
-  "energy": { "approximation": { "usageOn": 7, "usageOff": 0.4 } },
+  "energy": {
+    "approximation": {
+      "usageOn": 7,
+      "usageOff": 0.4
+    }
+  },
   "capabilities": [
     "onoff",
     "dim",
@@ -25,7 +30,8 @@
       "id": "list_devices",
       "template": "list_devices",
       "navigation": {
-        "prev": "configure"
+        "prev": "configure",
+        "next": "add_devices"
       }
     },
     {

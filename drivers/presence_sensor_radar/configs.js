@@ -651,7 +651,9 @@ const SENSOR_CONFIGS = {
     relayDp: 1,
     noTemperature: true,
     noHumidity: true,
-    noIasMotion: true,
+    noIasMotion: false,
+    // WHY(P3711 / forum #2381): _TZE200_khzbklyh advertises ZCL IAS Zone (1280) + OnOff (6)
+    useIasZone: true,
     writableDPs: [1, 2, 3, 14, 16, 102, 103, 104, 105],
     dpMap: {
       101: { cap: 'alarm_motion', type: 'presence_bool' },
