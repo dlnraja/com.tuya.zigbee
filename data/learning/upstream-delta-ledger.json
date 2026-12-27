@@ -2185,6 +2185,30 @@
    "ref": "981368692a",
    "title": "fix(detect): Detect `_TZE2841000000_r3szw0xr` as Tuya TS0601_cover_11 (#14012)",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/981368692af35be94a673d5a5f592a818fa99870"
+  },
+  {
+   "at": "2026-12-27T11:43:24.188Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "bc91af3074",
+   "title": "feat(add): 929004295001 https://github.com/Koenkk/zigbee2mqtt/issues/34122",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/bc91af3074b33d3d4d3e05384497176e1eee14b8"
+  },
+  {
+   "at": "2026-12-27T11:43:24.188Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "99eb7d209c",
+   "title": "fix(detect): Detect `_TZ3000_9dtcgbqs` as Tuya TS0207_repeater (#14275)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/99eb7d209ca4ddba7f2e61d597576dc6816de457"
+  },
+  {
+   "at": "2026-12-27T11:43:24.188Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.147.0",
+   "title": "v26.147.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.147.0"
   }
  ]
 }

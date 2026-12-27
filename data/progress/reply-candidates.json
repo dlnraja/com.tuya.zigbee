@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T11:38:31.834Z",
+  "generated": "2026-12-27T11:44:48.634Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,33 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 15
+    "issues": 12
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 2376,
+      "reason": "not found"
+    },
+    {
+      "issue": 2383,
+      "reason": "not found"
+    },
+    {
+      "issue": 767,
+      "reason": "closed"
+    },
+    {
+      "issue": 850,
+      "about": "`TS601`",
+      "author": "gorper",
+      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/850",
+      "commit": "4850eee237",
+      "commitAt": "2026-12-27T08:37:34Z",
+      "ci": "pending",
+      "lastAuthor": "dlnraja",
+      "reason": "CI pending"
+    },
     {
       "issue": 856,
       "reason": "pull request"
@@ -50,27 +73,12 @@
       "reason": "not found"
     },
     {
-      "issue": 2376,
-      "reason": "not found"
-    },
-    {
       "issue": 2372,
       "reason": "not found"
     },
     {
       "issue": 854,
       "reason": "pull request"
-    },
-    {
-      "issue": 850,
-      "about": "`TS601`",
-      "author": "gorper",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/850",
-      "commit": "d4519d76a7",
-      "commitAt": "2026-12-24T09:04:37Z",
-      "ci": "pending",
-      "lastAuthor": "dlnraja",
-      "reason": "CI pending"
     },
     {
       "issue": 848,
@@ -97,47 +105,6 @@
       "ci": "green",
       "lastAuthor": "dlnraja",
       "reason": "last message is from the owner"
-    },
-    {
-      "issue": 840,
-      "about": "volet, énergie, batterie",
-      "author": "vladivdv-bot",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/840",
-      "commit": "d60d0e6e5c",
-      "commitAt": "2026-12-21T11:37:09Z",
-      "ci": "red",
-      "lastAuthor": "dlnraja",
-      "reason": "CI red"
-    },
-    {
-      "issue": 683,
-      "about": "appairage — `_TZE200_rhgsbacq` `TS0601`",
-      "author": "ericnobel",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/683",
-      "commit": "d60d0e6e5c",
-      "commitAt": "2026-12-21T11:37:09Z",
-      "ci": "red",
-      "lastAuthor": "dlnraja",
-      "reason": "CI red"
-    },
-    {
-      "issue": 767,
-      "reason": "closed"
-    },
-    {
-      "issue": 844,
-      "about": "contact, appairage",
-      "author": "prpoth",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/844",
-      "commit": "13d66db521",
-      "commitAt": "2026-12-20T20:14:33Z",
-      "ci": "green",
-      "lastAuthor": "dlnraja",
-      "reason": "last message is from the owner"
-    },
-    {
-      "issue": 2338,
-      "reason": "not found"
     }
   ]
 }
