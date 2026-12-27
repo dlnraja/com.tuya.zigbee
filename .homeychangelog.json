@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.664": {
+  "5.12.665": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.664": {
+    "en": "Changed: keep documentation-only PID notes out of compiled manifest.",
+    "fr": "Modifié : keep documentation-only PID notes out of compiled manifest."
   },
   "5.12.663": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
