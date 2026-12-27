@@ -327,7 +327,10 @@ function doLanScan(){
         }
       };
     }
-    var msg='Found <b>'+(st.total||devices.length)+'</b> (UDP '+(st.udp||0)+' / TCP '+(st.tcpOpen||0)+' / mDNS '+(st.mdns||0)+'). Pick an IP or paste local_key then Next.';
+    var found=st.total||devices.length;
+    var msg=found>0
+      ? 'Found '+found+' device(s) on LAN (UDP '+(st.udp||0)+' / TCP '+(st.tcpOpen||0)+' / mDNS '+(st.mdns||0)+'). LAN scan only finds IP/ID (Tuya never broadcasts local_key). Next step: pick an IP below, paste its Local Key, then click "Add this device" (or use SmartLink QR / IoT Platform to fetch keys automatically).'
+      : 'Found 0 devices on LAN (UDP 0 / TCP 0 / mDNS 0). Check power/subnet, or enter Device ID, IP and Local Key below then click "Add this device".';
     show('lan-ok',msg);
   },function(err){unspin('btn-lan');show('lan-err',err.message||String(err));});
 }
@@ -350,9 +353,9 @@ function _bootHomey(Homey){
     if(!tab||tab.dataset.t!=='man')return;
     var did=document.getElementById('m_did').value.trim(),lk=document.getElementById('m_lk').value.trim();
     hide('man-err');
-    if(!did||!lk){show('man-err','Device ID and Local Key required');return}
-    if(lk.length<8){show('man-err','Local Key too short (need 16 ascii or 32 hex)');return}
-    H.emit('configure',{device_id:did,local_key:lk,ip:document.getElementById('m_ip').value.trim(),name:document.getElementById('m_name').value.trim(),protocol_version:document.getElementById('m_pv').value},function(err){if(err){show('man-err',err.message||String(err))}else{done=true}});
+    if(!did||!lk){show('man-err','Device ID and Local Key required. Pick an IP from the scan, paste the Local Key, then click "Add this device".');if(typeof Homey.showView==='function'){try{Homey.showView('configure');}catch(_e){/* ignore */}}return}
+    if(lk.length<8){show('man-err','Local Key too short (need 16 ascii or 32 hex)');if(typeof Homey.showView==='function'){try{Homey.showView('configure');}catch(_e){/* ignore */}}return}
+    H.emit('configure',{device_id:did,local_key:lk,ip:document.getElementById('m_ip').value.trim(),name:document.getElementById('m_name').value.trim(),protocol_version:document.getElementById('m_pv').value},function(err){if(err){show('man-err',err.message||String(err));if(typeof Homey.showView==='function'){try{Homey.showView('configure');}catch(_e){/* ignore */}}}else{done=true;if(typeof goList==='function'){goList();}else if(typeof Homey.showView==='function'){try{Homey.showView('list_devices');}catch(_e){/* ignore */}}}});
   });
 }
 function _goListNow(){try{if(typeof Homey!=='undefined'&&typeof Homey.showView==='function'){Homey.showView('list_devices')}else if(typeof showView==='function'){showView('list_devices')}}catch(e){}}
