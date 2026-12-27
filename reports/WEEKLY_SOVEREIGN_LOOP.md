@@ -1,7 +1,7 @@
 # Weekly Sovereign Loop
 
-Generated: 2026-12-20T12:36:24.489Z
-Version: **9.0.1724** · Branch: `master`
+Generated: 2026-12-27T13:37:04.870Z
+Version: **9.0.1762** · Branch: `master`
 
 ## Quota policy
 - Cursor Automation = thin weekly brain (read report → bounded reliability fixes)
@@ -40,27 +40,27 @@ Version: **9.0.1724** · Branch: `master`
 - ❌ `self-improve.yml` — workflow not found
 
 ## Recent workflow runs
-- [skipped] CI autofix (P3048, no AI) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625684841
-- [in_progress] Weekly Sovereign Loop (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625661815
-- [skipped] CI autofix (P3048, no AI) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625585011
-- [in_progress] Node 22 runtime tests (`bastien-home`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403958
-- [success] CI self-check (actionlint + YAML + hygiene + manifest/data/lint gates) (`bastien-home`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403915
-- [success] bastien repo guards (personal data + stray files) (`bastien-home`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403877
-- [success] Autonomous review (`bastien-home`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403867
-- [success] Secret scan (gitleaks) (`bastien-home`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403862
-- [success] Homey App Validate (all levels) (`bastien-home`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403855
-- [success] Platform Budget (P3026) (`bastien-home`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403851
+- [in_progress] Weekly Sovereign Loop (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52116181527
+- [success] Autonomous Verification (P37) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52115460227
+- [in_progress] Bastien Promote Upstream (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52114549344
+- [success] Bastien diag auto-reply (P3110) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52114334189
+- [success] Upstream Thread Miner (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52113785771
+- [success] 🤖 Auto-Fix + Publish Pipeline (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52110788002
+- [success] 🔄 Auto-Enrich Closed Loop (P69) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52110529904
+- [success] Gmail Diagnostics Auto-Analysis (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52108403505
+- [success] Batch Analyze & Respond (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52106210846
+- [success] Athom build history (read-only) (`master`) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52106074905
 
 ## Publish / validate related
-- [success] Homey App Validate (all levels) — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403855
-- [in_progress] Publish Zigbee Bastien — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/50625403841
+- [success] 🤖 Auto-Fix + Publish Pipeline — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52110788002
+- [success] Homey Store Peer Probe — https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52105584285
 
 ## Open issues
+- [#850](https://github.com/dlnraja/com.tuya.zigbee/issues/850) — about: `TS601`
+- [#848](https://github.com/dlnraja/com.tuya.zigbee/issues/848) — about: contact, request — `TS0203`
 - [#844](https://github.com/dlnraja/com.tuya.zigbee/issues/844) — about: contact, pairing
 - [#840](https://github.com/dlnraja/com.tuya.zigbee/issues/840) — about: cover, energy, battery
-- [#773](https://github.com/dlnraja/com.tuya.zigbee/issues/773) — about: light — `TS0501B`
 - [#771](https://github.com/dlnraja/com.tuya.zigbee/issues/771) — about: switch, energy, request — `_TZ3000_lvhy15ix` `TS0003`
-- [#767](https://github.com/dlnraja/com.tuya.zigbee/issues/767) — about: unclassified
 - [#683](https://github.com/dlnraja/com.tuya.zigbee/issues/683) — about: pairing — `_TZE200_rhgsbacq` `TS0601`
 - [#559](https://github.com/dlnraja/com.tuya.zigbee/issues/559) — about: unclassified
 - [#557](https://github.com/dlnraja/com.tuya.zigbee/issues/557) — about: unclassified
@@ -70,7 +70,7 @@ Version: **9.0.1724** · Branch: `master`
 
 ## Cursor brain — do this week (max)
 - **P1**: Human issues remain open — verify FP/runtime fixes silently; do not mass-close needs-maintainer.
-  - [#844](https://github.com/dlnraja/com.tuya.zigbee/issues/844) — about: contact, pairing · [#840](https://github.com/dlnraja/com.tuya.zigbee/issues/840) — about: cover, energy, battery · [#773](https://github.com/dlnraja/com.tuya.zigbee/issues/773) — about: light — `TS0501B` · [#771](https://github.com/dlnraja/com.tuya.zigbee/issues/771) — about: switch, energy, request — `_TZ3000_lvhy15ix` `TS0003` · [#767](https://github.com/dlnraja/com.tuya.zigbee/issues/767) — about: unclassified · [#683](https://github.com/dlnraja/com.tuya.zigbee/issues/683) — about: pairing — `_TZE200_rhgsbacq` `TS0601`
+  - [#850](https://github.com/dlnraja/com.tuya.zigbee/issues/850) — about: `TS601` · [#848](https://github.com/dlnraja/com.tuya.zigbee/issues/848) — about: contact, request — `TS0203` · [#844](https://github.com/dlnraja/com.tuya.zigbee/issues/844) — about: contact, pairing · [#840](https://github.com/dlnraja/com.tuya.zigbee/issues/840) — about: cover, energy, battery · [#771](https://github.com/dlnraja/com.tuya.zigbee/issues/771) — about: switch, energy, request — `_TZ3000_lvhy15ix` `TS0003` · [#683](https://github.com/dlnraja/com.tuya.zigbee/issues/683) — about: pairing — `_TZE200_rhgsbacq` `TS0601`
 - **P0**: Local gates failing: dualClaim — fix before any publish.
 - **P1**: Some workflow dispatches failed (check GH_PAT / workflow names): mega-crawl.yml, gmail-diagnostics.yml, forum-poll.yml, auto-bot-issue-triage.yml, publish-diagnose.yml, safe-sync-stable.yml, self-improve.yml
 
