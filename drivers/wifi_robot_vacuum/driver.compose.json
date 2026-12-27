@@ -170,7 +170,8 @@
       "id": "list_devices",
       "template": "list_devices",
       "navigation": {
-        "prev": "configure"
+        "prev": "configure",
+        "next": "add_devices"
       }
     },
     {
