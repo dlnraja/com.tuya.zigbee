@@ -5,7 +5,7 @@ const VirtualButtonMixin = require('../../lib/mixins/VirtualButtonMixin');
 
 const UnifiedPlugBase = require('../../lib/devices/UnifiedPlugBase');
 const PhysicalButtonMixin = require('../../lib/mixins/PhysicalButtonMixin');
-const { containsCI } = require('../../lib/utils/CaseInsensitiveMatcher');
+const { containsCI, normalize } = require('../../lib/utils/CaseInsensitiveMatcher');
 const {
   forcePureTuyaDp,
   sendEf00DpMaxFallback,
@@ -60,6 +60,21 @@ function isTuyaTrue(value) {
   return TRUE_VALUES.has(typeof value === 'string' ? value.toLowerCase() : value);
 }
 
+function firstKnown(...values) {
+  for (const value of values) {
+    const id = normalize(value);
+    if (id && id !== 'unknown') {return id;}
+  }
+  return '';
+}
+
+// DP102 is an integer percentage. The shared converter also accepts normalized
+// Homey values, so disambiguate 1% from a fully open slider at the RX boundary.
+function tuyaPercentToValvePositionFromDp(value) {
+  if (!Number.isInteger(value) || value < 0 || value > 100) {return null;}
+  return tuyaPercentToValvePosition(value / 100);
+}
+
 /**
  * +==============================================================================+
  * |      SMART WATER VALVE - v9.7.3 UNIVERSAL                                    |
@@ -81,11 +96,24 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
     return this._gtCached;
   }
 
+  // An early EF00 response can read dpMappings before ensureManufacturerSettings.
+  // Never cache that lookup. Use the actual interview, not a manifest default.
+  get frankeverManufacturer() {
+    const data = this.getData?.();
+    const mfr = firstKnown(this.node?.manufacturerName, this.zclNode?.manufacturerName,
+      this._identityOverrides?.zb_manufacturer_name, data?.manufacturerName,
+      this.getSetting('zb_manufacturer_name'), this._cachedManufacturerName);
+    if (!FRANKEVER_VALVE_MFRS.includes(mfr)) {return '';}
+    const model = firstKnown(this.node?.modelId, this.node?.productId, this.zclNode?.modelId,
+      this._identityOverrides?.zb_model_id, data?.modelId, data?.productId,
+      this.getSetting('zb_product_id'), this.getSetting('zb_model_id'), this._cachedModelId);
+    // Preserve the existing BV05 mapping for older pairings without a model.
+    if (!model && FRANKEVER_FK_BV05_MFRS.includes(mfr)) {return mfr;}
+    return model === 'ts0601' ? mfr : '';
+  }
+
   get isFrankeverValve() {
-    if (this._fvCached !== undefined) {return this._fvCached;}
-    const mfr = this.getSetting('zb_manufacturer_name') || this.getData?.()?.manufacturerName || '';
-    this._fvCached = FRANKEVER_VALVE_MFRS.some((m) => containsCI(mfr, m));
-    return this._fvCached;
+    return FRANKEVER_VALVE_MFRS.includes(this.frankeverManufacturer);
   }
 
   get isZemismart214c() {
@@ -96,17 +124,11 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
   }
 
   get isFrankeverFkV02() {
-    if (this._fv02Cached !== undefined) {return this._fv02Cached;}
-    const mfr = this.getSetting('zb_manufacturer_name') || this.getData?.()?.manufacturerName || '';
-    this._fv02Cached = FRANKEVER_FK_V02_MFRS.some((m) => containsCI(mfr, m));
-    return this._fv02Cached;
+    return FRANKEVER_FK_V02_MFRS.includes(this.frankeverManufacturer);
   }
 
   get isFrankeverFkBv05() {
-    if (this._fv05Cached !== undefined) {return this._fv05Cached;}
-    const mfr = this.getSetting('zb_manufacturer_name') || this.getData?.()?.manufacturerName || '';
-    this._fv05Cached = FRANKEVER_FK_BV05_MFRS.some((m) => containsCI(mfr, m));
-    return this._fv05Cached;
+    return FRANKEVER_FK_BV05_MFRS.includes(this.frankeverManufacturer);
   }
 
   get isNeoSprinkler() {
@@ -252,7 +274,7 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
         101: { capability: null, internal: 'target_valve_position', setting: 'target_valve_position' },
         // Forum #2270 + Gmail diag 56949320: DP102 is the actual position, 0 closed and 100 open.
         // Homey valve_position is 0-1 (SDK 12.2), so scale down. Read on status query; no DP1 command.
-        102: { capability: 'valve_position', transform: tuyaPercentToValvePosition },
+        102: { capability: 'valve_position', transform: tuyaPercentToValvePositionFromDp },
       };
     }
     // WHY(P2464 / Z2M FK-BV05): DP1 switch, DP2 threshold%, DP3 position, DP5/6 litres, DP22 temp
@@ -312,22 +334,14 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
       // P3040b: before the base init, so SmartBatteryManager sees a battery device (no new strip)
       if (this.isBatteryValve) {await this._restoreBatteryValve();}
       await super.onNodeInit({ zclNode });
+      await this._ensureValvePosition();
       try {
         const mgr = this.tuyaEF00Manager || this._tuyaEF00Manager;
         if ((this.isFrankeverValve || this.isNeoSprinkler || this.isZemismart214c || this.isGiexQt06) && mgr && zclNode && typeof mgr.initialize === 'function') {
           await mgr.initialize(zclNode);
           this.log('[WATER-VALVE] P3434b EF00-only TuyaEF00Manager.initialize armed');
         }
-        if (this.isFrankeverFkV02) {
-          if (!this.hasCapability('valve_position')) {
-            await this.addCapability('valve_position').catch(() => {});
-          }
-          this._registerValvePositionListener();
-          if (mgr && typeof mgr.requestAllDPs === 'function') {
-            await mgr.requestAllDPs({ readOnly: true, awake: true });
-            this.log('[WATER-VALVE] FK_V02 status dataQuery (read-only, no DP1 command)');
-          }
-        }
+        if (this.isFrankeverFkV02) {await this.refreshValveStatus();}
       } catch (e) {
         this.log('[WATER-VALVE] P2473 EF00 initialize soft:', e.message);
       }
@@ -435,11 +449,32 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
     return true;
   }
 
+  // EF00 0x01 "reporting" normally stops at the plug's direct _handleDP.
+  // Use the same manager and dpReport listener as 0x02, including RX dedup.
+  _processTuyaPayload(data) {
+    const mgr = this.tuyaEF00Manager;
+    if (this.isFrankeverFkV02 && data?.dp != null && this._tuyaListeners?.legacyManager
+      && typeof mgr?.handleDatapoint === 'function') {
+      return mgr.handleDatapoint(data).catch(() => this.error('[WATER-VALVE] FK_V02 RX failed'));
+    }
+    return super._processTuyaPayload(data);
+  }
+
   /**
    * WHY(P3436): NEO read-only DPs (DP3 status, DP6 countdown left, DP19 fault bitmap) become flow triggers.
    * Several RX paths can deliver the same frame, so a trigger fires only when the value changes.
    */
   _handleDP(dpId, rawValue) {
+    // The node can gain its identity without a settings update. Keep the
+    // first position report until the capability exists, even during a burst.
+    const setup = Number(dpId) === 102 && this._ensureValvePosition();
+    if (setup) {
+      return setup.then(() => {
+        if (!this._destroyed && this.isFrankeverFkV02 && this.hasCapability('valve_position')) {
+          super._handleDP(dpId, rawValue);
+        }
+      }).catch(() => this.error('[WATER-VALVE] FK_V02 position update failed'));
+    }
     const res = super._handleDP(dpId, rawValue);
     try {
       if (this.isNeoSprinkler) {this._neoReportFlow(Number(dpId), rawValue);}
@@ -469,27 +504,44 @@ class WaterValveSmartDevice extends PhysicalButtonMixin(VirtualButtonMixin(Unifi
    * WHY(P3362 / forum 140352#2270): query reported DPs without sending an open/close (DP1) command.
    */
   async refreshValveStatus() {
+    await this._ensureValvePosition();
     const mgr = this.tuyaEF00Manager || this._tuyaEF00Manager;
     if (mgr && typeof mgr.requestAllDPs === 'function') {
-      await mgr.requestAllDPs({ readOnly: true, awake: true });
-      this.log('[WATER-VALVE] refreshValveStatus dataQuery (read-only, no DP1 command)');
-      return true;
+      const sent = await mgr.requestAllDPs({ readOnly: true, awake: true });
+      return sent === true;
     }
     this.log('[WATER-VALVE] refreshValveStatus skipped: no Tuya EF00 manager');
     return false;
   }
 
-  _registerValvePositionListener() {
-    if (this._valvePositionListener) {return;}
-    if (typeof this.registerCapabilityListener !== 'function') {return;}
-    this._valvePositionListener = true;
-    this.registerCapabilityListener('valve_position', async (value) => {
+  async _onZigbeeIdentityResolved(updates) {
+    await super._onZigbeeIdentityResolved(updates);
+    await this._ensureValvePosition();
+  }
+
+  // Share an in-flight registration. A failed attempt can retry on the
+  // next identity update, status query or position report.
+  _ensureValvePosition() {
+    if (this._destroyed || this._valvePositionListener || !this.isFrankeverFkV02) {return;}
+    if (!this._valvePositionSetup) {
+      this._valvePositionSetup = this._registerValvePositionListener()
+        .catch(() => this.error('[WATER-VALVE] FK_V02 valve_position registration failed'))
+        .finally(() => { this._valvePositionSetup = null; });
+    }
+    return this._valvePositionSetup;
+  }
+
+  async _registerValvePositionListener() {
+    if (!this.hasCapability('valve_position')) {await this.addCapability('valve_position');}
+    if (this._destroyed || !this.isFrankeverFkV02) {return;}
+    await this.registerCapabilityListener('valve_position', async (value) => {
       const pct = valvePositionToTuyaPercent(value);
       if (pct == null) {return;}
       // WHY(P3362 / Z2M FK_V02): DP101 is set_valve_position. Do not send DP1 open/close for a percent set.
       this.log(`[WATER-VALVE] valve_position set ${value} -> DP101=${pct}`);
       await sendEf00DpMaxFallback(this, 101, pct, 'value');
     });
+    this._valvePositionListener = true;
   }
 
   /**
