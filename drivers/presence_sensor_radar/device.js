@@ -1694,7 +1694,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }
       // P3562 (forum 140352 #2307 HOBEIAN ZG-204Z): pure-ZCL PIR (iasZone + occupancySensing, no EF00)
       const cfg = typeof this._getRadarConfig === 'function' ? this._getRadarConfig() || {} : {};
-      if (cfg.useIasZone === true && cfg.useTuyaDP === false && !this._p3562ZclMotionWired) {
+      if (cfg.useIasZone === true && (cfg.useTuyaDP === false || cfg.configName === 'HOBEIAN_ZG302ZL') && !this._p3562ZclMotionWired) {
         this._p3562ZclMotionWired = true;
         const iasCl = ep1.clusters && (ep1.clusters.iasZone || ep1.clusters.ssIasZone);
         if (iasCl && typeof this._handleIASZoneStatus === 'function') {
@@ -1871,7 +1871,16 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     try {
       this.registerCapabilityListener('onoff', async (value) => {
         const dp = Number(config.relayDp || 108);
-        const sent = await this._sendRadarDP(dp, value ? 1 : 0, config.relayType || 'enum');
+        let sent = await this._sendRadarDP(dp, value ? 1 : 0, config.relayType || 'enum');
+        // WHY(P3711 / forum #2381): ZCL onOff (cluster 6) fallback when EF00 is absent (e.g. _TZE200_khzbklyh)
+        if (!sent) {
+          const onOffCl = this.zclNode && this.zclNode.endpoints && this.zclNode.endpoints[1]
+            && this.zclNode.endpoints[1].clusters && this.zclNode.endpoints[1].clusters.onOff;
+          if (onOffCl && typeof (value ? onOffCl.setOn : onOffCl.setOff) === 'function') {
+            await (value ? onOffCl.setOn() : onOffCl.setOff());
+            sent = true;
+          }
+        }
         if (!sent) {
           throw new Error(`Relay DP${dp} write failed`);
         }

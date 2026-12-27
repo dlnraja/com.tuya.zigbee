@@ -97,7 +97,7 @@
 <body>
 
 <h1>Diagnostics Dashboard</h1>
-<p class="subtitle">Gmail triage — no diagnostics-report.json yet (run npm run diag:gmail) | 2026-11-29 18:22:42</p>
+<p class="subtitle">Gmail triage — no diagnostics-report.json yet (run npm run diag:gmail) | 2026-12-27 17:15:47</p>
 
 <div class="nav-links"><a href="../index.html">🔍 Device Finder</a> | <a href="../dashboards.html">📊 Hub</a> | <a href="master-dashboard.html">Master Dashboard</a> | <a href="coverage-dashboard.html">Coverage</a> | <a href="driver-dashboard.html">Drivers</a> | <a href="dependency-dashboard.html">Dependencies</a> | <a href="error-dashboard.html">Errors</a> | <a href="performance-dashboard.html">Performance</a> | <span style="color:#f0f6fc;font-weight:600">Diagnostics</span> | <a href="../inbox.html">📥 Community Inbox</a> | <span style="color:#f0f6fc;font-weight:600">Diagnostics</span></div>
 
@@ -120,10 +120,34 @@
         </div>
         <p class="subtitle">Place a sanitized report at <code>.github/state/diagnostics-report.json</code> then regenerate.</p>
         <h2>Homey developer dashboard</h2>
-      <p class="subtitle">No dashboard-monitor snapshot — run <code>npm run dashboard:summary</code> or CI publish monitor.</p>
+    <div class="summary-bar">
+      <div class="card">
+  <div class="card-title">Test tip</div>
+  <div class="metric-sm">—</div>
+  <div class="metric-label">no test build</div>
+</div>
+      <div class="card">
+  <div class="card-title">Latest build</div>
+  <div class="metric-sm">v5.12.549</div>
+  <div class="metric-label">#427 draft</div>
+</div>
+      <div class="card">
+  <div class="card-title">Builds</div>
+  <div class="metric-sm">1</div>
+  <div class="metric-label">? on Test · ? failed</div>
+</div>
+      <div class="card">
+  <div class="card-title">P139</div>
+  <div class="metric-sm">clean</div>
+  <div class="metric-label">no hang meta</div>
+</div>
+    </div>
+    <p class="subtitle"><a href="https://tools.developer.homey.app/app/com.dlnraja.tuya.zigbee.stable" target="_blank" rel="noopener">Open Athom developer tools</a>
+      · snapshot dashboard-monitor-report.json</p>
+    
 
 <pre>
-Generated: 2026-11-29 18:22:42
+Generated: 2026-12-27 17:15:47
 Universal Tuya Zigbee - Dashboard Suite
 </pre>
 </body>
