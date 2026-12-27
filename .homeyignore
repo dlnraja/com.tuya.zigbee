@@ -175,3 +175,17 @@ drivers/**/assets/image-source.json
 
 # P3362: SSOT referentials are research catalogues, not runtime
 docs/ssot/
+
+# P3709: CI/governance-only JSONs with zero runtime references (keeps packed upload archive under P3356 ceiling; files kept intact in git)
+config/architecture/publish-sacred-keep-couples.json
+config/architecture/store-text-names-ssot.json
+config/architecture/curated-couple-removals.json
+config/architecture/p3077-phantom-decisions.json
+config/architecture/dual-app-tracks.json
+config/architecture/p3055-parasite-decisions.json
+config/architecture/bastien-house-ssot.json
+config/architecture/publish-ssot.json
+config/publish-hold-drivers.json
+config/unwired-scripts-baseline.json
+data/couple-removal-evidence.json
+data/diag-ids.json
