@@ -40,3 +40,8 @@ Written 2026-11-17 for the documentation coverage work (P3359, queue item 5), co
 - `lib/tuya/LocalTuyaInspired.js` (v5.5.682) - constant tables (DP types, entity families and their usual DP ranges, energy DPs with divisors) modelled on LocalTuya and TinyTuya conventions. Importers: 2 (`LocalTuyaEntityHandler`, `lib/tuya/index.js`).
 - `lib/tuya/LocalWiFiTuyaBridge.js` (v2.0.0) - local-first facade for Wi-Fi devices: UDP discovery, per-device sessions through `TuyaLocalClient` (protocol auto-detect, heartbeat, backoff) and an explicit transport decision log (LAN always preferred, cloud only when LAN is impossible and the policy allows it). Exported through `lib/tuya/index.js`. Importers: 1.
 - `lib/tuya/IntelligenceHealth.js` (v9.0.40) - on-demand reachability check of a few reference sites (project repo, device database, Homey developer docs) behind a circuit breaker that only counts real network errors and returns false while open. Importers: 0.
+
+## P3721 forum fixes (140352 #2388-#2390)
+
+- `lib/tuya-local/FanLightProfile.js` - detects WiFi fans whose light uses DP15, brightness DP16 and color temperature DP17 (make-all/tuya-local ovlaim_ceiling_fan_light.yaml; LocalTuya Fanco report), keeps DP9 for legacy fans, persists the profile and relabels the leftover target_temperature slider as a fan speed control without removing it.
+- `lib/tuya-local/AutoPairFallback.js` - when one-click pairing gets no local key, queries LAN-discovered devices directly in the Tuya cloud, then tries a saved Smart Life session, and returns an explanation with Tuya error codes. `TuyaSmartLifeAuth` also falls back to GET /v2.0/cloud/thing/device.
