@@ -114,7 +114,8 @@ describe('P92.70 / P194 — native firmware updates', () => {
 
   it('generator is wired into self-improve and placeholders are gone', () => {
     const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/self-improve.yml'), 'utf8');
-    assert.ok(wf.includes('build-firmware-updates.js --apply'), 'self-improve runs the generator');
+    assert.ok(wf.includes('run: node tools/ci/build-firmware-updates.js || true'), 'self-improve runs the generator in dry-run mode');
+    assert.ok(!/--apply|firmware:apply/.test(wf.split(String.fromCharCode(10)).filter((l) => l.includes('build-firmware-updates') || l.includes('firmware:apply')).join(String.fromCharCode(10))), 'self-improve must not apply firmware updates');
     assert.ok(!fs.existsSync(path.join(ROOT, 'drivers/plug/driver.firmware.compose.json')),
       'invalid plug placeholder removed');
     assert.ok(!fs.existsSync(path.join(ROOT, 'drivers/rain_sensor/driver.firmware.compose.json')),

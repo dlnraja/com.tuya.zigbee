@@ -59,3 +59,23 @@ npm run firmware:apply      # write bins + compose (review first)
 ## Dual-app
 
 **BOTH** — reliability / Homey native OTA. Backport catalog + messaging + helper to `stable-v5` when shipping.
+
+## P3719 - Weekly audit and confirmed targets
+
+The weekly .github/workflows/self-improve.yml runs node tools/ci/build-firmware-updates.js
+without --apply. It only writes the ignored audit report
+.github/state/firmware-updates-report.json; it does not add firmware binaries or change OTA manifests.
+
+| Driver | Manufacturer | OTA productId |
+|--------|--------------|---------------|
+| wall_dimmer_tuya | _TZ3210_ngqk6jia (existing driver spelling preserved) | TS110E |
+| smartplug | _TZ3000_dksbtrzs | TS011F |
+| switch_1gang | _TZ3000_x3ewpzyr | TS0001 |
+| usb_dongle_triple | _TZ3000_cjrngdr3 | TS011F |
+
+The generator enforces the same targets, including during a manual --apply.
+
+water_leak_sensor no longer offers the _TZE284_2se8efxh image: it was marked
+"Not tested on device" in Koenkk/zigbee-OTA#1326 and corresponds to a soil sensor.
+
+Regression test: test/critical/p3719-ota-dryrun-and-tight-targets.test.js.
