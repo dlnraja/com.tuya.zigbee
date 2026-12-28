@@ -40,8 +40,13 @@ class WiFiFanDevice extends TuyaLocalDevice {
   _getFanSpeedRange() {
     const min = Number(this.getSetting?.('fan_speed_min'));
     const max = Number(this.getSetting?.('fan_speed_max'));
-    if (Number.isFinite(min) && Number.isFinite(max) && max > min) {
+    const isDefault = min === 0 && max === 100;
+    if (Number.isFinite(min) && Number.isFinite(max) && max > min && !isDefault) {
       return { min, max };
+    }
+    const learned = FanLightProfile.speedRange(this);
+    if (learned && Number.isFinite(learned.min) && Number.isFinite(learned.max) && learned.max > learned.min) {
+      return { min: learned.min, max: learned.max };
     }
     return { min: 0, max: 100 };
   }
@@ -128,7 +133,7 @@ class WiFiFanDevice extends TuyaLocalDevice {
         return;
       }
     }
-    if (Number(dp) === 3 && settings.speed_as_text === true) {
+    if (Number(dp) === 3 && typeof value === 'number' && (settings.speed_as_text === true || FanLightProfile.speedAsText(this))) {
       value = FanCourtesyQuirks.coerceSpeed(value, { asText: true });
     }
     return super._setDP(dp, value, opts);
