@@ -2689,6 +2689,24 @@
       "pid": "HS118Z",
       "driverId": "rain_sensor",
       "note": "P3698 forum #2376 (@JohanP) + zhc hobeian.ts PR #13301 + ZHA PR #6009"
+    },
+    {
+      "mfr": "_TZE200_khzbklyh",
+      "pid": "TS0601",
+      "driverId": "motion_sensor_switch",
+      "note": "P3718 forum #2381: HOBEIAN ZG-302ZL motion sensing switch, Z2M hobeian.ts + SmartThings Edge."
+    },
+    {
+      "mfr": "_TZE200_dq8bu0pt",
+      "pid": "TS0601",
+      "driverId": "wall_switch_4_gang_tuya",
+      "note": "P3718: Moes SFL02-Z-4 4-gang switch, Z2M moes.ts + Hubitat."
+    },
+    {
+      "mfr": "_TZE284_dq8bu0pt",
+      "pid": "TS0601",
+      "driverId": "wall_switch_4_gang_tuya",
+      "note": "P3718: Moes SFL02-Z-4 4-gang switch, Z2M moes.ts."
     }
   ]
 }

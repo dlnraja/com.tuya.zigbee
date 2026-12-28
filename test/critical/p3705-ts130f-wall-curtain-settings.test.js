@@ -134,8 +134,10 @@ runnerDescribe('P3705: TS130F wall_curtain_switch onSettings (movetime, calibrat
     await dev.onSettings({ oldSettings: { calibration_mode: false }, newSettings: { calibration_mode: true }, changedKeys: ['calibration_mode'] });
     await dev.onSettings({ oldSettings: { calibration_mode: true }, newSettings: { calibration_mode: false }, changedKeys: ['calibration_mode'] });
     assert.deepStrictEqual(writes, [{ calibrationMode: 'Start' }, { calibrationMode: 'End' }]);
-    assert.strictEqual(mockTimers.length, 1);
-    await mockTimers[0].fn();
+    // P3718 adds a separate settings deadline timer; check the calibration read-back timer.
+    const calibrationTimers = mockTimers.filter((t) => t.ms === 1500);
+    assert.strictEqual(calibrationTimers.length, 1);
+    await calibrationTimers[0].fn();
     // wait microtasks
     await new Promise((r) => setImmediate(r));
     assert.strictEqual(dev._settings.movetime, 21.5);
