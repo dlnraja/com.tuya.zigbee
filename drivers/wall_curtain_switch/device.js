@@ -78,12 +78,23 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
    */
   async _writeCoverAttr(cover, attrName, namedValue, attrId, numericValue) {
     if (!cover?.writeAttributes) {return false;}
+    // P3714: bound the ZCL wait so a silent TS130F cannot keep onSettings pending
+    // until Homey shows a settings error. Numeric keys are not valid attribute
+    // names in zigbee-clusters (attributes are keyed by name), so the fallback
+    // retries the named attribute with the numeric value.
+    const opts = { timeout: 8000 };
     try {
-      await cover.writeAttributes({ [attrName]: namedValue });
+      await cover.writeAttributes({ [attrName]: namedValue }, opts);
       return true;
     } catch (namedErr) {
       try {
-        await cover.writeAttributes({ [attrId]: numericValue });
+        if (numericValue !== namedValue) {
+          await cover.writeAttributes({ [attrName]: numericValue }, opts);
+          return true;
+        }
+      } catch (_retryErr) { /* try numeric id next */ }
+      try {
+        await cover.writeAttributes({ [attrId]: numericValue }, opts);
         return true;
       } catch (numErr) {
         this.log(`[WallCurtain] ${attrName} (0x${attrId.toString(16)}) write skipped: ${numErr?.message || namedErr?.message}`);
@@ -99,7 +110,8 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
     const updates = {};
     if (typeof attrs.calibrationTime === 'number' && Number.isFinite(attrs.calibrationTime)) {
       const sec = Math.round(attrs.calibrationTime) / 10;
-      if (sec >= 3 && sec <= 900 && this.getSetting?.('movetime') !== sec) {
+      const recentUserMovetime = this._coverUserMovetimeAt && (Date.now() - this._coverUserMovetimeAt) < 20000;
+      if (!recentUserMovetime && sec >= 3 && sec <= 900 && this.getSetting?.('movetime') !== sec) {
         updates.movetime = sec;
       }
     }
@@ -125,8 +137,17 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
   }
 
   async onSettings({ oldSettings, newSettings, changedKeys }) {
+    try {
+      return await this._onSettingsP3714({ oldSettings, newSettings, changedKeys });
+    } catch (err) {
+      this.log(`[WallCurtain] settings change kept locally: ${err && err.message}`);
+      return;
+    }
+  }
+
+  async _onSettingsP3714({ oldSettings, newSettings, changedKeys }) {
     if (typeof super.onSettings === 'function') {
-      await super.onSettings({ oldSettings, newSettings, changedKeys }).catch(() => {});
+      await Promise.resolve(super.onSettings({ oldSettings, newSettings, changedKeys })).catch(() => {});
     }
     const keys = Array.isArray(changedKeys) ? changedKeys : [];
     const cover = this._getWindowCoveringCluster();
@@ -159,6 +180,7 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
     // Z2M tuya.ts notes some TS130F firmwares treat 0xF003 as read-only (ea.STATE) outside calibration_mode;
     // _writeCoverAttr tries named+numeric write and logs without failing onSettings if firmware rejects it.
     if (keys.includes('movetime')) {
+      this._coverUserMovetimeAt = Date.now();
       const rawSec = Number(newSettings.movetime);
       if (Number.isFinite(rawSec)) {
         const clampedSec = Math.max(3, Math.min(900, rawSec));
