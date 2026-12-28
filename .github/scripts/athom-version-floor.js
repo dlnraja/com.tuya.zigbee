@@ -23,14 +23,34 @@ const cmp = (a, b) => { const x = parse(a), y = parse(b); for (let i = 0; i < 3;
 const maxOf = (list) => list.filter((v) => parse(v)).sort(cmp).pop() || null;
 const readVer = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')).version; } catch { return null; } };
 
+async function publicAppVersions(appId) {
+  try {
+    const r = await fetch(`https://apps-api.athom.com/api/v1/app/${appId}`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!r.ok) return [];
+    const body = await r.json().catch(() => null);
+    if (!body || typeof body !== 'object') return [];
+    return [body.liveBuild?.version, body.testBuild?.version].filter(Boolean);
+  } catch (e) {
+    console.warn(`public app lookup failed: ${e.message}`);
+    return [];
+  }
+}
+
 async function athomVersions(appId) {
+  const found = new Set(await publicAppVersions(appId));
   const pat = process.env.HOMEY_PAT;
-  if (!pat) { console.warn('::warning::HOMEY_PAT absent: Athom build history not consulted'); return []; }
+  if (!pat) {
+    if (!found.size) console.warn('::warning::HOMEY_PAT absent: Athom build history not consulted');
+    return [...found];
+  }
   try { // preferred: same SDK client as verify-test-version (homey CLI AthomApi delegation)
     const c = require('./homey-apps-api-client');
     const client = await c.createClient();
     const vs = (await c.getBuilds(client, appId, { limit: 500 })).map((b) => b.version).filter(Boolean);
-    if (vs.length) return vs;
+    for (const v of vs) found.add(v);
+    if (vs.length) return [...found];
   } catch (e) { console.warn(`SDK build list failed: ${String(e.message).split('\n')[0]}`); }
   let token = pat;
   try {
@@ -48,11 +68,12 @@ async function athomVersions(appId) {
       const body = await r.json();
       const list = Array.isArray(body) ? body : (body.items || body.data || body.builds || body.results || []);
       const vs = list.map((b) => b && (b.version || b.appVersion || b.semver)).filter(Boolean);
-      if (vs.length) return vs;
+      for (const v of vs) found.add(v);
+      if (vs.length) return [...found];
     } catch (e) { console.warn(`builds fetch failed: ${e.message}`); }
   }
-  console.warn('::warning::Athom build list unavailable');
-  return [];
+  if (!found.size) console.warn('::warning::Athom build list unavailable');
+  return [...found];
 }
 
 function tagVersions() {

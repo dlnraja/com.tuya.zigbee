@@ -615,41 +615,5 @@
     }
   ],
   "id": "water_leak_sensor",
-  "version": "1.0.0",
-  "firmwareUpdates": {
-    "updates": [
-      {
-        "changelog": {
-          "en": "OEM v77 (SHA512). Settings > Device Updates.",
-          "fr": "OEM v77 (SHA512). Reglages > Device Updates.",
-          "nl": "OEM v77 (SHA512). Instellingen > Apparaatupdates.",
-          "de": "OEM v77 (SHA512). Einstellungen > Geraete-Updates."
-        },
-        "device": {
-          "manufacturerName": [
-            "_TZE284_2se8efxh"
-          ],
-          "productId": [
-            "TS0601"
-          ]
-        },
-        "files": [
-          {
-            "fileVersion": 77,
-            "imageType": 54179,
-            "manufacturerCode": 4417,
-            "size": 232066,
-            "name": "1715138033-tk_common_link_lp_OTA_1.0.13.bin",
-            "integrity": "sha256:3c8fcfd10cb97a7be528c362ed2acec43610d31f3a9a45cff8a62e0ecbde39ca"
-          }
-        ]
-      }
-    ],
-    "wakeInstruction": {
-      "en": "Press button or re-insert battery before Device Updates.",
-      "fr": "Appuyez ou remettez la pile avant Device Updates.",
-      "nl": "Druk op knop of herplaats batterij voor Device Updates.",
-      "de": "Taste druecken oder Batterie neu einsetzen."
-    }
-  }
+  "version": "1.0.0"
 }

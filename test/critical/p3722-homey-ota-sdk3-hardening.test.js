@@ -44,20 +44,18 @@ describe('P3722 Homey OTA SDK3 hardening', () => {
       assert.ok(trv.updates[0].changelog[lang], `TRV changelog missing ${lang}`);
     }
 
-    const drv = readJson('drivers/device_radiator_valve/driver.firmware.compose.json');
-    assert.deepStrictEqual(drv.updates[0].device.manufacturerName, ['_TZE200_cpmgn2cf']);
-    assert.deepStrictEqual(drv.updates[0].device.productId, ['TS0601']);
-    for (const lang of ['en', 'fr', 'nl', 'de']) {
-      assert.ok(drv.wakeInstruction[lang], `device_radiator_valve wakeInstruction missing ${lang}`);
-      assert.ok(drv.updates[0].changelog[lang], `device_radiator_valve changelog missing ${lang}`);
-    }
+    assert.strictEqual(
+      fs.existsSync(path.join(ROOT, 'drivers/water_leak_sensor/assets/firmware/1715138033-tk_common_link_lp_OTA_1.0.13.bin')),
+      false,
+      'untested soil-sensor binary must not ship in water_leak_sensor'
+    );
+    const wls = readJson('drivers/water_leak_sensor/driver.compose.json');
+    assert.strictEqual(wls.firmwareUpdates, undefined, 'water_leak_sensor must not advertise untested soil-sensor OTA');
 
     const sw2 = readJson('drivers/switch_2gang/driver.firmware.compose.json');
-    assert.strictEqual(sw2.updates.length, 2);
-    assert.deepStrictEqual(sw2.updates[0].device, { manufacturerName: ['_TZ3000_aaifmpuq'], productId: ['TS0002'] });
-    assert.strictEqual(sw2.updates[0].files[0].fileVersion, 74);
-    assert.deepStrictEqual(sw2.updates[1].device, { manufacturerName: ['_TZ3000_hopb2kjm'], productId: ['TS0002'] });
-    assert.strictEqual(sw2.updates[1].files[0].fileVersion, 130);
+    assert.strictEqual(sw2.updates.length, 1);
+    assert.deepStrictEqual(sw2.updates[0].device, { manufacturerName: ['_TZ3000_hopb2kjm'], productId: ['TS0002'] });
+    assert.strictEqual(sw2.updates[0].files[0].fileVersion, 130);
     for (const u of sw2.updates) {
       for (const lang of ['en', 'fr', 'nl', 'de']) {
         assert.ok(u.changelog[lang], `switch_2gang changelog missing ${lang}`);

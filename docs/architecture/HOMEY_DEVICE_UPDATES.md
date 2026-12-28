@@ -92,3 +92,8 @@ Regression test: test/critical/p3719-ota-dryrun-and-tight-targets.test.js.
 - Added 4-language (`en`, `fr`, `nl`, `de`) `changelog` and battery `wakeInstruction` strings across all OTA drivers.
 - Upgraded `lib/ota/HomeyDeviceUpdates.js` (`getWakeInstruction`, wake tip in `userGuidance`) and `lib/ota/OTAUpdateManager.js` (hardware version bounds, `getDriver().manifest` lookup, non-EP1 OTA cluster scan, wake tip in `performUpdate`).
 - Regression test: `test/critical/p3722-homey-ota-sdk3-hardening.test.js`.
+
+## P3722b - P3356 upload archive headroom on master
+
+- Removed the untested soil-sensor image (`Koenkk/zigbee-OTA#1326`) from `water_leak_sensor` (`-232 KB`) and kept `build-firmware-updates.js` guarded against re-attaching `_tze284_2se8efxh`.
+- Removed duplicate-copy binaries from `device_radiator_valve` and `switch_2gang` v74 on `master` only (`-550 KB`), keeping 9 verified OEM images (`thermostatic_radiator_valve` expanded to 3 TRVs + `switch_2gang` v130 random-relay fix) so the upload tar stays well under the P3356 `32,700,000 B` ceiling without raising `config/upload-archive-ceiling.json`.

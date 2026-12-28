@@ -356,6 +356,10 @@ async function main() {
       if (confirmed && deviceMfrs.some((m) => confirmedList.includes(String(m).toLowerCase()))) {
         return pid === confirmed.productId;
       }
+      // Untested soil-sensor image (Koenkk/zigbee-OTA#1326): never add it to the water leak sensor.
+      if (driverId === 'water_leak_sensor' && deviceMfrs.some((m) => String(m).toLowerCase() === '_tze284_2se8efxh')) {
+        return false;
+      }
       return true;
     });
     if (!devicePids.length) {
