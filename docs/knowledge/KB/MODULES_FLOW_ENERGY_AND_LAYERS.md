@@ -2,24 +2,12 @@
 
 Written 2026-11-03 for the documentation coverage work (P3254, queue item 5), continuing [MODULES_CORE_AND_CLUSTERS](MODULES_CORE_AND_CLUSTERS.md), [MODULES_DEVICES_AND_DIAGNOSTICS](MODULES_DEVICES_AND_DIAGNOSTICS.md) and [MODULES_DYNAMIC_AND_FEATURES](MODULES_DYNAMIC_AND_FEATURES.md). Each entry says what the module is for, when it runs and what it must never do. They are optional layers: none is required for pairing, and a failure in any of them must leave the native Homey path working. See [CODE_REFERENCE](CODE_REFERENCE.md) for the header line of every file and [DOC_COVERAGE](DOC_COVERAGE.md) for what is still undocumented.
 
-## Energy
-
-- `lib/energy/PowerSourceResolver.js` — pure functions (no timers) that answer "how many watts is this device using" with one fixed precedence: a real meter reading, then a value calculated from voltage × current (× power factor, summed over phases), then the power the user typed in, then a per-couple default, a per-driver rule and finally a per-class default from `data/energy/default-power.json`. Defaults are labelled as estimates and always lose to a measured value.
-- `lib/energy/mainsEnergy.js` — builds the Homey `energy` object for a device that has just been confirmed as mains powered. Some switch and dimmer drivers declare batteries in their manifest because they also host battery variants; for the mains devices of those drivers (on/off only, no power meter) it hands the resolver's default to Homey as an approximation the user can still edit. Only constant and linear-dim curves are passed.
-
-## Mesh view
-
-- `lib/features/ZigbeeMeshMap.js` — builds the mesh "spider web" shown in the app settings (master only). It is a passive snapshot of this app's paired devices and the link quality / signal values Homey already knows; it never sends neighbour-table requests, which would flood sleepy devices. Homey does not give apps the coordinator's neighbour table, so links are last-hop quality to Homey, and any parent router it draws is marked as inferred, never shown as a real hop.
-
 ## Flow cards
 
 - `lib/flow/ActuatorFlowHelper.js` — shared helpers for "turn on/off/toggle/set" action cards. A command goes first through the device's own capability listener (the normal Homey send path), then the value is mirrored on the capability; device helpers and the I/O facade are fallbacks. A missing device shape is resolved softly instead of failing the flow.
-- `lib/flow/DeviceSettingAction.js` — the app-level "set a device setting" action. It offers only editable manifest settings (number, checkbox, dropdown, text), converts and clamps the value to the setting type, saves it and then calls the device's `onSettings()` with the changed key, because Homey does not call it for changes made by code and that call is what pushes the value to the hardware. Error messages are localised (en, fr, nl, de).
 - `lib/flow/FlowCardDeviceResolve.js` — small helpers that normalise a dropdown argument to an id and build the trigger state from the tokens, so a per-button trigger card only fires for the button that was pressed (an empty state made every button card fire, or none).
 - `lib/flow/FlowCardGetters.js` — thin re-export of the safe card getter and the stub installer from the Homey compensation layer plus the flow heuristics. It never patches the Zigbee driver prototype itself (that is owned by `lib/drivers/ZigBeeDriverFlowCardPatch.js`).
-- `lib/flow/ManifestDriverFlowIndex.js` — Homey compiles every `driver.flow.compose.json` into the root app manifest with a `driver_id=` filter, so `driver.manifest.flow` is empty at runtime. This index is built once from the root manifest (references only, bounded by the number of drivers) so that card auto-wiring and capability-trigger discovery still find each driver's cards. Callers try the driver manifest first.
 - `lib/flow/PlaceholderActionWiring.js` — some generated action cards used to log and return success without doing anything. A small static map (`config/flow/placeholder-action-wiring.json`) links such cards to a standard capability or method, and the command goes through the device's own capability listener. Unmapped cards keep their old behaviour; a command that was really sent and failed is now reported as an error.
-- `lib/flow/SceneRecallCards.js` — adds a raw "scene recalled" trigger (scene number and endpoint tokens) for any remote that sends a ZCL Scenes recall or a current-scene report, next to the existing button cards. Duplicate reports from two detectors on the same device are merged within 500 ms.
 - `lib/flow/SwitchActuatorFlowAutoWire.js` — scans the switch, wall-switch and plug drivers' cards by name pattern (per-gang on/off/toggle, all on/off, "gang is on") and registers a run listener where one is missing, so Then cards always execute. Gang commands go through the shared gang control helper; each card is registered only once.
 
 ## Endpoints, health and pairing helpers
@@ -47,6 +35,6 @@ Written 2026-11-03 for the documentation coverage work (P3254, queue item 5), co
 - `lib/layers/ReconnectBurstCoalescer.js` — after a power cut, wall switches send relay, backlight and button-mode reports within a few dozen milliseconds. Inside such a burst the last value per capability wins (short coalescing window) so nothing is lost and the intermediate stampede is not applied.
 - `lib/layers/commitCapability.js` — single entry point for incoming values (Tuya DP, IAS, battery reporters): battery goes through the battery ingest path, other values through the cross-layer confirmation, with a plain safe setter as last resort, so the signal-fusion layer really sees production traffic.
 
-## Lighting
+## Removed entries (P3717, 2026-12-28)
 
-- `lib/lighting/AdaptiveLightingCurve.js` — pure maths for the app's adaptive lighting: colour temperature follows the sun's elevation (warm near the horizon, cool at midday) inside a 2000–5600 K envelope, then is clamped to what the bulb can render, with brightness kept between 35 % and 100 %. No timers or I/O; shared by Zigbee, Tuya DP and Tuya Wi-Fi lights through the standard `light_temperature` capability.
+Entries for `lib/energy/PowerSourceResolver.js`, `lib/energy/mainsEnergy.js`, `lib/features/ZigbeeMeshMap.js`, `lib/flow/DeviceSettingAction.js`, `lib/flow/ManifestDriverFlowIndex.js`, `lib/flow/SceneRecallCards.js` and `lib/lighting/AdaptiveLightingCurve.js` were removed because those files are not on stable-v5.

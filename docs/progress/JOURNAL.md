@@ -2,6 +2,9 @@
 
 Human-readable log for this branch. Machine state: data/progress/ledger.json. The master branch keeps the full journal. Newest entries first. Times Europe/Paris.
 
+## 2026-12-28
+- **P3717** (stable-v5) Doc coverage batch: new hand-written `docs/knowledge/KB/DOC_COVERAGE_BATCH_P3717.md` describes the 3 undocumented workflows, the 10 undocumented drivers and the first 17 undocumented lib modules. It is linked from `KB/INDEX.md` together with `GPMACHADO_MIT_PATTERNS.md`, `P3588_BASTIEN_SNAPSHOT.md` and `P3595_TS011F_POWER_POLL.md`, and the same files were added to the label map in `scripts/kb/build-homey-kb.js`. `MODULES_FLOW_ENERGY_AND_LAYERS.md` lost 7 entries for files that do not exist on this branch. DOC_COVERAGE missing: lib 89 -> 71, workflows 3 -> 0, drivers 10 -> 0, KB index 3 -> 0, env flags 154 -> 153, total 595 -> 560.
+
 ## 2026-11-07
 - **P3267** App diagnostic route. The 18:18 Paris in-app report is the developer notification for this app at 1.0.229. Stdout 17:42–18:16 stays at heap 34 MB. Not a validation of unshipped code.
 - **P3266** A tile percent without `last_battery_from_report` is not stamped fresh and is not painted back from the store. A percent already on the tile is left as it is. App memory 64.65 MB is not the V8 heap.
