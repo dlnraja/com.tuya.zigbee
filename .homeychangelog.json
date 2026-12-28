@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1767": {
+    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
+    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+  },
   "9.0.1766": {
-    "en": "Fixed: thermostats & curtains and blinds. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : thermostats & rideaux et volets. En coulisses : tests et contrôles de publication."
+    "en": "Fixed: thermostats & curtains and blinds. Behind the scenes: tests and publishing checks."
   },
   "9.0.1765": {
     "en": "Fixed: motion sensors and buttons and remotes & Wi-Fi devices (ZG-302ZM). Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1748": {
     "en": "Changed: raise self-improve job timeout to 60 min."
-  },
-  "9.0.1747": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }
