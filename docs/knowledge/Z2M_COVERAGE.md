@@ -8,16 +8,16 @@ Statuses: **absent** (no driver), **compacted** (in app.json, dropped from the p
 
 | Source | Version / commit | Tuya couples | Non-Tuya couples (out of scope) | Note |
 |---|---|---:|---:|---|
-| z2m | 26.144.0 | 2314 | 0 |  |
+| z2m | 26.147.0 | 2325 | 0 |  |
 | zha | e8729f67bc (2026-12-18) | 540 | 111 |  |
 | deconz | 23fcd7679c (2026-12-19) | 419 | 357 |  |
 | johan | 67c25a6d3f (2026-12-03) | 1313 | 70 | driver lists are mfr×pid cross products (Homey semantics) |
 | blakadder | d96e8aaf72 (2025-10-03) | 626 | 0 | 63 ambiguous ids skipped |
-| hubitat | 8333167c4b (2026-12-21) | 557 | 194 |  |
-| smartthings | SmartThingsCommunity/SmartThingsEdgeDrivers@f285bd0347, Mariano-Github/Edge-Drivers-Beta@88f56fd204 | 550 | 1257 |  |
-| iobroker | 0d5309d9cf (2026-12-15) | 0 | 0 | device definitions come from zigbee-herdsman-converters; only adapter-local fingerprints are counted |
-| domoticz | d62294ef3d (2026-12-19) | 404 | 23 |  |
-| tasmota | 0406f5e3af (2026-12-20) | 10 | 1 |  |
+| hubitat | 96ffff057d (2026-12-28) | 572 | 194 |  |
+| smartthings | SmartThingsCommunity/SmartThingsEdgeDrivers@4dedf80007, Mariano-Github/Edge-Drivers-Beta@88f56fd204 | 550 | 1257 |  |
+| iobroker | f79d8bbc9c (2026-12-27) | 0 | 0 | device definitions come from zigbee-herdsman-converters; only adapter-local fingerprints are counted |
+| domoticz | 5f09b8a8a5 (2026-12-28) | 407 | 23 |  |
+| tasmota | 410076f53b (2026-12-28) | 10 | 1 |  |
 
 Wi-Fi / LAN projects (tuya-local, localtuya, tinytuya, esphome) belong to the separate wifi-local matrix: leads only here.
 
@@ -25,9 +25,9 @@ Wi-Fi / LAN projects (tuya-local, localtuya, tinytuya, esphome) belong to the se
 
 | Branch | App | Version | Payload combos / cap | Compacted, other case form kept |
 |---|---|---|---|---:|
-| master | com.dlnraja.tuya.zigbee | 9.0.1726 | 15498 / 15500 + TS0601 top-up → 19999 / 20000 | 27 |
-| stable-v5 | com.dlnraja.tuya.zigbee.stable | 5.12.638 | 16801 / 15500 (over) | 250 |
-| bastien-home | com.dlnraja.tuya.zigbee.bastien | 1.0.323 | 15496 / 15500 | 259 |
+| master | com.dlnraja.tuya.zigbee | 9.0.1769 | 15497 / 15500 + TS0601 top-up → 20000 / 20000 | 17 |
+| stable-v5 | com.dlnraja.tuya.zigbee.stable | 5.12.667 | 16988 / 15500 (over) | 243 |
+| bastien-home | com.dlnraja.tuya.zigbee.bastien | 1.0.354 | 15497 / 15500 | 46 |
 
 The payload cap (15,500 couples, our own heuristic shared with the publish workflows, plus the P3036 TS0601 top-up where the branch has it) is the binding limit: any couple added to app.json beyond it is compacted out again, so new couples are only worth adding together with a compaction gain (P3036). Couples we cannot ship are listed as on hold, never removed.
 
@@ -35,36 +35,36 @@ The payload cap (15,500 couples, our own heuristic shared with the publish workf
 
 | Source | Branch | Total | Absent | Compacted | Wrong class | Partial | Complete |
 |---|---|---:|---:|---:|---:|---:|---:|
-| all | master | 3802 | 588 | 1714 | 4 | 413 | 1083 |
-| all | stable-v5 | 3802 | 642 | 2402 | 10 | 159 | 589 |
-| all | bastien-home | 3802 | 581 | 2386 | 7 | 166 | 662 |
-| z2m | master | 2314 | 215 | 1064 | 4 | 413 | 618 |
-| z2m | stable-v5 | 2314 | 254 | 1578 | 10 | 159 | 313 |
-| z2m | bastien-home | 2314 | 193 | 1593 | 7 | 166 | 355 |
-| zha | master | 540 | 35 | 211 | 0 | 105 | 189 |
-| zha | stable-v5 | 540 | 30 | 375 | 2 | 38 | 95 |
-| zha | bastien-home | 540 | 36 | 369 | 1 | 36 | 98 |
-| deconz | master | 419 | 30 | 198 | 0 | 38 | 153 |
-| deconz | stable-v5 | 419 | 30 | 262 | 1 | 22 | 104 |
-| deconz | bastien-home | 419 | 29 | 260 | 0 | 21 | 109 |
-| johan | master | 1313 | 101 | 670 | 0 | 42 | 500 |
-| johan | stable-v5 | 1313 | 125 | 852 | 1 | 22 | 313 |
-| johan | bastien-home | 1313 | 112 | 815 | 1 | 23 | 362 |
-| blakadder | master | 626 | 59 | 237 | 0 | 61 | 269 |
-| blakadder | stable-v5 | 626 | 62 | 407 | 3 | 28 | 126 |
-| blakadder | bastien-home | 626 | 62 | 416 | 2 | 26 | 120 |
-| hubitat | master | 557 | 62 | 271 | 0 | 55 | 169 |
-| hubitat | stable-v5 | 557 | 63 | 372 | 1 | 22 | 99 |
-| hubitat | bastien-home | 557 | 66 | 364 | 1 | 21 | 105 |
-| smartthings | master | 550 | 132 | 211 | 0 | 12 | 195 |
-| smartthings | stable-v5 | 550 | 136 | 283 | 0 | 12 | 119 |
-| smartthings | bastien-home | 550 | 140 | 277 | 0 | 9 | 124 |
-| domoticz | master | 404 | 13 | 173 | 0 | 60 | 158 |
-| domoticz | stable-v5 | 404 | 15 | 293 | 1 | 20 | 75 |
-| domoticz | bastien-home | 404 | 16 | 282 | 0 | 21 | 85 |
+| all | master | 3813 | 587 | 1692 | 5 | 391 | 1138 |
+| all | stable-v5 | 3813 | 648 | 2393 | 11 | 163 | 598 |
+| all | bastien-home | 3813 | 585 | 2176 | 10 | 226 | 816 |
+| z2m | master | 2325 | 216 | 1054 | 5 | 391 | 659 |
+| z2m | stable-v5 | 2325 | 261 | 1574 | 11 | 163 | 316 |
+| z2m | bastien-home | 2325 | 200 | 1465 | 10 | 226 | 424 |
+| zha | master | 540 | 35 | 207 | 0 | 103 | 195 |
+| zha | stable-v5 | 540 | 30 | 373 | 2 | 38 | 97 |
+| zha | bastien-home | 540 | 35 | 329 | 1 | 57 | 118 |
+| deconz | master | 419 | 30 | 192 | 0 | 45 | 152 |
+| deconz | stable-v5 | 419 | 30 | 261 | 1 | 25 | 102 |
+| deconz | bastien-home | 419 | 29 | 242 | 0 | 32 | 116 |
+| johan | master | 1313 | 100 | 655 | 0 | 44 | 514 |
+| johan | stable-v5 | 1313 | 124 | 846 | 1 | 22 | 320 |
+| johan | bastien-home | 1313 | 111 | 770 | 2 | 29 | 401 |
+| blakadder | master | 626 | 59 | 237 | 0 | 63 | 267 |
+| blakadder | stable-v5 | 626 | 62 | 407 | 3 | 29 | 125 |
+| blakadder | bastien-home | 626 | 61 | 333 | 3 | 38 | 191 |
+| hubitat | master | 572 | 61 | 276 | 0 | 64 | 171 |
+| hubitat | stable-v5 | 572 | 63 | 386 | 1 | 24 | 98 |
+| hubitat | bastien-home | 572 | 64 | 332 | 1 | 40 | 135 |
+| smartthings | master | 550 | 132 | 207 | 0 | 13 | 198 |
+| smartthings | stable-v5 | 550 | 136 | 282 | 0 | 12 | 120 |
+| smartthings | bastien-home | 550 | 139 | 234 | 0 | 11 | 166 |
+| domoticz | master | 407 | 13 | 175 | 0 | 65 | 154 |
+| domoticz | stable-v5 | 407 | 15 | 294 | 1 | 23 | 74 |
+| domoticz | bastien-home | 407 | 16 | 238 | 1 | 41 | 111 |
 | tasmota | master | 10 | 1 | 5 | 0 | 2 | 2 |
 | tasmota | stable-v5 | 10 | 1 | 7 | 0 | 2 | 0 |
-| tasmota | bastien-home | 10 | 1 | 6 | 0 | 2 | 1 |
+| tasmota | bastien-home | 10 | 1 | 5 | 0 | 2 | 2 |
 
 ## Examples: absent (master, first 25, full list in the JSON)
 
@@ -81,18 +81,18 @@ The payload cap (15,500 couples, our own heuristic shared with the publish workf
 - `HYSYIOT|HS-IR01` [z2m]
 - `HYSYIOT|HS101ZD` [z2m]
 - `HYSYIOT|HS101Z_D_1` [z2m]
-- `HYSYIOT|HS118Z` [z2m]
 - `HYSYIOT|HS205Z` [z2m]
 - `HYSYIOT|HS205Z/A` [z2m]
 - `HYSYIOT|HS205ZL` [z2m]
 - `HYSYIOT|HS222Z` [z2m]
 - `HYSYIOT|HS308Z` [z2m]
-- `HYSYIOT|TS0207` [z2m]
 - `JM720ES-EF-3.0|TS0601` [z2m]
 - `LIDL Silvercrest|TS0211` [deconz]
 - `NTCHT03|Excellux` [z2m]
 - `TUYATEC-3tipnsrx|TS0207` [johan]
 - `TUYATEC-Bfq2i2Sy|TS0203` [johan]
+- `TUYATEC-abkehqus|TS0203` [johan]
+- `TUYATEC-dp5y39af|TS0001` [smartthings]
 
 ## Examples: compacted (master, first 25, full list in the JSON)
 
@@ -124,6 +124,7 @@ The payload cap (15,500 couples, our own heuristic shared with the publish workf
 
 ## Examples: wrong_class (master, first 25, full list in the JSON)
 
+- `_TZE200_khzbklyh|TS0601` → motion_sensor_switch (class socket, expected sensor) [z2m]
 - `_TZE204_x9usygq1|TS0601` → curtain_motor (class windowcoverings, expected climate) [z2m]
 - `_TZE284_ikul00sx|TS0601` → fan_light_tuya_5_levels (class fan, expected light) [z2m]
 - `_TZE284_t88bjhfu|TS0601` → curtain_motor (class windowcoverings, expected light) [z2m]
@@ -133,26 +134,26 @@ The payload cap (15,500 couples, our own heuristic shared with the publish workf
 
 - `AOYAN|AY-204ZX` → presence_radar_aoyan_ay204t (caps: measure_battery; DPs: -) [z2m]
 - `AOYAN|AY-302Z` → soil_sensor (caps: -; DPs: 3,5,9,15,102,104,105,106,109,110,111,112) [z2m]
-- `AOYAN|AY-303Z` → soil_sensor (caps: -; DPs: 3,5,9,15,102,104,105,106,109,110,111,112) [z2m]
-- `AOYAN|AY204T` → presence_radar_aoyan_ay204t (caps: measure_battery measure_humidity measure_temperature; DPs: 1,2,101,102,104,105,106,107,108,109,110,111) [z2m]
+- `AOYAN|AY-303Z` → soil_sensor (caps: -; DPs: 9,102,104,105,106,110,111,112) [z2m]
+- `AOYAN|AY204T` → presence_radar_aoyan_ay204t (caps: measure_battery measure_humidity measure_temperature; DPs: -) [z2m]
 - `AOYAN|AY205Z` → presence_radar_aoyan_ay204t (caps: measure_battery; DPs: -) [z2m]
 - `AOYAN|AY208Z` → presence_radar_aoyan_ay204t (caps: measure_battery measure_humidity measure_temperature; DPs: -) [z2m]
 - `AOYAN|AY222Z` → water_leak_aoyan_ay222z (caps: alarm_battery; DPs: -) [z2m]
+- `HYSYIOT|TS0207` → rain_sensor (caps: alarm_battery alarm_tamper; DPs: -) [z2m]
+- `_TYZB01_4mdqxxnn|TS0222` → illuminance_sensor (caps: measure_voltage; DPs: -) [z2m,deconz,blakadder,hubitat,domoticz]
 - `_TYZB01_5nr7ncpl|TS0202` → sensor_motion_presence (caps: alarm_battery; DPs: -) [z2m]
 - `_TYZB01_cbiezpds|SM0201` → lcdtemphumidsensor_2 (caps: measure_voltage; DPs: -) [z2m,deconz,johan,blakadder]
 - `_TYZB01_jytabjkb|TS0202` → sensor_motion_presence (caps: alarm_battery; DPs: -) [z2m,johan,blakadder,hubitat,smartthings]
-- `_TYZB01_wpmo3ja3|TS0212` → co_sensor (caps: alarm_battery; DPs: -) [z2m,blakadder,smartthings]
+- `_TYZB01_m6ec2pgj|TS0222` → illuminance_sensor (caps: measure_voltage; DPs: -) [z2m,deconz,domoticz]
+- `_TYZB01_wpmo3ja3|TS0212` → co_sensor (caps: alarm_battery measure_voltage; DPs: -) [z2m,blakadder,smartthings]
 - `_TZ1800_ladpngdx|TS0211` → doorbell (caps: alarm_battery; DPs: -) [z2m,deconz,johan,blakadder]
 - `_TZ3000_1dd0d5yi|TS130F` → wall_curtain_switch (caps: onoff; DPs: -) [z2m,johan,blakadder,smartthings]
 - `_TZ3000_1fqpj6qz|TS004F` → switch_4_gang_metering (caps: measure_battery; DPs: -) [z2m]
-- `_TZ3000_bguser20|TS0201` → temphumidsensor (caps: measure_voltage; DPs: -) [z2m,deconz,johan,blakadder,hubitat,smartthings]
+- `_TZ3000_7kscdesh|TS0222` → illuminance_sensor (caps: measure_voltage; DPs: -) [z2m,deconz,domoticz]
+- `_TZ3000_7y90pany|TS0222` → illuminance_sensor (caps: measure_voltage; DPs: -) [z2m,deconz,domoticz]
+- `_TZ3000_amqudjr0|TS0201` → lcdtemphumidsensor (caps: measure_voltage; DPs: -) [z2m,deconz,blakadder]
 - `_TZ3000_bjawzodf|TS0201` → lcdtemphumidsensor (caps: measure_voltage; DPs: -) [z2m,deconz,johan]
 - `_TZ3000_bsvqrxru|TS0202` → sensor_motion_presence (caps: alarm_battery; DPs: -) [z2m,deconz,johan,hubitat,smartthings,domoticz]
 - `_TZ3000_fa9mlvja|TS0041` → button_wireless_1 (caps: measure_voltage; DPs: -) [z2m,deconz,johan,blakadder,hubitat]
-- `_TZ3000_j1xl73iw|TS130F` → curtain_module_2_gang (caps: onoff; DPs: -) [z2m,johan]
-- `_TZ3000_kmsbwdol|TS130F` → curtain_module_2_gang (caps: onoff; DPs: -) [z2m]
-- `_TZ3000_l6iqph4f|TS130F` → curtain_module_2_gang (caps: onoff; DPs: -) [z2m,johan]
-- `_TZ3000_lf56vpxj|TS0202` → slim_motion_sensor (caps: alarm_battery alarm_tamper measure_voltage; DPs: -) [z2m,deconz,johan,smartthings,domoticz]
-- `_TZ3000_lltemgsf|TS0202` → sensor_motion_presence (caps: alarm_battery; DPs: -) [z2m,blakadder]
-- `_TZ3000_mg4dy6z6|TS0202` → sensor_motion_presence (caps: alarm_battery; DPs: -) [z2m,deconz,johan,blakadder,smartthings]
-- `_TZ3000_mwd3c2at|TS0202` → slim_motion_sensor (caps: alarm_battery; DPs: -) [z2m,blakadder]
+- `_TZ3000_hy6ncvmw|TS0222` → illuminance_sensor (caps: measure_voltage; DPs: -) [z2m,deconz,johan,hubitat,domoticz]
+- `_TZ3000_itnrsufe|TS0201` → lcdtemphumidsensor (caps: measure_voltage; DPs: -) [z2m,deconz,johan,blakadder,hubitat,smartthings]
