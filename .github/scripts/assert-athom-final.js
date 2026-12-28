@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { fetchPublicBuilds, mergeBuilds } = require('./athom-public-status');
 
 const OK = /^(test|live|approved)$/i;
 
@@ -28,6 +29,22 @@ function verdict(builds, version) {
   return { done: false, ok: false, reason: `v${version} ${mine.map((b) => `#${b.id} ${b.state}`).join(', ')}` };
 }
 
+async function evaluateWithPublic({ appId, version, privateBuilds, fetchImpl }) {
+  let builds = Array.isArray(privateBuilds) ? privateBuilds : [];
+  let v = verdict(builds, version);
+  if (!v.done && process.env.ATHOM_FINAL_PUBLIC_FALLBACK !== '0') {
+    const pub = await fetchPublicBuilds(appId, { fetchImpl });
+    if (pub.length) {
+      builds = mergeBuilds(builds, pub);
+      const pubVerdict = verdict(builds, version);
+      if (pubVerdict.ok) {
+        v = { ...pubVerdict, reason: `${pubVerdict.reason} (public API)`, viaPublic: true };
+      }
+    }
+  }
+  return { v, builds };
+}
+
 if (require.main === module) {
   const root = process.cwd();
   const app = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'));
@@ -36,12 +53,21 @@ if (require.main === module) {
   (async () => {
     const t0 = Date.now();
     let v = { done: false, ok: false, reason: 'status unavailable' };
+    let lastBuilds = [];
     for (;;) {
+      let sBuilds = [];
+      let statusErr = null;
       try {
         execFileSync('node', [path.join(root, 'scripts/ci/homey-build-status.js'), app.id], { stdio: 'ignore', timeout: 120000 });
         const s = JSON.parse(fs.readFileSync(path.join(root, 'data', 'status', `homey-build-status-${app.id}.json`), 'utf8'));
-        v = verdict(s.builds, version);
-      } catch (e) { v = { done: false, ok: false, reason: `status error: ${e.message}` }; }
+        sBuilds = Array.isArray(s.builds) ? s.builds : [];
+      } catch (e) { statusErr = e; }
+      const ev = await evaluateWithPublic({ appId: app.id, version, privateBuilds: sBuilds });
+      v = ev.v;
+      lastBuilds = ev.builds;
+      if (statusErr && !v.ok && sBuilds.length === 0) {
+        v = { done: false, ok: false, reason: `status error: ${statusErr.message}` };
+      }
       if (v.done || Date.now() - t0 > maxMs) {break;}
       await new Promise((r) => setTimeout(r, 30000));
     }
@@ -50,9 +76,8 @@ if (require.main === module) {
     let softOk = false;
     if (!v.ok) {
       try {
-        const s = JSON.parse(fs.readFileSync(path.join(root, 'data', 'status', `homey-build-status-${app.id}.json`), 'utf8'));
-        const healthyTest = (s.builds || []).find((b) => OK.test(String(b.state)));
-        const mineFailed = (s.builds || []).some(
+        const healthyTest = lastBuilds.find((b) => OK.test(String(b.state)));
+        const mineFailed = lastBuilds.some(
           (b) => String(b.version) === String(version) && BAD.test(String(b.state)),
         );
         if (healthyTest && mineFailed && process.env.ATHOM_FINAL_SOFT_EXPECT !== '0') {
@@ -69,4 +94,4 @@ if (require.main === module) {
     if (!v.ok && !softOk) {console.log(`::error::${line}`); process.exit(1);}
   })();
 }
-module.exports = { verdict, isStuck };
+module.exports = { verdict, isStuck, evaluateWithPublic };

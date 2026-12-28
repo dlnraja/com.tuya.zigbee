@@ -41,8 +41,12 @@ const appId = process.argv[2] || JSON.parse(fs.readFileSync(path.join(ROOT, 'pac
   const list = await api.getBuilds({ $token: token, appId, $timeout: TIMEOUT_MS, $query: { limit: LIMIT } }).catch((e) => { out.error = e.message; return []; });
   out.list_ms = Date.now() - t0;
   out.timeout_ms = TIMEOUT_MS;
-  out.list_count = Array.isArray(list) ? list.length : (list?.data || []).length;
-  const builds = (Array.isArray(list) ? list : list?.data || []).sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, LIMIT);
+  const rawList = Array.isArray(list) ? list : list?.data || list?.builds || list?.items || list?.results || [];
+  out.list_count = rawList.length;
+  if (!Array.isArray(list) && list && typeof list === 'object') {
+    out.raw_keys = Object.keys(list).slice(0, 10);
+  }
+  const builds = rawList.slice().sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, LIMIT);
   for (const b of builds) {
     const row = { id: b.id, version: b.version, state: b.state, channel: b.channel || null, at: b.stateChangedAt, created: b.createdAt || null, size: b.size || b.archiveSize || null };
     if (/fail|error|revoked/i.test(String(b.state))) {

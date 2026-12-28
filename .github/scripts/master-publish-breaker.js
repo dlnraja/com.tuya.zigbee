@@ -14,6 +14,7 @@ const DEFAULT_N = 3;
 // automatic retry (transient_retry=1) of a TRANSIENT latest failure is never blocked, and the breaker also trips
 // as soon as the latest build failed for a REAL reason (AggregateError, processing_failed, validation).
 const P3036 = require('./athom-publish-policy');
+const { fetchPublicBuilds } = require('./athom-public-status');
 // P3087 (27/10/2026 Paris): manual relaunch run 40486153255 (after the P3085 content fix) passed the breaker but
 // the P3036 gate held it (spacing + superseded CI); its next-slot retry is a deferred_retry dispatch = automatic,
 // so the open breaker would kill it, and a newer push run made the marker look "re-checked". Same loss as the
@@ -56,7 +57,24 @@ function decide({ builds, n = DEFAULT_N, event, transientRetry, snapshotOk, defe
   }
   return { skip: true, tripped: true, reason: `breaker open: ${why}; manual workflow_dispatch required` };
 }
-module.exports = { decide, DEFAULT_N, MAX_CARRY, parseCarry, nextCarry, maxBuildId };
+// P3724: When private /build returns 0 builds despite a valid PAT, consult the public Athom Apps API.
+// Invalid/missing PAT or empty public response remains strictly fail-closed.
+function resolvePublicFallback({ snap, publicBuilds }) {
+  const priv = snap && Array.isArray(snap.builds) ? snap.builds : [];
+  if (priv.length > 0) {return { used: false, builds: priv, reason: '' };}
+  if (!snap || snap.pat !== 'valid') {return { used: false, builds: priv, reason: '' };}
+  const healthy = (Array.isArray(publicBuilds) ? publicBuilds : []).filter(
+    (b) => b && Number.isFinite(Number(b.id)) && Number(b.id) > 0 && /^(test|live|approved)$/i.test(String(b.state || '')),
+  );
+  if (!healthy.length) {return { used: false, builds: priv, reason: '' };}
+  const top = healthy.slice().sort((a, b) => Number(b.id) - Number(a.id))[0];
+  return {
+    used: true,
+    builds: healthy,
+    reason: `private build list empty (pat=valid); public Athom API reports healthy ${top.state} #${top.id} v${top.version}`,
+  };
+}
+module.exports = { decide, DEFAULT_N, MAX_CARRY, parseCarry, nextCarry, maxBuildId, resolvePublicFallback };
 function readSnapshot(appId) {
   try {
     const j = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'status', `homey-build-status-${appId}.json`), 'utf8'));
@@ -70,25 +88,35 @@ function rereadPlan(tries, base = { sleepS: 10, timeoutMs: 30000 }, capMs = 1200
 }
 module.exports.rereadPlan = rereadPlan;
 if (require.main === module) {
-  const appId = process.argv[2] || 'com.dlnraja.tuya.zigbee';
-  let snap = readSnapshot(appId);
-  // P2966: re-read Athom (read-only) up to 2 more times before concluding the state is unknown.
-  // P3068: master's build list (3 680 builds) answers in >10 s, so every re-read at the SDK default 10 s timed out
-  // (runs 40359765122 / 40362675998: "Timeout after 10000ms" x3). Re-reads now back off (sleep 10/20/40 s) and widen
-  // HOMEY_API_TIMEOUT_MS (30/60/120 s). Still fail-closed: an empty snapshot after the last try = skip (decide()).
-  const tries = Math.max(0, parseInt(process.env.BREAKER_READ_RETRIES || '3', 10) || 0);
-  for (const [i, step] of rereadPlan(tries).entries()) {
-    if (snap.builds.length > 0) break;
-    console.log(`[breaker] snapshot empty (pat=${snap.pat || '?'}${snap.error ? `, ${String(snap.error).slice(0, 120)}` : ''}) -> re-read ${i + 1}/${tries} after ${step.sleepS}s, timeout ${step.timeoutMs}ms`);
-    if (snap.pat === 'invalid' || snap.pat === 'missing') break; // P3068: a rejected/missing PAT will not heal by retrying
-    require('child_process').spawnSync('sleep', [String(step.sleepS)]);
-    require('child_process').spawnSync(process.execPath, [path.join(process.cwd(), 'scripts', 'ci', 'homey-build-status.js'), appId], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, HOMEY_API_TIMEOUT_MS: String(step.timeoutMs) }, timeout: step.timeoutMs * 2 + 60000 });
-    snap = readSnapshot(appId);
-  }
-  const d = decide({ builds: snap.builds, n: parseInt(process.env.BREAKER_N || '', 10) || DEFAULT_N, event: (process.env.DEFERRED_RETRY === 'true' ? 'schedule' : process.env.GITHUB_EVENT_NAME), /* P3036: a deferred next-slot dispatch is automatic */ transientRetry: process.env.TRANSIENT_RETRY, snapshotOk: snap.builds.length > 0, deferredManual: process.env.DEFERRED_MANUAL });
-  // P3087: only a breaker that lets this run through hands a carry to the gate marker.
-  const carry = d.skip || snap.builds.length === 0 ? '' : nextCarry({ builds: snap.builds, event: process.env.GITHUB_EVENT_NAME, transientRetry: process.env.TRANSIENT_RETRY, deferredRetry: process.env.DEFERRED_RETRY, deferredManual: process.env.DEFERRED_MANUAL });
-  console.log(`[breaker] ${d.skip ? 'SKIP' : 'go'}: ${d.reason}`);
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `skip=${d.skip}\ncarry=${carry}\n`);
-  if (d.skip && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Master publish breaker open\ndisposition=skipped-breaker\nsource_sha=${process.env.GITHUB_SHA || ''}\n${d.reason}\n`);
+  (async () => {
+    const appId = process.argv[2] || 'com.dlnraja.tuya.zigbee';
+    let snap = readSnapshot(appId);
+    // P2966: re-read Athom (read-only) up to 2 more times before concluding the state is unknown.
+    // P3068: master's build list (3 680 builds) answers in >10 s, so every re-read at the SDK default 10 s timed out
+    // (runs 40359765122 / 40362675998: "Timeout after 10000ms" x3). Re-reads now back off (sleep 10/20/40 s) and widen
+    // HOMEY_API_TIMEOUT_MS (30/60/120 s). Still fail-closed: an empty snapshot after the last try = skip (decide()).
+    const tries = Math.max(0, parseInt(process.env.BREAKER_READ_RETRIES || '3', 10) || 0);
+    for (const [i, step] of rereadPlan(tries).entries()) {
+      if (snap.builds.length > 0) break;
+      console.log(`[breaker] snapshot empty (pat=${snap.pat || '?'}${snap.error ? `, ${String(snap.error).slice(0, 120)}` : ''}) -> re-read ${i + 1}/${tries} after ${step.sleepS}s, timeout ${step.timeoutMs}ms`);
+      if (snap.pat === 'invalid' || snap.pat === 'missing') break; // P3068: a rejected/missing PAT will not heal by retrying
+      require('child_process').spawnSync('sleep', [String(step.sleepS)]);
+      require('child_process').spawnSync(process.execPath, [path.join(process.cwd(), 'scripts', 'ci', 'homey-build-status.js'), appId], { stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, HOMEY_API_TIMEOUT_MS: String(step.timeoutMs) }, timeout: step.timeoutMs * 2 + 60000 });
+      snap = readSnapshot(appId);
+    }
+    if (snap.builds.length === 0 && snap.pat === 'valid' && process.env.BREAKER_PUBLIC_FALLBACK !== '0') {
+      const pub = await fetchPublicBuilds(appId);
+      const fb = resolvePublicFallback({ snap, publicBuilds: pub });
+      if (fb.used) {
+        console.log(`[breaker] ${fb.reason} -> using public fallback`);
+        snap = { ...snap, builds: fb.builds };
+      }
+    }
+    const d = decide({ builds: snap.builds, n: parseInt(process.env.BREAKER_N || '', 10) || DEFAULT_N, event: process.env.DEFERRED_RETRY === 'true' ? 'schedule' : process.env.GITHUB_EVENT_NAME, /* P3036: a deferred next-slot dispatch is automatic */ transientRetry: process.env.TRANSIENT_RETRY, snapshotOk: snap.builds.length > 0, deferredManual: process.env.DEFERRED_MANUAL });
+    // P3087: only a breaker that lets this run through hands a carry to the gate marker.
+    const carry = d.skip || snap.builds.length === 0 ? '' : nextCarry({ builds: snap.builds, event: process.env.GITHUB_EVENT_NAME, transientRetry: process.env.TRANSIENT_RETRY, deferredRetry: process.env.DEFERRED_RETRY, deferredManual: process.env.DEFERRED_MANUAL });
+    console.log(`[breaker] ${d.skip ? 'SKIP' : 'go'}: ${d.reason}`);
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `skip=${d.skip}\ncarry=${carry}\n`);
+    if (d.skip && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Master publish breaker open\ndisposition=skipped-breaker\nsource_sha=${process.env.GITHUB_SHA || ''}\n${d.reason}\n`);
+  })();
 }
