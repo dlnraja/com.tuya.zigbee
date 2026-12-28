@@ -17,11 +17,22 @@ test('P3032 doc-coverage lists undocumented code and KB files missing from INDEX
   w('docs/knowledge/KB/INDEX.md', '- [A](A.md)');
   w('docs/knowledge/KB/A.md', 'Known KNOWN_FLAG some-gate d1');
   w('docs/knowledge/KB/B.md', '');
-  process.argv.push(`--root=${root}`);
   const mod = require.resolve('../../scripts/kb/doc-coverage');
-  delete require.cache[mod];
-  const inv = require(mod).inventory();
-  process.argv.pop();
+  const original = require.cache[mod];
+  const arg = `--root=${root}`;
+  let inv;
+  try {
+    process.argv.push(arg);
+    delete require.cache[mod];
+    inv = require(mod).inventory();
+  } finally {
+    // Restore the repository module so later tests in the same Mocha process
+    // do not inspect this fixture tree.
+    const i = process.argv.lastIndexOf(arg);
+    if (i !== -1) { process.argv.splice(i, 1); }
+    if (original) { require.cache[mod] = original; } else { delete require.cache[mod]; }
+    fs.rmSync(root, { recursive: true, force: true });
+  }
   assert.deepStrictEqual(inv.lib.missing, ['lib/Hidden.js']);
   assert.deepStrictEqual(inv.env.missing, ['HIDDEN_FLAG']);
   assert.deepStrictEqual(inv.gates.missing, []);

@@ -54,9 +54,9 @@ describe('P3714 fan setpoint guard and curtain settings', () => {
 
   it('curtain onSettings resolves even when the cover write hangs past the bound', async () => {
     const src = fs.readFileSync(path.join(__dirname, '../../drivers/wall_curtain_switch/device.js'), 'utf8');
-    assert.ok(src.includes('timeout: 8000'), 'cover writes must be bounded');
+    assert.ok(src.includes('Math.min(8000, remaining)'), 'cover writes must be bounded');
     assert.ok(src.includes('_onSettingsP3714'), 'settings errors must be contained');
     assert.ok(src.includes('_coverUserMovetimeAt'), 'user movetime must be protected from immediate sync');
-    assert.ok(src.includes('timeout: 8000'));
+    assert.ok(src.includes('_coverSettingsDeadlineMs'), 'global onSettings deadline');
   });
 });
