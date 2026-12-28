@@ -1,0 +1,36 @@
+{
+  "wakeInstruction": {
+    "en": "Press the menu button on the radiator valve to wake it right before starting Device Updates. Keep it close to Homey and wake it again if the transfer stalls.",
+    "fr": "Appuyez sur le bouton menu du thermostat juste avant de lancer Device Updates. Gardez-le pres de Homey et reveillez-le a nouveau si le transfert se fige.",
+    "nl": "Druk vlak voor het starten van Device Updates op de menuknop van de radiatorthermostaat. Houd hem dicht bij Homey en wek hem opnieuw als de overdracht stopt.",
+    "de": "Druecken Sie kurz vor dem Start von Device Updates die Menue-Taste am Heizkoerperthermostat. Halten Sie ihn nahe an Homey und wecken Sie ihn bei Stillstand erneut."
+  },
+  "updates": [
+    {
+      "changelog": {
+        "en": "OEM Tuya firmware v87 for the si32 UART TRV module (Moes HY368/HY369RT, Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings -> Device Updates) on Homey >=13.2 / Mobile >=9.10.",
+        "fr": "Firmware OEM v87 module TRV UART si32 (Moes HY368/HY369RT, Koenkk zigbee-OTA, SHA512 verifie). Installez via Homey Device Updates (Reglages -> Device Updates) - Homey >=13.2 / Mobile >=9.10.",
+        "nl": "OEM Tuya-firmware v87 voor de si32 UART TRV-module (Moes HY368/HY369RT, Koenkk zigbee-OTA, SHA512-geverifieerd). Installeer via Homey Device Updates (Instellingen -> Apparaatupdates) op Homey >=13.2 / Mobiel >=9.10.",
+        "de": "OEM Tuya-Firmware v87 fuer das si32 UART TRV-Modul (Moes HY368/HY369RT, Koenkk zigbee-OTA, SHA512-geprueft). Installation ueber Homey Device Updates (Einstellungen -> Geraete-Updates) ab Homey >=13.2 / Mobil >=9.10."
+      },
+      "device": {
+        "manufacturerName": [
+          "_TZE200_cpmgn2cf"
+        ],
+        "productId": [
+          "TS0601"
+        ]
+      },
+      "files": [
+        {
+          "fileVersion": 87,
+          "imageType": 5634,
+          "manufacturerCode": 4098,
+          "size": 234174,
+          "name": "1615190575-si32_zg_uart_connect_sleep_ZS5_ty_OTA_1.1.7.bin",
+          "integrity": "sha256:33b0d573542f8eae8068d7a51b44108460f4bdeaf89c56017c7f6ec498e8f10b"
+        }
+      ]
+    }
+  ]
+}
