@@ -498,7 +498,7 @@ jobs:
               publish_status=$fallback_status
             fi
           fi
-          if [ "$publish_status" -ne 0 ] && printf '%s\n' "$publish_output" | grep -Eiq 'already been published|currently in review' && [ "$attempt" -lt 4 ]; then
+          if [ "$publish_status" -ne 0 ] && printf '%s\n' "$publish_output" | grep -Eiq 'already been published|currently in review|has been used before|Increase the version' && [ "$attempt" -lt 4 ]; then
             echo "::warning::Version already published (attempt $attempt); bumping patch and retrying."
             (cd "$GITHUB_WORKSPACE" && node .github/scripts/stable-version-bump.js bump --publish-dir "$PUBLISH_DIR")
             continue
