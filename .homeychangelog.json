@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1770": {
+    "en": "New: device support (TS011F). Fixed: lights and dimmers & climate sensors, battery reporting (ZG-204ZV) and general reliability (ZG-204ZV). Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Nouveau : prise en charge des appareils (TS011F). Corrigé : éclairages et variateurs & capteurs d'ambiance, niveau de batterie (ZG-204ZV) et fiabilité générale (ZG-204ZV). Et 3 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1769": {
-    "en": "Fixed: wall switches, motion sensors and curtains and blinds & device settings. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : interrupteurs, détecteurs de mouvement et rideaux et volets & réglages des appareils. Et 2 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "en": "Fixed: wall switches, motion sensors and curtains and blinds & device settings. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks."
   },
   "9.0.1768": {
     "en": "New: curtains and blinds (TS0601). Behind the scenes: tests and publishing checks."
@@ -964,8 +967,5 @@
   },
   "9.0.1751": {
     "en": "Fixed: motion sensors. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1750": {
-    "en": "Fixed: sirens. Behind the scenes: tests and publishing checks."
   }
 }

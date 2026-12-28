@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1768] - 2026-12-28
+## [9.0.1769] - 2026-12-28
+
+Fixed: wall switches, motion sensors and curtains and blinds & device settings. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.
+---
+
+ [9.0.1768] - 2026-12-28
 
 New: curtains and blinds (TS0601). Behind the scenes: tests and publishing checks.
 ---
