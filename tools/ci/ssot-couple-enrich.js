@@ -172,6 +172,13 @@ function mergeEvidence(oldSources, fresh) {
   return ev;
 }
 
+// Manual entries may use the full 'zigbee2mqtt' alias and store URLs in refs[].
+function isZigbee2MqttAliasEvidence(x) {
+  if (x.source !== 'zigbee2mqtt' || x.external !== true) { return false; }
+  const refs = Array.isArray(x.refs) ? x.refs : [];
+  return [x.url, ...refs].some((u) => typeof u === 'string' && /^https?:\/\//.test(u));
+}
+
 // P3694: treat explicit external HTTPS evidence (and curated external facts) as strong,
 // matching test/p3136-ssot-couple-enrich.test.js, so nightly refreshes never downgrade
 // verified couples (e.g. P3673 _TZ3000_rsqqkdxv|TS0041) to unverified.
@@ -183,6 +190,7 @@ function isStrongEvidence(sources) {
       || (x.source === 'repo-knowledge' && x.external)
       || (x.external === true && typeof x.url === 'string' && /^https?:\/\//.test(x.url))
       || (x.source === 'curated' && x.external === true)
+      || isZigbee2MqttAliasEvidence(x)
     ),
   );
 }

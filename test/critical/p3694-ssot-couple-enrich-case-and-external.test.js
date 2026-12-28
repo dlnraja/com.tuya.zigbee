@@ -51,4 +51,22 @@ describe('P3694 ssot-couple-enrich canonical pid and external URL evidence', () 
     assert.strictEqual(entry.reason, undefined);
     assert.ok(entry.sources.length >= 4, 'expected all 4 recorded external URL sources');
   });
+  it('preserves verified status for external zigbee2mqtt evidence stored in refs', () => {
+    const ssot = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'ssot', 'couple-sources.json'), 'utf8'));
+    const entry = ssot.couples['_tze200_khzbklyh|TS0601'];
+    assert.ok(entry, 'missing _tze200_khzbklyh|TS0601');
+    const url = 'https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/hobeian.ts';
+    assert.strictEqual(isStrongEvidence([{ source: 'zigbee2mqtt', external: true, refs: [url] }]), true);
+    assert.strictEqual(isStrongEvidence([{ source: 'zigbee2mqtt', external: true, url }]), true);
+    assert.strictEqual(isStrongEvidence([{ source: 'zigbee2mqtt', external: false, refs: [url] }]), false);
+    assert.strictEqual(isStrongEvidence([{ source: 'zigbee2mqtt', external: true, refs: ['registry'] }]), false);
+    assert.strictEqual(isStrongEvidence([{ source: 'zigbee2mqtt', external: true, refs: url }]), false);
+    assert.strictEqual(isStrongEvidence([{ source: 'repo-knowledge', external: false, refs: [url] }]), false);
+    const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'app.json'), 'utf8'));
+    if (app.id === 'com.dlnraja.tuya.zigbee') {
+      assert.strictEqual(isStrongEvidence(entry.sources), true);
+      assert.strictEqual(entry.status, 'verified');
+    }
+  });
+
 });
