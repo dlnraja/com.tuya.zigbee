@@ -2420,7 +2420,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       const n = Number(dpId);
       if (n === 106) {this._luxDpSeenAt = Date.now();}
       if (n === 110) {
-        const pct = (typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')) ? Number(value) : NaN;
+        const pct = typeof value === 'number' || (typeof value === 'string' && value.trim() !== '') ? Number(value) : NaN;
         // WHY: only a real 0-100 % DP110 report is a battery level; keep the last value otherwise.
         if (!Number.isFinite(pct) || pct < 0 || pct > 100) {return;}
         this._zg204zvBatteryDpSeen = true;
