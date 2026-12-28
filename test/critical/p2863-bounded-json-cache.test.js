@@ -40,7 +40,10 @@ describe('P2863 BoundedJsonCache (lazy, bounded, droppable JSON data)', () => {
     assert.strictEqual(c.getSync(path.join(dir, 'nope.json'), 7), 7);
     assert.strictEqual(c.clear(), 1); assert.strictEqual(c.size(), 0);
   });
-  it('MemwarnGuard cleaner drops the shared cache, data is re-read on next use', async () => {
+  it('MemwarnGuard cleaner drops the shared cache, data is re-read on next use', async function () {
+    // P3715: dp_registry.json parse + every app cleaner + gc can exceed mocha's 10 s default under full-suite CI load
+    // (Autonomous review 52126163196 stable-v5, 52199999713 bastien-home, 46604113977). Passes in ~50 ms alone; test-only.
+    if (typeof this.timeout === 'function') { this.timeout(60000); }
     const reg = path.join(__dirname, '..', '..', 'data', 'dp_registry.json');
     assert.ok(shared().getSync(reg) && shared().size() >= 1);
     const g = new MemwarnGuard();
