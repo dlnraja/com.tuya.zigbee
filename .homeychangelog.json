@@ -231,9 +231,13 @@
       ]
     }
   ],
-  "5.12.665": {
+  "5.12.666": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.665": {
+    "en": "Fixed: thermostats & curtains and blinds.",
+    "fr": "Corrigé : thermostats & rideaux et volets."
   },
   "5.12.664": {
     "en": "Changed: keep documentation-only PID notes out of compiled manifest.",
