@@ -4,6 +4,32 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const TuyaLocalDevice = require('../../lib/tuya-local/TuyaLocalDevice');
 const { safeSetTimeout } = require('../../lib/utils/safe-timers');
 
+// WHY(P3721b / forum 140352 #2388-#2389 @Seba): Tuya ceiling fan lights use 3 common
+// DP families (9/10/11, 15/16/17 Calibo/fsd, 20/22/23 switch_led/bright_v2/temp_v2).
+const FAN_LIGHT_SWITCH_DPS = Object.freeze([9, 15, 20]);
+const FAN_LIGHT_DIM_DPS = Object.freeze([10, 16, 22]);
+const FAN_LIGHT_TEMP_DPS = Object.freeze([11, 17, 23]);
+const FAN_CCT_LADDERS = Object.freeze([
+  ['cool', 'neutral', 'warm'],
+  ['cold', 'white', 'warm'],
+  ['cw', 'nw', 'ww'],
+  ['white', 'mix', 'yellow'],
+  ['cool_white', 'natural_white', 'warm_white'],
+]);
+function cctLadderFor(token) {
+  const t = String(token || '').toLowerCase();
+  return FAN_CCT_LADDERS.find((l) => l.includes(t)) || null;
+}
+function cctTokenToHomey(token, ladder) {
+  const idx = ladder.indexOf(String(token || '').toLowerCase());
+  if (idx < 0 || ladder.length < 2) {return 0.5;}
+  return idx / (ladder.length - 1);
+}
+function homeyToCctToken(val, ladder) {
+  const v = Math.max(0, Math.min(1, Number(val)));
+  const idx = Math.max(0, Math.min(ladder.length - 1, Math.round(v * (ladder.length - 1))));
+  return ladder[idx];
+}
 class WiFiFanDevice extends TuyaLocalDevice {
 
   // v9.0.74: This device is mains-powered. Declare it so UnifiedBatteryHandler
@@ -49,11 +75,14 @@ class WiFiFanDevice extends TuyaLocalDevice {
   async onInit() {
     await super.onInit();
     this._fanQuirkState = { lightUserOn: false };
+    this._fanLightListeners = new Set();
+    this._initFanLightCapabilities();
     this.log('[WIFI-FAN] Ready');
   }
 
   async _onData(data) {
     await super._onData(data);
+    await this._handleFanLightDps(data && data.dps);
     this._applyFanCourtesyQuirks(data && data.dps);
   }
 
@@ -108,6 +137,158 @@ class WiFiFanDevice extends TuyaLocalDevice {
   }
 
 
+  _initFanLightCapabilities() {
+    const getS = (k, d) => {
+      try { const v = this.getStoreValue?.(k); return v != null ? v : d; } catch (_e) { return d; }
+    };
+    this._fanLightSwitchDp = Number(getS('fan_light_switch_dp', 0)) || null;
+    this._fanLightDimDp = Number(getS('fan_light_dim_dp', 0)) || null;
+    this._fanLightDimMax = Number(getS('fan_light_dim_max', 100)) || 100;
+    this._fanLightTempDp = Number(getS('fan_light_temp_dp', 0)) || null;
+    this._fanLightTempMax = Number(getS('fan_light_temp_max', 100)) || 100;
+    this._fanLightTempLadder = getS('fan_light_temp_ladder', null);
+    if (typeof this.hasCapability === 'function') {
+      if (this.hasCapability('onoff.light')) {
+        this._registerFanLightListener('onoff.light', async (v) => {
+          await this._setDP(this._fanLightSwitchDp || 9, !!v, { capability: 'onoff.light', userAction: true });
+        });
+      }
+      if (this.hasCapability('dim.light')) {
+        this._registerFanLightListener('dim.light', async (v) => {
+          const max = this._fanLightDimMax || 100;
+          const raw = Math.round(Math.max(0, Math.min(1, Number(v))) * max);
+          await this._setDP(this._fanLightDimDp || 10, raw, { capability: 'dim.light', userAction: true });
+        });
+      }
+      if (this.hasCapability('light_temperature')) {
+        this._registerFanLightListener('light_temperature', async (v) => {
+          await this._writeFanLightTemp(v);
+        });
+      }
+    }
+  }
+
+  _registerFanLightListener(cap, writer) {
+    if (!this._fanLightListeners) {this._fanLightListeners = new Set();}
+    if (this._fanLightListeners.has(cap) || typeof this.registerCapabilityListener !== 'function') {return;}
+    try {
+      this.registerCapabilityListener(cap, writer);
+      this._fanLightListeners.add(cap);
+    } catch (e) {
+      if (/already been registered/i.test(String(e && e.message))) {
+        this._fanLightListeners.add(cap);
+      }
+    }
+  }
+
+  async _ensureFanLightCapability(cap, writer, titleObj) {
+    if (typeof this.hasCapability === 'function' && !this.hasCapability(cap)) {
+      if (typeof this.addCapability === 'function') {
+        try { await this.addCapability(cap); } catch (_e) { return false; }
+      }
+      if (titleObj && typeof this.setCapabilityOptions === 'function') {
+        try { await this.setCapabilityOptions(cap, { title: titleObj }); } catch (_e) { /* cosmetic */ }
+      }
+    }
+    this._registerFanLightListener(cap, writer);
+    return true;
+  }
+
+  async _writeFanLightTemp(value) {
+    const dp = this._fanLightTempDp || 11;
+    const v = Math.max(0, Math.min(1, Number(value)));
+    if (Array.isArray(this._fanLightTempLadder) && this._fanLightTempLadder.length >= 2) {
+      const tok = homeyToCctToken(v, this._fanLightTempLadder);
+      return this._setDP(dp, tok, { capability: 'light_temperature', userAction: true });
+    }
+    const max = this._fanLightTempMax || 100;
+    const raw = Math.round((1 - v) * max);
+    return this._setDP(dp, raw, { capability: 'light_temperature', userAction: true });
+  }
+
+  async _handleFanLightDps(dps) {
+    if (!dps || typeof dps !== 'object') {return;}
+    const saveStore = (k, val) => {
+      try { if (typeof this.setStoreValue === 'function') { Promise.resolve(this.setStoreValue(k, val)).catch(() => {}); } } catch (_e) { /* soft */ }
+    };
+    // 1. Light switch (boolean only; ignores countdown ints on DP9)
+    for (const dp of FAN_LIGHT_SWITCH_DPS) {
+      const key = String(dp);
+      if (!Object.prototype.hasOwnProperty.call(dps, key)) {continue;}
+      if (typeof dps[key] !== 'boolean') {continue;}
+      if (this._fanLightSwitchDp !== dp) {
+        this._fanLightSwitchDp = dp;
+        saveStore('fan_light_switch_dp', dp);
+      }
+      await this._ensureFanLightCapability('onoff.light', async (v) => {
+        await this._setDP(this._fanLightSwitchDp || dp, !!v, { capability: 'onoff.light', userAction: true });
+      }, { en: 'Light', fr: 'Lumi\u00e8re', nl: 'Licht', de: 'Licht' });
+      if (typeof this._setLocalCapabilityValue === 'function') {
+        await this._setLocalCapabilityValue('onoff.light', !!dps[key]).catch(() => {});
+      }
+      break;
+    }
+    // 2. Light brightness (10/16/22)
+    for (const dp of FAN_LIGHT_DIM_DPS) {
+      const key = String(dp);
+      if (!Object.prototype.hasOwnProperty.call(dps, key)) {continue;}
+      if (dp === 10 && this._fanLightSwitchDp !== 9) {continue;}
+      const num = Number(dps[key]);
+      if (!Number.isFinite(num) || typeof dps[key] === 'boolean') {continue;}
+      const max = (num > 100 || dp === 22) ? 1000 : (this._fanLightDimMax || 100);
+      if (this._fanLightDimDp !== dp || this._fanLightDimMax !== max) {
+        this._fanLightDimDp = dp;
+        this._fanLightDimMax = max;
+        saveStore('fan_light_dim_dp', dp);
+        saveStore('fan_light_dim_max', max);
+      }
+      await this._ensureFanLightCapability('dim.light', async (v) => {
+        const raw = Math.round(Math.max(0, Math.min(1, Number(v))) * (this._fanLightDimMax || 100));
+        await this._setDP(this._fanLightDimDp || dp, raw, { capability: 'dim.light', userAction: true });
+      }, { en: 'Light brightness', fr: 'Luminosit\u00e9 lumi\u00e8re', nl: 'Helderheid licht', de: 'Lichthelligkeit' });
+      const pct = Math.max(0, Math.min(1, num / max));
+      if (typeof this._setLocalCapabilityValue === 'function') {
+        await this._setLocalCapabilityValue('dim.light', pct).catch(() => {});
+      }
+      break;
+    }
+    // 3. Light color temperature (11/17/23, numeric or enum CCT)
+    for (const dp of FAN_LIGHT_TEMP_DPS) {
+      const key = String(dp);
+      if (!Object.prototype.hasOwnProperty.call(dps, key)) {continue;}
+      if (dp === 11 && this._fanLightSwitchDp !== 9) {continue;}
+      const raw = dps[key];
+      if (typeof raw === 'boolean') {continue;}
+      let homeyVal = null;
+      if (typeof raw === 'string' && !Number.isFinite(Number(raw))) {
+        const ladder = cctLadderFor(raw);
+        if (!ladder) {continue;}
+        this._fanLightTempDp = dp;
+        this._fanLightTempLadder = ladder;
+        saveStore('fan_light_temp_dp', dp);
+        saveStore('fan_light_temp_ladder', ladder);
+        homeyVal = cctTokenToHomey(raw, ladder);
+      } else {
+        const num = Number(raw);
+        if (!Number.isFinite(num)) {continue;}
+        const max = num > 255 ? 1000 : (num > 100 ? 255 : (dp === 23 ? 1000 : (this._fanLightTempMax || 100)));
+        this._fanLightTempDp = dp;
+        this._fanLightTempMax = max;
+        this._fanLightTempLadder = null;
+        saveStore('fan_light_temp_dp', dp);
+        saveStore('fan_light_temp_max', max);
+        saveStore('fan_light_temp_ladder', null);
+        homeyVal = Math.max(0, Math.min(1, 1 - (num / max)));
+      }
+      await this._ensureFanLightCapability('light_temperature', async (v) => {
+        await this._writeFanLightTemp(v);
+      });
+      if (typeof this._setLocalCapabilityValue === 'function') {
+        await this._setLocalCapabilityValue('light_temperature', homeyVal).catch(() => {});
+      }
+      break;
+    }
+  }
   async onDeleted() {
     if (this._destroyed) {return;}
     this._destroyed = true;
