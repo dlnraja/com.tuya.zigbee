@@ -1,5 +1,9 @@
 {
   "changelog": [],
+  "1.0.355": {
+    "en": "Fixed: ZG-204ZV radar stability, Wi-Fi fan light/CCT & cloud auto-pair fallbacks, Homey 13.2+ Zigbee OTA hardening (P3721b/P3722).",
+    "fr": "Corrige : stabilite radar ZG-204ZV, lumiere/CCT ventilateur Wi-Fi & fallbacks cloud auto-pair, durcissement OTA Zigbee Homey 13.2+ (P3721b/P3722)."
+  },
   "1.0.354": {
     "en": "Fixed: wall switches, motion sensors and curtains and blinds & device settings. Plus 1 other change in the app core.",
     "fr": "Corrigé : interrupteurs, détecteurs de mouvement et rideaux et volets & réglages des appareils. Et 1 autre changement dans le cœur de l'app."
