@@ -119,6 +119,16 @@ describe('P3718 driver reassignment and bounded curtain settings', () => {
     }
   });
 
+  it('aligns mfs_db with the moved HOBEIAN and Moes drivers', () => {
+    const db = read('data/mfs_db.json');
+    assert.strictEqual(db._TZE200_khzbklyh.driverId, 'motion_sensor_switch');
+    assert.strictEqual(db.devices._tze200_khzbklyh.driverHint, 'motion_sensor_switch');
+    for (const key of ['_TZE200_DQ8BU0PT', '_tze204_dq8bu0pt', '_tze284_dq8bu0pt']) {
+      assert.strictEqual(db[key].driverId, 'wall_switch_4_gang_tuya', key);
+    }
+    assert.strictEqual(db.devices._tze200_dq8bu0pt.driverHint, 'wall_switch_4_gang_tuya');
+  });
+
   it('controls and reads all four Moes relays on DP24-27', async () => {
     for (const mfr of ['_TZE200_dq8bu0pt', '_TZE284_dq8bu0pt']) {
       const d = await makeWall(mfr);
