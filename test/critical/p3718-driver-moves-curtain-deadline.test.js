@@ -99,6 +99,26 @@ describe('P3718 driver reassignment and bounded curtain settings', () => {
     assert.strictEqual(lookup('_TZE200_df04ghrb', 'TS0601').canonicalDriver, 'presence_sensor_radar');
   });
 
+  it('records source URLs for every moved Moes SFL02-Z-4 couple', () => {
+    const review = require('../../scripts/ci/autonomous-review.cjs');
+    const sources = read('data/ssot/couple-sources.json').couples;
+    const driver = read('drivers/wall_switch_4_gang_tuya/driver.compose.json');
+    for (const prefix of ['_TZE200_', '_TZE204_', '_TZE284_']) {
+      const mfr = `${prefix}dq8bu0pt`;
+      const entry = sources[`${mfr.toLowerCase()}|TS0601`];
+      assert.ok(entry, mfr);
+      assert.deepStrictEqual(entry.drivers, ['wall_switch_4_gang_tuya']);
+      assert.ok(entry.sources.some((s) => String(s.url || '').startsWith('https://')), mfr);
+      assert.strictEqual(entry.status, prefix === '_TZE204_' ? 'unverified' : 'verified');
+      const verdict = review.reviewCouples({
+        before: [],
+        after: [{ id: 'wall_switch_4_gang_tuya', class: driver.class, zigbee: { manufacturerName: [mfr], productId: ['TS0601'] } }],
+        sources,
+      });
+      assert.deepStrictEqual(verdict.problems, [], mfr);
+    }
+  });
+
   it('controls and reads all four Moes relays on DP24-27', async () => {
     for (const mfr of ['_TZE200_dq8bu0pt', '_TZE284_dq8bu0pt']) {
       const d = await makeWall(mfr);
