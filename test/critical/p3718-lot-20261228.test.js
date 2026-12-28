@@ -348,8 +348,16 @@ describe('P3718 TS130F movetime calibration sequence', () => {
     });
     dev._coverSettingsDeadlineMs = 150;
     const t0 = Date.now();
-    await dev.onSettings({ oldSettings: { movetime: 30 }, newSettings: { movetime: 25 }, changedKeys: ['movetime'] });
-    const elapsed = Date.now() - t0;
+    // The driver unrefs its deadline timer because a live Homey app keeps the
+    // event loop alive. Keep this test process alive until the deadline fires.
+    const keepAlive = setInterval(() => {}, 1000);
+    let elapsed;
+    try {
+      await dev.onSettings({ oldSettings: { movetime: 30 }, newSettings: { movetime: 25 }, changedKeys: ['movetime'] });
+      elapsed = Date.now() - t0;
+    } finally {
+      clearInterval(keepAlive);
+    }
     assert.ok(elapsed < 2000, `onSettings must return near deadline, took ${elapsed}ms`);
     assert.ok(dev._logs.some((l) => l.includes('settings deadline')), dev._logs.join(' | '));
   });
