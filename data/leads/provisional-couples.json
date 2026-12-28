@@ -139,15 +139,19 @@
    "mfr": "_TZ3000_6ycqll7a",
    "pid": "TS011F",
    "host": null,
-   "status": "unconfirmed",
-   "confidence": 0.5,
+   "status": "promoted",
+   "confidence": 0.95,
    "item": "weekly-upstream-2026-11-30",
    "evidence": "zhc tuya.ts @0d29896 (window f368dcd..0d29896)",
    "refs": [
-    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/tuya.ts"
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/0d29896/src/devices/tuya.ts",
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/57528d83a0232e0e3e8c536d4f392cdd7b76daac/src/devices/tuya.ts#L5731",
+    "https://www.zigbee2mqtt.io/devices/TS011F-GPO.html"
    ],
-   "why": "EyZEE TS011F-GPO double outlet; no other id in that definition, gang/energy layout to check | not hosted on universal_zigbee: manifest budget (66 pids there, 10 hosts = +660 combos over the ratchet)",
-   "since": "2026-11-30"
+   "why": "EyZEE TS011F-GPO Zigbee double power outlet; promoted in P3720 to double_power_point_2 (hosts _TZ3000_k6fvknrr/_TZ3000_46vasa5h TS011F_2_gang_wall, same tuyaOnOff 2-endpoint family without metering): zhc tuya.ts#L5731 @57528d8 tuyaOnOff endpoints left/right (right:1, left:2), no metering; Z2M issue #33806 interview ep1/ep2 genOnOff only (no 0x0702/0x0B04).",
+   "since": "2026-11-30",
+   "driver": "double_power_point_2",
+   "at": "2026-12-28"
   },
   {
    "mfr": "_TZ3218_sfjr4fnz",

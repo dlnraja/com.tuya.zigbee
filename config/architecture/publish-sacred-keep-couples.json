@@ -3637,6 +3637,12 @@
       "pid": "TS0601",
       "driverId": "wall_switch_4_gang_tuya",
       "note": "P3718: Moes SFL02-Z-4 4-gang switch, Z2M moes.ts."
+    },
+    {
+      "mfr": "_TZ3000_6ycqll7a",
+      "pid": "TS011F",
+      "driverId": "double_power_point_2",
+      "note": "P3720 2026-12-28: promoted from provisional-couples.json (zhc tuya.ts#L5731 57528d8, EyZEE TS011F-GPO Zigbee double power outlet; tuyaOnOff endpoints left/right right:1 left:2, no metering; same family as _TZ3000_k6fvknrr/_TZ3000_46vasa5h on double_power_point_2)."
     }
   ]
 }
