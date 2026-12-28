@@ -5,7 +5,7 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const TuyaZigbeeDevice = require('../../lib/tuya/TuyaZigbeeDevice');
 const PhysicalButtonMixin = require('../../lib/mixins/PhysicalButtonMixin');
 const VirtualButtonMixin = require('../../lib/mixins/VirtualButtonMixin');
-const { safeSetTimeout } = require('../../lib/utils/safe-timers');
+const { safeSetTimeout, safeClearTimeout } = require('../../lib/utils/safe-timers');
 const { trackCover } = require('../../lib/covers/CoverIdleSettle');
 
 /**
@@ -166,12 +166,12 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
       return await Promise.race([
         Promise.resolve(promise),
         new Promise((_resolve, reject) => {
-          timer = setTimeout(() => reject(new Error('cover settings deadline exceeded')), remaining);
+          timer = safeSetTimeout(this, () => reject(new Error('cover settings deadline exceeded')), remaining);
           if (timer && typeof timer.unref === 'function') {timer.unref();}
         }),
       ]);
     } finally {
-      if (timer) {clearTimeout(timer);}
+      if (timer) {safeClearTimeout(this, timer);}
     }
   }
 
@@ -290,7 +290,7 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
       return await Promise.race([
         this._onSettingsP3714({ oldSettings, newSettings, changedKeys }, deadlineAt),
         new Promise((resolve) => {
-          timer = setTimeout(() => {
+          timer = safeSetTimeout(this, () => {
             this.log(`[WallCurtain] settings deadline (${deadlineMs}ms) reached - change kept locally`);
             resolve();
           }, deadlineMs);
@@ -301,7 +301,7 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
       this.log(`[WallCurtain] settings change kept locally: ${err && err.message}`);
       return;
     } finally {
-      if (timer) {clearTimeout(timer);}
+      if (timer) {safeClearTimeout(this, timer);}
     }
   }
 

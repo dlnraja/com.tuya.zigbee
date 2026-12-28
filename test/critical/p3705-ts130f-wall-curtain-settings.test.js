@@ -54,7 +54,7 @@ function loadWallCurtainProto() {
       return { lazyDeviceClass: (mod, factory) => { mod.exports = factory(); } };
     }
     if (request.endsWith('safe-timers')) {
-      return { safeSetTimeout: (_ctx, fn, ms) => { mockTimers.push({ fn, ms }); return 1; } };
+      return { safeSetTimeout: (_ctx, fn, ms) => { if (ms === 1500) { mockTimers.push({ fn, ms }); return 1; } return setTimeout(fn, ms); }, safeClearTimeout: (_ctx, t) => clearTimeout(t) };
     }
     if (request.endsWith('CoverIdleSettle')) {
       return { trackCover: () => {} };
