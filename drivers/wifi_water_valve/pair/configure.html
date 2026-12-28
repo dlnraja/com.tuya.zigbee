@@ -207,7 +207,7 @@ function doAutoPair(){
       }
       return;
     }
-    if(!r.count){show('auto-err','No device found (cloud: '+(r.cloud_count||0)+', LAN: '+(r.lan_count||0)+'). Check that devices are powered and on the same network.');return}
+    if(!r.count){show('auto-err','No device found (cloud: '+(r.cloud_count||0)+', LAN: '+(r.lan_count||0)+'). '+(r.message||'Check that devices are powered and on the same network.'));return}
     done=true;
     show('auto-ok','✅ '+r.count+' device(s) ready. Opening the list…');
     goList();
