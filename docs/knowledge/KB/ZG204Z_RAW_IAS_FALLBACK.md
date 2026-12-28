@@ -45,3 +45,7 @@ past the sensor. Definitive cure for the interview itself: re-pair while waking 
 seconds so Homey records 0x0001 and 0x0500.
 
 Test: test/critical/p3573-zg204z-raw-ias-fallback.test.js
+
+## HOBEIAN ZG-204ZV (forum 140352 #2392)
+
+lib/protocol/Zg204zvRx.js filters ZCL illuminance and battery for the sleepy ZG_204ZV_MULTISENSOR profile. Unknown ZCL sentinels are ignored, and ZCL remains the fallback until DP106 (lux) or DP110 (battery) arrives. The profile keeps its climate capabilities and restores missing ones on the next report; periodic DP polling is disabled.
