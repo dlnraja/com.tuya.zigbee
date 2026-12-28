@@ -93,6 +93,12 @@ describe('P3718 driver reassignment and bounded curtain settings', () => {
     }
   });
 
+  it('canonical registry routes the moved HOBEIAN couple to motion_sensor_switch', () => {
+    const { lookup } = require('../../lib/pairing/UserMisattributionRegistry');
+    assert.strictEqual(lookup('_TZE200_khzbklyh', 'TS0601').canonicalDriver, 'motion_sensor_switch');
+    assert.strictEqual(lookup('_TZE200_df04ghrb', 'TS0601').canonicalDriver, 'presence_sensor_radar');
+  });
+
   it('controls and reads all four Moes relays on DP24-27', async () => {
     for (const mfr of ['_TZE200_dq8bu0pt', '_TZE284_dq8bu0pt']) {
       const d = await makeWall(mfr);
