@@ -244,7 +244,7 @@ function doAutoPair(){
     }
     if(!r.count){show('auto-err','No device found (cloud: '+(r.cloud_count||0)+', LAN: '+(r.lan_count||0)+'). Check that devices are powered and on the same network.');return}
     done=true;
-    show('auto-ok','✅ '+r.count+' device(s) ready! Click Next to finish.');
+    show('auto-ok','✅ '+r.count+' device(s) ready. Opening the list…');
     goList();
   },function(err){btn.disabled=false;btn.innerHTML='⚡ Pair all my devices automatically';show('auto-err',err.message||String(err));});
 }
@@ -262,7 +262,7 @@ function doEasy(){
     if(err){show('ez-err',err.message||String(err));return}
     if(r&&r.success===false){show('ez-err',r.error||'Login failed');return}
     var extra=r.region?(' (region '+r.region+')'):'';
-    done=true;show('ez-ok',(r.count||0)+' devices found'+extra+'! Click Next to select.');
+    done=true;show('ez-ok',(r.count||0)+' devices found'+extra+'. Opening the list…');goList();
   },function(err){unspin('btn-ez');show('ez-err',err.message||String(err));});
 }
 
@@ -279,7 +279,7 @@ function doSmartLife(){
         unspin('btn-sl');
         if(err){show('sl-err',err.message||String(err));return}
         if(r&&r.success===false){show('sl-err',r.error||'Login failed');return}
-        done=true;show('sl-ok',(r.count||0)+' devices found (LAN matched: '+(r.lan_count||0)+')! Click Next.');
+        done=true;show('sl-ok',(r.count||0)+' devices found (LAN matched: '+(r.lan_count||0)+'). Opening the list…');goList();
       });
   } else {
       H.emit('login',{mode:'smartlife_qr',region:reg,schema:schema,autoRegion:autoReg,userCode:uc},function(err,r){
@@ -321,7 +321,7 @@ function doSmartLife(){
         
         H.emit('poll_qr',{}, function(err2,r2) {
            if(err2){show('sl-err',err2.message||String(err2));return}
-           done=true; show('sl-ok',(r2.count||0)+' devices found! Click Next.'); goList();
+           done=true; show('sl-ok',(r2.count||0)+' devices found. Opening the list…'); goList();
         });
       });
   }
@@ -337,7 +337,7 @@ function doIoT(){
     unspin('btn-iot');
     if(err){show('iot-err',err.message||String(err));return}
     if(r&&r.success===false){show('iot-err',r.error||'Login failed');return}
-    done=true;show('iot-ok',(r.count||0)+' devices found! Click Next to select.');
+    done=true;show('iot-ok',(r.count||0)+' devices found. Opening the list…');goList();
   },function(err){unspin('btn-iot');show('iot-err',err.message||String(err));});
 }
 

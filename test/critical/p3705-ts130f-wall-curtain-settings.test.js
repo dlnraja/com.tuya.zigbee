@@ -54,7 +54,7 @@ function loadWallCurtainProto() {
       return { lazyDeviceClass: (mod, factory) => { mod.exports = factory(); } };
     }
     if (request.endsWith('safe-timers')) {
-      return { safeSetTimeout: (_ctx, fn, ms) => { mockTimers.push({ fn, ms }); return 1; } };
+      return { safeSetTimeout: (_ctx, fn, ms) => { if (ms === 1500) { mockTimers.push({ fn, ms }); return 1; } return setTimeout(fn, ms); }, safeClearTimeout: (_ctx, t) => clearTimeout(t) };
     }
     if (request.endsWith('CoverIdleSettle')) {
       return { trackCover: () => {} };
@@ -111,7 +111,20 @@ runnerDescribe('P3705: TS130F wall_curtain_switch onSettings (movetime, calibrat
     };
 
     await dev.onSettings({ oldSettings: { movetime: 30 }, newSettings: { movetime: 25 }, changedKeys: ['movetime'] });
-    assert.deepStrictEqual(writes, [{ calibrationTime: 250 }, { 0xF003: 250 }]);
+    // P3718: direct rejection now retries inside calibration mode
+    // (Start -> calibrationTime -> End) before giving up.
+    assert.deepStrictEqual(writes, [
+      { calibrationTime: 250 },
+      { 0xF003: 250 },
+      { calibrationMode: 'Start' },
+      { calibrationMode: 0 },
+      { 0xF001: 0 },
+      { calibrationTime: 250 },
+      { 0xF003: 250 },
+      { calibrationMode: 'End' },
+      { calibrationMode: 1 },
+      { 0xF001: 1 },
+    ]);
   });
 
   runnerIt('writes calibrationMode Start/End and reads back calibrationTime when calibration ends', async () => {
