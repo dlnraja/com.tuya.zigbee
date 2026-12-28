@@ -1376,13 +1376,32 @@
     {
       "driver": "presence_sensor_radar",
       "mfr": [
-        "_TZE200_khzbklyh",
         "_tze200_khzbklyh",
+        "_TZE200_khzbklyh",
         "_TZE200_KHZBKLYH",
         "_tze200_KHZBKLYH"
       ],
-      "why": "P3718 (2026-12-28): HOBEIAN ZG-302ZM-1CH (TS0601, forum 140352 #2381) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184; presence_sensor_radar requires [0,61184] so it paired as unknown. Moved to motion_sensor_switch ([0,6], IAS Zone 1280 + DP101 alarm_motion).",
-      "source": "Homey forum 140352 #2381 interview + zhc hobeian.ts ZG-302ZL"
+      "why": "P3718 (forum #2381): HOBEIAN motion sensing switch moved from presence_sensor_radar to motion_sensor_switch; device has no cluster 61184.",
+      "source": "https://community.homey.app/t/140352/2381 + Z2M hobeian.ts ZG-302ZL + SmartThings Edge"
+    },
+    {
+      "driver": "curtain_motor",
+      "mfr": [
+        "_TZE200_dq8bu0pt",
+        "_tze200_dq8bu0pt",
+        "_TZE200_DQ8BU0PT",
+        "_TZE204_DQ8BU0PT",
+        "_TZE284_DQ8BU0PT",
+        "_tze204_dq8bu0pt",
+        "_tze284_dq8bu0pt",
+        "_TZE204_dq8bu0pt",
+        "_TZE284_dq8bu0pt",
+        "_tze200_DQ8BU0PT",
+        "_tze204_DQ8BU0PT",
+        "_tze284_DQ8BU0PT"
+      ],
+      "why": "P3718: Moes SFL02-Z-4 is a 4-gang Star Feather switch, not a curtain motor. Moved from curtain_motor to wall_switch_4_gang_tuya.",
+      "source": "Z2M moes.ts SFL02-Z-4 + Hubitat velkovb/hubitat-drivers + ZHA custom quirk"
     }
   ]
 }

@@ -907,9 +907,12 @@
       ]
     }
   ],
+  "9.0.1769": {
+    "en": "Fixed: wall switches, motion sensors and curtains and blinds & device settings. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : interrupteurs, détecteurs de mouvement et rideaux et volets & réglages des appareils. Et 2 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+  },
   "9.0.1768": {
-    "en": "New: curtains and blinds (TS0601). Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : rideaux et volets (TS0601). En coulisses : tests et contrôles de publication."
+    "en": "New: curtains and blinds (TS0601). Behind the scenes: tests and publishing checks."
   },
   "9.0.1767": {
     "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
@@ -964,8 +967,5 @@
   },
   "9.0.1750": {
     "en": "Fixed: sirens. Behind the scenes: tests and publishing checks."
-  },
-  "9.0.1749": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only)."
   }
 }

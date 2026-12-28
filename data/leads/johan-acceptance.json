@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T10:42:40.023Z",
+  "generated": "2026-12-28T12:24:45.429Z",
   "source": "data/leads/johan-canonical-index.json",
   "repo": "JohanBendz/com.tuya.zigbee",
   "note": "Acceptance view, structured fields only. missing-couple = identity cited upstream with no home driver here (verify real hardware before adding, W4). behaviour = needs physical test, not a pairing gap.",
@@ -9213,7 +9213,7 @@
           "mfr": "_TZE200_dq8bu0pt",
           "pid": "TS0601",
           "drivers": [
-            "curtain_motor"
+            "wall_switch_4_gang_tuya"
           ]
         }
       ],
@@ -14908,7 +14908,7 @@
           "mfr": "_TZE200_dq8bu0pt",
           "pid": "TS0601",
           "drivers": [
-            "curtain_motor"
+            "wall_switch_4_gang_tuya"
           ]
         },
         {
@@ -15117,7 +15117,7 @@
           "mfr": "_TZE200_dq8bu0pt",
           "pid": "TS0601",
           "drivers": [
-            "curtain_motor"
+            "wall_switch_4_gang_tuya"
           ]
         }
       ],

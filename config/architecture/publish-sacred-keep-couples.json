@@ -3624,7 +3624,19 @@
       "mfr": "_TZE200_khzbklyh",
       "pid": "TS0601",
       "driverId": "motion_sensor_switch",
-      "note": "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented."
+      "note": "P3718 forum #2381: HOBEIAN ZG-302ZL motion sensing switch, Z2M hobeian.ts + SmartThings Edge."
+    },
+    {
+      "mfr": "_TZE200_dq8bu0pt",
+      "pid": "TS0601",
+      "driverId": "wall_switch_4_gang_tuya",
+      "note": "P3718: Moes SFL02-Z-4 4-gang switch, Z2M moes.ts + Hubitat."
+    },
+    {
+      "mfr": "_TZE284_dq8bu0pt",
+      "pid": "TS0601",
+      "driverId": "wall_switch_4_gang_tuya",
+      "note": "P3718: Moes SFL02-Z-4 4-gang switch, Z2M moes.ts."
     }
   ]
 }

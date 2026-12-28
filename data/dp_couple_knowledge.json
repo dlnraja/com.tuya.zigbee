@@ -7118,8 +7118,8 @@
       }
     },
     "_TZE200_khzbklyh|TS0601": {
-      "caseId": "hobeian-zg302zl-sensing-switch",
-      "driver": "presence_sensor_radar",
+      "caseId": "hobeian-zg302zl-khzbklyh-motion-switch",
+      "driver": "motion_sensor_switch",
       "model": "ZG-302ZL",
       "sources": [
         "registry",
