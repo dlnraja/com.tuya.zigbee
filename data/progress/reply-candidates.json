@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T11:44:48.634Z",
+  "generated": "2026-12-28T14:07:58.973Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,34 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 12
+    "issues": 15
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 2381,
+      "reason": "not found"
+    },
+    {
+      "issue": 2385,
+      "reason": "not found"
+    },
+    {
+      "issue": 14012,
+      "reason": "not found"
+    },
+    {
+      "issue": 2382,
+      "reason": "not found"
+    },
+    {
+      "issue": 858,
+      "reason": "pull request"
+    },
+    {
+      "issue": 2384,
+      "reason": "not found"
+    },
     {
       "issue": 2376,
       "reason": "not found"
@@ -79,32 +103,6 @@
     {
       "issue": 854,
       "reason": "pull request"
-    },
-    {
-      "issue": 848,
-      "about": "contact, demande — `TS0203`",
-      "author": "Mikeverlaan",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/848",
-      "commit": "17657318c3",
-      "commitAt": "2026-12-21T20:25:46Z",
-      "ci": "green",
-      "lastAuthor": "dlnraja",
-      "reason": "last message is from the owner"
-    },
-    {
-      "issue": 2351,
-      "reason": "not found"
-    },
-    {
-      "issue": 559,
-      "about": "non classé",
-      "author": "Lalla80111",
-      "url": "https://github.com/dlnraja/com.tuya.zigbee/issues/559",
-      "commit": "81e3d30e66",
-      "commitAt": "2026-12-21T18:19:35Z",
-      "ci": "green",
-      "lastAuthor": "dlnraja",
-      "reason": "last message is from the owner"
     }
   ]
 }

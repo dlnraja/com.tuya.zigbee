@@ -2209,6 +2209,94 @@
    "ref": "v26.147.0",
    "title": "v26.147.0",
    "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.147.0"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "234afc814a",
+   "title": "fix: Vimar 02973.B: hide cooling controls for heating-only thermostats (#14290)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/234afc814a0353d429caf3d6cafaaaaedef744c7"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "61b22b2539",
+   "title": "fix(homall_90l_litterbox): use dp 22 for waste bin, fix category",
+   "url": "https://github.com/make-all/tuya-local/commit/61b22b253914b8adaf5fd289e84c0270a069fbfb"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "684ee933fd",
+   "title": "feat(homall_90l_litterbox): change waste bin dp",
+   "url": "https://github.com/make-all/tuya-local/commit/684ee933fd2f69d58ed1605c4070a8d6f23d8cea"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "b281d5022b",
+   "title": "Tuya Scene Switch TS004F: treat _TZ3000_gwkzibhs as a Smart Knob",
+   "url": "https://github.com/kkossev/Hubitat/commit/b281d5022b1e6103466673e116ff803d5ed80349"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "df384c530d",
+   "title": "Tuya Scene Switch TS004F: README updated to 2.9.5",
+   "url": "https://github.com/kkossev/Hubitat/commit/df384c530df97bb01fd8c40eeda477b639e1f16c"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "36ad35ad8a",
+   "title": "Tuya Scene Switch TS004F 2.9.5: HPM manifest update, beta version removed",
+   "url": "https://github.com/kkossev/Hubitat/commit/36ad35ad8ac0ba684308cec989a8608c82c90f36"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "ca1717c22b",
+   "title": "Tuya Scene Switch TS004F 2.9.5 (dev. branch): version bump for lastPhysicalButtonPushed",
+   "url": "https://github.com/kkossev/Hubitat/commit/ca1717c22b7492a8f1d190d426954ca727386411"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "5dad820348",
+   "title": "Tuya Scene Switch TS004F: add lastPhysicalButtonPushed attribute",
+   "url": "https://github.com/kkossev/Hubitat/commit/5dad820348585dad0ceffdfc789ece36f2ae3317"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "819c37b08a",
+   "title": "Tuya Zigbee Tank Level Monitor 3.5.0 (dev. branch): installation height minimum lowered to 0.05 m",
+   "url": "https://github.com/kkossev/Hubitat/commit/819c37b08a79d1ef45f48e1003777a5e0b389e87"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "81145011d5",
+   "title": "Tuya Zigbee mmWave Sensor 4.2.6 (dev. branch): fixed manual Device Profile switching, profiles JSON ",
+   "url": "https://github.com/kkossev/Hubitat/commit/81145011d5e40c14f7cfb63de153e7a3e24410ee"
+  },
+  {
+   "at": "2026-12-28T14:06:32.160Z",
+   "source": "hubitat-kkossev",
+   "kind": "commit",
+   "ref": "94ac971e57",
+   "title": "Tuya Zigbee mmWave Sensor: profiles JSON 4.1.7 - added iHseno battery presence sensor",
+   "url": "https://github.com/kkossev/Hubitat/commit/94ac971e57d83a3983f4481a769f52b969afb9db"
   }
  ]
 }
