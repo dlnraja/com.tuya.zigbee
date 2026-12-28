@@ -72,6 +72,11 @@ class WiFiFanDevice extends TuyaLocalDevice {
 
   async onInit() {
     await super.onInit();
+    // P3718: pre-P3714 pairings may carry an orphan target_temperature; ack it
+    // instead of "Missing Capability Listener" (capability is never removed).
+    try {
+      require('../../lib/utils/OnoffAndSetpointGuard').ensureOrphanSetpointAckListener(this);
+    } catch (_e) { /* soft */ }
     this._fanQuirkState = { lightUserOn: false };
     this.log('[WIFI-FAN] Ready');
   }
