@@ -1,18 +1,24 @@
 {
   "wakeInstruction": {
-    "en": "Wake up the radiator valve by pressing the menu button, then start Device Updates.",
-    "fr": "Réveillez le thermostat en appuyant sur le bouton menu, puis lancez Device Updates.",
-    "nl": "Wake de radiatorthermostaat op door op de menuknop te drukken, start daarna Device Updates."
+    "en": "Press the menu button on the radiator valve to wake it right before starting Device Updates. Keep it close to Homey and wake it again if the transfer stalls.",
+    "fr": "Appuyez sur le bouton menu du thermostat juste avant de lancer Device Updates. Gardez-le pres de Homey et reveillez-le a nouveau si le transfert se fige.",
+    "nl": "Druk vlak voor het starten van Device Updates op de menuknop van de radiatorthermostaat. Houd hem dicht bij Homey en wek hem opnieuw als de overdracht stopt.",
+    "de": "Druecken Sie kurz vor dem Start von Device Updates die Menue-Taste am Heizkoerperthermostat. Halten Sie ihn nahe an Homey und wecken Sie ihn bei Stillstand erneut."
   },
   "updates": [
     {
       "changelog": {
-        "en": "OEM Tuya firmware v87 for the si32 UART TRV module (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings → Device Updates) on Homey ≥13.2 / Mobile ≥9.10.",
-        "fr": "Firmware OEM v87 module TRV UART (Koenkk zigbee-OTA, SHA512 vérifié). Installez via Homey Device Updates — Homey ≥13.2 / Mobile ≥9.10."
+        "en": "OEM Tuya firmware v87 for the si32 UART TRV module (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings -> Device Updates) on Homey >=13.2 / Mobile >=9.10.",
+        "fr": "Firmware OEM v87 module TRV UART si32 (Koenkk zigbee-OTA, SHA512 verifie). Installez via Homey Device Updates (Reglages -> Device Updates) - Homey >=13.2 / Mobile >=9.10.",
+        "nl": "OEM Tuya-firmware v87 voor de si32 UART TRV-module (Koenkk zigbee-OTA, SHA512-geverifieerd). Installeer via Homey Device Updates (Instellingen -> Apparaatupdates) op Homey >=13.2 / Mobiel >=9.10.",
+        "de": "OEM Tuya-Firmware v87 fuer das si32 UART TRV-Modul (Koenkk zigbee-OTA, SHA512-geprueft). Installation ueber Homey Device Updates (Einstellungen -> Geraete-Updates) ab Homey >=13.2 / Mobil >=9.10."
       },
       "device": {
         "manufacturerName": [
-          "_tze200_ckud7u2l"
+          "_tze200_ckud7u2l",
+          "_TZE200_ckud7u2l",
+          "_TZE200_cwnjrr72",
+          "_TZE200_ywdxldoj"
         ],
         "productId": [
           "TS0601"

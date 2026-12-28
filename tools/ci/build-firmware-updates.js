@@ -53,8 +53,10 @@ function loadSsot() {
 
 function changelogFor(fileVersion) {
   return {
-    en: `OEM Zigbee firmware v${fileVersion} (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings → Device Updates) on Homey ≥13.2 / Mobile ≥9.10.`,
-    fr: `Firmware Zigbee OEM v${fileVersion} (Koenkk zigbee-OTA, SHA512 vérifié). Installez via Homey Device Updates (Réglages → Device Updates) — Homey ≥13.2 / Mobile ≥9.10.`,
+    en: `OEM Zigbee firmware v${fileVersion} (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings -> Device Updates) on Homey >=13.2 / Mobile >=9.10.`,
+    fr: `Firmware Zigbee OEM v${fileVersion} (Koenkk zigbee-OTA, SHA512 verifie). Installez via Homey Device Updates (Reglages -> Device Updates) - Homey >=13.2 / Mobile >=9.10.`,
+    nl: `OEM Zigbee-firmware v${fileVersion} (Koenkk zigbee-OTA, SHA512-geverifieerd). Installeer via Homey Device Updates (Instellingen -> Apparaatupdates) op Homey >=13.2 / Mobiel >=9.10.`,
+    de: `OEM-Zigbee-Firmware v${fileVersion} (Koenkk zigbee-OTA, SHA512-geprueft). Installation ueber Homey Device Updates (Einstellungen -> Geraete-Updates) ab Homey >=13.2 / Mobil >=9.10.`,
   };
 }
 
@@ -345,10 +347,13 @@ async function main() {
       smartplug: { mfr: '_TZ3000_dksbtrzs', productId: 'TS011F' },
       switch_1gang: { mfr: '_TZ3000_x3ewpzyr', productId: 'TS0001' },
       usb_dongle_triple: { mfr: '_TZ3000_cjrngdr3', productId: 'TS011F' },
+      device_radiator_valve: { mfr: '_TZE200_cpmgn2cf', productId: 'TS0601' },
+      switch_2gang: { mfrs: ['_TZ3000_aaifmpuq', '_TZ3000_hopb2kjm'], productId: 'TS0002' },
     };
     const devicePids = tightProductIds(entry, driver.pids, fileName, img).filter((pid) => {
       const confirmed = confirmedOtaTargets[driverId];
-      if (confirmed && deviceMfrs.some((m) => String(m).toLowerCase() === confirmed.mfr.toLowerCase())) {
+      const confirmedList = confirmed ? (confirmed.mfrs || [confirmed.mfr]).map((x) => String(x).toLowerCase()) : [];
+      if (confirmed && deviceMfrs.some((m) => confirmedList.includes(String(m).toLowerCase()))) {
         return pid === confirmed.productId;
       }
       // Untested soil-sensor image (Koenkk/zigbee-OTA#1326): never add it to the water leak sensor.

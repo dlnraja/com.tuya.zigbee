@@ -859,8 +859,10 @@
     "updates": [
       {
         "changelog": {
-          "en": "OEM Zigbee firmware v82 (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings → Device Updates) on Homey ≥13.2 / Mobile ≥9.10.",
-          "fr": "Firmware Zigbee OEM v82 (Koenkk zigbee-OTA, SHA512 vérifié). Installez via Homey Device Updates (Réglages → Device Updates) — Homey ≥13.2 / Mobile ≥9.10."
+          "en": "OEM Zigbee firmware v82 (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings -> Device Updates) on Homey >=13.2 / Mobile >=9.10.",
+          "fr": "Firmware Zigbee OEM v82 (Koenkk zigbee-OTA, SHA512 verifie). Installez via Homey Device Updates (Reglages -> Device Updates) - Homey >=13.2 / Mobile >=9.10.",
+          "nl": "OEM Zigbee-firmware v82 (Koenkk zigbee-OTA, SHA512-geverifieerd). Installeer via Homey Device Updates (Instellingen -> Apparaatupdates) op Homey >=13.2 / Mobiel >=9.10.",
+          "de": "OEM-Zigbee-Firmware v82 (Koenkk zigbee-OTA, SHA512-geprueft). Installation ueber Homey Device Updates (Einstellungen -> Geraete-Updates) ab Homey >=13.2 / Mobil >=9.10."
         },
         "device": {
           "manufacturerName": [

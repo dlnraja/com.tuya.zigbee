@@ -8,12 +8,18 @@
     "sdkDocs": "https://apps.developer.homey.app/wireless/zigbee/zigbee-firmware-updates",
     "z2mOta": "https://www.zigbee2mqtt.io/guide/usage/ota_updates.html",
     "tuyaXiaomiOta": "https://www.zigbee2mqtt.io/advanced/more/tuya_xiaomi_ota_url.html",
-    "policy": "Native Homey Zigbee OTA only — OEM images, SHA-verified, class-tight sacred couples. Never invent pid. Never brick via wide drivers. Never ship community replacement FW (pvvx/doctor64/rococo)."
+    "policy": "Native Homey Zigbee OTA only — OEM images, SHA-verified, class-tight sacred couples. Never invent pid. Never brick via wide drivers. Never ship community replacement FW (pvvx/doctor64/rococo).",
+    "latestPatch": "P3722",
+    "homeyLibSchemaVersion": "3.2.0",
+    "homeyCliVersion": "4.10.0"
   },
   "requirements": {
     "homeyFirmwareMin": "13.2.0",
     "mobileAppMin": "9.10.0",
-    "platforms": ["local", "cloud"]
+    "platforms": [
+      "local",
+      "cloud"
+    ]
   },
   "userPaths": {
     "settings": "More (…) → Settings → Device Updates",
@@ -92,7 +98,10 @@
       "tuyaZigbee custom"
     ]
   },
-  "tuyaManufacturerCodes": [4417, 4098],
+  "tuyaManufacturerCodes": [
+    4417,
+    4098
+  ],
   "safety": {
     "maxImageBytes": 2097152,
     "requireOtaMagic": "0x0BEEF11E",
@@ -103,7 +112,8 @@
     "assetsDir": "assets/firmware",
     "wakeInstructionRequiredFor": [
       "radiator_valve",
-      "thermostatic_radiator_valve"
+      "thermostatic_radiator_valve",
+      "device_radiator_valve"
     ]
   },
   "coveredDriversExpected": [
@@ -114,16 +124,28 @@
     "wall_curtain_switch",
     "switch_1gang",
     "smartplug",
-    "plug_energy_monitor"
+    "plug_energy_monitor",
+    "device_radiator_valve",
+    "switch_2gang"
   ],
   "wakeInstructions": {
     "radiator_valve": {
-      "en": "Wake the radiator valve by pressing the menu button, then start Device Updates.",
-      "fr": "Réveillez le thermostat en appuyant sur le bouton menu, puis lancez Device Updates."
+      "en": "Press the menu button on the radiator valve to wake it right before starting Device Updates. Keep it close to Homey and wake it again if the transfer stalls.",
+      "fr": "Appuyez sur le bouton menu du thermostat juste avant de lancer Device Updates. Gardez-le pres de Homey et reveillez-le a nouveau si le transfert se fige.",
+      "nl": "Druk vlak voor het starten van Device Updates op de menuknop van de radiatorthermostaat. Houd hem dicht bij Homey en wek hem opnieuw als de overdracht stopt.",
+      "de": "Druecken Sie kurz vor dem Start von Device Updates die Menue-Taste am Heizkoerperthermostat. Halten Sie ihn nahe an Homey und wecken Sie ihn bei Stillstand erneut."
     },
     "thermostatic_radiator_valve": {
-      "en": "Wake up the radiator valve by pressing the menu button, then start Device Updates.",
-      "fr": "Réveillez le thermostat en appuyant sur le bouton menu, puis lancez Device Updates."
+      "en": "Press the menu button on the radiator valve to wake it right before starting Device Updates. Keep it close to Homey and wake it again if the transfer stalls.",
+      "fr": "Appuyez sur le bouton menu du thermostat juste avant de lancer Device Updates. Gardez-le pres de Homey et reveillez-le a nouveau si le transfert se fige.",
+      "nl": "Druk vlak voor het starten van Device Updates op de menuknop van de radiatorthermostaat. Houd hem dicht bij Homey en wek hem opnieuw als de overdracht stopt.",
+      "de": "Druecken Sie kurz vor dem Start von Device Updates die Menue-Taste am Heizkoerperthermostat. Halten Sie ihn nahe an Homey und wecken Sie ihn bei Stillstand erneut."
+    },
+    "device_radiator_valve": {
+      "en": "Press the menu button on the radiator valve to wake it right before starting Device Updates. Keep it close to Homey and wake it again if the transfer stalls.",
+      "fr": "Appuyez sur le bouton menu du thermostat juste avant de lancer Device Updates. Gardez-le pres de Homey et reveillez-le a nouveau si le transfert se fige.",
+      "nl": "Druk vlak voor het starten van Device Updates op de menuknop van de radiatorthermostaat. Houd hem dicht bij Homey en wek hem opnieuw als de overdracht stopt.",
+      "de": "Druecken Sie kurz vor dem Start von Device Updates die Menue-Taste am Heizkoerperthermostat. Halten Sie ihn nahe an Homey und wecken Sie ihn bei Stillstand erneut."
     }
   },
   "l99Docs": [
@@ -137,6 +159,11 @@
     "gate": "tools/ci/firmware-updates-gate.js",
     "build": "tools/ci/build-firmware-updates.js",
     "verify": "tools/ci/verify-homey-device-updates.js",
-    "npm": ["check:firmware", "firmware:verify", "firmware:build", "check:p2544"]
+    "npm": [
+      "check:firmware",
+      "firmware:verify",
+      "firmware:build",
+      "check:p2544"
+    ]
   }
 }

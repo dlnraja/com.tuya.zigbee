@@ -1,0 +1,56 @@
+{
+  "updates": [
+    {
+      "changelog": {
+        "en": "OEM Zigbee firmware v74 (Koenkk zigbee-OTA, SHA512-verified). Improves gateway compatibility. Install via Homey Device Updates (Settings -> Device Updates) on Homey >=13.2 / Mobile >=9.10.",
+        "fr": "Firmware Zigbee OEM v74 (Koenkk zigbee-OTA, SHA512 verifie). Ameliore la compatibilite passerelle. Installez via Homey Device Updates - Homey >=13.2 / Mobile >=9.10.",
+        "nl": "OEM Zigbee-firmware v74 (Koenkk zigbee-OTA, SHA512-geverifieerd). Verbetert gateway-compatibiliteit. Installeer via Homey Device Updates op Homey >=13.2 / Mobiel >=9.10.",
+        "de": "OEM-Zigbee-Firmware v74 (Koenkk zigbee-OTA, SHA512-geprueft). Verbessert Gateway-Kompatibilitaet. Installation ueber Homey Device Updates ab Homey >=13.2 / Mobil >=9.10."
+      },
+      "device": {
+        "manufacturerName": [
+          "_TZ3000_aaifmpuq"
+        ],
+        "productId": [
+          "TS0002"
+        ]
+      },
+      "files": [
+        {
+          "fileVersion": 74,
+          "imageType": 54179,
+          "manufacturerCode": 4417,
+          "size": 315986,
+          "name": "oem_tl8258_zg_breaker_OTA_1.0.10.bin",
+          "integrity": "sha256:0acae482487e643e858f1c6312f9435c6399cb674fed5eee77f4c3baebf9b4ab"
+        }
+      ]
+    },
+    {
+      "changelog": {
+        "en": "OEM Zigbee firmware v130 (Koenkk zigbee-OTA, SHA512-verified). Fixes random relay toggling. Install via Homey Device Updates (Settings -> Device Updates) on Homey >=13.2 / Mobile >=9.10.",
+        "fr": "Firmware Zigbee OEM v130 (Koenkk zigbee-OTA, SHA512 verifie). Corrige les commutations aleatoires du relais. Installez via Homey Device Updates - Homey >=13.2 / Mobile >=9.10.",
+        "nl": "OEM Zigbee-firmware v130 (Koenkk zigbee-OTA, SHA512-geverifieerd). Verhelpt willekeurig schakelen van het relais. Installeer via Homey Device Updates op Homey >=13.2 / Mobiel >=9.10.",
+        "de": "OEM-Zigbee-Firmware v130 (Koenkk zigbee-OTA, SHA512-geprueft). Behebt zufaelliges Schalten des Relais. Installation ueber Homey Device Updates ab Homey >=13.2 / Mobil >=9.10."
+      },
+      "device": {
+        "manufacturerName": [
+          "_TZ3000_hopb2kjm"
+        ],
+        "productId": [
+          "TS0002"
+        ]
+      },
+      "files": [
+        {
+          "fileVersion": 130,
+          "imageType": 54179,
+          "manufacturerCode": 4417,
+          "size": 315986,
+          "name": "oem_tl8258_zg_breaker_OTA_2.0.2.bin",
+          "integrity": "sha256:04fe6f79097d790af92937f16605de479a3a7b26221588f925109501cc1666c2"
+        }
+      ]
+    }
+  ]
+}

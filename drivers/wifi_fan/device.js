@@ -235,7 +235,7 @@ class WiFiFanDevice extends TuyaLocalDevice {
       if (dp === 10 && this._fanLightSwitchDp !== 9) {continue;}
       const num = Number(dps[key]);
       if (!Number.isFinite(num) || typeof dps[key] === 'boolean') {continue;}
-      const max = (num > 100 || dp === 22) ? 1000 : (this._fanLightDimMax || 100);
+      const max = num > 100 || dp === 22 ? 1000 : this._fanLightDimMax || 100;
       if (this._fanLightDimDp !== dp || this._fanLightDimMax !== max) {
         this._fanLightDimDp = dp;
         this._fanLightDimMax = max;
@@ -271,7 +271,7 @@ class WiFiFanDevice extends TuyaLocalDevice {
       } else {
         const num = Number(raw);
         if (!Number.isFinite(num)) {continue;}
-        const max = num > 255 ? 1000 : (num > 100 ? 255 : (dp === 23 ? 1000 : (this._fanLightTempMax || 100)));
+        const max = num > 255 ? 1000 : num > 100 ? 255 : dp === 23 ? 1000 : this._fanLightTempMax || 100;
         this._fanLightTempDp = dp;
         this._fanLightTempMax = max;
         this._fanLightTempLadder = null;

@@ -79,3 +79,15 @@ water_leak_sensor no longer offers the _TZE284_2se8efxh image: it was marked
 "Not tested on device" in Koenkk/zigbee-OTA#1326 and corresponds to a soil sensor.
 
 Regression test: test/critical/p3719-ota-dryrun-and-tight-targets.test.js.
+
+## P3722 - Homey OS 13.5+ / homey-lib 3.2.0 / homey CLI 4.10.0 OTA hardening
+
+- Aligned `tools/ci/firmware-updates-gate.js` with `homey-lib@3.2.0` rules: exact case-sensitive `manufacturerName`, `headerVersion === 0x0100`, `headerLength` and `totalImageSize === fileSize`, no subdirectories in `file.name`, no duplicate `(manufacturerCode, imageType, fileVersion)`, `additionalProperties: false`, optional `min/maxFileVersion` and `min/maxHardwareVersion` bounds, automatic `wakeInstruction` enforcement on all battery OTA drivers, and orphan binaries promoted to CI errors.
+- Removed orphan binary `drivers/plug_smart/assets/firmware/1715138033-tk_common_link_lp_OTA_1.0.13.bin` (master).
+- Expanded verified OEM OTA coverage (Z2M + Koenkk `zigbee-OTA`, SHA512-verified):
+  - `thermostatic_radiator_valve`: added `_TZE200_cwnjrr72` and `_TZE200_ywdxldoj` (reusing shipped `si32` TRV v87 binary, 0 extra package bytes).
+  - `device_radiator_valve`: added `_TZE200_cpmgn2cf` (Moes HY368/HY369RT, `si32` TRV v87).
+  - `switch_2gang`: added `_TZ3000_aaifmpuq` (`TS0002`, v74 gateway compatibility) and `_TZ3000_hopb2kjm` (`TS0002`, v130 random relay toggle fix).
+- Added 4-language (`en`, `fr`, `nl`, `de`) `changelog` and battery `wakeInstruction` strings across all OTA drivers.
+- Upgraded `lib/ota/HomeyDeviceUpdates.js` (`getWakeInstruction`, wake tip in `userGuidance`) and `lib/ota/OTAUpdateManager.js` (hardware version bounds, `getDriver().manifest` lookup, non-EP1 OTA cluster scan, wake tip in `performUpdate`).
+- Regression test: `test/critical/p3722-homey-ota-sdk3-hardening.test.js`.
