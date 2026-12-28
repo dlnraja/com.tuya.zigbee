@@ -1,19 +1,24 @@
 {
   "wakeInstruction": {
-    "en": "Wake up the radiator valve by pressing the menu button, then start Device Updates.",
-    "fr": "Réveillez le thermostat en appuyant sur le bouton menu, puis lancez Device Updates.",
-    "nl": "Wake de radiatorthermostaat op door op de menuknop te drukken, start daarna Device Updates."
+    "en": "Press menu button before Device Updates; keep near Homey.",
+    "fr": "Appuyez sur menu avant Device Updates; pres de Homey.",
+    "nl": "Druk op menu voor Device Updates; dicht bij Homey.",
+    "de": "Menue vor Device Updates druecken; nahe an Homey."
   },
   "updates": [
     {
       "changelog": {
-        "en": "OEM Tuya firmware v87 for the si32 UART TRV module (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings → Device Updates) on Homey ≥13.2 / Mobile ≥9.10.",
-        "fr": "Firmware OEM v87 module TRV UART (Koenkk zigbee-OTA, SHA512 vérifié). Installez via Homey Device Updates — Homey ≥13.2 / Mobile ≥9.10."
+        "en": "OEM v87: si32 TRV (SHA512). Settings > Device Updates.",
+        "fr": "OEM v87 : TRV si32 (SHA512). Reglages > Device Updates.",
+        "nl": "OEM v87: si32 TRV (SHA512). Instellingen > Apparaatupdates.",
+        "de": "OEM v87: si32 TRV (SHA512). Einstellungen > Geraete-Updates."
       },
       "device": {
         "manufacturerName": [
           "_tze200_ckud7u2l",
-          "_TZE200_ckud7u2l"
+          "_TZE200_ckud7u2l",
+          "_TZE200_cwnjrr72",
+          "_TZE200_ywdxldoj"
         ],
         "productId": [
           "TS0601"

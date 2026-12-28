@@ -1111,8 +1111,10 @@
     "updates": [
       {
         "changelog": {
-          "en": "OEM Zigbee firmware v87 (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings → Device Updates) on Homey ≥13.2 / Mobile ≥9.10.",
-          "fr": "Firmware Zigbee OEM v87 (Koenkk zigbee-OTA, SHA512 vérifié). Installez via Homey Device Updates (Réglages → Device Updates) — Homey ≥13.2 / Mobile ≥9.10."
+          "en": "OEM v87: si32 TRV (SHA512). Settings > Device Updates.",
+          "fr": "OEM v87 : TRV si32 (SHA512). Reglages > Device Updates.",
+          "nl": "OEM v87: si32 TRV (SHA512). Instellingen > Apparaatupdates.",
+          "de": "OEM v87: si32 TRV (SHA512). Einstellungen > Geraete-Updates."
         },
         "device": {
           "manufacturerName": [
@@ -1135,8 +1137,10 @@
       }
     ],
     "wakeInstruction": {
-      "en": "Wake the radiator valve by pressing the menu button, then start Device Updates.",
-      "fr": "Réveillez le thermostat en appuyant sur le bouton menu, puis lancez Device Updates."
+      "en": "Press menu button before Device Updates; keep near Homey.",
+      "fr": "Appuyez sur menu avant Device Updates; pres de Homey.",
+      "nl": "Druk op menu voor Device Updates; dicht bij Homey.",
+      "de": "Menue vor Device Updates druecken; nahe an Homey."
     }
   }
 }

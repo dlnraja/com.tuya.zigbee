@@ -620,8 +620,10 @@
     "updates": [
       {
         "changelog": {
-          "en": "OEM Zigbee firmware v77 (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings → Device Updates) on Homey ≥13.2 / Mobile ≥9.10.",
-          "fr": "Firmware Zigbee OEM v77 (Koenkk zigbee-OTA, SHA512 vérifié). Installez via Homey Device Updates (Réglages → Device Updates) — Homey ≥13.2 / Mobile ≥9.10."
+          "en": "OEM v77 (SHA512). Settings > Device Updates.",
+          "fr": "OEM v77 (SHA512). Reglages > Device Updates.",
+          "nl": "OEM v77 (SHA512). Instellingen > Apparaatupdates.",
+          "de": "OEM v77 (SHA512). Einstellungen > Geraete-Updates."
         },
         "device": {
           "manufacturerName": [
@@ -644,9 +646,10 @@
       }
     ],
     "wakeInstruction": {
-      "en": "Battery sensor: press its button (or re-insert the battery) to wake it, then start Device Updates right away and keep it awake if the transfer stalls.",
-      "fr": "Capteur sur pile : appuyez sur son bouton (ou remettez la pile) pour le réveiller, puis lancez Device Updates aussitôt et réveillez-le à nouveau si le transfert se bloque.",
-      "nl": "Batterijsensor: druk op de knop (of plaats de batterij opnieuw) om hem te wekken en start Device Updates meteen."
+      "en": "Press button or re-insert battery before Device Updates.",
+      "fr": "Appuyez ou remettez la pile avant Device Updates.",
+      "nl": "Druk op knop of herplaats batterij voor Device Updates.",
+      "de": "Taste druecken oder Batterie neu einsetzen."
     }
   }
 }

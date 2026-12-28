@@ -86,7 +86,9 @@
           6,
           258
         ],
-        "bindings": [258]
+        "bindings": [
+          258
+        ]
       }
     },
     "learnmode": {
@@ -150,8 +152,10 @@
     "updates": [
       {
         "changelog": {
-          "en": "OEM Zigbee firmware v71 (Koenkk zigbee-OTA, SHA512-verified). Install via Homey Device Updates (Settings → Device Updates) on Homey ≥13.2 / Mobile ≥9.10.",
-          "fr": "Firmware Zigbee OEM v71 (Koenkk zigbee-OTA, SHA512 vérifié). Installez via Homey Device Updates (Réglages → Device Updates) — Homey ≥13.2 / Mobile ≥9.10."
+          "en": "OEM v71 (SHA512). Settings > Device Updates.",
+          "fr": "OEM v71 (SHA512). Reglages > Device Updates.",
+          "nl": "OEM v71 (SHA512). Instellingen > Apparaatupdates.",
+          "de": "OEM v71 (SHA512). Einstellungen > Geraete-Updates."
         },
         "device": {
           "manufacturerName": [
