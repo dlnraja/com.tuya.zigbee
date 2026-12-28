@@ -1,47 +1,47 @@
 {
-  "updated": "2026-12-28T09:53:19.468Z",
+  "updated": "2026-12-28T12:24:44.708Z",
   "threads": {
     "21313": {
       "lastPost": 2825,
       "status": "caught-up",
       "sweptId": 804313,
       "sweptTo": 2825,
-      "sweptAt": "2026-12-27T10:42:39.109Z"
+      "sweptAt": "2026-12-28T12:24:44.568Z"
     },
     "26439": {
       "lastPost": 5550,
       "status": "caught-up",
       "sweptId": 811550,
       "sweptTo": 5550,
-      "sweptAt": "2026-12-27T10:42:37.778Z"
+      "sweptAt": "2026-12-28T12:24:43.157Z"
     },
     "89271": {
       "lastPost": 673,
       "status": "caught-up",
       "sweptId": 425235,
       "sweptTo": 673,
-      "sweptAt": "2026-12-27T10:42:39.257Z"
+      "sweptAt": "2026-12-28T12:24:44.707Z"
     },
     "140352": {
-      "lastPost": 2383,
+      "lastPost": 2388,
       "status": "caught-up",
-      "sweptId": 812572,
-      "sweptTo": 2383,
-      "sweptAt": "2026-12-27T10:42:37.639Z"
+      "sweptId": 813091,
+      "sweptTo": 2388,
+      "sweptAt": "2026-12-28T12:24:43.003Z"
     },
     "146735": {
       "lastPost": 516,
       "status": "caught-up",
       "sweptId": 805543,
       "sweptTo": 516,
-      "sweptAt": "2026-12-27T10:42:37.889Z"
+      "sweptAt": "2026-12-28T12:24:43.288Z"
     },
     "154077": {
-      "lastPost": 581,
+      "lastPost": 583,
       "status": "caught-up",
-      "sweptId": 812716,
-      "sweptTo": 581,
-      "sweptAt": "2026-12-27T10:42:38.970Z"
+      "sweptId": 812876,
+      "sweptTo": 583,
+      "sweptAt": "2026-12-28T12:24:44.396Z"
     }
   },
   "items": [
@@ -45667,7 +45667,7 @@
         "_TZ3210_invesber|TS0502B"
       ],
       "crosscheck": {
-        "at": "2026-12-27",
+        "at": "2026-12-28",
         "via": [
           "image-ocr"
         ],
@@ -57375,7 +57375,7 @@
         "_TZ3210_invesber|TS0502B"
       ],
       "crosscheck": {
-        "at": "2026-12-27",
+        "at": "2026-12-28",
         "via": [
           "image-ocr"
         ],
@@ -84756,7 +84756,7 @@
         "_TZ3210_alxkwn0h|TS011F"
       ],
       "crosscheck": {
-        "at": "2026-12-27",
+        "at": "2026-12-28",
         "via": [
           "image-ocr",
           "maintainer-index"
@@ -91749,7 +91749,7 @@
         "_TZ3210_invesber|TS0502B"
       ],
       "crosscheck": {
-        "at": "2026-12-27",
+        "at": "2026-12-28",
         "via": [
           "image-ocr"
         ],
@@ -102363,7 +102363,7 @@
         "_TZ3210_invesber|TS0502B"
       ],
       "crosscheck": {
-        "at": "2026-12-27",
+        "at": "2026-12-28",
         "via": [
           "image-ocr"
         ],
@@ -107410,7 +107410,7 @@
         "_TZ3210_invesber|TS0502B"
       ],
       "crosscheck": {
-        "at": "2026-12-27",
+        "at": "2026-12-28",
         "via": [
           "image-ocr"
         ],
@@ -111538,7 +111538,7 @@
         "_TZE284_aao3yzhs|TS0044"
       ],
       "crosscheck": {
-        "at": "2026-12-27",
+        "at": "2026-12-28",
         "via": [
           "image-ocr"
         ],
@@ -112322,7 +112322,7 @@
         "_TZ3000_wkai4ga5|TS004F"
       ],
       "crosscheck": {
-        "at": "2026-12-27",
+        "at": "2026-12-28",
         "via": [
           "image-ocr"
         ],
@@ -115659,105 +115659,590 @@
       "pids": [],
       "images": 2,
       "why": "no-identity"
+    },
+    {
+      "id": "johan-issue:1381",
+      "status": "already-fixed",
+      "note": "open issue; identities covered (_TZE204_xalsoe3m,_TZE200_aoclfnxz)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1381"
+      ],
+      "author": "gangstigen-glitch",
+      "comments": 3,
+      "mfrs": [
+        "_TZE204_xalsoe3m",
+        "_TZE200_aoclfnxz"
+      ],
+      "pids": [
+        "TS0601"
+      ]
+    },
+    {
+      "id": "johan-issue:1382",
+      "status": "already-fixed",
+      "note": "open issue; identities covered (_TZE200_crq3r3la)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1382"
+      ],
+      "author": "dzsandzsee",
+      "comments": 3,
+      "mfrs": [
+        "_TZE200_crq3r3la"
+      ],
+      "pids": [
+        "TS0601"
+      ]
+    },
+    {
+      "id": "johan-issue:1383",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3290_yyax9ajf)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1383"
+      ],
+      "author": "johbiraus",
+      "closedAt": "2026-10-02T11:54:43Z",
+      "comments": 2,
+      "mfrs": [
+        "_TZ3290_yyax9ajf"
+      ],
+      "pids": [
+        "TS1201"
+      ]
+    },
+    {
+      "id": "johan-issue:1384",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZE284_fhvpaltk)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1384"
+      ],
+      "author": "tjoepatjoep",
+      "closedAt": "2026-09-30T21:55:12Z",
+      "comments": 5,
+      "mfrs": [
+        "_TZE284_fhvpaltk"
+      ],
+      "pids": [
+        "TS0601"
+      ]
+    },
+    {
+      "id": "johan-issue:1385",
+      "status": "already-fixed",
+      "note": "open issue; identities covered (_TZE608_c75zqghm,_TZE608_lapuuoke)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1385"
+      ],
+      "author": "PDominikPL",
+      "comments": 5,
+      "mfrs": [
+        "_TZE608_c75zqghm",
+        "_TZE608_lapuuoke"
+      ],
+      "pids": [
+        "TS0603",
+        "TS0601"
+      ]
+    },
+    {
+      "id": "johan-issue:1386",
+      "status": "needs-info",
+      "note": "open issue; request-no-identity; research or diag needed",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1386"
+      ],
+      "author": "KasvanD",
+      "comments": 2
+    },
+    {
+      "id": "johan-issue:1387",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZE284_rqcuwlsa)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1387"
+      ],
+      "author": "vikinos",
+      "closedAt": "2026-10-02T20:31:10Z",
+      "comments": 2,
+      "mfrs": [
+        "_TZE284_rqcuwlsa"
+      ],
+      "pids": [
+        "TS0601"
+      ]
+    },
+    {
+      "id": "johan-issue:1388",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3210_5ct6e7ye)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1388"
+      ],
+      "author": "migueleap",
+      "closedAt": "2026-09-29T08:00:49Z",
+      "comments": 1,
+      "mfrs": [
+        "_TZ3210_5ct6e7ye"
+      ],
+      "pids": [
+        "TS011F"
+      ]
+    },
+    {
+      "id": "johan-issue:1389",
+      "status": "already-fixed",
+      "note": "open issue; identities covered (_TZ3000_qja6nq5z,_TZ3000_4fjiwweb,_TZ3000_402vrq2i)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1389"
+      ],
+      "author": "migueleap",
+      "comments": 19,
+      "mfrs": [
+        "_TZ3000_qja6nq5z",
+        "_TZ3000_4fjiwweb",
+        "_TZ3000_402vrq2i",
+        "_TZ3000_gwkzibhs",
+        "_TZ3000_kaflzta4"
+      ],
+      "pids": [
+        "TS004F",
+        "TS0044"
+      ]
+    },
+    {
+      "id": "johan-issue:1390",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3210_r5afgmkl)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1390"
+      ],
+      "author": "4576ggv4536",
+      "closedAt": "2026-10-01T16:21:00Z",
+      "comments": 11,
+      "mfrs": [
+        "_TZ3210_r5afgmkl"
+      ],
+      "pids": [
+        "TS0505B",
+        "TS0121",
+        "TS011F",
+        "TS0201",
+        "TS0601"
+      ]
+    },
+    {
+      "id": "johan-issue:1391",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3000_996rpfy6)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1391"
+      ],
+      "author": "4576ggv4536",
+      "closedAt": "2026-09-28T15:13:40Z",
+      "comments": 1,
+      "mfrs": [
+        "_TZ3000_996rpfy6"
+      ],
+      "pids": [
+        "TS0203"
+      ]
+    },
+    {
+      "id": "johan-issue:1392",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3040_o4mkahkc,_TZ3000_o4mkahkc)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1392"
+      ],
+      "author": "4576ggv4536",
+      "closedAt": "2026-09-28T19:07:33Z",
+      "comments": 10,
+      "mfrs": [
+        "_TZ3040_o4mkahkc",
+        "_TZ3000_o4mkahkc"
+      ],
+      "pids": [
+        "TS0202"
+      ]
+    },
+    {
+      "id": "johan-issue:1393",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZE204_81yrt3lo)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1393"
+      ],
+      "author": "macmonty",
+      "closedAt": "2026-09-30T20:35:12Z",
+      "comments": 10,
+      "mfrs": [
+        "_TZE204_81yrt3lo"
+      ],
+      "pids": [
+        "TS0601"
+      ]
+    },
+    {
+      "id": "johan-issue:1394",
+      "status": "already-fixed",
+      "note": "closed issue; pid-only; research or diag needed",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1394"
+      ],
+      "author": "4576ggv4536",
+      "closedAt": "2026-10-02T20:04:29Z",
+      "comments": 11,
+      "pids": [
+        "TS0001",
+        "TS0002",
+        "TS0004",
+        "TS000F"
+      ],
+      "mfrs": [
+        "_TZ3000_0t4zjtia",
+        "_TZ3000_ptjcjise",
+        "_TZ3000_enmfaave",
+        "_TZ3000_p26flek3",
+        "_TZ3000_hyarhbyx",
+        "_TZ3000_y4che4dc",
+        "_TZ3000_skueekg3",
+        "_TZ3000_fdxihpp7",
+        "_TZ3000_bzzgvet0",
+        "_TZ3000_mvvw8wnx",
+        "_TZ3000_gbshwgag"
+      ],
+      "crosscheck": {
+        "at": "2026-12-28",
+        "via": [
+          "canonical#1366"
+        ],
+        "from": "needs-info"
+      }
+    },
+    {
+      "id": "johan-issue:1395",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3000_hyarhbyx,_TZ3000_fdxihpp7)",
+      "sources": [
+        "https://github.com/JohanBendz/com.tuya.zigbee/issues/1395"
+      ],
+      "author": "Kennybarroz",
+      "closedAt": "2026-10-02T19:37:14Z",
+      "comments": 3,
+      "mfrs": [
+        "_TZ3000_hyarhbyx",
+        "_TZ3000_fdxihpp7"
+      ],
+      "pids": [
+        "TS0001"
+      ]
+    },
+    {
+      "id": "dlnraja-issue:766",
+      "status": "already-fixed",
+      "note": "merged PR; identities covered (historical)",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/pull/766"
+      ],
+      "author": "dlnraja",
+      "closedAt": "2026-12-11T11:19:37Z"
+    },
+    {
+      "id": "dlnraja-issue:767",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3000_7y90pany)",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/767"
+      ],
+      "author": "jocke-sve-62",
+      "closedAt": "2026-12-25T09:37:46Z",
+      "comments": 22,
+      "mfrs": [
+        "_TZ3000_7y90pany"
+      ],
+      "pids": [
+        "TS0601",
+        "TS0202",
+        "TS0222"
+      ]
+    },
+    {
+      "id": "dlnraja-issue:768",
+      "status": "no-action",
+      "note": "closed issue; no-identity",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/768"
+      ],
+      "author": "github-actions[bot]",
+      "closedAt": "2026-12-12T05:23:53Z",
+      "comments": 1
+    },
+    {
+      "id": "dlnraja-issue:769",
+      "status": "no-action",
+      "note": "closed issue; no-identity",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/769"
+      ],
+      "author": "github-actions[bot]",
+      "closedAt": "2026-12-12T21:49:40Z",
+      "comments": 1
+    },
+    {
+      "id": "dlnraja-issue:770",
+      "status": "no-action",
+      "note": "closed issue; no-identity",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/770"
+      ],
+      "author": "github-actions[bot]",
+      "closedAt": "2026-12-13T12:06:28Z",
+      "comments": 1
+    },
+    {
+      "id": "dlnraja-issue:771",
+      "status": "already-fixed",
+      "note": "open issue; identities covered (_TZ3000_lvhy15ix)",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/771"
+      ],
+      "author": "JohnHomey",
+      "comments": 3,
+      "mfrs": [
+        "_TZ3000_lvhy15ix"
+      ],
+      "pids": [
+        "TS0003"
+      ]
+    },
+    {
+      "id": "dlnraja-issue:772",
+      "status": "no-action",
+      "note": "closed issue; no-identity",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/772"
+      ],
+      "author": "github-actions[bot]",
+      "closedAt": "2026-12-14T03:48:12Z",
+      "comments": 1
+    },
+    {
+      "id": "dlnraja-issue:773",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3210_f8dqbuze,_TZ3210_4zinq6io)",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/773"
+      ],
+      "author": "gorper",
+      "closedAt": "2026-12-21T20:19:37Z",
+      "comments": 8,
+      "mfrs": [
+        "_TZ3210_f8dqbuze",
+        "_TZ3210_4zinq6io"
+      ],
+      "pids": [
+        "TS0501B"
+      ]
+    },
+    {
+      "id": "dlnraja-issue:774",
+      "status": "no-action",
+      "note": "closed issue; no-identity",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/774"
+      ],
+      "author": "github-actions[bot]",
+      "closedAt": "2026-12-15T00:54:47Z",
+      "comments": 1
+    },
+    {
+      "id": "dlnraja-issue:775",
+      "status": "no-action",
+      "note": "closed issue; no-identity",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/775"
+      ],
+      "author": "github-actions[bot]",
+      "closedAt": "2026-12-15T14:08:36Z",
+      "comments": 0
+    },
+    {
+      "id": "dlnraja-issue:776",
+      "status": "no-action",
+      "note": "closed issue; no-identity",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/776"
+      ],
+      "author": "github-actions[bot]",
+      "closedAt": "2026-12-16T02:04:42Z",
+      "comments": 1
+    },
+    {
+      "id": "dlnraja-issue:777",
+      "status": "no-action",
+      "note": "closed issue; no-identity",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/777"
+      ],
+      "author": "github-actions[bot]",
+      "closedAt": "2026-12-15T14:03:03Z",
+      "comments": 1
+    },
+    {
+      "id": "dlnraja-issue:778",
+      "status": "already-fixed",
+      "note": "closed issue; identities covered (_TZ3210_gbyhz34u,_TZ3210_xnhyqaot,_TZ3210_6lan5i2r)",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/issues/778"
+      ],
+      "author": "isoerkan",
+      "closedAt": "2026-12-16T06:54:26Z",
+      "comments": 2,
+      "mfrs": [
+        "_TZ3210_gbyhz34u",
+        "_TZ3210_xnhyqaot",
+        "_TZ3210_6lan5i2r"
+      ],
+      "pids": [
+        "TS0505B",
+        "TS0502B",
+        "TS0601"
+      ]
+    },
+    {
+      "id": "dlnraja-issue:779",
+      "status": "already-fixed",
+      "note": "merged PR; identities covered (_TZ3000_7y90pany)",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/pull/779"
+      ],
+      "author": "dlnraja",
+      "closedAt": "2026-12-15T14:19:40Z",
+      "comments": 1,
+      "mfrs": [
+        "_TZ3000_7y90pany"
+      ]
+    },
+    {
+      "id": "dlnraja-issue:780",
+      "status": "already-fixed",
+      "note": "merged PR; identities covered (historical)",
+      "sources": [
+        "https://github.com/dlnraja/com.tuya.zigbee/pull/780"
+      ],
+      "author": "dlnraja",
+      "closedAt": "2026-12-15T14:17:39Z",
+      "comments": 1
+    },
+    {
+      "id": "forum:140352#2384",
+      "status": "no-action",
+      "author": "Victor_Bicknese",
+      "link": "https://community.homey.app/t/140352/2384",
+      "mfrs": [],
+      "pids": [],
+      "images": 1,
+      "why": "no-identity"
     }
   ],
   "github": {
     "johan": {
-      "next": 1381
+      "next": 1396
     },
     "dlnraja": {
-      "next": 766
+      "next": 781
     }
   },
   "note": "Full-history sweep. Forum lastPost seeded from Daily digest #557 state (2026-10-02). Items rewritten in our words; SHAs only as evidence.",
   "lastChunk": {
-    "at": "2026-12-27T10:42:39.258Z",
+    "at": "2026-12-28T12:24:44.708Z",
     "advanced": 15,
     "rateLimited": false,
     "items": [
       {
-        "n": 1366,
+        "n": 1381,
         "status": "already-fixed",
-        "note": "open issue; identities covered (_TZ3000_0t4zjtia,_TZ3000_ptjcjise,_TZ3000_enmfaave)"
+        "note": "open issue; identities covered (_TZE204_xalsoe3m,_TZE200_aoclfnxz)"
       },
       {
-        "n": 1367,
+        "n": 1382,
         "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_ptjcjise)"
+        "note": "open issue; identities covered (_TZE200_crq3r3la)"
       },
       {
-        "n": 1368,
+        "n": 1383,
         "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_enmfaave,_TZ3000_s6ma1nh4)"
+        "note": "closed issue; identities covered (_TZ3290_yyax9ajf)"
       },
       {
-        "n": 1369,
+        "n": 1384,
         "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_e98krvvk)"
+        "note": "closed issue; identities covered (_TZE284_fhvpaltk)"
       },
       {
-        "n": 1370,
+        "n": 1385,
         "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_hafsqare)"
+        "note": "open issue; identities covered (_TZE608_c75zqghm,_TZE608_lapuuoke)"
       },
       {
-        "n": 1371,
-        "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_wpueorev)"
-      },
-      {
-        "n": 1372,
-        "status": "already-fixed",
-        "note": "closed PR; identities covered (_TZE200_mgxy2d9f)"
-      },
-      {
-        "n": 1373,
-        "status": "already-fixed",
-        "note": "open issue; identities covered (_TYST11_jeaxp72v)"
-      },
-      {
-        "n": 1374,
-        "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZE204_r0jdjrvi,_TZE200_r0jdjrvi)"
-      },
-      {
-        "n": 1375,
-        "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_qkixdnon)"
-      },
-      {
-        "n": 1376,
-        "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_aetquff4,_TZ3000_hafsqare)"
-      },
-      {
-        "n": 1377,
-        "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_gjrubzje,_TZ3000_prits6g4)"
-      },
-      {
-        "n": 1378,
+        "n": 1386,
         "status": "needs-info",
-        "note": "closed issue; diag-only; research or diag needed"
+        "note": "open issue; request-no-identity; research or diag needed"
       },
       {
-        "n": 1379,
+        "n": 1387,
         "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZE284_aaeasoll,_TZE200_khx7nnka)"
+        "note": "closed issue; identities covered (_TZE284_rqcuwlsa)"
       },
       {
-        "n": 1380,
+        "n": 1388,
         "status": "already-fixed",
-        "note": "closed issue; identities covered (_TZ3000_baeiitad)"
+        "note": "closed issue; identities covered (_TZ3210_5ct6e7ye)"
+      },
+      {
+        "n": 1389,
+        "status": "already-fixed",
+        "note": "open issue; identities covered (_TZ3000_qja6nq5z,_TZ3000_4fjiwweb,_TZ3000_402vrq2i)"
+      },
+      {
+        "n": 1390,
+        "status": "already-fixed",
+        "note": "closed issue; identities covered (_TZ3210_r5afgmkl)"
+      },
+      {
+        "n": 1391,
+        "status": "already-fixed",
+        "note": "closed issue; identities covered (_TZ3000_996rpfy6)"
+      },
+      {
+        "n": 1392,
+        "status": "already-fixed",
+        "note": "closed issue; identities covered (_TZ3040_o4mkahkc,_TZ3000_o4mkahkc)"
+      },
+      {
+        "n": 1393,
+        "status": "already-fixed",
+        "note": "closed issue; identities covered (_TZE204_81yrt3lo)"
+      },
+      {
+        "n": 1394,
+        "status": "needs-info",
+        "note": "closed issue; pid-only; research or diag needed"
+      },
+      {
+        "n": 1395,
+        "status": "already-fixed",
+        "note": "closed issue; identities covered (_TZ3000_hyarhbyx,_TZ3000_fdxihpp7)"
       }
     ],
     "forum": [
       {
         "tid": "140352",
-        "from": 2382,
-        "to": 2383,
-        "scanned": 2,
-        "recorded": 2,
+        "from": 2384,
+        "to": 2388,
+        "scanned": 5,
+        "recorded": 1,
         "rateLimited": false
       },
       {
@@ -115778,10 +116263,10 @@
       },
       {
         "tid": "154077",
-        "from": 574,
-        "to": 581,
-        "scanned": 8,
-        "recorded": 1,
+        "from": 582,
+        "to": 583,
+        "scanned": 2,
+        "recorded": 0,
         "rateLimited": false
       },
       {
@@ -115805,82 +116290,82 @@
     "progressed": true,
     "own": {
       "advanced": 15,
-      "next": 766,
+      "next": 781,
       "rateLimited": false,
       "atTip": false,
       "items": [
         {
-          "n": 751,
+          "n": 766,
           "status": "already-fixed",
           "note": "merged PR; identities covered (historical)"
         },
         {
-          "n": 752,
+          "n": 767,
           "status": "already-fixed",
-          "note": "merged PR; identities covered (historical)"
+          "note": "closed issue; identities covered (_TZ3000_7y90pany)"
         },
         {
-          "n": 753,
+          "n": 768,
+          "status": "no-action",
+          "note": "closed issue; no-identity"
+        },
+        {
+          "n": 769,
+          "status": "no-action",
+          "note": "closed issue; no-identity"
+        },
+        {
+          "n": 770,
+          "status": "no-action",
+          "note": "closed issue; no-identity"
+        },
+        {
+          "n": 771,
           "status": "already-fixed",
-          "note": "merged PR; identities covered (historical)"
+          "note": "open issue; identities covered (_TZ3000_lvhy15ix)"
         },
         {
-          "n": 754,
+          "n": 772,
+          "status": "no-action",
+          "note": "closed issue; no-identity"
+        },
+        {
+          "n": 773,
           "status": "already-fixed",
-          "note": "merged PR; identities covered (_TZE284_jtbgusdc,_TZE284_aao3yzhs,_TZE204_ltwbm23f)"
+          "note": "closed issue; identities covered (_TZ3210_f8dqbuze,_TZ3210_4zinq6io)"
         },
         {
-          "n": 755,
+          "n": 774,
+          "status": "no-action",
+          "note": "closed issue; no-identity"
+        },
+        {
+          "n": 775,
+          "status": "no-action",
+          "note": "closed issue; no-identity"
+        },
+        {
+          "n": 776,
+          "status": "no-action",
+          "note": "closed issue; no-identity"
+        },
+        {
+          "n": 777,
+          "status": "no-action",
+          "note": "closed issue; no-identity"
+        },
+        {
+          "n": 778,
           "status": "already-fixed",
-          "note": "merged PR; identities covered (_TZE284_jtbgusdc,_TZE284_aao3yzhs,_TZE204_ltwbm23f)"
+          "note": "closed issue; identities covered (_TZ3210_gbyhz34u,_TZ3210_xnhyqaot,_TZ3210_6lan5i2r)"
         },
         {
-          "n": 756,
+          "n": 779,
           "status": "already-fixed",
-          "note": "merged PR; identities covered (_TZE284_jtbgusdc,_TZE284_aao3yzhs,_TZE204_ltwbm23f)"
+          "note": "merged PR; identities covered (_TZ3000_7y90pany)"
         },
         {
-          "n": 757,
-          "status": "already-fixed",
-          "note": "merged PR; identities covered (historical)"
-        },
-        {
-          "n": 758,
-          "status": "already-fixed",
-          "note": "merged PR; identities covered (historical)"
-        },
-        {
-          "n": 759,
-          "status": "needs-info",
-          "note": "closed issue; diag-only; research or diag needed"
-        },
-        {
-          "n": 760,
-          "status": "already-fixed",
-          "note": "merged PR; identities covered (_TZE200_bjawzodf,_TZ3000_ja5osu5g,_TZE284_s4sa1mcx)"
-        },
-        {
-          "n": 761,
-          "status": "already-fixed",
-          "note": "merged PR; identities covered (_TZE200_bjawzodf,_TZ3000_ja5osu5g,_TZE284_s4sa1mcx)"
-        },
-        {
-          "n": 762,
-          "status": "already-fixed",
-          "note": "merged PR; identities covered (_TZE200_bjawzodf,_TZ3000_ja5osu5g,_TZE284_s4sa1mcx)"
-        },
-        {
-          "n": 763,
-          "status": "already-fixed",
-          "note": "closed PR; identities covered (historical)"
-        },
-        {
-          "n": 764,
-          "status": "already-fixed",
-          "note": "merged PR; identities covered (historical)"
-        },
-        {
-          "n": 765,
+          "n": 780,
           "status": "already-fixed",
           "note": "merged PR; identities covered (historical)"
         }
@@ -115893,9 +116378,9 @@
     "previousNext": 31
   },
   "stats": {
-    "already-fixed": 2450,
-    "no-action": 1841,
-    "needs-info": 2483,
+    "already-fixed": 2471,
+    "no-action": 1850,
+    "needs-info": 2484,
     "fixed": 12,
     "covered": 1,
     "deferred": 5,
