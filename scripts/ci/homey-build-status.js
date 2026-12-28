@@ -33,7 +33,12 @@ const appId = process.argv[2] || JSON.parse(fs.readFileSync(path.join(ROOT, 'pac
   }
   const api = new AthomAppsAPI({ token });
   const list = await api.getBuilds({ $token: token, appId, $query: { limit: 10 } }).catch((e) => { out.error = e.message; return []; });
-  const builds = (Array.isArray(list) ? list : list?.data || []).sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, 8);
+  const rawList = Array.isArray(list) ? list : list?.data || list?.builds || list?.items || list?.results || [];
+  out.list_count = rawList.length;
+  if (!Array.isArray(list) && list && typeof list === 'object') {
+    out.raw_keys = Object.keys(list).slice(0, 10);
+  }
+  const builds = rawList.slice().sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, 8);
   for (const b of builds) {
     const row = { id: b.id, version: b.version, state: b.state, channel: b.channel || null, at: b.stateChangedAt };
     if (/fail|error|revoked/i.test(String(b.state))) {
