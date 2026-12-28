@@ -339,7 +339,20 @@ async function main() {
       report.skipped.push({ mfr, driverId, reason: 'mfr absent du compose du driver' });
       continue;
     }
-    const devicePids = tightProductIds(entry, driver.pids, fileName, img);
+    // P3719: keep the confirmed targets when the generator is run again manually.
+    const confirmedOtaTargets = {
+      wall_dimmer_tuya: { mfr: '_TZ3210_ngqk6jia', productId: 'TS110E' },
+      smartplug: { mfr: '_TZ3000_dksbtrzs', productId: 'TS011F' },
+      switch_1gang: { mfr: '_TZ3000_x3ewpzyr', productId: 'TS0001' },
+      usb_dongle_triple: { mfr: '_TZ3000_cjrngdr3', productId: 'TS011F' },
+    };
+    const devicePids = tightProductIds(entry, driver.pids, fileName, img).filter((pid) => {
+      const confirmed = confirmedOtaTargets[driverId];
+      if (confirmed && deviceMfrs.some((m) => String(m).toLowerCase() === confirmed.mfr.toLowerCase())) {
+        return pid === confirmed.productId;
+      }
+      return true;
+    });
     if (!devicePids.length) {
       report.skipped.push({ mfr, driverId, reason: 'aucun productId class-tight compatible' });
       continue;

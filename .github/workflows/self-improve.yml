@@ -108,9 +108,10 @@ jobs:
           node tools/ci/battery-button-intelligence-gate.js || true
           node tools/ci/rules-enforcement-matrix.js || true
 
-      - name: 📦 Refresh native firmware updates (Homey 13.2+)
+      - name: 📦 Audit native firmware updates (dry-run, Homey 13.2+)
         continue-on-error: true
-        run: node tools/ci/build-firmware-updates.js --apply || true
+        # P3719: audit only. The generator writes firmware and manifests only with --apply.
+        run: node tools/ci/build-firmware-updates.js || true
 
       - name: 📚 Refresh docs index + script registry + README
         continue-on-error: true
