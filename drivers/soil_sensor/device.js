@@ -673,7 +673,10 @@ class SoilSensorDevice extends TuyaUnifiedDevice {
       // was dead. Record every real temperature report so a watering
       // accompanied by a temperature move is accepted instead of smoothed.
       this._soilInference?.recordValue('temperature', temp);
-      this.safeSetCapabilityValue('measure_temperature', parseFloat(temp)).catch(() => { });
+      // WHY(GH#850): Z2M, ZHA and deCONZ forward the probe temperature as reported.
+      // The relative SanityFilter band shrinks near 0 C and replaces real cold
+      // readings with an older median. _blockBizarreValue still enforces -40..85 C.
+      this.safeSetCapabilityValue('measure_temperature', parseFloat(temp), { skipSanityFilter: !this.isAao3yzhsVariant }).catch(() => { });
       this._triggerTemperatureFlows(temp);
       return;
     }

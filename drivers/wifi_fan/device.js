@@ -4,6 +4,7 @@ require('../../lib/utils/LazyDeviceClass').lazyDeviceClass(module, () => {
 const TuyaLocalDevice = require('../../lib/tuya-local/TuyaLocalDevice');
 const { fanSpeedToPercent, percentToFanSpeed } = require('../../lib/tuya-local/TuyaDeviceTemplates');
 const { safeSetTimeout } = require('../../lib/utils/safe-timers');
+const FanLightProfile = require('../../lib/tuya-local/FanLightProfile');
 
 // WHY(2026-10-10): enum fan_speed firmwares (tuya-local fan configs: low/middle/high, level_1..) gave
 // Number('low') = NaN -> dim 0. Known token ladders are converted with the shared helpers; numeric
@@ -75,21 +76,31 @@ class WiFiFanDevice extends TuyaLocalDevice {
     // P3718: pre-P3714 pairings may carry an orphan target_temperature; ack it
     // instead of "Missing Capability Listener" (capability is never removed).
     try {
-      require('../../lib/utils/OnoffAndSetpointGuard').ensureOrphanSetpointAckListener(this);
-    } catch (_e) { /* soft */ }
+      // Forum #2389: the leftover slider is relabeled and now controls fan speed.
+      await FanLightProfile.migrateLegacySlider(this);
+    } catch (_e) {
+      try { require('../../lib/utils/OnoffAndSetpointGuard').ensureOrphanSetpointAckListener(this); } catch (_e2) { /* soft */ }
+    }
+    await FanLightProfile.queueSync(this, null);
     this._fanQuirkState = { lightUserOn: false };
     this.log('[WIFI-FAN] Ready');
   }
 
   async _onData(data) {
+    if (!this._destroyed && data && data.dps) {
+      await FanLightProfile.queueSync(this, data.dps);
+    }
     await super._onData(data);
     this._applyFanCourtesyQuirks(data && data.dps);
+    await FanLightProfile.mirrorLegacySlider(this, data && data.dps);
   }
 
   async _setDP(dp, value, opts) {
     const settings = (typeof this.getSettings === 'function' ? this.getSettings() : null) || {};
     const FanCourtesyQuirks = require('../../lib/tuya-local/FanCourtesyQuirks');
-    if (Number(dp) === 9) {
+    if (Number(dp) === 9 || (Number(dp) === 15 && FanLightProfile.lightDp(this) === 15)) {
+      // WHY(#2388): DP15 fans reject or ignore writes to the legacy light DP9.
+      dp = FanLightProfile.lightDp(this);
       this._fanQuirkState = FanCourtesyQuirks.markUserLight(this._fanQuirkState, !!value);
     }
     if (Number(dp) === 1 && value === true && settings.remember_direction_off === true) {
@@ -131,7 +142,8 @@ class WiFiFanDevice extends TuyaLocalDevice {
         }, action.atMs);
       }
     }
-    if (Object.prototype.hasOwnProperty.call(dps, '9') && dps['9'] === true && FanCourtesyQuirks.shouldOverrideLightOn(this._fanQuirkState)) {
+    const lightKey = String(FanLightProfile.lightDp(this));
+    if (Object.prototype.hasOwnProperty.call(dps, lightKey) && dps[lightKey] === true && FanCourtesyQuirks.shouldOverrideLightOn(this._fanQuirkState)) {
       this._setDP(9, false, { capability: 'onoff.light', userAction: false }).catch(() => {});
     }
   }
