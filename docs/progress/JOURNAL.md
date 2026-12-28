@@ -3,6 +3,9 @@
 Human-readable log for this branch. Machine state: data/progress/ledger.json. The master branch keeps the full journal. Newest entries first. Times Europe/Paris.
 
 
+## 2026-12-28
+- **P3717** (bastien-home) Doc coverage batch: new hand-written `docs/knowledge/KB/DOC_COVERAGE_BATCH_P3717.md` describes the 4 undocumented workflows, the 1 undocumented driver and the first 25 undocumented lib modules. It is linked from `KB/INDEX.md`, and the 16 KB files missing from the index were added there too; the label map in `scripts/kb/build-homey-kb.js` got the matching labels. `MODULES_FLOW_ENERGY_AND_LAYERS.md` lost 7 entries for files that do not exist on this branch. DOC_COVERAGE missing: lib 187 -> 162, workflows 4 -> 0, drivers 1 -> 0, KB index 16 -> 0, env flags 163 -> 162, total 679 -> 632.
+
 ## 2026-12-24
 - **P3688** (master) Complete Grok Bot `P3680`/`P3682`/`P3686` CI timeout hardening: raised `timeout-minutes` to `45` on `.github/workflows/auto-bot-issue-triage.yml` (`triage`: 15 -> 45), `.github/workflows/collect-diagnostics.yml` (`collect`: 25 -> 45), and `.github/workflows/monthly-device-enrichment.yml` (`scrape-and-enrich`: 30 -> 45) for `verified-git-push.sh`.
 - **P3687** (master, stable-v5, bastien-home) Fix GitHub `#850` (`@gorper`, `soil_sensor` / `_TZE204_myd45weu`): `soil_warning_threshold` minimum is `0` in `driver.compose.json`, but `this.getSetting('soil_warning_threshold') || 30` coerced explicit `0` back to `30`, preventing users from disabling the red `alarm_water` badge. Updated `_updateWaterAlarm(moistureOverride = null, thresholdOverride = undefined)` to treat explicit `0` as disabled (`threshold > 0 && moisture < threshold`), and added `onSettings()` to recalculate `alarm_water` immediately when `soil_warning_threshold` changes. Dual-runner test `test/critical/p3687-soil-warning-threshold-zero-and-onsettings.test.js` (+0 B `app.json`).
