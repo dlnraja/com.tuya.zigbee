@@ -54,6 +54,12 @@ const MAINS_POWERED_RADARS = new Set([
  * PresenceSensorRadarDevice - v8.0.0 ULTIMATE
  * Universal Radar/mmWave sensor driver with intelligent inference and auto-discovery.
  */
+/** P3220: zhc hobeian.ts temperature_unit DP109 (0 celsius, 1 fahrenheit). */
+function radarTempToCelsius(v, unit) {
+  const f = unit === 1 || unit === '1' || unit === 'fahrenheit' || unit === 'F';
+  return f ? (v - 32) * 5 / 9 : v;
+}
+
 class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
   /**
@@ -245,6 +251,13 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    */
   async removeCapability(capability) {
     const cap = String(capability || '');
+    // WHY(forum #2392): temperature and humidity tiles vanished and came back a minute later.
+    // These are real sensors of the ZG-204ZV (Z2M, ZHA, deCONZ); generic adapters must not strip them.
+    if (['measure_temperature', 'measure_humidity', 'measure_luminance', 'measure_battery'].includes(cap)
+        && require('../../lib/protocol/Zg204zvRx').isZg204zv(this)) {
+      this.log('[RADAR] kept ' + cap + ' (ZG-204ZV profile capability)');
+      return;
+    }
     // WHY(P2577 / VicHY #2247 screenshot): lock ONLY primary presence caps.
     // /^alarm_motion/ also matched alarm_motion.zoneN -> MTG075 could never strip
     // phantom multi-zone tiles (shown as "-" in bathroom UI).
@@ -2191,6 +2204,36 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    * Handle DPs defined in the SENSOR_CONFIGS
    */
   _handleStaticDP(dpId, value, mapping, config) {
+    if (config?.configName === 'ZG_204ZV_MULTISENSOR') {
+      const n = Number(dpId);
+      if (n === 106) {this._luxDpSeenAt = Date.now();}
+      if (n === 110) {
+        const pct = typeof value === 'number' || (typeof value === 'string' && value.trim() !== '') ? Number(value) : NaN;
+        // WHY: only a real 0-100 % DP110 report is a battery level; keep the last value otherwise.
+        if (!Number.isFinite(pct) || pct < 0 || pct > 100) {return;}
+        this._zg204zvBatteryDpSeen = true;
+      }
+      // WHY(forum #2392): an already-paired device that lost a sensor tile gets it back on the next report.
+      if (['measure_temperature', 'measure_humidity', 'measure_luminance', 'measure_battery'].includes(mapping.cap)
+          && typeof this.hasCapability === 'function' && !this.hasCapability(mapping.cap)
+          && typeof this.addCapability === 'function' && !this.mainsPowered) {
+        const cap = mapping.cap;
+        if (!this._zg204zvRestoring) {this._zg204zvRestoring = new Map();}
+        let pending = this._zg204zvRestoring.get(cap);
+        if (!pending) {
+          pending = Promise.resolve().then(() => this.addCapability(cap)).finally(() => {
+            this._zg204zvRestoring.delete(cap);
+          });
+          this._zg204zvRestoring.set(cap, pending);
+        }
+        return pending.then(() => {
+          if (this.hasCapability(cap) && !this._destroyed) {
+            return this._handleStaticDP(dpId, value, mapping, config);
+          }
+          return undefined;
+        }).catch(() => {});
+      }
+    }
     // A. Handle presence DPs
     if (mapping.cap === 'alarm_motion') {
       const inference = this._ensureInference();
@@ -2494,6 +2537,23 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
         battery = value / (mapping.divisor || 1);
       }
       return this.safeSetCapabilityValue('measure_battery', Math.min(100, battery)).catch(() => {});
+    }
+
+    // D2. P3220: temperature / humidity DPs (e.g. ZG-204ZX DP111/DP101). zhc hobeian.ts:
+    // DP111 is reported in the unit chosen on DP109 (0 celsius, 1 fahrenheit) -> convert to °C.
+    // WHY(forum #2392): P3428b dropped this block on this branch, so ZG-204ZV DP111/DP101 were never painted.
+    if ((mapping.cap === 'measure_temperature' || mapping.cap === 'measure_humidity') && this.hasCapability?.(mapping.cap)) {
+      if (mapping.cap === 'measure_temperature' && config?.noTemperature) {return;}
+      let v;
+      if (mapping.smartDivisor === true) {
+        const { smartParse } = require('../../lib/managers/SmartDivisorManager');
+        v = smartParse(value, dpId, { capability: mapping.cap });
+      } else {
+        v = Number(value) / (mapping.divisor || 1);
+      }
+      if (!Number.isFinite(v)) {return;}
+      if (mapping.cap === 'measure_temperature') {v = radarTempToCelsius(v, this.getStoreValue?.('radar_temperature_unit'));}
+      return this.safeSetCapabilityValue(mapping.cap, Math.round(v * 10) / 10).catch(() => {});
     }
 
     // E. Setting/internal feedback DPs: store the decoded value for diagnostics.

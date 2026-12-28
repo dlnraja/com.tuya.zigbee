@@ -364,6 +364,11 @@ const SENSOR_CONFIGS = {
     ],
     modelId: 'ZG-204ZV',
     battery: true,
+    // WHY(forum #2392): sleepy 2xAAA end device (deCONZ sleeper:true, ZHA skip_configuration).
+    // It reports its own DPs; the default 60 s dataQuery loop only drains the batteries.
+    needsPolling: false,
+    // WHY(forum #2392): Z2M + deCONZ use DP106 raw lux; ZCL 0x0400 stays a fallback until DP106 arrives.
+    luxDpPrimary: true,
     hasIlluminance: true,
     noTemperature: false,
     noHumidity: false,
@@ -381,7 +386,8 @@ const SENSOR_CONFIGS = {
       109: { cap: null, setting: 'temperature_unit' },
       110: { cap: 'measure_battery', divisor: 1 },
       111: { cap: 'measure_temperature', smartDivisor: true },
-      2: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 10 },
+      // WHY(forum #2392): the device reported DP2=12; Z2M and ZHA define sensitivity as 0-19.
+      2: { cap: null, setting: 'motion_detection_sensitivity', min: 0, max: 19 },
       102: { cap: null, setting: 'fading_time', min: 0, max: 28800 },
       103: { cap: null, setting: 'anti_interference' },
       104: { cap: null, setting: 'humidity_calibration', min: -30, max: 30 },
