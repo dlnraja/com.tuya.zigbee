@@ -163,7 +163,7 @@
     },
     "doc-coverage.yml": {
       "group": "ci",
-      "what": "Lists modules, gates and workflows that no doc describes yet. Report only, never fails."
+      "what": "Lists modules, gates and workflows that no doc describes yet. Report only, except on master where a gap fails the run."
     },
     "draft-to-test-fleet.yml": {
       "group": "publish",
