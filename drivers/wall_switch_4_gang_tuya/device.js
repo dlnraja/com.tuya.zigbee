@@ -33,6 +33,8 @@ class wall_switch_4_gang_tuya extends TuyaSpecificClusterDevice {
     return this.getSetting?.('zb_manufacturer_name')
       || this.getStoreValue?.('zb_manufacturer_name')
       || this.getStoreValue?.('manufacturerName')
+      || this.getData?.()?.manufacturerName
+      || this.zclNode?.manufacturerName
       || '';
   }
 
@@ -95,6 +97,21 @@ class wall_switch_4_gang_tuya extends TuyaSpecificClusterDevice {
       });
     }
 
+    // P3718: expose all four Moes relays on the main device as stateful switches.
+    if (profile.id === 'moes_sfl02_z4' && !this.isSubDevice()) {
+      for (let gang = 2; gang <= 4; gang++) {
+        const cap = 'onoff.gang' + gang;
+        try {
+          if (!this.hasCapability(cap)) {await this.addCapability(cap);}
+          if (this.hasCapability(cap)) {
+            this.registerCapabilityListener(cap, async (value) => { await this._setGangOnOff(gang, value); });
+          }
+        } catch (err) {
+          this.log('[P3718] ' + cap + ' setup skipped: ' + (err && err.message));
+        }
+      }
+    }
+
     // UI maintenance buttons -> toggle matching gang DP
     for (let gang = 1; gang <= 4; gang++) {
       const cap = `button.${gang}`;
@@ -110,7 +127,10 @@ class wall_switch_4_gang_tuya extends TuyaSpecificClusterDevice {
     }
 
     // Apply settings -> TX on boot (heuristic soft)
-    await this._applySettingsToDevice(this.getSettings?.() || {}).catch(() => {});
+    // WHY(P3718): do not overwrite the Moes device's stored settings with Homey defaults at boot.
+    if (profile.id !== 'moes_sfl02_z4') {
+      await this._applySettingsToDevice(this.getSettings?.() || {}).catch(() => {});
+    }
   }
 
   async _setupGang(zclNode, gangName, dpOnOff) {
@@ -140,6 +160,16 @@ class wall_switch_4_gang_tuya extends TuyaSpecificClusterDevice {
         || (gang === 2 && subDeviceId === 'secondGang')
         || (gang === 3 && subDeviceId === 'thirdGang')
         || (gang === 4 && subDeviceId === 'fourthGang');
+      if (!mine && profile.id === 'moes_sfl02_z4' && !this.isSubDevice()) {
+        if (typeof this._triggerPhysicalFlow === 'function') {
+          this._triggerPhysicalFlow(gang, parsedValue ? 'on' : 'off', { path: 'ef00_dp' });
+        }
+        const cap = 'onoff.gang' + gang;
+        if (this.hasCapability(cap)) {
+          await this.safeSetCapabilityValue(cap, !!parsedValue).catch((e) => this.error(e));
+        }
+        return;
+      }
       if (!mine) {return;}
       if (typeof this._triggerPhysicalFlow === 'function') {
         this._triggerPhysicalFlow(gang, parsedValue ? 'on' : 'off', { path: 'ef00_dp' });

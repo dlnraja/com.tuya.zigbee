@@ -3619,6 +3619,24 @@
       "pid": "TS0601",
       "driverId": "curtain_motor_2",
       "note": "P3693 2026-12-24: promoted from provisional-couples.json (zhc sygonix.ts#L15 fd62d6d, Sygonix SY-6872860 battery tubular motor; DP1 state 0=open/1=stop/2=close, DP2 target pos, DP3 actual pos, DP5 motor direction, DP13 battery; hosted on curtain_motor_2 TS0601 continuation to save combos)."
+    },
+    {
+      "mfr": "_TZE200_khzbklyh",
+      "pid": "TS0601",
+      "driverId": "motion_sensor_switch",
+      "note": "P3718 forum #2381: HOBEIAN ZG-302ZL motion sensing switch, Z2M hobeian.ts + SmartThings Edge."
+    },
+    {
+      "mfr": "_TZE200_dq8bu0pt",
+      "pid": "TS0601",
+      "driverId": "wall_switch_4_gang_tuya",
+      "note": "P3718: Moes SFL02-Z-4 4-gang switch, Z2M moes.ts + Hubitat."
+    },
+    {
+      "mfr": "_TZE284_dq8bu0pt",
+      "pid": "TS0601",
+      "driverId": "wall_switch_4_gang_tuya",
+      "note": "P3718: Moes SFL02-Z-4 4-gang switch, Z2M moes.ts."
     }
   ]
 }
