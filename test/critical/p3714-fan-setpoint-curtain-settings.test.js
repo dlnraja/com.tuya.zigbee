@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * P3714 (forum #2385, diag 40dbe834-8f3a-482f-8a7f-1a715688f472):
+ * P3714 (forum #2385):
  * - wifi_fan reports DP2="normal" and DP16=64. Those are preset_mode and
  *   light brightness (tuya-local calibo_smart_ceiling_fan.yaml), not setpoints.
  *   ensureSetpointCapability must not add target_temperature on fan drivers.

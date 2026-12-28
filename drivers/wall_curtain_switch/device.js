@@ -168,10 +168,15 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
         new Promise((_resolve, reject) => {
           timer = safeSetTimeout(this, () => reject(new Error('cover settings deadline exceeded')), remaining);
           if (timer && typeof timer.unref === 'function') {timer.unref();}
+          if (!this._coverDeadlineTimers) {this._coverDeadlineTimers = new Set();}
+          this._coverDeadlineTimers.add(timer);
         }),
       ]);
     } finally {
-      if (timer) {safeClearTimeout(this, timer);}
+      if (timer) {
+        safeClearTimeout(this, timer);
+        if (this._coverDeadlineTimers) {this._coverDeadlineTimers.delete(timer);}
+      }
     }
   }
 
@@ -302,6 +307,11 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
       return;
     } finally {
       if (timer) {safeClearTimeout(this, timer);}
+      // Clear any inner write-deadline timers still armed on a hung write.
+      if (this._coverDeadlineTimers) {
+        for (const t of this._coverDeadlineTimers) {safeClearTimeout(this, t);}
+        this._coverDeadlineTimers.clear();
+      }
     }
   }
 

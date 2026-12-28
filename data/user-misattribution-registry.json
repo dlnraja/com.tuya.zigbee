@@ -6356,6 +6356,44 @@
       }
     },
     {
+      "id": "hobeian-zg302zl-khzbklyh-motion-switch",
+      "mfr": [
+        "_TZE200_khzbklyh",
+        "_tze200_khzbklyh",
+        "_TZE200_KHZBKLYH",
+        "_tze200_KHZBKLYH"
+      ],
+      "productId": [
+        "TS0601"
+      ],
+      "canonicalDriver": "motion_sensor_switch",
+      "forbiddenDrivers": [
+        "vibration_sensor",
+        "power_clamp_meter",
+        "motion_sensor",
+        "switch_3gang"
+      ],
+      "forbidMode": "couple",
+      "protocol": "tuya_ef00",
+      "notes": "P3718 forum #2381: HOBEIAN motion sensing switch. EP1 has no cluster 61184, so pair with motion_sensor_switch. Existing presence_sensor_radar devices keep their runtime fallback.",
+      "sources": [
+        "z2m-tuya.ts-ZG-302ZL",
+        "P2421",
+        "P3718",
+        "https://community.homey.app/t/140352/2381"
+      ],
+      "tracks": {
+        "master": {
+          "static": true,
+          "dynamic": true
+        },
+        "stable": {
+          "static": true,
+          "dynamic": false
+        }
+      }
+    },
+    {
       "id": "hobeian-zg102zm-vibration-contact",
       "mfr": [
         "_TZE200_jfw0a4aa",
