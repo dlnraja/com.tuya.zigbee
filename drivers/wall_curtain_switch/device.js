@@ -137,11 +137,32 @@ class WallCurtainSwitchDevice extends PhysicalButtonMixin(VirtualButtonMixin(Tuy
   }
 
   async onSettings({ oldSettings, newSettings, changedKeys }) {
+    // WHY(P3718 / forum #2385): zigbee-clusters starts its response timeout only after
+    // sendFrame completes. A queued or stalled send, or several sequential writes, could
+    // still keep Homey's settings save pending. Bound the whole save; pending writes
+    // continue in the background and their errors stay contained.
+    let timer = null;
     try {
-      return await this._onSettingsP3714({ oldSettings, newSettings, changedKeys });
+      const work = Promise.resolve().then(() => this._onSettingsP3714({ oldSettings, newSettings, changedKeys }));
+      work.catch(() => { /* handled below or logged after deadline */ });
+      const deadline = new Promise((resolve) => {
+        timer = safeSetTimeout(this, () => {
+          this.log('[WallCurtain] settings write still pending; saved locally');
+          resolve();
+        }, 10000);
+      });
+      return await Promise.race([work, deadline]);
     } catch (err) {
       this.log(`[WallCurtain] settings change kept locally: ${err && err.message}`);
       return;
+    } finally {
+      if (timer) {
+        if (this.homey && typeof this.homey.clearTimeout === 'function') {
+          try { this.homey.clearTimeout(timer); } catch (_e) { /* device destroyed */ }
+        } else {
+          require('../../lib/utils/nativeTimer').nativeClearTimeout(timer);
+        }
+      }
     }
   }
 

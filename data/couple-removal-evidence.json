@@ -1686,6 +1686,78 @@
         "git_history": "bulk import onto button_wireless_2",
         "sibling_pids": "_TZ3000_qaa59zqd|TS0002 only attested"
       }
+    },
+    {
+      "couple": "_TZE200_khzbklyh|TS0601",
+      "driver": "presence_sensor_radar",
+      "pr": "P3718",
+      "verdict": "Moved from presence_sensor_radar to motion_sensor_switch (forum #2381). HOBEIAN motion sensing switch; the reported device advertises EP1 [0,3,4,5,6,10,32,1280] without 61184, which presence_sensor_radar requires. Radar runtime fallback retained for existing devices.",
+      "sources": {
+        "z2m": "z2m:ZG-302ZL; zhc:ZG-302ZL; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/hobeian.ts ; https://www.zigbee2mqtt.io/devices/ZG-302ZL.html (Motion sensing switch)",
+        "zha": "not listed for TS0601",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "No Hubitat entry found; independent confirmation from SmartThings Edge https://github.com/wonjj6768/smartthings-zigbee-edge-drivers/blob/a02fefeaa8879664361db6e4925ebd758be88698/source/src/contracts/families/ef00/presence/switch.lua (ZG-302ZL Motion sensing switch)",
+        "johan": "not listed for TS0601",
+        "forum": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2381 (Marcos_Babalawo interview: TS0601, EP1 input 0,3,4,5,6,10,32,1280, output 25; on/off works, presence does not)",
+        "diags": "no diag report",
+        "git_history": "61d39d70cf fix(motion-switch,wifi-pair): P3711 HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh) ZCL IAS/OnOff & P3712 Wi-Fi list_devices Next button (#2381, #2382) | 3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
+        "sibling_pids": "_TZE200_khzbklyh|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE200_dq8bu0pt|TS0601",
+      "driver": "curtain_motor",
+      "pr": "P3718",
+      "verdict": "Moved from curtain_motor to wall_switch_4_gang_tuya. Moes SFL02-Z-4 is a 4-gang Star Feather smart switch; relay states are DP24-27, while DP1-4 are scene actions.",
+      "sources": {
+        "z2m": "z2m:SFL02-Z-4; zhc:SFL02-Z-4; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts ; https://www.zigbee2mqtt.io/devices/SFL02-Z-4.html",
+        "zha": "not listed for TS0601; community ZHA quirk https://github.com/hristomirchev/zha-custom-quirks/blob/107502a72447779c9f050ab25efb91bf230b842f/moes/star-feather.py (4-gang, EP1 0,4,5,EF00)",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "https://github.com/velkovb/hubitat-drivers/blob/04e0038210172d7da5e3d9eb8a5cbc1cc3bb0e61/drivers/moes/star-feather/moes-star-feather.groovy (4 gangs, DP24-27)",
+        "johan": "not listed for TS0601; https://github.com/JohanBendz/com.tuya.zigbee/issues/1297 (shikilee, TS0601)",
+        "forum": "No forum report; upstream weekly watch flagged the curtain classification",
+        "diags": "no diag report",
+        "git_history": "3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
+        "sibling_pids": "_TZE200_dq8bu0pt|TS0601"
+      }
+    },
+    {
+      "couple": "_TZE204_dq8bu0pt|TS0601",
+      "driver": "curtain_motor",
+      "pr": "P3718",
+      "verdict": "Moved from curtain_motor to wall_switch_4_gang_tuya. Moes SFL02-Z-4 is a 4-gang Star Feather smart switch; relay states are DP24-27, while DP1-4 are scene actions. Existing _TZE204 family variant; not independently listed upstream, moved with the same suffix family (unconfirmed variant).",
+      "sources": {
+        "z2m": "Not listed for this _TZE204 variant; same suffix family: z2m:SFL02-Z-4; zhc:SFL02-Z-4; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts ; https://www.zigbee2mqtt.io/devices/SFL02-Z-4.html",
+        "zha": "Not listed for this _TZE204 variant",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "Not listed for this _TZE204 variant",
+        "johan": "Not listed for this _TZE204 variant",
+        "forum": "No forum report; upstream weekly watch flagged the curtain classification",
+        "diags": "no diag report",
+        "git_history": "3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
+        "sibling_pids": "none in kb"
+      }
+    },
+    {
+      "couple": "_TZE284_dq8bu0pt|TS0601",
+      "driver": "curtain_motor",
+      "pr": "P3718",
+      "verdict": "Moved from curtain_motor to wall_switch_4_gang_tuya. Moes SFL02-Z-4 is a 4-gang Star Feather smart switch; relay states are DP24-27, while DP1-4 are scene actions.",
+      "sources": {
+        "z2m": "z2m:SFL02-Z-4; zhc:SFL02-Z-4; https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/moes.ts ; https://www.zigbee2mqtt.io/devices/SFL02-Z-4.html",
+        "zha": "not listed for TS0601; community ZHA quirk https://github.com/hristomirchev/zha-custom-quirks/blob/107502a72447779c9f050ab25efb91bf230b842f/moes/star-feather.py (4-gang, EP1 0,4,5,EF00)",
+        "deconz": "not listed for TS0601",
+        "blakadder": "not in scripts/sync/data/blakadder.json",
+        "hubitat": "https://github.com/velkovb/hubitat-drivers/blob/04e0038210172d7da5e3d9eb8a5cbc1cc3bb0e61/drivers/moes/star-feather/moes-star-feather.groovy (4 gangs, DP24-27)",
+        "johan": "not listed for TS0601; https://github.com/JohanBendz/com.tuya.zigbee/issues/1297 (shikilee, TS0601)",
+        "forum": "No forum report; upstream weekly watch flagged the curtain classification",
+        "diags": "no diag report",
+        "git_history": "3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
+        "sibling_pids": "_TZE200_dq8bu0pt|TS0601"
+      }
     }
   ]
 }

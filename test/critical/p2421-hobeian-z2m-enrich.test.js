@@ -68,7 +68,11 @@ function testComposeLocks() {
   const pm = presence.zigbee.manufacturerName.map((m) => String(m).toLowerCase());
   assert.ok(pm.some((m) => m.includes('vuqzj1ej')), 'presence must lock vuqzj1ej');
   assert.ok(pm.some((m) => m.includes('kccdzaeo')), 'presence must lock kccdzaeo');
-  assert.ok(pm.some((m) => m.includes('khzbklyh')), 'presence must lock khzbklyh');
+  const motionSwitch = JSON.parse(fs.readFileSync(
+    path.join(__dirname, '../../drivers/motion_sensor_switch/driver.compose.json'), 'utf8'));
+  // P3718: moved to motion_sensor_switch; runtime radar fallback remains for existing devices.
+  assert.ok(motionSwitch.zigbee.manufacturerName.map((m) => String(m).toLowerCase()).includes('_tze200_khzbklyh'), 'motion switch must lock khzbklyh');
+  assert.ok(!pm.some((m) => m.includes('khzbklyh')), 'presence must not also pair khzbklyh');
 
   const cm = climate.zigbee.manufacturerName.map((m) => String(m).toLowerCase());
   assert.ok(!cm.some((m) => m.includes('vuqzj1ej')), 'climate must not own vuqzj1ej');

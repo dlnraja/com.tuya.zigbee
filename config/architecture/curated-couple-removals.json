@@ -1096,6 +1096,36 @@
       ],
       "why": "P3691 (2026-12-25): Moes ZM-104B-M 2-gang switch module (TS0002, Z2M tuya.ts + SmartThings Edge) is a 2-gang mains relay switch, not a 2-button wireless remote. Moved from button_wireless_2 to switch_2gang.",
       "source": "Z2M tuya.ts TS0002_basic + SmartThings Edge TS0002/_TZ3000_qaa59zqd"
+    },
+    {
+      "driver": "presence_sensor_radar",
+      "mfr": [
+        "_tze200_khzbklyh",
+        "_TZE200_khzbklyh",
+        "_TZE200_KHZBKLYH",
+        "_tze200_KHZBKLYH"
+      ],
+      "why": "P3718 (forum #2381): HOBEIAN motion sensing switch moved from presence_sensor_radar to motion_sensor_switch; device has no cluster 61184.",
+      "source": "https://community.homey.app/t/140352/2381 + Z2M hobeian.ts ZG-302ZL + SmartThings Edge"
+    },
+    {
+      "driver": "curtain_motor",
+      "mfr": [
+        "_TZE200_dq8bu0pt",
+        "_tze200_dq8bu0pt",
+        "_TZE204_dq8bu0pt",
+        "_tze204_dq8bu0pt",
+        "_TZE284_dq8bu0pt",
+        "_tze284_dq8bu0pt",
+        "_TZE200_DQ8BU0PT",
+        "_TZE204_DQ8BU0PT",
+        "_TZE284_DQ8BU0PT",
+        "_tze200_DQ8BU0PT",
+        "_tze204_DQ8BU0PT",
+        "_tze284_DQ8BU0PT"
+      ],
+      "why": "P3718: Moes SFL02-Z-4 is a 4-gang Star Feather switch, not a curtain motor. Moved from curtain_motor to wall_switch_4_gang_tuya.",
+      "source": "Z2M moes.ts SFL02-Z-4 + Hubitat velkovb/hubitat-drivers + ZHA custom quirk"
     }
   ]
 }
