@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08T13:03:21.252Z",
- "count": 4394,
+ "generated": "2026-12-28T12:29:04.405Z",
+ "count": 4410,
  "reference": {
   "_TZE200_qpn5q17m": {
    "driverId": "air_purifier",
@@ -9347,7 +9347,7 @@
    "source": "compose-exclusive"
   },
   "_TZE204_1wnh8bqp": {
-   "driverId": "button_wireless_2",
+   "driverId": "climate_sensor",
    "modelIds": [
     "A7Z",
     "CK-BL702-SWP-01(7020)",
@@ -9451,20 +9451,21 @@
    "productPage": null,
    "imageCandidates": [],
    "batteries": [
+    "AAA",
     "CR2032",
     "CR2450"
    ],
-   "batteryTypical": "CR2032",
+   "batteryTypical": "AAA",
    "energy": {
     "nominalW": null,
     "standbyW": null
    },
-   "deviceClass": "button",
+   "deviceClass": "sensor",
    "capabilities": null,
-   "source": "p2613-remote-couple-prune|auto-sync"
+   "source": "compose-exclusive"
   },
   "_TZE284_1wnh8bqp": {
-   "driverId": "button_wireless_2",
+   "driverId": "climate_sensor",
    "modelIds": [
     "A7Z",
     "CK-BL702-SWP-01(7020)",
@@ -9568,17 +9569,18 @@
    "productPage": null,
    "imageCandidates": [],
    "batteries": [
+    "AAA",
     "CR2032",
     "CR2450"
    ],
-   "batteryTypical": "CR2032",
+   "batteryTypical": "AAA",
    "energy": {
     "nominalW": null,
     "standbyW": null
    },
-   "deviceClass": "button",
+   "deviceClass": "sensor",
    "capabilities": null,
-   "source": "p2613-remote-couple-prune|auto-sync"
+   "source": "compose-exclusive"
   },
   "_TZ3000_p6ju8myv": {
    "driverId": "button_wireless_2",
@@ -16413,7 +16415,7 @@
    "source": "p2613-remote-couple-prune|auto-sync"
   },
   "_TZ3000_qaa59zqd": {
-   "driverId": "button_wireless_2",
+   "driverId": "switch_2gang",
    "modelIds": [
     "A7Z",
     "CK-BL702-SWP-01(7020)",
@@ -16516,18 +16518,15 @@
    "description": null,
    "productPage": null,
    "imageCandidates": [],
-   "batteries": [
-    "CR2032",
-    "CR2450"
-   ],
-   "batteryTypical": "CR2032",
+   "batteries": [],
+   "batteryTypical": null,
    "energy": {
-    "nominalW": null,
-    "standbyW": null
+    "nominalW": 4,
+    "standbyW": 0.5
    },
-   "deviceClass": "button",
+   "deviceClass": "socket",
    "capabilities": null,
-   "source": "p2613-remote-couple-prune|auto-sync"
+   "source": "compose-exclusive"
   },
   "_TZ3000_qcgw8qfa": {
    "driverId": "button_wireless_2",
@@ -72665,7 +72664,7 @@
    "source": "p2613-remote-couple-prune|compose-exclusive"
   },
   "_TZ3290_7v1k4vufotpowp9z": {
-   "driverId": "ir_blaster",
+   "driverId": "ir_blaster_zs06",
    "modelIds": [
     "TS0002",
     "TS0601",
@@ -72687,10 +72686,7 @@
     "CR2032"
    ],
    "batteryTypical": "CR2450",
-   "energy": {
-    "nominalW": 2,
-    "standbyW": 0.3
-   },
+   "energy": null,
    "deviceClass": "remote",
    "capabilities": null,
    "source": "compose-exclusive",
@@ -74815,7 +74811,7 @@
    "source": "auto-sync"
   },
   "_TZ3290_gnl5a6a5xvql7c2a": {
-   "driverId": "ir_blaster",
+   "driverId": "ir_blaster_zs06",
    "modelIds": [
     "TS0601",
     "TS1201"
@@ -74832,13 +74828,10 @@
     "CR2032"
    ],
    "batteryTypical": "CR2450",
-   "energy": {
-    "nominalW": 2,
-    "standbyW": 0.3
-   },
+   "energy": null,
    "deviceClass": "remote",
    "capabilities": null,
-   "source": "auto-sync"
+   "source": "compose-exclusive"
   },
   "_TZ3290_gnlsafc7": {
    "driverId": "ir_blaster",
@@ -74997,7 +74990,7 @@
    "source": "auto-sync"
   },
   "_TZ3290_nba3knpsarkawgnt": {
-   "driverId": "ir_blaster",
+   "driverId": "ir_blaster_zs06",
    "modelIds": [
     "TS0601",
     "TS1201"
@@ -75014,13 +75007,10 @@
     "CR2032"
    ],
    "batteryTypical": "CR2450",
-   "energy": {
-    "nominalW": 2,
-    "standbyW": 0.3
-   },
+   "energy": null,
    "deviceClass": "remote",
    "capabilities": null,
-   "source": "auto-sync"
+   "source": "compose-exclusive"
   },
   "_TZ3290_nkpxapoz": {
    "driverId": "ir_blaster",
@@ -75382,7 +75372,7 @@
    "source": "compose-exclusive"
   },
   "_TZ3290_acv1iuslxi3shaaj": {
-   "driverId": "ir_blaster",
+   "driverId": "ir_blaster_zs06",
    "modelIds": [
     "TS0601"
    ],
@@ -75398,10 +75388,7 @@
     "CR2032"
    ],
    "batteryTypical": "CR2450",
-   "energy": {
-    "nominalW": 2,
-    "standbyW": 0.3
-   },
+   "energy": null,
    "deviceClass": "remote",
    "capabilities": null,
    "source": "compose-exclusive"
@@ -184218,6 +184205,29 @@
    "capabilities": null,
    "source": null
   },
+  "_TZE284_fziifcxj": {
+   "driverId": "appartme_aprm04005",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [
+    "AA",
+    "AA"
+   ],
+   "batteryTypical": "AA",
+   "energy": {
+    "nominalW": 1200,
+    "standbyW": 1
+   },
+   "deviceClass": "thermostat",
+   "capabilities": null,
+   "source": null
+  },
   "_TZ3210_cmnwaylf": {
    "driverId": "bulb_dimmable",
    "modelIds": null,
@@ -184238,8 +184248,111 @@
    "capabilities": null,
    "source": null
   },
+  "_TZ3210_gbyhz34u": {
+   "driverId": "bulb_rgbw",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 12,
+    "standbyW": 0.4
+   },
+   "deviceClass": "light",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZ3210_xnhyqaot": {
+   "driverId": "bulb_rgbw",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 12,
+    "standbyW": 0.4
+   },
+   "deviceClass": "light",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZ3210_6lan5i2r": {
+   "driverId": "bulb_tunable_white",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 10,
+    "standbyW": 0.3
+   },
+   "deviceClass": "light",
+   "capabilities": null,
+   "source": null
+  },
   "_TZE284_xc7dve2g": {
    "driverId": "button_emergency_sos",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [
+    "CR2032",
+    "CR2450"
+   ],
+   "batteryTypical": "CR2032",
+   "energy": {
+    "nominalW": null,
+    "standbyW": null
+   },
+   "deviceClass": "button",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZ3000_rsqqkdxv": {
+   "driverId": "button_wireless_1",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [
+    "CR2450",
+    "CR2032"
+   ],
+   "batteryTypical": "CR2450",
+   "energy": null,
+   "deviceClass": "button",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZ3000_mmgw5laj": {
+   "driverId": "button_wireless_2",
    "modelIds": null,
    "vendor": null,
    "model": null,
@@ -184645,6 +184758,52 @@
    "capabilities": null,
    "source": null
   },
+  "_TZ3000_sok8bqck": {
+   "driverId": "contact_sensor",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [
+    "CR2032",
+    "CR1632",
+    "AAA"
+   ],
+   "batteryTypical": "CR2032",
+   "energy": {
+    "nominalW": null,
+    "standbyW": null
+   },
+   "deviceClass": "sensor",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZE2841000000_r3szw0xr": {
+   "driverId": "curtain_motor",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [
+    "OTHER"
+   ],
+   "batteryTypical": "OTHER",
+   "energy": {
+    "nominalW": 8,
+    "standbyW": 0.8
+   },
+   "deviceClass": "windowcoverings",
+   "capabilities": null,
+   "source": null
+  },
   "_TZE204_7eue9vhc": {
    "driverId": "curtain_motor",
    "modelIds": null,
@@ -184775,6 +184934,25 @@
    "source": null
   },
   "_TZE284_q9xty0ad": {
+   "driverId": "curtain_motor_2",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [
+    "OTHER"
+   ],
+   "batteryTypical": "OTHER",
+   "energy": null,
+   "deviceClass": "windowcoverings",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZE284_hva0ao7p": {
    "driverId": "curtain_motor_2",
    "modelIds": null,
    "vendor": null,
@@ -185273,6 +185451,26 @@
    "capabilities": null,
    "source": null
   },
+  "_TZE20C1000000_9segdjw4": {
+   "driverId": "energy_meter_3ch_bidirectional",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 5,
+    "standbyW": 0.5
+   },
+   "deviceClass": "socket",
+   "capabilities": null,
+   "source": null
+  },
   "_TZE284_73llxjvf": {
    "driverId": "energy_meter_3phase",
    "modelIds": null,
@@ -185294,6 +185492,26 @@
    "source": null
   },
   "_TZE284_hkdl5fmv": {
+   "driverId": "energy_meter_din",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 5,
+    "standbyW": 0.5
+   },
+   "deviceClass": "socket",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZE204_lnsk1ead": {
    "driverId": "energy_meter_din",
    "modelIds": null,
    "vendor": null,
@@ -186032,6 +186250,28 @@
    "capabilities": null,
    "source": null
   },
+  "_TZD200_sjjp9bti": {
+   "driverId": "pir_mmwave_sensor",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [
+    "CR2450"
+   ],
+   "batteryTypical": "CR2450",
+   "energy": {
+    "nominalW": 0,
+    "standbyW": 0
+   },
+   "deviceClass": "sensor",
+   "capabilities": null,
+   "source": null
+  },
   "_TZ3250_int1a7ht": {
    "driverId": "pir_sensor_2",
    "modelIds": null,
@@ -186374,6 +186614,68 @@
    "energy": {
     "nominalW": null,
     "standbyW": null
+   },
+   "deviceClass": "sensor",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZD200_gfng0whq": {
+   "driverId": "presence_sensor_radar",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [
+    "Li-ion"
+   ],
+   "batteryTypical": "Li-ion",
+   "energy": {
+    "nominalW": null,
+    "standbyW": null
+   },
+   "deviceClass": "sensor",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZD200_sjq0qok6": {
+   "driverId": "presence_sensor_radar_zg205za",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 0,
+    "standbyW": 0
+   },
+   "deviceClass": "sensor",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZD200_1a9lu9iy": {
+   "driverId": "presence_sensor_radar_zg205za",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 0,
+    "standbyW": 0
    },
    "deviceClass": "sensor",
    "capabilities": null,
@@ -187437,6 +187739,26 @@
    "capabilities": null,
    "source": null
   },
+  "_TZE28C1000000_1co7rppm": {
+   "driverId": "switch_dimmer_1gang",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 9,
+    "standbyW": 0.3
+   },
+   "deviceClass": "light",
+   "capabilities": null,
+   "source": null
+  },
   "_TZE28C1000000_gxbdnfrh": {
    "driverId": "switch_wall_6gang",
    "modelIds": null,
@@ -187909,29 +188231,6 @@
    "capabilities": null,
    "source": null
   },
-  "_TZE284_fziifcxj": {
-   "driverId": "universal_zigbee",
-   "modelIds": null,
-   "vendor": null,
-   "model": null,
-   "title": null,
-   "category": null,
-   "description": null,
-   "productPage": null,
-   "imageCandidates": [],
-   "batteries": [
-    "CR2032",
-    "AAA",
-    "AA",
-    "CR2",
-    "CR123A"
-   ],
-   "batteryTypical": "CR2032",
-   "energy": null,
-   "deviceClass": "other",
-   "capabilities": null,
-   "source": null
-  },
   "_TZ3210_lqb7lcq9": {
    "driverId": "usb_outlet_advanced",
    "modelIds": null,
@@ -188074,6 +188373,26 @@
     "CR2032"
    ],
    "batteryTypical": "CR2032",
+   "energy": {
+    "nominalW": 5,
+    "standbyW": 0.5
+   },
+   "deviceClass": "socket",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZ3218_sfjr4fnz": {
+   "driverId": "wall_switch_1gang_1way",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
    "energy": {
     "nominalW": 5,
     "standbyW": 0.5
