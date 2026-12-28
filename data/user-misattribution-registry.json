@@ -6305,10 +6305,6 @@
     {
       "id": "hobeian-zg302zl-sensing-switch",
       "mfr": [
-        "_TZE200_khzbklyh",
-        "_tze200_khzbklyh",
-        "_TZE200_KHZBKLYH",
-        "_tze200_KHZBKLYH",
         "_TZE200_df04ghrb",
         "_tze200_df04ghrb",
         "_TZE200_DF04GHRB",
@@ -6343,7 +6339,7 @@
       ],
       "forbidMode": "couple",
       "protocol": "tuya_ef00",
-      "notes": "Z2M ZG-302ZL motion sensing switch: DP101 presence, DP1-3 switches. Not vibration/clamp.",
+      "notes": "Z2M ZG-302ZL motion sensing switch: DP101 presence, DP1-3 switches. Not vibration/clamp. P3718: _TZE200_khzbklyh split out to motion_sensor_switch (ZCL IAS/OnOff variant, no 61184).",
       "sources": [
         "z2m-tuya.ts-ZG-302ZL",
         "P2421"
@@ -9559,6 +9555,34 @@
       "forbidMode": "couple",
       "protocol": "tuya_ef00",
       "notes": "GH#632 TRV602Z. Z2M/zhc tuya.ts#L12037. climate_sensor was the wrong class and compaction dropped the couple. Do not cross-product onto _TZE200_ltwbm23f."
+    },
+    {
+      "id": "hobeian-zg302zm-1ch-zcl-motion-switch",
+      "mfr": [
+        "_TZE200_KHZBKLYH",
+        "_TZE200_khzbklyh",
+        "_tze200_KHZBKLYH",
+        "_tze200_khzbklyh"
+      ],
+      "productId": [
+        "TS0601"
+      ],
+      "canonicalDriver": "motion_sensor_switch",
+      "forbiddenDrivers": [
+        "presence_sensor_radar",
+        "vibration_sensor",
+        "power_clamp_meter",
+        "motion_sensor",
+        "switch_3gang"
+      ],
+      "forbidMode": "couple",
+      "protocol": "zcl_ias_onoff",
+      "notes": "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented.",
+      "sources": [
+        "forum-140352-2381",
+        "z2m-hobeian.ts-ZG-302ZL",
+        "P3718"
+      ]
     }
   ],
   "entries": {

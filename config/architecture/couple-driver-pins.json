@@ -1069,6 +1069,19 @@
       "pid": "TS0601",
       "source": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/eb77ec10e6d931d277908ade895c93e955a06ccf/src/devices/neo.ts#L145-L256 (NAS-WV03B / NAS-WV05B2 / NAS-WV05B2-L / Nous L14 / NAS-WV03B2) + https://community.homey.app/t/140352/2268 (seikossss, _TZE284_z7a2jmyy interview: EF00 on EP1, end device)",
       "regression": "P3037 2026-10-25: the NEO sprinkler family sat on climate_sensor (no valve, no DP map) and paired as a dead tile; one driver per couple, water_valve_smart has the per-mfr NEO DP profile."
+    },
+    {
+      "id": "p3718-hobeian-zg302zm-1ch",
+      "mfr": [
+        "_TZE200_khzbklyh",
+        "_tze200_khzbklyh",
+        "_TZE200_KHZBKLYH",
+        "_tze200_KHZBKLYH"
+      ],
+      "driver": "motion_sensor_switch",
+      "pid": "TS0601",
+      "source": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2381 (interview EP1 in [0,3,4,5,6,10,32,1280], no 61184) + zhc hobeian.ts ZG-302ZL DP101 presence",
+      "regression": "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented."
     }
   ]
 }

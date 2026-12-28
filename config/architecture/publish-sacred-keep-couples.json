@@ -3619,6 +3619,12 @@
       "pid": "TS0601",
       "driverId": "curtain_motor_2",
       "note": "P3693 2026-12-24: promoted from provisional-couples.json (zhc sygonix.ts#L15 fd62d6d, Sygonix SY-6872860 battery tubular motor; DP1 state 0=open/1=stop/2=close, DP2 target pos, DP3 actual pos, DP5 motor direction, DP13 battery; hosted on curtain_motor_2 TS0601 continuation to save combos)."
+    },
+    {
+      "mfr": "_TZE200_khzbklyh",
+      "pid": "TS0601",
+      "driverId": "motion_sensor_switch",
+      "note": "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented."
     }
   ]
 }
