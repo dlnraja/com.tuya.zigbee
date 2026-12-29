@@ -3,12 +3,12 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "022fefa841",
+    "sha": "88cf1cc753",
     "by": "github-actions[bot]",
-    "at": "2026-12-29T15:57:22.000Z",
-    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
+    "at": "2026-12-29T20:31:50.000Z",
+    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
    },
-   "workflows_seen": 67,
+   "workflows_seen": 65,
    "in_progress": 2,
    "red": [
     {
@@ -25,32 +25,32 @@
    ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 9,
-    "non_automation": [
-     {
-      "sha": "c598ce4bfa",
-      "by": "github-actions[bot]",
-      "at": "2026-12-29T13:46:15.000Z",
-      "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
-     }
-    ],
+    "noise_automation_commits": 5,
+    "non_automation": [],
     "fresh_2h": false
    }
   },
   "stable-v5": {
    "tip": {
-    "sha": "8fca1119ff",
-    "by": "github-actions[bot]",
-    "at": "2026-12-29T13:31:01.000Z",
-    "subject": "chore(P3363): changelog and store-text coherence [auto:store-text-coherence] [skip ci]"
+    "sha": "45a9851687",
+    "by": "dlnraja",
+    "at": "2026-12-29T16:14:18.000Z",
+    "subject": "fix(wifi): stop reconnect loop for idle local Tuya devices"
    },
    "workflows_seen": 13,
    "in_progress": 0,
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
-    "non_automation": [],
+    "noise_automation_commits": 0,
+    "non_automation": [
+     {
+      "sha": "45a9851687",
+      "by": "dlnraja",
+      "at": "2026-12-29T16:14:18.000Z",
+      "subject": "fix(wifi): stop reconnect loop for idle local Tuya devices"
+     }
+    ],
     "fresh_2h": false
    }
   },
@@ -66,7 +66,7 @@
    "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 1,
+    "noise_automation_commits": 0,
     "non_automation": [],
     "fresh_2h": false
    }
@@ -75,6 +75,46 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 52600185876,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-29T19:48:39.000Z"
+   },
+   {
+    "run_id": 52600181607,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-29T19:48:37.000Z"
+   },
+   {
+    "run_id": 52592134496,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-29T19:03:14.000Z"
+   },
+   {
+    "run_id": 52592134436,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-29T19:03:14.000Z"
+   },
    {
     "run_id": 52543632948,
     "workflow": "?? Auto-Fix + Publish Pipeline",
@@ -274,52 +314,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-28T23:03:27.000Z"
-   },
-   {
-    "run_id": 52404512965,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-28T23:02:30.000Z"
-   },
-   {
-    "run_id": 52404512902,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-28T23:02:30.000Z"
-   },
-   {
-    "run_id": 52404301571,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-28T23:01:09.000Z"
-   },
-   {
-    "run_id": 52404301539,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "cancelled",
-    "at": "2026-12-28T23:01:09.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 11,
-   "auto_publish_success_24h": 10,
-   "other_master_publish_runs_24h": 10,
+   "auto_publish_runs_24h": 10,
+   "auto_publish_success_24h": 9,
+   "other_master_publish_runs_24h": 9,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -328,52 +328,32 @@
   }
  },
  "github": {
-  "since": "2026-12-29T13:48:30.068Z",
+  "since": "2026-12-29T19:00:01.960Z",
   "open_prs": [],
-  "changed_issues": [
-   {
-    "number": 850,
-    "pr": false,
-    "new": false,
-    "state": "open",
-    "by": "gorper",
-    "title": "Bug report - [ TS601 do not report properly]",
-    "comments": 14
-   }
-  ],
-  "new_comments": [
-   {
-    "number": 850,
-    "by": "gorper",
-    "own": false,
-    "at": "2026-12-29T15:35:50.000Z",
-    "mfrs": [],
-    "pids": [
-     "TS601"
-    ]
-   }
-  ]
+  "changed_issues": [],
+  "new_comments": []
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2395,
-  "last_posted_at": "2026-12-29T08:48:49.411Z",
+  "highest_post": 2396,
+  "last_posted_at": "2026-12-29T20:51:03.644Z",
   "prev_highest": 2395,
-  "new_since_prev": [],
-  "recent": [
+  "new_since_prev": [
    {
-    "n": 2388,
+    "n": 2396,
     "by": "Seba",
-    "at": "2026-12-28T12:13:11.639Z",
-    "reply_to": 2385,
+    "at": "2026-12-29T20:51:03.644Z",
+    "reply_to": 2394,
     "mfrs": [],
     "pids": [],
     "models": [],
-    "images": 0,
+    "images": 2,
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
-   },
+   }
+  ],
+  "recent": [
    {
     "n": 2389,
     "by": "Seba",
@@ -479,9 +459,22 @@
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2396,
+    "by": "Seba",
+    "at": "2026-12-29T20:51:03.644Z",
+    "reply_to": 2394,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 2,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-29T19:00:01.960Z"
+  "checked_before": "2026-12-29T20:54:08.240Z"
  },
  "athom": {
   "available": true,
@@ -537,13 +530,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-29T19:00:01.960Z",
+ "generated_at": "2026-12-29T20:54:08.240Z",
  "source": {
-  "run_id": "52591322654",
+  "run_id": "52611418289",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "022fefa841",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52591322654",
+  "workflow_sha": "88cf1cc753",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52611418289",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -551,5 +544,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "32e9fcf5b105"
+ "content_hash": "25a185c09a93"
 }
