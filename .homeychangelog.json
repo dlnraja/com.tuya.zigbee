@@ -236,8 +236,8 @@
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
   },
   "5.12.671": {
-    "en": "Fixed: energy meters: fallback to public Athom API in assert-athom-final and master breaker when private /bui... (P3724).",
-    "fr": "Corrigé : compteurs d'énergie : fallback to public Athom API in assert-athom-final and master breaker when private /bui... (P3724)."
+    "en": "Fixed: energy meters: fallback to public Athom API in assert-athom-final and master breaker when private /bui....",
+    "fr": "Corrigé : compteurs d'énergie : fallback to public Athom API in assert-athom-final and master breaker when private /bui...."
   },
   "5.12.670": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
@@ -245,7 +245,7 @@
   },
   "5.12.669": {
     "en": "Fixed: lights and dimmers & climate sensors, general reliability (ZG-204ZV) and Wi-Fi devices & pairing and device recognition (TS130F). Plus 1 other change in the app core.",
-    "fr": "Corrigé : éclairages et variateurs & capteurs d'ambiance, fiabilité générale (ZG-204ZV) et appareils Wi-Fi & appairage et reconnaissance des appareils (TS130F). Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : éclairages et variateurs & capteurs d'ambiance, fiabilité générale (ZG-204ZV) et appareils Wi-Fi & appairage et reconnaissance des appareils (TS130F). Et 1 autre changement dans le coeur de l'app."
   },
   "5.12.668": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
@@ -253,7 +253,7 @@
   },
   "5.12.667": {
     "en": "Fixed: wall switches, motion sensors and curtains and blinds & device settings. Plus 1 other change in the app core.",
-    "fr": "Corrigé : interrupteurs, détecteurs de mouvement et rideaux et volets & réglages des appareils. Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : interrupteurs, détecteurs de mouvement et rideaux et volets & réglages des appareils. Et 1 autre changement dans le coeur de l'app."
   },
   "5.12.666": {
     "en": "New: curtains and blinds (TS0601). Behind the scenes: tests and publishing checks.",
@@ -268,16 +268,16 @@
     "fr": "Modifié : keep documentation-only PID notes out of compiled manifest."
   },
   "5.12.663": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Reliability: 1 small fix in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Fiabilité : 1 petite correction dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "5.12.662": {
-    "en": "Fixed: Wi-Fi devices: fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices (P3710, #2384).",
-    "fr": "Corrigé : appareils Wi-Fi : fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices (P3710, #2384)."
+    "en": "Fixed: Wi-Fi devices: fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices.",
+    "fr": "Corrigé : appareils Wi-Fi : fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices."
   },
   "5.12.661": {
     "en": "Changed: drain mocha-flaky-retry stdout via exitCode and raise GC-heavy p3275/p3702 timeouts.",
-    "fr": "Modifié : drain mocha-flaky-retry stdout via exitCode and raise GC-heavy p3275/p3702 timeouts."
+    "fr": "Modifié : drain mocha-flaky-retry stdout via exitCode et raise GC-heavy p3275/p3702 timeouts."
   },
   "5.12.660": {
     "en": "Changed: bespoke Tuya Unified Stable store artwork, shield icon, and 100% aligned driver icons.",
@@ -292,20 +292,20 @@
     "fr": "Corrigé : prises connectées & capteurs d'ambiance (TS0002)."
   },
   "5.12.657": {
-    "en": "Fixed: motion sensors: map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos... (P3688).",
-    "fr": "Corrigé : détecteurs de mouvement : map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos... (P3688)."
+    "en": "Fixed: motion sensors: map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos....",
+    "fr": "Corrigé : détecteurs de mouvement : map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos...."
   },
   "5.12.656": {
     "en": "Changed: preserve window.Homey global and add 5s ready fallback.",
     "fr": "Modifié : preserve window.Homey global and add 5s ready fallback."
   },
   "5.12.655": {
-    "en": "Fixed: sirens: allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850).",
-    "fr": "Corrigé : sirènes : allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850)."
+    "en": "Fixed: sirens: allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings.",
+    "fr": "Corrigé : sirènes : allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings."
   },
   "5.12.654": {
-    "en": "Fixed: memory and timers: remove globalThis.setTimeout fallback in TuyaZigBeeLightDevice using wait (P3682c).",
-    "fr": "Corrigé : mémoire et minuteries : remove globalThis.setTimeout fallback in TuyaZigBeeLightDevice using wait (P3682c)."
+    "en": "Fixed: memory and timers: remove globalThis.setTimeout fallback in TuyaZigBeeLightDevice using wait.",
+    "fr": "Corrigé : mémoire et minuteries : remove globalThis.setTimeout fallback in TuyaZigBeeLightDevice using wait."
   },
   "5.12.653": {
     "en": "Changed: route alarm_contact/alarm_water through setCapabilityValue overrides.",
@@ -328,8 +328,8 @@
     "fr": "Corrigé : détecteurs de sécurité & appairage et reconnaissance des appareils."
   },
   "5.12.648": {
-    "en": "Maintenance build: same devices and behaviour as the previous version (publishing and test tooling only).",
-    "fr": "Version de maintenance : mêmes appareils et même comportement que la précédente (outils de publication et de test uniquement)."
+    "en": "Fixed: climate sensors & battery reporting. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
+    "fr": "Corrigé : capteurs d'ambiance & niveau de batterie. Et 1 autre changement dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "5.12.647": {
     "en": "Changed: stop unsolicited GlobalTimeSyncEngine TX on clockless sleepy devices.",
