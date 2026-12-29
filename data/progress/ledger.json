@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T20:15:06.785Z",
+ "updated": "2026-12-29T22:58:54.701Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -12234,6 +12234,16 @@
     "_tz3000_qaaysllp|TS0201"
    ]
   },
+  "diag:49295e98e27433af": {
+   "status": "pending",
+   "date": "2026-12-29",
+   "hash": "6c287dacc4f75610",
+   "note": "diagnostic mail; 1 error line(s)",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-29T21:01:05.000Z",
+   "errors": 1
+  },
   "diag:49347e626b1f12e6": {
    "status": "done",
    "date": "2026-12-21",
@@ -13048,6 +13058,15 @@
    "mailDate": "2026-12-28T08:43:19.000Z",
    "appVersion": "9.0.1768",
    "errors": 1
+  },
+  "diag:5468b1ae0a0b8571": {
+   "status": "done",
+   "date": "2026-12-29",
+   "hash": "05179c499ba7eeef",
+   "note": "device_issue mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "device_issue",
+   "mailDate": "2026-12-29T22:49:54.000Z"
   },
   "diag:546db363854bf2fd": {
    "status": "done",
@@ -17477,6 +17496,15 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-12-23T19:06:06.000Z"
+  },
+  "diag:8de3791b3ee092f6": {
+   "status": "done",
+   "date": "2026-12-29",
+   "hash": "84f22564b68377da",
+   "note": "changelog mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "changelog",
+   "mailDate": "2026-12-29T21:54:28.000Z"
   },
   "diag:8e071acec516a2e4": {
    "status": "done",
