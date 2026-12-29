@@ -3,13 +3,13 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "c598ce4bfa",
+    "sha": "022fefa841",
     "by": "github-actions[bot]",
-    "at": "2026-12-29T13:46:15.000Z",
-    "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
+    "at": "2026-12-29T15:57:22.000Z",
+    "subject": "chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]"
    },
-   "workflows_seen": 54,
-   "in_progress": 3,
+   "workflows_seen": 67,
+   "in_progress": 2,
    "red": [
     {
      "workflow": "Secret scan (gitleaks)",
@@ -25,40 +25,16 @@
    ],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 8,
+    "noise_automation_commits": 9,
     "non_automation": [
      {
       "sha": "c598ce4bfa",
       "by": "github-actions[bot]",
       "at": "2026-12-29T13:46:15.000Z",
       "subject": "chore(resilience): inventory + critical-first audit [skip ci]"
-     },
-     {
-      "sha": "a4a9947cd9",
-      "by": "dlnraja",
-      "at": "2026-12-29T10:09:07.000Z",
-      "subject": "fix(radar): use managed timers for ZG-204ZV recovery"
-     },
-     {
-      "sha": "b6d83d69a6",
-      "by": "dlnraja",
-      "at": "2026-12-29T10:08:40.000Z",
-      "subject": "fix(radar): P3728 recover HOBEIAN ZG-204ZV profile for paired devices (forum #2395)"
-     },
-     {
-      "sha": "915c10da16",
-      "by": "github-actions[bot]",
-      "at": "2026-12-29T10:01:02.000Z",
-      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
-     },
-     {
-      "sha": "5ff5ab5a23",
-      "by": "dlnraja",
-      "at": "2026-12-29T08:58:05.000Z",
-      "subject": "fix(water_leak_sensor): P3726 stabilize battery readings across ZCL and voltage paths"
      }
     ],
-    "fresh_2h": true
+    "fresh_2h": false
    }
   },
   "stable-v5": {
@@ -74,26 +50,7 @@
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 1,
-    "non_automation": [
-     {
-      "sha": "d29efd9434",
-      "by": "dlnraja",
-      "at": "2026-12-29T10:33:33.000Z",
-      "subject": "fix(radar): P3728 recover HOBEIAN ZG-204ZV profile for paired devices (forum #2395)"
-     },
-     {
-      "sha": "c72a60b996",
-      "by": "dlnraja",
-      "at": "2026-12-29T08:37:38.000Z",
-      "subject": "fix(water_leak_sensor): P3726 stabilize battery readings across ZCL and voltage paths"
-     },
-     {
-      "sha": "45efbbb285",
-      "by": "dlnraja",
-      "at": "2026-12-29T08:18:17.000Z",
-      "subject": "docs(kb): P3725a document lib modules and gates on stable-v5 [skip ci]"
-     }
-    ],
+    "non_automation": [],
     "fresh_2h": false
    }
   },
@@ -110,32 +67,7 @@
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 1,
-    "non_automation": [
-     {
-      "sha": "539f454e51",
-      "by": "dlnraja",
-      "at": "2026-12-29T10:33:35.000Z",
-      "subject": "fix(radar): P3728 recover HOBEIAN ZG-204ZV profile for paired devices (forum #2395)"
-     },
-     {
-      "sha": "95df1bdba5",
-      "by": "dlnraja",
-      "at": "2026-12-29T09:37:52.000Z",
-      "subject": "test(ci): P3727 widen P2359 Device Updates spawn budget, bound spawns with readable errors"
-     },
-     {
-      "sha": "581a0de6c8",
-      "by": "dlnraja",
-      "at": "2026-12-29T08:40:32.000Z",
-      "subject": "fix(water_leak_sensor): P3726 stabilize battery readings across ZCL and voltage paths"
-     },
-     {
-      "sha": "bf31ebb683",
-      "by": "dlnraja",
-      "at": "2026-12-29T08:20:25.000Z",
-      "subject": "docs(kb): P3725b document lib modules and gates on bastien-home [skip ci]"
-     }
-    ],
+    "non_automation": [],
     "fresh_2h": false
    }
   }
@@ -143,6 +75,16 @@
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 52543632948,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-29T14:40:20.000Z"
+   },
    {
     "run_id": 52515713737,
     "workflow": "Publish Zigbee Bastien",
@@ -372,22 +314,12 @@
     "status": "completed",
     "conclusion": "cancelled",
     "at": "2026-12-28T23:01:09.000Z"
-   },
-   {
-    "run_id": 52404083123,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "failure",
-    "at": "2026-12-28T22:59:51.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 15,
-   "auto_publish_success_24h": 14,
-   "other_master_publish_runs_24h": 14,
+   "auto_publish_runs_24h": 11,
+   "auto_publish_success_24h": 10,
+   "other_master_publish_runs_24h": 10,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -396,27 +328,29 @@
   }
  },
  "github": {
-  "since": "2026-12-28T23:27:37.200Z",
+  "since": "2026-12-29T13:48:30.068Z",
   "open_prs": [],
   "changed_issues": [
    {
-    "number": 860,
+    "number": 850,
     "pr": false,
     "new": false,
-    "state": "closed",
-    "by": "github-actions[bot]",
-    "title": "Autonomy weekly digest",
-    "comments": 1
+    "state": "open",
+    "by": "gorper",
+    "title": "Bug report - [ TS601 do not report properly]",
+    "comments": 14
    }
   ],
   "new_comments": [
    {
-    "number": 860,
-    "by": "dlnraja",
-    "own": true,
-    "at": "2026-12-29T01:38:29.000Z",
+    "number": 850,
+    "by": "gorper",
+    "own": false,
+    "at": "2026-12-29T15:35:50.000Z",
     "mfrs": [],
-    "pids": []
+    "pids": [
+     "TS601"
+    ]
    }
   ]
  },
@@ -424,44 +358,8 @@
   "topic": 140352,
   "highest_post": 2395,
   "last_posted_at": "2026-12-29T08:48:49.411Z",
-  "prev_highest": 2393,
-  "new_since_prev": [
-   {
-    "n": 2394,
-    "by": "dlnraja",
-    "at": "2026-12-29T07:53:07.765Z",
-    "reply_to": null,
-    "mfrs": [
-     "_TZE200_khzbklyh"
-    ],
-    "pids": [
-     "TS0042",
-     "TS130F",
-     "TS0601"
-    ],
-    "models": [
-     "ZG-302ZM",
-     "ZG-204ZV"
-    ],
-    "images": 0,
-    "own": true,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2395,
-    "by": "Peter_van_Werkhoven",
-    "at": "2026-12-29T08:48:49.411Z",
-    "reply_to": 2394,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 6,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   }
-  ],
+  "prev_highest": 2395,
+  "new_since_prev": [],
   "recent": [
    {
     "n": 2388,
@@ -583,7 +481,7 @@
     "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-29T13:48:30.068Z"
+  "checked_before": "2026-12-29T19:00:01.960Z"
  },
  "athom": {
   "available": true,
@@ -639,13 +537,13 @@
    "master": "success"
   }
  },
- "generated_at": "2026-12-29T13:48:30.068Z",
+ "generated_at": "2026-12-29T19:00:01.960Z",
  "source": {
-  "run_id": "52534052783",
+  "run_id": "52591322654",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "c598ce4bfa",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52534052783",
+  "workflow_sha": "022fefa841",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52591322654",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -653,5 +551,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "f1c3b91befd8"
+ "content_hash": "32e9fcf5b105"
 }
