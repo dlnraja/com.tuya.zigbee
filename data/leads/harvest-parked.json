@@ -39,9 +39,29 @@
         "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2299"
       },
       "firstSeen": "2026-12-16T18:51:01.981Z",
-      "lastSeen": "2026-12-28T00:01:15.162Z",
-      "count": 13
+      "lastSeen": "2026-12-29T09:39:56.621Z",
+      "count": 14
+    },
+    {
+      "mfr": null,
+      "pid": "ZG-204ZV",
+      "level": "bare-pid-unresolved",
+      "retry": true,
+      "reasons": [
+        "bare productId ZG-204ZV: no manufacturerName attested in crossed sources yet; kept for retry, never invented"
+      ],
+      "evidence": [],
+      "secondOpinion": null,
+      "lead": {
+        "topic": 140352,
+        "post": 2392,
+        "author": "Peter_van_Werkhoven",
+        "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2392"
+      },
+      "firstSeen": "2026-12-29T09:39:56.621Z",
+      "lastSeen": "2026-12-29T09:39:56.621Z",
+      "count": 1
     }
   ],
-  "updatedAt": "2026-12-28T00:01:15.162Z"
+  "updatedAt": "2026-12-29T09:39:56.621Z"
 }
