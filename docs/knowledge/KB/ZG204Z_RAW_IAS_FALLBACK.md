@@ -49,3 +49,9 @@ Test: test/critical/p3573-zg204z-raw-ias-fallback.test.js
 ## HOBEIAN ZG-204ZV (forum 140352 #2392)
 
 lib/protocol/Zg204zvRx.js filters ZCL illuminance and battery for the sleepy ZG_204ZV_MULTISENSOR profile. Unknown ZCL sentinels are ignored, and ZCL remains the fallback until DP106 (lux) or DP110 (battery) arrives. The profile keeps its climate capabilities and restores missing ones on the next report; periodic DP polling is disabled.
+
+## HOBEIAN ZG-204ZV recovery after an app update (forum 140352 #2395)
+
+For an already paired HOBEIAN device, lib/protocol/Zg204zvRx.js checks all device-specific identity sources and remembers the ZG-204ZV profile. If the model is unavailable, DP111 together with a corroborating climate-family datapoint recovers the profile; DP121 indicates another model and prevents this inference. Sources: Zigbee2MQTT src/devices/hobeian.ts, deCONZ hobeian_presence_temperature_humidity_lightlevel_sensor.json, and zimme's ZHA PR 4457. Initialization and late recovery restore missing capabilities and repair an existing dew point unit without re-pairing.
+
+Test: test/critical/p3728-hobeian-zg204zv-profile-recovery.test.js
