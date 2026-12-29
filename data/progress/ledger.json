@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T15:24:16.581Z",
+ "updated": "2026-12-29T20:15:06.785Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -12036,6 +12036,18 @@
    "kind": "general",
    "mailDate": "2026-12-13T18:14:06.000Z"
   },
+  "diag:468af167248e5ea4": {
+   "status": "pending",
+   "date": "2026-12-29",
+   "hash": "5d3b935bd39d8ce7",
+   "note": "github mail; 1 identity(ies) not in any driver",
+   "by": "fetch-diags",
+   "kind": "github",
+   "mailDate": "2026-12-29T15:36:12.000Z",
+   "unsupported": [
+    "TS601"
+   ]
+  },
   "diag:469cb857d466e033": {
    "status": "done",
    "date": "2026-11-08",
@@ -18692,6 +18704,23 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-11-22T02:26:47.000Z"
+  },
+  "diag:9d324a68de9d8b7d": {
+   "status": "pending",
+   "date": "2026-12-29",
+   "hash": "b9285b97e09a7a5e",
+   "note": "github mail; 3 couple(s); 1 in several drivers",
+   "by": "fetch-diags",
+   "kind": "github",
+   "mailDate": "2026-12-29T16:02:32.000Z",
+   "couples": [
+    "moes|ZG-302ZM",
+    "moes|ZG-204ZV",
+    "moes|ZG-204ZM"
+   ],
+   "conflicts": [
+    "_TZ3210_zdrhqmo0"
+   ]
   },
   "diag:9d32d51209232269": {
    "status": "done",
