@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T11:37:50.197Z",
+ "updated": "2026-12-29T14:23:27.290Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -7571,6 +7571,15 @@
    "kind": "general",
    "mailDate": "2026-11-30T10:30:00.000Z"
   },
+  "diag:0a4ae71e788e6741": {
+   "status": "done",
+   "date": "2026-12-29",
+   "hash": "6348dd5b1d69e9e8",
+   "note": "diagnostic mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-29T08:59:02.000Z"
+  },
   "diag:0a557563dc3d2e42": {
    "status": "done",
    "date": "2026-11-16",
@@ -8369,6 +8378,20 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-12-23T17:45:06.000Z"
+  },
+  "diag:15c2819fed83eb8e": {
+   "status": "done",
+   "date": "2026-12-29",
+   "hash": "b2f675c8068e4091",
+   "note": "diagnostic mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-29T08:41:27.000Z",
+   "appVersion": "9.0.1772",
+   "logIdShort": "09e48392",
+   "drivers": [
+    "presence_sensor_radar"
+   ]
   },
   "diag:15e2e151639f676d": {
    "status": "pending",
@@ -15503,6 +15526,15 @@
    "kind": "general",
    "mailDate": "2026-10-21T09:24:18.000Z"
   },
+  "diag:7499f8216feaa918": {
+   "status": "done",
+   "date": "2026-12-29",
+   "hash": "3c6e73c7d7202be3",
+   "note": "diagnostic mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-29T07:43:58.000Z"
+  },
   "diag:74a0ce999f1b08aa": {
    "status": "done",
    "date": "2026-11-08",
@@ -20782,6 +20814,15 @@
    "kind": "general",
    "mailDate": "2026-12-24T11:19:11.000Z"
   },
+  "diag:b96331474b280549": {
+   "status": "done",
+   "date": "2026-12-29",
+   "hash": "c2f50fc00a77586f",
+   "note": "diagnostic mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-29T07:39:29.000Z"
+  },
   "diag:b97e141ba7cf7817": {
    "status": "done",
    "date": "2026-11-23",
@@ -22678,6 +22719,26 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-11-17T07:44:22.000Z"
+  },
+  "diag:d3d6e30367b35dae": {
+   "status": "done",
+   "date": "2026-12-29",
+   "hash": "dbba14077c96b33e",
+   "note": "interview mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "interview",
+   "mailDate": "2026-12-29T13:38:10.000Z",
+   "appVersion": "9.0.1772",
+   "logIdShort": "770ea068",
+   "drivers": [
+    "wall_curtain_switch",
+    "switch_2gang",
+    "dimmable_recessed_led",
+    "illuminance_sensor",
+    "button_wireless_2",
+    "wifi_fan",
+    "button_wireless_1"
+   ]
   },
   "diag:d3fbcaa5db90f0b5": {
    "status": "done",
