@@ -151,18 +151,26 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     const mfr = MfrHelper.getManufacturerName(this);
     // WHY(P3439): Homey keeps the product id in zb_product_id (zb_model_id is never set by Homey).
     const modelId = this.getStoreValue?.('modelId') || this.getSetting?.('zb_product_id') || this.getSetting?.('zb_model_id') || this.getStoreValue?.('productId') || this.getData?.()?.modelId || this.getData?.()?.productId || this.zclNode?.modelId || '';
-    const resolved = getSensorConfig(mfr, modelId);
+    const resolved = require('../../lib/protocol/Zg204zvRx').resolve(this, mfr, getSensorConfig(mfr, modelId), getSensorConfig);
     if (!this._cachedRadarConfig) {
       this._cachedRadarConfig = resolved;
       return this._cachedRadarConfig;
     }
     const cachedName = this._cachedRadarConfig.configName || 'DEFAULT';
     const nextName = resolved.configName || 'DEFAULT';
+    // WHY(forum #2395): a temporary incomplete identity must not switch a recovered ZG-204ZV back.
+    if (cachedName === 'ZG_204ZV_MULTISENSOR' && (nextName === 'HOBEIAN_ZG204ZM_FALLBACK' || nextName === 'DEFAULT')
+        && this._zg204zvRemembered) {
+      return this._cachedRadarConfig;
+    }
+    const zg204zvLate = nextName === 'ZG_204ZV_MULTISENSOR' && cachedName !== nextName
+      && (cachedName === 'DEFAULT' || cachedName === 'HOBEIAN_ZG204ZM_FALLBACK' || cachedName === 'HOBEIAN_ZG204ZM');
     // P3524: modelId can resolve after the manufacturer - TS0225 on a ZG-204ZM-keyed mfr (_TZE200_2aaelwxk) upgrades once
     const zg205zaLate = cachedName === 'HOBEIAN_ZG204ZM' && nextName === 'HOBEIAN_ZG205ZA';
-    if ((cachedName === 'DEFAULT' || /_FALLBACK$/.test(cachedName) || !mfr || zg205zaLate) && nextName !== cachedName && nextName !== 'DEFAULT' && mfr) {
+    if ((cachedName === 'DEFAULT' || /_FALLBACK$/.test(cachedName) || !mfr || zg205zaLate || zg204zvLate) && nextName !== cachedName && nextName !== 'DEFAULT' && (mfr || zg204zvLate)) {
       this.log(`[RADAR] P2391 config upgrade ${cachedName} -> ${nextName} (mfr resolved)`);
       this._cachedRadarConfig = resolved;
+      if (zg204zvLate) {require('../../lib/protocol/Zg204zvRx').afterSwitch(this);}
       // WHY(P2459 / VicHY #2227): Homey app update often resolves mfr AFTER first heal -
       // re-arm DynCap + strip curtain/battery now that mains MTG config is known.
       try {
@@ -538,6 +546,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
     } catch (_eTune) { /* soft */ }
 
     await this._applyRadarCapabilityProfile();
+    await require('../../lib/protocol/Zg204zvRx').restore(this);
     await this._healZg204zkStaleBattery10().catch(() => {});
     try {
       const { safeSetTimeout } = require('../../lib/utils/safe-timers');
@@ -2066,11 +2075,14 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
   _handleDP(dpId, rawValue) {
     const dp = parseInt(dpId, 10);
+    require('../../lib/protocol/Zg204zvRx').observe(this, dp, rawValue);
     this._p3470FlushPendingOnWake(dp);
     if (dp === 121) {
       try { this._noteZg204zkBatteryReport(rawValue, 'dp121'); } catch (_eP3458) { /* soft */ }
     }
     const config = this._getRadarConfig();
+    require('../../lib/protocol/Zg204zvRx').onReport(this, config, dp);
+    if (dp === 101 && require('../../lib/protocol/Zg204zvRx').ignoreUnresolvedHumidity(this, config, dp, rawValue)) {return;}
     const mapping = config.dpMap?.[dp];
     // WHY(P3524 ZG-205Z/A, unconfirmed): the EF00 DP frame is primary - once DP1 / DP106 were seen, the IAS 0x0500
     // motion and ZCL 0x0400 lux fallbacks in UnifiedSensorBase stay quiet (they only cover a missing DP cluster).
@@ -2117,8 +2129,11 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    * Main Tuya DP processing entry point
    */
   onTuyaDP(dpId, value, dpType) {
+    require('../../lib/protocol/Zg204zvRx').observe(this, parseInt(dpId, 10), value);
     const config = this._getRadarConfig();
     const dp = parseInt(dpId, 10);
+    require('../../lib/protocol/Zg204zvRx').onReport(this, config, dp);
+    if (dp === 101 && require('../../lib/protocol/Zg204zvRx').ignoreUnresolvedHumidity(this, config, dp, value)) {return;}
     this._p3470FlushPendingOnWake(dp);
     if (dp === 121) {
       try { this._noteZg204zkBatteryReport(value, 'dp121'); } catch (_eP3458) { /* soft */ }
@@ -2525,6 +2540,14 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
     // D. Handle battery DPs - ignore for mains-powered radars
     if (mapping.cap === 'measure_battery') {
+      if (config?.configName === 'ZG_204ZV_MULTISENSOR' && Number(dpId) === 110 && !this.mainsPowered) {
+        const zg = require('../../lib/protocol/Zg204zvRx');
+        const pct = Number(value);
+        zg.recordBattery(this, pct);
+        // WHY(forum #2395): a real DP110 report replaces the false 0% and updates the low-battery alarm.
+        return Promise.resolve().then(() => this.safeSetCapabilityValue('measure_battery', pct))
+          .then(() => zg.syncLowBattery(this, pct)).catch(() => {});
+      }
       if (this.mainsPowered) {
         this.log(`[RADAR] Ignoring battery DP${dpId} on mains-powered radar`);
         return;
