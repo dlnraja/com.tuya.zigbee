@@ -231,6 +231,14 @@
       ]
     }
   ],
+  "5.12.672": {
+    "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
+    "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
+  },
+  "5.12.671": {
+    "en": "Fixed: energy meters: fallback to public Athom API in assert-athom-final and master breaker when private /bui... (P3724).",
+    "fr": "Corrigé : compteurs d'énergie : fallback to public Athom API in assert-athom-final and master breaker when private /bui... (P3724)."
+  },
   "5.12.670": {
     "en": "Next stable update in preparation: this note is replaced by the list of its changes when the version is published.",
     "fr": "Prochaine mise à jour stable en préparation : cette note est remplacée par la liste de ses changements à la publication."
