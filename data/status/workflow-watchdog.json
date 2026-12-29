@@ -1,12 +1,24 @@
 {
-  "at": "2026-12-28T14:07:48.648Z",
+  "at": "2026-12-29T13:29:13.032Z",
   "checked": 72,
   "findings": [
     {
       "kind": "stale",
-      "sig": "cf8d8a652784",
-      "wf": "diag-autoreply-bastien.yml",
-      "detail": "no scheduled run for 19 h (expected <= 18 h)"
+      "sig": "7d65ac8624e8",
+      "wf": "publish-hold-bisect.yml",
+      "detail": "no scheduled run for 9 h (expected <= 8 h)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-57f650364735",
+      "wf": ".github/workflows/node22-tests.yml",
+      "detail": "5 failures in 72 h: Node 22 runtime tests failed on fix/lot-20261228-marcos-wifi-curtain-crash (strict / node:test strict (P3057-3): no-log)"
+    },
+    {
+      "kind": "repeated-failure",
+      "sig": "ci-6b7f6cfbf7a6",
+      "wf": ".github/workflows/autonomous-review.yml",
+      "detail": "4 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: no-log)"
     }
   ]
 }
