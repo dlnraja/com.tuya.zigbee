@@ -106,7 +106,12 @@ All notable changes to the **Tuya Unified Zigbee** app for Homey Pro.
 
 ---
 
-## [9.0.1770] - 2026-12-28
+## [9.0.1771] - 2026-12-29
+
+Changed: auto-learn 6-speed range, DP8/DP4 reverse direction, CCT enum & HSV color; drop untested/duplicate OTA bins under ceiling and read public Athom version floor.
+---
+
+ [9.0.1770] - 2026-12-28
 
 New: device support (TS011F). Fixed: lights and dimmers & climate sensors, battery reporting (ZG-204ZV) and general reliability (ZG-204ZV). Plus 3 other changes in the app core. Behind the scenes: tests and publishing checks.
 ---
