@@ -1,12 +1,12 @@
 {
   "changelog": [],
   "1.0.355": {
-    "en": "Fixed: ZG-204ZV radar stability, Wi-Fi fan light/CCT & cloud auto-pair fallbacks, Homey 13.2+ Zigbee OTA hardening (P3721b/P3722).",
-    "fr": "Corrige : stabilite radar ZG-204ZV, lumiere/CCT ventilateur Wi-Fi & fallbacks cloud auto-pair, durcissement OTA Zigbee Homey 13.2+ (P3721b/P3722)."
+    "en": "Fixed: ZG-204ZV radar stability, Wi-Fi fan light/CCT & cloud auto-pair fallbacks, Homey 13.2+ Zigbee OTA hardening (/).",
+    "fr": "Corrigé : stabilite radar ZG-204ZV, lumiere/CCT ventilateur Wi-Fi & fallbacks cloud auto-pair, durcissement OTA Zigbee Homey 13.2+ (/)."
   },
   "1.0.354": {
     "en": "Fixed: wall switches, motion sensors and curtains and blinds & device settings. Plus 1 other change in the app core.",
-    "fr": "Corrigé : interrupteurs, détecteurs de mouvement et rideaux et volets & réglages des appareils. Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : interrupteurs, détecteurs de mouvement et rideaux et volets & réglages des appareils. Et 1 autre changement dans le coeur de l'app."
   },
   "1.0.353": {
     "en": "Changed: run self-improve firmware audit in dry-run and narrow OTA targets.",
@@ -22,47 +22,47 @@
   },
   "1.0.350": {
     "en": "Reliability: 1 small fix in the app core.",
-    "fr": "Fiabilité : 1 petite correction dans le cœur de l'app."
+    "fr": "Fiabilité : 1 petite correction dans le coeur de l'app."
   },
   "1.0.349": {
-    "en": "Fixed: Wi-Fi devices: fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices (P3710, #2384).",
-    "fr": "Corrigé : appareils Wi-Fi : fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices (P3710, #2384)."
+    "en": "Fixed: Wi-Fi devices: fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices.",
+    "fr": "Corrigé : appareils Wi-Fi : fix LAN scan raw <b> + misleading Next hint and guard post-scan list_devices."
   },
   "1.0.348": {
     "en": "New: presence radars & motion sensors (TS0202). Fixed: general reliability (TS130F), pairing and device recognition and Wi-Fi devices & Flow cards. Plus 4 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Nouveau : radars de présence & détecteurs de mouvement (TS0202). Corrigé : fiabilité générale (TS130F), appairage et reconnaissance des appareils et appareils Wi-Fi & cartes Flow. Et 4 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Nouveau : radars de présence & détecteurs de mouvement (TS0202). Corrigé : fiabilité générale (TS130F), appairage et reconnaissance des appareils et appareils Wi-Fi & cartes Flow. Et 4 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.347": {
     "en": "Fixed: Wi-Fi devices & IR remotes, memory and timers and Flow cards. Plus 1 other change in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : appareils Wi-Fi & télécommandes IR, mémoire et minuteries et cartes Flow. Et 1 autre changement dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Corrigé : appareils Wi-Fi & télécommandes IR, mémoire et minuteries et cartes Flow. Et 1 autre changement dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.346": {
     "en": "Fixed: pairing and device recognition. Plus 2 other changes in the app core. Behind the scenes: tests and publishing checks.",
-    "fr": "Corrigé : appairage et reconnaissance des appareils. Et 2 autres changements dans le cœur de l'app. En coulisses : tests et contrôles de publication."
+    "fr": "Corrigé : appairage et reconnaissance des appareils. Et 2 autres changements dans le coeur de l'app. En coulisses : tests et contrôles de publication."
   },
   "1.0.345": {
     "en": "Fixed: smart plugs. Plus 1 other change in the app core.",
-    "fr": "Corrigé : prises connectées. Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : prises connectées. Et 1 autre changement dans le coeur de l'app."
   },
   "1.0.344": {
     "en": "Fixed: smart plugs & climate sensors (TS0002).",
     "fr": "Corrigé : prises connectées & capteurs d'ambiance (TS0002)."
   },
   "1.0.343": {
-    "en": "Fixed: motion sensors and sirens: map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos...; allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3688, P3687, #850).",
-    "fr": "Corrigé : détecteurs de mouvement et sirènes : map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos...; allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3688, P3687, #850)."
+    "en": "Fixed: motion sensors and sirens: map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos...; allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings.",
+    "fr": "Corrigé : détecteurs de mouvement et sirènes : map set_color to light_hue/light_saturation, Kelvin set_color_temperature, hvac thermos...; allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings."
   },
   "1.0.342": {
     "en": "Changed: preserve window.Homey global and add 5s ready fallback.",
     "fr": "Modifié : preserve window.Homey global and add 5s ready fallback."
   },
   "1.0.341": {
-    "en": "Fixed: sirens: allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850).",
-    "fr": "Corrigé : sirènes : allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings (P3687, #850)."
+    "en": "Fixed: sirens: allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings.",
+    "fr": "Corrigé : sirènes : allow soil_warning_threshold=0 to disable water alarm and recalculate onSettings."
   },
   "1.0.340": {
     "en": "Fixed: memory and timers, lights and dimmers & Flow cards and sirens. Plus 1 other change in the app core.",
-    "fr": "Corrigé : mémoire et minuteries, éclairages et variateurs & cartes Flow et sirènes. Et 1 autre changement dans le cœur de l'app."
+    "fr": "Corrigé : mémoire et minuteries, éclairages et variateurs & cartes Flow et sirènes. Et 1 autre changement dans le coeur de l'app."
   },
   "1.0.339": {
     "en": "Changed: route alarm_contact/alarm_water through setCapabilityValue overrides.",
