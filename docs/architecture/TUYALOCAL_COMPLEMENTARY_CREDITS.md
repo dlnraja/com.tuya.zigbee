@@ -29,6 +29,7 @@ We **do not** copy their app wholesale. We re-implement ideas into our `lib/tuya
 | Fix-It helpers | `lib/wifi/WifiFixIt.js` | MASTER_ONLY |
 | EV phase JSON block (L1/L2/L3) | `EvChargerPhaseJson.js` + `wifi_ev_charger` | MASTER_ONLY |
 | Stale-data watchdog (HB alive, DPS dead) | `TuyaLocalClient` P2641 | BOTH |
+| Idle LAN device fallback (2026-12-29): full DP_QUERY before reconnecting; after one recovery reconnect, keep a confirmed connection while heartbeats continue. Ideas: [TinyTuya](https://github.com/jasonacox/tinytuya/blob/master/tinytuya/core/Device.py) (jasonacox), [localtuya](https://github.com/rospogrigio/localtuya/blob/master/custom_components/localtuya/common.py) (rospogrigio, study only), [TuyAPI](https://github.com/codetheweb/tuyapi) (codetheweb) | `lib/tuya-local/TuyaLocalClient.js` | BOTH |
 | IR learn / smoke / weather / level DP tables | registry + docs (drivers when needed) | MASTER_ONLY |
 | Charge history proven session kWh (not e/d guess) | `EvChargerChargeHistory.js` P2642 | MASTER_ONLY |
 | Fire-and-forget SET (3.4/3.5 / pulse) | `wifiLanReliabilitySettings` + `TuyaLocalClient` P2642 | BOTH |
