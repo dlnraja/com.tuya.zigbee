@@ -18,7 +18,11 @@ const HDU = require('../../lib/ota/HomeyDeviceUpdates');
 describe('P2359 Homey Device Updates fusion', function () {
   // WHY: verify-homey-device-updates.js spawns the full SSOT walk (~7 s on CI runners) which exceeds mocha's
   // default 5 s in `npm test`; node:test has no such limit. spawnSync blocks, so the budget must be explicit.
-  this.timeout?.(60000);
+  // WHY(P3727): bastien-home Autonomous review 52407156469 (a55eed225b) hit the 60 s budget twice (28/12 22:40 + 23:25)
+  // while the same walk takes ~5-7 s locally: shared CI runners can stall the nested spawns (verify re-runs the
+  // gate + build-firmware-updates dry). Give the suite a wider budget and bound each spawn explicitly so a real hang
+  // fails with a readable message instead of an opaque mocha timeout.
+  this.timeout?.(240000);
 
   it('SSOT exists with expected drivers and sources', () => {
     const ssot = HDU.loadSsot();
@@ -56,10 +60,19 @@ describe('P2359 Homey Device Updates fusion', function () {
     }
   });
 
+  const SPAWN_TIMEOUT_MS = 110000; // two spawns, both bounded below the 240 s suite budget
+
+  it('spawn budget stays below the suite timeout (P3727)', () => {
+    assert.ok(SPAWN_TIMEOUT_MS * 2 < 240000);
+  });
+
   it('firmware gate + verify exit 0', () => {
-    const gate = spawnSync(process.execPath, [path.join(ROOT, 'tools/ci/firmware-updates-gate.js'), '--coverage'], { encoding: 'utf8' });
+    const opts = { encoding: 'utf8', timeout: SPAWN_TIMEOUT_MS, maxBuffer: 8 * 1024 * 1024 };
+    const gate = spawnSync(process.execPath, [path.join(ROOT, 'tools/ci/firmware-updates-gate.js'), '--coverage'], opts);
+    assert.strictEqual(gate.error, undefined, `firmware-updates-gate spawn error: ${gate.error && gate.error.message}`);
     assert.strictEqual(gate.status, 0, gate.stdout + gate.stderr);
-    const verify = spawnSync(process.execPath, [path.join(ROOT, 'tools/ci/verify-homey-device-updates.js')], { encoding: 'utf8' });
+    const verify = spawnSync(process.execPath, [path.join(ROOT, 'tools/ci/verify-homey-device-updates.js')], opts);
+    assert.strictEqual(verify.error, undefined, `verify-homey-device-updates spawn error: ${verify.error && verify.error.message}`);
     assert.strictEqual(verify.status, 0, verify.stdout + verify.stderr);
   });
 });
