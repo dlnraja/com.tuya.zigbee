@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T14:42:20.075Z",
+ "updated": "2026-12-30T19:47:32.966Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -10597,6 +10597,26 @@
    "by": "tuya-deep-diag",
    "kind": "general",
    "mailDate": "2026-10-19T06:32:18.000Z"
+  },
+  "diag:3291290ce97473d5": {
+   "status": "pending",
+   "date": "2026-12-30",
+   "hash": "b2c6e7be93bef746",
+   "note": "github mail; 3 couple(s); 1 identity(ies) not in any driver; 1 in several drivers",
+   "by": "fetch-diags",
+   "kind": "github",
+   "mailDate": "2026-12-30T15:34:40.000Z",
+   "couples": [
+    "moes|ZG-302ZM",
+    "moes|ZG-204ZV",
+    "moes|ZG-204ZM"
+   ],
+   "unsupported": [
+    "_TZ3000_ixpdngzl"
+   ],
+   "conflicts": [
+    "_TZ3210_zdrhqmo0"
+   ]
   },
   "diag:32ac400f49cfc534": {
    "status": "done",
