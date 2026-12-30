@@ -1,37 +1,40 @@
-# Routine feed (generated 2026-12-29T20:54:08.240Z, run 52611418289, hash 25a185c09a93)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52611418289
+# Routine feed (generated 2026-12-30T13:00:31.239Z, run 52754949916, hash 67fa03ff2700)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52754949916
 
 ## CI (latest run per workflow; red only)
-- master: tip 88cf1cc753 by github-actions[bot] at 2026-12-29T20:31:50.000Z; in progress 2; red 1; fresh non-automation commit <2h: no
-  - RED Secret scan (gitleaks) run 52501110229 @a4a9947cd9
-- stable-v5: tip 45a9851687 by dlnraja at 2026-12-29T16:14:18.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
-  - commit 45a9851687 dlnraja 2026-12-29T16:14:18.000Z: fix(wifi): stop reconnect loop for idle local Tuya devices
-- bastien-home: tip f05097700d by github-actions[bot] at 2026-12-29T13:31:25.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
+- master: tip 4dd37be938 by github-actions[bot] at 2026-12-30T12:46:16.000Z; in progress 3; red 0; fresh non-automation commit <2h: YES
+  - commit 3717983e2c dlnraja 2026-12-30T11:24:43.000Z: fix(wifi_fan): label fan controls and add light Flow actions (forum #2396-#2398)
+  - commit ecf4144549 github-actions[bot] 2026-12-30T09:54:29.000Z: chore(sources): registry ingestion cursors + proposals [skip ci]
+- stable-v5: tip 763d38d6da by dlnraja at 2026-12-30T08:28:06.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
+  - commit 763d38d6da dlnraja 2026-12-30T08:28:06.000Z: docs(kb): P3729a document lib modules on stable-v5 [skip ci]
+- bastien-home: tip da4479179a by dlnraja at 2026-12-30T11:42:15.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
+  - commit da4479179a dlnraja 2026-12-30T11:42:15.000Z: fix(wifi_fan): label fan controls and add light Flow actions (forum #2396-#2398)
+  - commit 1cde470d68 dlnraja 2026-12-30T08:18:36.000Z: docs(kb): P3729b document lib modules on bastien-home [skip ci]
 
-## Publish: master Auto-Publish runs 24h 10 (success 9, other publish runs 9), Test write-backs 24h 0, in progress 0, slot free
-- 2026-12-29T19:48:39.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by github-actions[bot]: success (run 52600185876)
-- 2026-12-29T19:48:37.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by github-actions[bot]: success (run 52600181607)
-- 2026-12-29T19:03:14.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 52592134496)
-- 2026-12-29T19:03:14.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 52592134436)
-- 2026-12-29T14:40:20.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 52543632948)
-- 2026-12-29T11:58:45.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by github-actions[bot]: success (run 52515713737)
-- 2026-12-29T11:58:44.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by github-actions[bot]: success (run 52515709149)
-- 2026-12-29T10:55:53.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 52505540069)
-- 2026-12-29T10:44:52.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 52503775694)
-- 2026-12-29T10:44:52.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 52503775752)
+## Publish: master Auto-Publish runs 24h 2 (success 2, other publish runs 5), Test write-backs 24h 0, in progress 0, slot free
+- 2026-12-30T11:52:03.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 52744212605)
+- 2026-12-30T11:42:11.000Z Auto-Publish on Push master push by dlnraja: success (run 52742675925)
+- 2026-12-30T11:42:11.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 52742676086)
+- 2026-12-30T11:31:38.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by github-actions[bot]: success (run 52741029568)
+- 2026-12-30T11:31:37.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by github-actions[bot]: success (run 52741024993)
+- 2026-12-30T08:28:06.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 52711896010)
+- 2026-12-30T08:28:06.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 52711895656)
+- 2026-12-30T06:56:06.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 52698679714)
+- 2026-12-30T06:46:19.000Z Auto-Publish on Push master push by dlnraja: success (run 52697346854)
+- 2026-12-30T06:46:19.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 52697347031)
 
-## GitHub (since 2026-12-29T19:00:01.960Z)
+## GitHub (since 2026-12-29T20:54:08.240Z)
 - open PRs 0: none
 
-## Forum 140352: highest #2396, previous feed #2395, new 1; last 8 below (NEW = past the previous feed)
-- #2389 Seba 2026-12-28T12:35:15.929Z
-- #2390 Victor_Bicknese 2026-12-28T12:36:00.229Z
+## Forum 140352: highest #2398, previous feed #2396, new 2; last 8 below (NEW = past the previous feed)
 - #2391 Seba 2026-12-28T16:56:40.655Z ids _TZ3000_mmgw5laj TS0042
 - #2392 Peter_van_Werkhoven 2026-12-28T17:38:02.715Z ids ZG-204ZV img6
 - #2393 Seba 2026-12-28T22:15:56.171Z
 - #2394 dlnraja 2026-12-29T07:53:07.765Z ids _TZE200_khzbklyh TS0042 TS130F TS0601 ZG-302ZM ZG-204ZV
 - #2395 Peter_van_Werkhoven 2026-12-29T08:48:49.411Z img6
-- #2396 NEW Seba 2026-12-29T20:51:03.644Z img2
+- #2396 Seba 2026-12-29T20:51:03.644Z img2
+- #2397 NEW Seba 2026-12-29T21:44:18.939Z
+- #2398 NEW Seba 2026-12-29T22:39:49.523Z
 
 ## Athom builds
 - com.dlnraja.tuya.zigbee.bastien: latest n/a; failed in list 0
@@ -39,8 +42,7 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - com.dlnraja.tuya.zigbee.stable: latest n/a; failed in list 0
 
 ## Automation watchdog
-- file written 2026-12-29T13:29:13.032Z; findings 3
-- stale publish-hold-bisect.yml: no scheduled run for 9 h (expected <= 8 h)
+- file written 2026-12-30T12:45:57.845Z; findings 2
 - repeated-failure node22-tests.yml: 5 failures in 72 h: Node 22 runtime tests failed on [longsecret] (strict / node:test strict (P3057-3): no-log)
 - repeated-failure autonomous-review.yml: 4 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: no-log)
-- personal-data guard (autonomy-watchdog run 52530600193 at 2026-12-29T13:27:19.000Z): stable-v5=success, bastien-home=success, master=success
+- personal-data guard (autonomy-watchdog run 52752773207 at 2026-12-30T12:45:28.000Z): master=success, bastien-home=success, stable-v5=success

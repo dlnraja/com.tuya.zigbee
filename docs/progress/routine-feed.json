@@ -3,39 +3,40 @@
  "ci": {
   "master": {
    "tip": {
-    "sha": "88cf1cc753",
+    "sha": "4dd37be938",
     "by": "github-actions[bot]",
-    "at": "2026-12-29T20:31:50.000Z",
-    "subject": "chore(xr): cross-research diags [auto:xr-fetch-diags] [skip ci]"
+    "at": "2026-12-30T12:46:16.000Z",
+    "subject": "chore(automation): journal + digest (P3048, no AI) [auto:automation-loop] [skip ci]"
    },
-   "workflows_seen": 65,
-   "in_progress": 2,
-   "red": [
-    {
-     "workflow": "Secret scan (gitleaks)",
-     "run_id": 52501110229,
-     "sha": "a4a9947cd9",
-     "on_tip": false,
-     "created_at": "2026-12-29T10:28:25.000Z",
-     "event": "push",
-     "actor": "dlnraja",
-     "failed_job": "gitleaks",
-     "failed_step": "Scan pushed commits"
-    }
-   ],
+   "workflows_seen": 56,
+   "in_progress": 3,
+   "red": [],
    "commits": {
     "window_h": 6,
-    "noise_automation_commits": 5,
-    "non_automation": [],
-    "fresh_2h": false
+    "noise_automation_commits": 8,
+    "non_automation": [
+     {
+      "sha": "3717983e2c",
+      "by": "dlnraja",
+      "at": "2026-12-30T11:24:43.000Z",
+      "subject": "fix(wifi_fan): label fan controls and add light Flow actions (forum #2396-#2398)"
+     },
+     {
+      "sha": "ecf4144549",
+      "by": "github-actions[bot]",
+      "at": "2026-12-30T09:54:29.000Z",
+      "subject": "chore(sources): registry ingestion cursors + proposals [skip ci]"
+     }
+    ],
+    "fresh_2h": true
    }
   },
   "stable-v5": {
    "tip": {
-    "sha": "45a9851687",
+    "sha": "763d38d6da",
     "by": "dlnraja",
-    "at": "2026-12-29T16:14:18.000Z",
-    "subject": "fix(wifi): stop reconnect loop for idle local Tuya devices"
+    "at": "2026-12-30T08:28:06.000Z",
+    "subject": "docs(kb): P3729a document lib modules on stable-v5 [skip ci]"
    },
    "workflows_seen": 13,
    "in_progress": 0,
@@ -45,10 +46,10 @@
     "noise_automation_commits": 0,
     "non_automation": [
      {
-      "sha": "45a9851687",
+      "sha": "763d38d6da",
       "by": "dlnraja",
-      "at": "2026-12-29T16:14:18.000Z",
-      "subject": "fix(wifi): stop reconnect loop for idle local Tuya devices"
+      "at": "2026-12-30T08:28:06.000Z",
+      "subject": "docs(kb): P3729a document lib modules on stable-v5 [skip ci]"
      }
     ],
     "fresh_2h": false
@@ -56,10 +57,10 @@
   },
   "bastien-home": {
    "tip": {
-    "sha": "f05097700d",
-    "by": "github-actions[bot]",
-    "at": "2026-12-29T13:31:25.000Z",
-    "subject": "chore(P3363): changelog and store-text coherence [auto:store-text-coherence] [skip ci]"
+    "sha": "da4479179a",
+    "by": "dlnraja",
+    "at": "2026-12-30T11:42:15.000Z",
+    "subject": "fix(wifi_fan): label fan controls and add light Flow actions (forum #2396-#2398)"
    },
    "workflows_seen": 10,
    "in_progress": 0,
@@ -67,14 +68,157 @@
    "commits": {
     "window_h": 6,
     "noise_automation_commits": 0,
-    "non_automation": [],
-    "fresh_2h": false
+    "non_automation": [
+     {
+      "sha": "da4479179a",
+      "by": "dlnraja",
+      "at": "2026-12-30T11:42:15.000Z",
+      "subject": "fix(wifi_fan): label fan controls and add light Flow actions (forum #2396-#2398)"
+     },
+     {
+      "sha": "1cde470d68",
+      "by": "dlnraja",
+      "at": "2026-12-30T08:18:36.000Z",
+      "subject": "docs(kb): P3729b document lib modules on bastien-home [skip ci]"
+     }
+    ],
+    "fresh_2h": true
    }
   }
  },
  "errors": [],
  "publishes": {
   "runs_48h": [
+   {
+    "run_id": 52744212605,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T11:52:03.000Z"
+   },
+   {
+    "run_id": 52742675925,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T11:42:11.000Z"
+   },
+   {
+    "run_id": 52742676086,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T11:42:11.000Z"
+   },
+   {
+    "run_id": 52741029568,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T11:31:38.000Z"
+   },
+   {
+    "run_id": 52741024993,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T11:31:37.000Z"
+   },
+   {
+    "run_id": 52711896010,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T08:28:06.000Z"
+   },
+   {
+    "run_id": 52711895656,
+    "workflow": "?? Publish Stable to Test",
+    "branch": "stable-v5",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T08:28:06.000Z"
+   },
+   {
+    "run_id": 52698679714,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T06:56:06.000Z"
+   },
+   {
+    "run_id": 52697346854,
+    "workflow": "Auto-Publish on Push",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T06:46:19.000Z"
+   },
+   {
+    "run_id": 52697347031,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "push",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T06:46:19.000Z"
+   },
+   {
+    "run_id": 52686215501,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T05:22:33.000Z"
+   },
+   {
+    "run_id": 52652231290,
+    "workflow": "Publish Zigbee Bastien",
+    "branch": "bastien-home",
+    "event": "workflow_dispatch",
+    "by": "github-actions[bot]",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-30T01:10:36.000Z"
+   },
+   {
+    "run_id": 52634420382,
+    "workflow": "?? Auto-Fix + Publish Pipeline",
+    "branch": "master",
+    "event": "schedule",
+    "by": "dlnraja",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-12-29T23:12:08.000Z"
+   },
    {
     "run_id": 52600185876,
     "workflow": "Publish Zigbee Bastien",
@@ -184,142 +328,12 @@
     "status": "completed",
     "conclusion": "success",
     "at": "2026-12-29T10:28:25.000Z"
-   },
-   {
-    "run_id": 52501110125,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-29T10:28:25.000Z"
-   },
-   {
-    "run_id": 52492798949,
-    "workflow": "Publish Zigbee Bastien",
-    "branch": "bastien-home",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-29T09:37:38.000Z"
-   },
-   {
-    "run_id": 52491137094,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-29T09:27:29.000Z"
-   },
-   {
-    "run_id": 52491137161,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-29T09:27:29.000Z"
-   },
-   {
-    "run_id": 52489338432,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-29T09:16:27.000Z"
-   },
-   {
-    "run_id": 52489338471,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-29T09:16:27.000Z"
-   },
-   {
-    "run_id": 52425943892,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "schedule",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-29T01:32:47.000Z"
-   },
-   {
-    "run_id": 52416735272,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "github-actions[bot]",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-29T00:25:41.000Z"
-   },
-   {
-    "run_id": 52407614194,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-28T23:22:33.000Z"
-   },
-   {
-    "run_id": 52407614174,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "master",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-28T23:22:33.000Z"
-   },
-   {
-    "run_id": 52407396101,
-    "workflow": "?? Auto-Fix + Publish Pipeline",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-28T23:21:08.000Z"
-   },
-   {
-    "run_id": 52407396198,
-    "workflow": "?? Publish Stable to Test",
-    "branch": "stable-v5",
-    "event": "push",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-28T23:21:08.000Z"
-   },
-   {
-    "run_id": 52404659794,
-    "workflow": "Auto-Publish on Push",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "by": "dlnraja",
-    "status": "completed",
-    "conclusion": "success",
-    "at": "2026-12-28T23:03:27.000Z"
    }
   ],
   "master": {
-   "auto_publish_runs_24h": 10,
-   "auto_publish_success_24h": 9,
-   "other_master_publish_runs_24h": 9,
+   "auto_publish_runs_24h": 2,
+   "auto_publish_success_24h": 2,
+   "other_master_publish_runs_24h": 5,
    "in_progress": 0,
    "test_writebacks_24h": 0,
    "test_writebacks_48h": [],
@@ -328,58 +342,45 @@
   }
  },
  "github": {
-  "since": "2026-12-29T19:00:01.960Z",
+  "since": "2026-12-29T20:54:08.240Z",
   "open_prs": [],
   "changed_issues": [],
   "new_comments": []
  },
  "forum": {
   "topic": 140352,
-  "highest_post": 2396,
-  "last_posted_at": "2026-12-29T20:51:03.644Z",
-  "prev_highest": 2395,
+  "highest_post": 2398,
+  "last_posted_at": "2026-12-29T22:39:49.523Z",
+  "prev_highest": 2396,
   "new_since_prev": [
    {
-    "n": 2396,
+    "n": 2397,
     "by": "Seba",
-    "at": "2026-12-29T20:51:03.644Z",
-    "reply_to": 2394,
+    "at": "2026-12-29T21:44:18.939Z",
+    "reply_to": null,
     "mfrs": [],
     "pids": [],
     "models": [],
-    "images": 2,
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
+   },
+   {
+    "n": 2398,
+    "by": "Seba",
+    "at": "2026-12-29T22:39:49.523Z",
+    "reply_to": 2397,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
    }
   ],
   "recent": [
-   {
-    "n": 2389,
-    "by": "Seba",
-    "at": "2026-12-28T12:35:15.929Z",
-    "reply_to": 2388,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
-   {
-    "n": 2390,
-    "by": "Victor_Bicknese",
-    "at": "2026-12-28T12:36:00.229Z",
-    "reply_to": 2387,
-    "mfrs": [],
-    "pids": [],
-    "models": [],
-    "images": 0,
-    "own": false,
-    "skip_reply": false,
-    "answered_by_owner": false
-   },
    {
     "n": 2391,
     "by": "Seba",
@@ -472,9 +473,35 @@
     "own": false,
     "skip_reply": false,
     "answered_by_owner": false
+   },
+   {
+    "n": 2397,
+    "by": "Seba",
+    "at": "2026-12-29T21:44:18.939Z",
+    "reply_to": null,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
+   },
+   {
+    "n": 2398,
+    "by": "Seba",
+    "at": "2026-12-29T22:39:49.523Z",
+    "reply_to": 2397,
+    "mfrs": [],
+    "pids": [],
+    "models": [],
+    "images": 0,
+    "own": false,
+    "skip_reply": false,
+    "answered_by_owner": false
    }
   ],
-  "checked_before": "2026-12-29T20:54:08.240Z"
+  "checked_before": "2026-12-30T13:00:31.239Z"
  },
  "athom": {
   "available": true,
@@ -501,14 +528,9 @@
   }
  },
  "watchdog": {
-  "at": "2026-12-29T13:29:13.032Z",
-  "count": 3,
+  "at": "2026-12-30T12:45:57.845Z",
+  "count": 2,
   "top": [
-   {
-    "kind": "stale",
-    "wf": "publish-hold-bisect.yml",
-    "detail": "no scheduled run for 9 h (expected <= 8 h)"
-   },
    {
     "kind": "repeated-failure",
     "wf": "node22-tests.yml",
@@ -522,21 +544,21 @@
   ]
  },
  "personal_data_guard": {
-  "run_id": 52530600193,
-  "at": "2026-12-29T13:27:19.000Z",
+  "run_id": 52752773207,
+  "at": "2026-12-30T12:45:28.000Z",
   "jobs": {
-   "stable-v5": "success",
+   "master": "success",
    "bastien-home": "success",
-   "master": "success"
+   "stable-v5": "success"
   }
  },
- "generated_at": "2026-12-29T20:54:08.240Z",
+ "generated_at": "2026-12-30T13:00:31.239Z",
  "source": {
-  "run_id": "52611418289",
+  "run_id": "52754949916",
   "run_attempt": "1",
   "workflow": "routine-feed.yml",
-  "workflow_sha": "88cf1cc753",
-  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52611418289",
+  "workflow_sha": "4dd37be938",
+  "workflow_url": "https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52754949916",
   "event": "schedule",
   "endpoints": [
    "github rest (actions, commits, pulls, issues)",
@@ -544,5 +566,5 @@
    "athom build list (states only)"
   ]
  },
- "content_hash": "25a185c09a93"
+ "content_hash": "67fa03ff2700"
 }
