@@ -3,6 +3,26 @@
   "why": "Harvest leads parked by harvest-autointegrate (P3619): deterministic workflow could not integrate them; agent layer reviews. Token-free, no LLM in CI.",
   "entries": [
     {
+      "mfr": "_TZ3000_ixpdngzl",
+      "pid": "TS0044",
+      "level": "absent",
+      "retry": true,
+      "reasons": [
+        "couple absent from every public source (Zigbee2MQTT, ZHA, deCONZ, Blakadder)"
+      ],
+      "evidence": [],
+      "secondOpinion": null,
+      "lead": {
+        "topic": 156967,
+        "post": 176,
+        "author": "Ferry_R",
+        "url": "https://community.homey.app/t/app-pro-moes-unlock-full-potential-of-your-moes-zigbee-devices/156967/176"
+      },
+      "firstSeen": "2026-12-30T15:38:15.506Z",
+      "lastSeen": "2026-12-30T15:38:15.506Z",
+      "count": 1
+    },
+    {
       "mfr": null,
       "pid": "TS0046",
       "level": "bare-pid-unresolved",
@@ -39,8 +59,8 @@
         "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2299"
       },
       "firstSeen": "2026-12-16T18:51:01.981Z",
-      "lastSeen": "2026-12-29T09:39:56.621Z",
-      "count": 14
+      "lastSeen": "2026-12-30T15:38:15.506Z",
+      "count": 15
     },
     {
       "mfr": null,
@@ -59,9 +79,9 @@
         "url": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2392"
       },
       "firstSeen": "2026-12-29T09:39:56.621Z",
-      "lastSeen": "2026-12-29T09:39:56.621Z",
-      "count": 1
+      "lastSeen": "2026-12-30T15:38:15.506Z",
+      "count": 2
     }
   ],
-  "updatedAt": "2026-12-29T09:39:56.621Z"
+  "updatedAt": "2026-12-30T15:38:15.506Z"
 }
