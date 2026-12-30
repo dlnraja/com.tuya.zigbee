@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-29T11:37:50.983Z",
+  "generated": "2026-12-30T11:15:08.197Z",
   "source": "data/leads/johan-canonical-index.json",
   "repo": "JohanBendz/com.tuya.zigbee",
   "note": "Acceptance view, structured fields only. missing-couple = identity cited upstream with no home driver here (verify real hardware before adding, W4). behaviour = needs physical test, not a pairing gap.",
   "summary": {
-    "threads": 627,
-    "covered": 507,
+    "threads": 628,
+    "covered": 508,
     "behaviour": 110,
     "dual-couple": 7,
     "missing-couple": 3,
@@ -14577,7 +14577,9 @@
     {
       "n": 1590,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1590",
-      "state": "open",
+      "state": "closed",
+      "closedAt": "2026-12-29T23:24:10Z",
+      "reason": "completed",
       "regression": true,
       "objectives": [],
       "coverage": [
@@ -14921,6 +14923,13 @@
           ]
         },
         {
+          "mfr": "_TZE200_vvmbj46n",
+          "pid": "TS0601",
+          "drivers": [
+            "lcdtemphumidsensor"
+          ]
+        },
+        {
           "mfr": "_TZE200_dq8bu0pt",
           "pid": "TS0601",
           "drivers": [
@@ -15196,7 +15205,8 @@
     {
       "n": 1677,
       "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1677",
-      "state": "open",
+      "state": "closed",
+      "closedAt": "2026-12-29T23:35:25Z",
       "regression": false,
       "objectives": [],
       "coverage": [
@@ -15205,6 +15215,24 @@
           "pid": "TS0201",
           "drivers": [
             "climate_sensor"
+          ]
+        }
+      ],
+      "acceptance": "covered"
+    },
+    {
+      "n": 1681,
+      "url": "https://github.com/JohanBendz/com.tuya.zigbee/issues/1681",
+      "state": "closed",
+      "closedAt": "2026-12-30T00:10:46Z",
+      "regression": false,
+      "objectives": [],
+      "coverage": [
+        {
+          "mfr": "_TZE200_vvmbj46n",
+          "pid": "TS0601",
+          "drivers": [
+            "lcdtemphumidsensor"
           ]
         }
       ],
