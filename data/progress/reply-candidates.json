@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T13:29:26.130Z",
+  "generated": "2026-12-30T12:46:11.186Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,10 +26,14 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 19
+    "issues": 20
   },
   "candidates": [],
   "skipped": [
+    {
+      "issue": 2396,
+      "reason": "not found"
+    },
     {
       "issue": 2395,
       "reason": "not found"
@@ -90,7 +94,7 @@
       "commit": "4850eee237",
       "commitAt": "2026-12-27T08:37:34Z",
       "ci": "pending",
-      "lastAuthor": "dlnraja",
+      "lastAuthor": "gorper",
       "reason": "CI pending"
     },
     {

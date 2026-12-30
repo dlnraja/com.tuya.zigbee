@@ -3,25 +3,25 @@
  "note": "P3073 upstream cursors: last thing seen per source (read-only watch).",
  "sources": {
   "zhc": {
-   "last": "57528d83a0232e0e3e8c536d4f392cdd7b76daac",
-   "checkedAt": "2026-12-28T14:06:32.160Z",
+   "last": "221f24f7ded52dd52bfb49485c5f1de4917e288c",
+   "checkedAt": "2026-12-30T12:44:40.536Z",
    "kind": "commits",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-12-28T14:06:32.160Z"
+   "changedAt": "2026-12-30T12:44:40.536Z"
   },
   "zhc-rel": {
-   "last": "v26.147.0",
-   "checkedAt": "2026-12-28T14:06:32.160Z",
+   "last": "v26.148.0",
+   "checkedAt": "2026-12-30T12:44:40.536Z",
    "kind": "releases",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-12-27T11:43:24.188Z"
+   "changedAt": "2026-12-30T12:44:40.536Z"
   },
   "zha-quirks": {
-   "last": "e8729f67bce19422e890f5df0a19ecb65f721892",
-   "checkedAt": "2026-12-28T14:06:32.160Z",
+   "last": "09c51185d554f206c92694992567ae93ea1f3a7d",
+   "checkedAt": "2026-12-30T12:44:40.536Z",
    "kind": "commits",
    "what": "zigpy/zha-device-handlers",
-   "changedAt": "2026-12-19T10:40:21.033Z"
+   "changedAt": "2026-12-30T12:44:40.536Z"
   },
   "deconz": {
    "last": "23fcd7679c5e7d04a537e6d82621f6fb3808e3ad",
@@ -32,7 +32,7 @@
   },
   "johan": {
    "last": "67c25a6d3ff14fa33bad951218ecc909333724da",
-   "checkedAt": "2026-12-28T14:06:32.160Z",
+   "checkedAt": "2026-12-30T12:44:40.536Z",
    "kind": "commits",
    "what": "JohanBendz/com.tuya.zigbee",
    "changedAt": "2026-12-04T05:52:10.100Z"
@@ -217,5 +217,5 @@
    }
   }
  },
- "updatedAt": "2026-12-29T13:27:59.053Z"
+ "updatedAt": "2026-12-30T12:44:40.536Z"
 }

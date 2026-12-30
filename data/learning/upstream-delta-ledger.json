@@ -4,78 +4,6 @@
  "rows": [
   {
    "at": "2026-10-28T11:18:38.043Z",
-   "source": "zhc",
-   "kind": "commit",
-   "ref": "529869acd5",
-   "title": "fix: Tuya ZS-304Z: fix incorrect illuminance readings (#13606)",
-   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/529869acd5b7c20ab2fde2605d3193effa4b8aee"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zhc",
-   "kind": "commit",
-   "ref": "f90eaf09b2",
-   "title": "fix(detect): Detect `_TZE284_stvgmdjz` as Moes SFL02-Z-1 (#13605)",
-   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/f90eaf09b275727cd933aea99e7953d3e183fd1b"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zhc",
-   "kind": "commit",
-   "ref": "8ee45abc8d",
-   "title": "fix(detect): Detect `_TZE200_fzo2pocs` as Zemismart ZM25TQ (#13601)",
-   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/8ee45abc8dc7f11ee816eb45a7318e64a6243482"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zhc",
-   "kind": "commit",
-   "ref": "d511a08aa5",
-   "title": "fix: Tuya PJ-1203-W: prevent freezing on gateway status queries (#13600)",
-   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/d511a08aa5d1463ee305ef2e96dd2f7342725e7f"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zhc-rel",
-   "kind": "release",
-   "ref": "v26.125.0",
-   "title": "v26.125.0",
-   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.125.0"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "862124c551",
-   "title": "Add Shelly Presence quirk (#4936)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/862124c5517c3cb331e07f06caad913d7bf02dd2"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "59e229a91f",
-   "title": "Add TS0601 `_TZE200_f1pvdgoh` PIR motion & luminance sensor (#5233)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/59e229a91f6ecfe45840d46d2ed2afcdfd844f98"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "101147cdae",
-   "title": "Add quirk for Tuya TS000F relay module _TZ3218_hdc8bbha (#5241)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/101147cdae8a2dc2edb03559cb12745175e3712c"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "a918fe499c",
-   "title": "Fix soil light level enum for Tuya `_TZE284_nt4pquef` (#4919)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/a918fe499c4321f7cb9d5f0d4e7ceb6d8b3e4062"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
    "source": "zha-quirks",
    "kind": "commit",
    "ref": "c02cd64a92",
@@ -2297,6 +2225,182 @@
    "ref": "94ac971e57",
    "title": "Tuya Zigbee mmWave Sensor: profiles JSON 4.1.7 - added iHseno battery presence sensor",
    "url": "https://github.com/kkossev/Hubitat/commit/94ac971e57d83a3983f4481a769f52b969afb9db"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "133a4a9593",
+   "title": "fix: Tuya TS0505B_1: fix light ignoring on after a quick off (#14307)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/133a4a959355fa0ca170149c9d777239b3bf3d19"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "d649a68049",
+   "title": "fix(detect): Detect `_TZ3008_bp9q2g03` as Nous A10Z (#14303)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/d649a68049b5c03184a2d7896bdceb8cb7068dee"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "899f024bb3",
+   "title": "fix: Tuya TS0601_switch_6_gang: fix configuration failing on every startup https://github.com/Koenkk",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/899f024bb36d8ffd78876856eacc55fb8d0a1576"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "253f5a0a3a",
+   "title": "feat(add): ZBCMR-30 https://github.com/Koenkk/zigbee2mqtt/issues/34135",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/253f5a0a3a16ca95b4d4889c524569de7afcc0cc"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "b183a322af",
+   "title": "feat(add): TS0601_doorbell_switch (#14301)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/b183a322afdd9fe01e260714973779b76b5f5c97"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "93fb8dc18a",
+   "title": "fix: SONOFF, Tuya and ManHot: fix incorrect Home Assistant statistics for `energy_yesterday` (#14312",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/93fb8dc18a831ce2861848efde981d40fef75943"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zhc-rel",
+   "kind": "release",
+   "ref": "v26.148.0",
+   "title": "v26.148.0",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/releases/tag/v26.148.0"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "e2f49ae21b",
+   "title": "Add NOUS E14 vibration sensor (_TZE284_7trh4ihp) (#6076)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/e2f49ae21bf9450431a1f2bed02e77728f38a2d3"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "670b198d95",
+   "title": "Fix temperatures below 0 °C of Moes BHT thermostats (#6127)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/670b198d95f3da711dce00873ffe63c4e420234f"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "d5401bab2d",
+   "title": "Decode 15-byte voltage/current datapoint of Hiking DDS238-2 power meter (#5743)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/d5401bab2dec757ae47feec20b25dfe9e7b66fda"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "da4693be86",
+   "title": "Use ZHA's unique IDs for the frient EMIZB-151 tier sensors (#6133)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/da4693be86444b55c3151dcbc68fa5053d55958f"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "3214843449",
+   "title": "Add Tuya TS011F _TZ3000_cicwjqth quirk to fix current scaling (#5768)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/3214843449abd0b95704c772422cd9ee815f8f65"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "3ed8eee520",
+   "title": "Add Muzion IRMD-ZB and IRBL-ZB to the Tuya ZS06 IR blaster quirk (#5942)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/3ed8eee5209bff065f9c28c930fe50ccc10a74cd"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "8f685531b6",
+   "title": "Fix ZONNSMART TRV local temperature calibration scale (#5932)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/8f685531b6b97c5a1a3bb45a24bc84a0e2f6e918"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "3805164c55",
+   "title": "Fix energy reading for Aqara ctrl_ln wall switches with neutral (#5737)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/3805164c55aa78e95346c38e9f96424b3c5c395f"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "6225fa7171",
+   "title": "Add presence sensitivity to the Aqara FP300 quirk (#5719)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/6225fa7171a862d1f16b954f167231ee30d14819"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "01320d36fc",
+   "title": "Fix inverted self test result and sensitivity name for Tuya _TZE204_kgaxpvxr (#6040)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/01320d36fc10b63ab13c534a28c23b85677ace19"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "29518b8bf3",
+   "title": "Add `_VALID_ATTRIBUTES` for XBee quirk (#5982)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/29518b8bf3d72bc321e5da09551e4ce6eab48868"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "cc55017385",
+   "title": "Parse heartbeat energy and voltage for the Xiaomi Mi smart plug TW (lumi.plug.mitw01) (#5987)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/cc5501738591f25afb414bb26a710f585c68ff5d"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "4cda7c164d",
+   "title": "Fix Aqara E1 TRV keeping a rejected system mode (#5600)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/4cda7c164dafb3ec4d294f79c9da1975286a5d38"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "25d171df0b",
+   "title": "Add °C unit to Bosch Radiator Thermostat II remote temperature (#5678)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/25d171df0be19156bcfc21e2984fbf95a7098663"
+  },
+  {
+   "at": "2026-12-30T12:44:40.536Z",
+   "source": "zha-quirks",
+   "kind": "commit",
+   "ref": "1863ad8a61",
+   "title": "Fix GL-C-009P quirk for devices with the light on endpoint 1 (#5611)",
+   "url": "https://github.com/zigpy/zha-device-handlers/commit/1863ad8a618473a5a8d588e169394093291df1cd"
   }
  ]
 }

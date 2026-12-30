@@ -1,11 +1,7 @@
 {
  "version": 1,
- "watermark": "2026-12-29T13:27:58.939Z",
+ "watermark": "2026-12-30T12:44:38.032Z",
  "seen": [
-  "ci-fail:46168695436:1",
-  "ci-fail:46168607660:1",
-  "ci-fail:46168607634:1",
-  "ci-fail:46167672761:1",
   "ci-fail:46167672746:1",
   "ci-fail:46167672782:1",
   "ci-fail:46167607366:1",
@@ -601,15 +597,19 @@
   "ci-fail:52350115562:1",
   "ci-fail:52347338330:1",
   "ci-fail:52345946986:1",
-  "ci-fail:52344812460:1"
+  "ci-fail:52344812460:1",
+  "watch:7d65ac8624e8",
+  "watchdog-run:2026-12-29",
+  "automation-loop:2026-12-29",
+  "self-maintain:2026-12-30"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 63,
+   "ok": 64,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 63,
+   "okStreak": 64,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-29T13:27:19.755Z",
+   "lastAt": "2026-12-30T12:44:38.032Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -820,30 +820,30 @@
    "ok": 16,
    "fail": 0,
    "transient": 0,
-   "warn": 46,
+   "warn": 47,
    "okStreak": 16,
    "failStreak": 0,
    "last": [
     "warn",
     "warn",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
     "warn",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
     "warn"
    ],
-   "lastAt": "2026-12-28T14:07:48.644Z",
+   "lastAt": "2026-12-29T13:29:13.027Z",
    "hint": "relax"
   },
   "automation-loop": {
-   "ok": 62,
+   "ok": 63,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 62,
+   "okStreak": 63,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-28T14:07:59.730Z",
+   "lastAt": "2026-12-29T13:29:27.239Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
@@ -1122,13 +1122,14 @@
    "ok": 0,
    "fail": 0,
    "transient": 0,
-   "warn": 1,
+   "warn": 2,
    "okStreak": 0,
    "failStreak": 0,
    "last": [
+    "warn",
     "warn"
    ],
-   "lastAt": "2026-11-17T14:18:40.213Z",
+   "lastAt": "2026-12-29T13:29:12.995Z",
    "hint": "normal"
   },
   "intake-triage.yml": {

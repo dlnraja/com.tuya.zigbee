@@ -1,13 +1,7 @@
 {
-  "at": "2026-12-29T13:29:13.032Z",
+  "at": "2026-12-30T12:45:57.845Z",
   "checked": 72,
   "findings": [
-    {
-      "kind": "stale",
-      "sig": "7d65ac8624e8",
-      "wf": "publish-hold-bisect.yml",
-      "detail": "no scheduled run for 9 h (expected <= 8 h)"
-    },
     {
       "kind": "repeated-failure",
       "sig": "ci-57f650364735",
