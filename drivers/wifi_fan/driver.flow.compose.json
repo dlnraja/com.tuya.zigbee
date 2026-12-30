@@ -27,5 +27,38 @@
     }
   ],
   "conditions": [],
-  "actions": []
+  "actions": [
+    {
+      "id": "wifi_fan_light_on",
+      "title": {
+        "en": "Turn on light",
+        "fr": "Allumer la lumière",
+        "nl": "Licht aanzetten",
+        "de": "Licht einschalten"
+      },
+      "args": [],
+      "titleFormatted": {
+        "en": "Turn on the light",
+        "fr": "Allumer la lumière",
+        "nl": "Licht aanzetten",
+        "de": "Licht einschalten"
+      }
+    },
+    {
+      "id": "wifi_fan_light_off",
+      "title": {
+        "en": "Turn off light",
+        "fr": "Éteindre la lumière",
+        "nl": "Licht uitzetten",
+        "de": "Licht ausschalten"
+      },
+      "args": [],
+      "titleFormatted": {
+        "en": "Turn off the light",
+        "fr": "Éteindre la lumière",
+        "nl": "Licht uitzetten",
+        "de": "Licht ausschalten"
+      }
+    }
+  ]
 }

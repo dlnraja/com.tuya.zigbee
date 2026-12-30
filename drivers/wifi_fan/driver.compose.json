@@ -310,6 +310,70 @@
       "maintenanceAction": true,
       "getable": false,
       "setable": false
+    },
+    "onoff": {
+      "title": {
+        "en": "Fan",
+        "fr": "Ventilateur",
+        "nl": "Ventilator",
+        "de": "Ventilator"
+      }
+    },
+    "onoff.light": {
+      "title": {
+        "en": "Light",
+        "fr": "Lumière",
+        "nl": "Licht",
+        "de": "Licht"
+      }
+    },
+    "onoff.reverse": {
+      "title": {
+        "en": "Reverse direction",
+        "fr": "Sens inversé",
+        "nl": "Omgekeerde richting",
+        "de": "Rückwärtslauf"
+      }
+    },
+    "dim": {
+      "title": {
+        "en": "Fan speed",
+        "fr": "Vitesse du ventilateur",
+        "nl": "Ventilatorsnelheid",
+        "de": "Lüftergeschwindigkeit"
+      }
+    },
+    "dim.light": {
+      "title": {
+        "en": "Light brightness",
+        "fr": "Luminosité",
+        "nl": "Lichthelderheid",
+        "de": "Lichthelligkeit"
+      }
+    },
+    "light_temperature": {
+      "title": {
+        "en": "Color temperature",
+        "fr": "Température de couleur",
+        "nl": "Kleurtemperatuur",
+        "de": "Farbtemperatur"
+      }
+    },
+    "light_hue": {
+      "title": {
+        "en": "Light color",
+        "fr": "Couleur de la lumière",
+        "nl": "Lichtkleur",
+        "de": "Lichtfarbe"
+      }
+    },
+    "light_saturation": {
+      "title": {
+        "en": "Light saturation",
+        "fr": "Saturation de la lumière",
+        "nl": "Lichtverzadiging",
+        "de": "Lichtsättigung"
+      }
     }
   },
   "ui": {
