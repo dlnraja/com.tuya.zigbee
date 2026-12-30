@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T19:47:32.966Z",
+ "updated": "2026-12-30T23:10:44.635Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -10210,6 +10210,23 @@
    "kind": "general",
    "mailDate": "2026-12-08T22:15:45.000Z"
   },
+  "diag:2ddb0a951f905d4f": {
+   "status": "done",
+   "date": "2026-12-30",
+   "hash": "840d61bcef61cb08",
+   "note": "diagnostic mail; 1 couple(s); nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-30T20:03:04.000Z",
+   "appVersion": "9.0.1772",
+   "logIdShort": "ca98c59d",
+   "couples": [
+    "_TZE204_r6kfl9ta|TS0601"
+   ],
+   "drivers": [
+    "sound_sensor_tuya"
+   ]
+  },
   "diag:2e381b4a832987bf": {
    "status": "done",
    "date": "2026-12-06",
@@ -11258,6 +11275,15 @@
    "by": "gmail-diagnostics",
    "kind": "general",
    "mailDate": "2026-12-09T07:45:58.000Z"
+  },
+  "diag:3c3956eb19558a6b": {
+   "status": "done",
+   "date": "2026-12-30",
+   "hash": "85f65a86f0b957ca",
+   "note": "diagnostic mail; nothing new to act on",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2026-12-30T20:16:26.000Z"
   },
   "diag:3c5e0060da9e512c": {
    "status": "done",
