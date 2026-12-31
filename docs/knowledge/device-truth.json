@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-10-25T00:19:18.630Z",
+  "generatedAt": "2026-12-31T10:51:57.051Z",
   "source": "tools/ci/build-device-truth.js",
   "doctrine": "Fingerprint = manufacturerName + productId. Never invent a pid. Never POST on Homey forum.",
-  "driverCount": 459,
-  "lockCount": 334,
+  "driverCount": 479,
+  "lockCount": 338,
   "lookup": {
     "byDriver": "drivers.<driverId>",
     "byCouple": "scan locks[].mfr + locks[].productId, or Grep compose"
@@ -21,6 +21,35 @@
     ".cursor/rules/device-truth.mdc"
   ],
   "drivers": {
+    "air_conditioner_aetz01": {
+      "id": "air_conditioner_aetz01",
+      "class": "thermostat",
+      "name": "Air conditioner (Tuya AETZ01_AC)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 2,
+      "manufacturersSample": [
+        "_TZE200_snfdqllf",
+        "_tze200_snfdqllf"
+      ],
+      "capabilities": [
+        "onoff",
+        "target_temperature",
+        "measure_temperature",
+        "hvac_system_mode",
+        "fan_mode",
+        "measure_power",
+        "meter_power"
+      ],
+      "batteries": [],
+      "mainsPowered": true,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "air_purifier": {
       "id": "air_purifier",
       "class": "fan",
@@ -82,7 +111,7 @@
     "air_purifier_contact": {
       "id": "air_purifier_contact",
       "class": "sensor",
-      "name": "Air Purifier Contact",
+      "name": "Air purifier (contact)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "Excellux",
@@ -136,7 +165,7 @@
     "air_purifier_dimmer": {
       "id": "air_purifier_dimmer",
       "class": "sensor",
-      "name": "Air Purifier Dimmer",
+      "name": "Air purifier dimmer",
       "protocol": "zcl",
       "productIds": [
         "TS0601"
@@ -211,7 +240,6 @@
         "TS0225",
         "Excellux",
         "TS0001",
-        "TS0001_fingerbot",
         "TS0003",
         "TS011F",
         "TS0011",
@@ -219,7 +247,6 @@
         "TS0012",
         "TS0002",
         "TS0013",
-        "TS0111",
         "TS0042",
         "TS0043"
       ],
@@ -383,7 +410,7 @@
         "TS0006",
         "TS0212"
       ],
-      "manufacturerCount": 112,
+      "manufacturerCount": 116,
       "manufacturersSample": [
         "_TZE200_8IKYD92M",
         "_TZE200_y6rqas8p",
@@ -569,7 +596,7 @@
     "air_quality_comprehensive": {
       "id": "air_quality_comprehensive",
       "class": "sensor",
-      "name": "Comprehensive Air Monitor",
+      "name": "Comprehensive air monitor",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0005",
@@ -601,6 +628,40 @@
       "batteries": [],
       "mainsPowered": false,
       "hasEf00Cluster": true,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
+    "appartme_aprm04005": {
+      "id": "appartme_aprm04005",
+      "class": "thermostat",
+      "name": "Thermostatic Radiator Valve (Appartme APRM-04-005)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 4,
+      "manufacturersSample": [
+        "_TZE284_fziifcxj",
+        "_tze284_fziifcxj",
+        "_TZE284_FZIIFCXJ",
+        "_tze284_FZIIFCXJ"
+      ],
+      "capabilities": [
+        "thermostat_mode",
+        "target_temperature",
+        "measure_temperature",
+        "measure_battery",
+        "child_lock",
+        "window_detection",
+        "window_open"
+      ],
+      "batteries": [
+        "AA",
+        "AA"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
       "endpointCount": 1,
       "locks": [],
       "peculiarities": []
@@ -700,7 +761,7 @@
     "bulb_dimmable": {
       "id": "bulb_dimmable",
       "class": "light",
-      "name": "Smart Bulb Dimmer",
+      "name": "Dimmable smart bulb",
       "protocol": "zcl",
       "productIds": [
         "01MINIZB",
@@ -790,7 +851,7 @@
         "ZBT-DimmableLight",
         "generic"
       ],
-      "manufacturerCount": 172,
+      "manufacturerCount": 150,
       "manufacturersSample": [
         "_TZ3000_AS7EQIRI",
         "_TZ3000_FBJA4Q6H",
@@ -862,7 +923,7 @@
     "bulb_rgb": {
       "id": "bulb_rgb",
       "class": "light",
-      "name": "Smart Bulb Rgb",
+      "name": "RGB smart bulb",
       "protocol": "zcl",
       "productIds": [
         "E11-G13",
@@ -903,7 +964,7 @@
         "TS0502C",
         "TS0201"
       ],
-      "manufacturerCount": 50,
+      "manufacturerCount": 46,
       "manufacturersSample": [
         "lumi.light.cwopcn02",
         "lumi.light.cwopcn03",
@@ -1132,27 +1193,6 @@
       "name": "Bulb Tunable",
       "protocol": "zcl",
       "productIds": [
-        "Classic A60 TW",
-        "E11-N13",
-        "E11-N14",
-        "E12-N13",
-        "E12-N14",
-        "GL-B-007Z",
-        "GL-C-007",
-        "LED1545G12",
-        "LED1546G12",
-        "LTW001",
-        "LTW004",
-        "LTW010",
-        "LTW012",
-        "LTW013",
-        "LTW015",
-        "RB 178 T",
-        "RS 128 T",
-        "TS0001",
-        "TS0002",
-        "TS0003",
-        "TS000F",
         "TS0011",
         "TS0012",
         "TS0013",
@@ -1179,7 +1219,7 @@
         "ZBMINID",
         "ZBT-CCTLight"
       ],
-      "manufacturerCount": 9,
+      "manufacturerCount": 11,
       "manufacturersSample": [
         "_TZ3218_op6ztaju",
         "_TZ3218_OP6ZTAJU",
@@ -1230,11 +1270,10 @@
     "bulb_white": {
       "id": "bulb_white",
       "class": "light",
-      "name": "Smart Bulb White",
+      "name": "White smart bulb",
       "protocol": "zcl",
       "productIds": [
-        "TS0501",
-        "TS0601_strip_adv"
+        "TS0501"
       ],
       "manufacturerCount": 4,
       "manufacturersSample": [
@@ -1291,16 +1330,18 @@
     "button_emergency_sos": {
       "id": "button_emergency_sos",
       "class": "button",
-      "name": "Sos Emergency Button",
+      "name": "SOS emergency button",
       "protocol": "tuya_ef00",
       "productIds": [
         "ZBPB10BK",
         "TS0218",
         "TS0601",
         "TS0215",
-        "TS0215A"
+        "TS0215A",
+        "ZG-101Z",
+        "zg-101z"
       ],
-      "manufacturerCount": 123,
+      "manufacturerCount": 127,
       "manufacturersSample": [
         "_tyzb01_trqoesc6",
         "_tz3000_8xz0pyqy",
@@ -1357,7 +1398,7 @@
         "Ts0215a",
         "zg-101zl"
       ],
-      "manufacturerCount": 22,
+      "manufacturerCount": 18,
       "manufacturersSample": [
         "TS0041",
         "TS0042",
@@ -1404,24 +1445,9 @@
       "name": "Wireless Button 1 (TS0041)",
       "protocol": "zcl",
       "productIds": [
-        "3450-l",
-        "3450-L",
-        "E1524/E1810",
-        "e1743",
-        "E1743",
-        "e1744",
-        "E1744",
-        "e1812",
-        "E1812",
         "E2001/E2002",
         "e2123",
         "E2123",
-        "lumi.remote.b1acn01",
-        "lumi.sensor_switch",
-        "lumi.sensor_switch.aq2",
-        "lumi.sensor_switch.aq3",
-        "rom001",
-        "ROM001",
         "rwl020",
         "RWL020",
         "rwl021",
@@ -1464,8 +1490,6 @@
         "WXKG11LM",
         "wxkg12lm",
         "WXKG12LM",
-        "zg-101zd",
-        "ZG-101ZD",
         "zg-101zl",
         "ZG-101ZL"
       ],
@@ -1688,17 +1712,14 @@
       "id": "button_wireless_2",
       "class": "button",
       "name": "2-Buttons Wireless Controller",
-      "protocol": "zcl",
+      "protocol": "tuya_ef00",
       "productIds": [
         "01MINIZB",
-        "A11Z",
         "A7Z",
         "BASICZBR3",
-        "CK-BL702-SWP-01(7020)",
         "E11-G13",
         "E11-G14",
         "E11-G23",
-        "E1603/E1702/E1708",
         "GL-C-006",
         "HY0104",
         "HY0105",
@@ -1786,12 +1807,9 @@
         "ZBMINIR2",
         "ZBMINIR2-R2",
         "ZBT-ColorLight",
-        "lumi.plug.macn01",
-        "lumi.plug.maeu01",
-        "lumi.plug.mmeu01",
         "SNZB-01M"
       ],
-      "manufacturerCount": 376,
+      "manufacturerCount": 330,
       "manufacturersSample": [
         "TUYATEC-NZRRVGCO",
         "TUYATEC-O6SNCWD6",
@@ -1815,23 +1833,6 @@
       "hasEf00Cluster": false,
       "endpointCount": 2,
       "locks": [
-        {
-          "caseId": "p2432-tz3000-wkai4ga5-button-2",
-          "mfr": [
-            "_TZ3000_wkai4ga5",
-            "_tz3000_wkai4ga5",
-            "_TZ3000_WKAI4GA5"
-          ],
-          "productId": [
-            "TS0042"
-          ],
-          "forbidden": [
-            "scene_switch_4",
-            "wall_switch_5_gang_tuya"
-          ],
-          "protocol": "zcl",
-          "notes": "Rob_G #653 2-gang wireless button TS0042"
-        },
         {
           "caseId": "p2636-tz3000-dzwgk7e2-ts0042-button-2",
           "mfr": [
@@ -1878,7 +1879,6 @@
         }
       ],
       "peculiarities": [
-        "Rob_G #653 2-gang wireless button TS0042",
         "P2636 Bastien interview: sleepy 2-btn TS0042 with phantom EP3/4 OnOff; battery 200=100%; no EF00. Z2M TS0042 1_/2_ single|double|hold.",
         "P2827 T26439#5520 FrankP TS0042 wall remote works (Johan 0.3.0). Sacred couple Johan #986/#1456 — 2-btn wireless, phantom EP3/4 possible. Prefer button_wireless_2 hybrid 0xFD."
       ]
@@ -2055,13 +2055,7 @@
         "01MINIZB",
         "BASICZBR3",
         "Excellux",
-        "S26R2ZB",
-        "S31ZB",
-        "SNZB-01M",
         "TS0001",
-        "TS0001_power",
-        "TS0001_switch",
-        "TS0001_switch_module",
         "TS0002",
         "TS0003",
         "TS000F",
@@ -2076,24 +2070,15 @@
         "TS011F",
         "TS0225",
         "TS0601",
-        "TS0601_watervalve",
         "TS0726",
         "TS110E",
         "TS130F",
         "TS4100",
-        "ZBM5-1C-120",
-        "ZBM5-2C-120",
-        "ZBM5-3C-120",
-        "ZBMINI",
-        "ZBMINIL2",
-        "ZBMINIL2-R2",
-        "ZBMINIR",
         "ZBMINIR2",
-        "ZBMINIR2-R2",
         "TS1002",
         "TS0215A"
       ],
-      "manufacturerCount": 128,
+      "manufacturerCount": 120,
       "manufacturersSample": [
         "_TZ3000_xffhmvhv",
         "_TZ3000_M9N0O1P2",
@@ -2175,23 +2160,6 @@
           "notes": "Nobø SWS-IZ (Z2M #12768); diag 9cbf9eb6 — skip 0x8004 write (firmware rejects); 0xFD/hybrid RX"
         },
         {
-          "caseId": "p2293-dfgbtub0-ts0044-wireless-4",
-          "mfr": [
-            "_TZ3000_dfgbtub0",
-            "_TZ3000_DFGBTUB0",
-            "_tz3000_dfgbtub0"
-          ],
-          "productId": [
-            "TS0044"
-          ],
-          "forbidden": [
-            "button_wireless_2",
-            "switch_4gang"
-          ],
-          "protocol": "zcl",
-          "notes": "SunBeech Moes T156967 — TS0044 = 4-gang remote; TS0042 stays on button_wireless_2"
-        },
-        {
           "caseId": "p2317-etufnltx-ts1002-foria",
           "mfr": [
             "_TZ3000_etufnltx",
@@ -2242,15 +2210,15 @@
         "Steampunk soft TS0001 REJECTED — known couple is TS004F only",
         "Primordial T150690 — Moes 4-btn; mfs must list TS0044/TS004F not TS0001",
         "Nobø SWS-IZ (Z2M #12768); diag 9cbf9eb6 — skip 0x8004 write (firmware rejects); 0xFD/hybrid RX",
-        "SunBeech Moes T156967 — TS0044 = 4-gang remote; TS0042 stays on button_wireless_2",
         "Battery dimmer/scene remote — not wall switch. P2318: enrichment-first — do not strip shared pids; mfr may remain on other drivers when forbidden pid absent.",
-        "GH #76 / PECULIARITIES TM-YKQ004"
+        "GH #76 / PECULIARITIES TM-YKQ004",
+        "2026-10-11: 4-button wireless scene remote"
       ]
     },
     "button_wireless_4_ts0041": {
       "id": "button_wireless_4_ts0041",
       "class": "button",
-      "name": "4-Buttons TS0041 Wireless Controller",
+      "name": "4-button wireless remote (TS0041)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0041"
@@ -2446,16 +2414,16 @@
         "lumi.sensor_ht.agl02",
         "lumi.weather"
       ],
-      "manufacturerCount": 76,
+      "manufacturerCount": 68,
       "manufacturersSample": [
         "_tz3000_2xlvlnez",
         "_tz3000_2xlvlnvp",
         "_TZE204_fsb6zw01",
-        "_TZ3000_gjnozsaz",
         "_TZ3000_hkuahi4e",
         "_TZ3000_iv6ph5tr",
         "_TZ3000_jvovfwyk",
-        "_TZ3000_mlswgkc3"
+        "_TZ3000_mlswgkc3",
+        "_TZ3000_ps3dmato"
       ],
       "capabilities": [
         "measure_power",
@@ -2723,16 +2691,16 @@
         "TS0601_fan",
         "TS0601"
       ],
-      "manufacturerCount": 20,
+      "manufacturerCount": 16,
       "manufacturersSample": [
         "_tz3210_t46srmxd",
-        "_TZE200_jowqowye",
         "_TZ3210_T46SRMXD",
-        "_TZE200_JOWQOWYE",
-        "_tze200_jowqowye",
         "_TZ3210_t46srmxd",
         "_tz3210_T46SRMXD",
-        "_tze200_JOWQOWYE"
+        "_TZE204_lawxy9e2",
+        "_tze204_lawxy9e2",
+        "_TZE204_LAWXY9E2",
+        "_tze204_LAWXY9E2"
       ],
       "capabilities": [
         "dim",
@@ -2848,9 +2816,11 @@
         "Ts0601",
         "rhk08",
         "zg-227zh",
-        "zg-227zp"
+        "zg-227zp",
+        "AY201Z",
+        "ay201z"
       ],
-      "manufacturerCount": 2041,
+      "manufacturerCount": 1881,
       "manufacturersSample": [
         "_TZ3000_fllyghyj",
         "eWeLink",
@@ -3060,10 +3030,49 @@
         "P2631 Bastien mesh: 7014 is Z2M TH sensor. Prune PID-only bleed. Re-pair from Appareil Zigbee."
       ]
     },
+    "climate_sensor_2": {
+      "id": "climate_sensor_2",
+      "class": "sensor",
+      "name": "Climate Sensor (2)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601",
+        "ts0601",
+        "Ts0601"
+      ],
+      "manufacturerCount": 14,
+      "manufacturersSample": [
+        "_tze200_vhy3iakz",
+        "_tze204_kwi6bbk4",
+        "_tze204_qvxrkeif",
+        "_TZE200_vhy3iakz",
+        "_TZE204_kwi6bbk4",
+        "_TZE204_qvxrkeif",
+        "_TZE200_VHY3IAKZ",
+        "_tze200_VHY3IAKZ"
+      ],
+      "capabilities": [
+        "measure_temperature",
+        "measure_humidity",
+        "measure_battery",
+        "measure_voltage",
+        "button.1"
+      ],
+      "batteries": [
+        "AAA",
+        "CR2032",
+        "CR2450"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": true,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "climate_sensor_device": {
       "id": "climate_sensor_device",
       "class": "thermostat",
-      "name": "Device Radiator Valve Smart",
+      "name": "Device Radiator Valve Smart (TS0601)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0601"
@@ -3092,7 +3101,7 @@
     "climate_sensor_dimmer": {
       "id": "climate_sensor_dimmer",
       "class": "light",
-      "name": "Climate Sensor Dimmer",
+      "name": "Climate sensor dimmer",
       "protocol": "zcl",
       "productIds": [
         "TS0601",
@@ -3133,11 +3142,6 @@
         "lumi.weather",
         "SM0201",
         "SNZB-02",
-        "SNZB-02D",
-        "SNZB-02P",
-        "SNZB-02DR2",
-        "SNZB-02LD",
-        "SNZB-02WD",
         "THS317-ET",
         "TY0201",
         "TS1201",
@@ -3320,7 +3324,7 @@
       "productIds": [
         "TS0601"
       ],
-      "manufacturerCount": 12,
+      "manufacturerCount": 14,
       "manufacturersSample": [
         "_TZE284_hodyryli",
         "_TZE284_HODYRYLI",
@@ -3377,7 +3381,7 @@
         "TS0601",
         "TS0212"
       ],
-      "manufacturerCount": 40,
+      "manufacturerCount": 42,
       "manufacturersSample": [
         "_TYZB01_wpmo3ja3",
         "_TZ3000_NBM3PJII",
@@ -3385,8 +3389,8 @@
         "_TZE204_PBDLRMFB",
         "_tyzb01_wpmo3ja3",
         "_TZE204_l4daccga",
-        "_TZE200_vawy74yh",
-        "_TYZB01_WPMO3JA3"
+        "_TYZB01_WPMO3JA3",
+        "_tz3000_nbm3pjii"
       ],
       "capabilities": [
         "alarm_co",
@@ -3402,6 +3406,36 @@
       ],
       "mainsPowered": false,
       "hasEf00Cluster": true,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
+    "co_sensor_dcr_co": {
+      "id": "co_sensor_dcr_co",
+      "class": "sensor",
+      "name": "CO detector (Tuya DCR-CO)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 8,
+      "manufacturersSample": [
+        "_TZE200_7bztmfm1",
+        "_tze200_7bztmfm1",
+        "_TZE200_7BZTMFM1",
+        "_tze200_7BZTMFM1",
+        "_TZE204_7bztmfm1",
+        "_tze204_7bztmfm1",
+        "_TZE204_7BZTMFM1",
+        "_tze204_7BZTMFM1"
+      ],
+      "capabilities": [
+        "alarm_co",
+        "measure_co"
+      ],
+      "batteries": [],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
       "endpointCount": 1,
       "locks": [],
       "peculiarities": []
@@ -3459,7 +3493,7 @@
         "zg-102zl",
         "zg-102za"
       ],
-      "manufacturerCount": 235,
+      "manufacturerCount": 229,
       "manufacturersSample": [
         "_tyzb01_xph99wvr",
         "_tyzb01_XPH99WVR",
@@ -3557,6 +3591,48 @@
         "P2622 W4 2026-10-11: exact eWeLink couple, Z2M sonoff.ts SNZB-04 white-label (fingerprint manufacturerName eWeLink, Koen Kanters and contributors). eWeLink is a multi-driver brand: route by pid, never strip by brand."
       ]
     },
+    "contact_sensor_2": {
+      "id": "contact_sensor_2",
+      "class": "sensor",
+      "name": "Contact Sensor (2)",
+      "protocol": "zcl_sleepy",
+      "productIds": [
+        "TS0203",
+        "DS01",
+        "TY0203",
+        "ts0203",
+        "Ts0203",
+        "ds01",
+        "ty0203",
+        "Ty0203"
+      ],
+      "manufacturerCount": 6,
+      "manufacturersSample": [
+        "lumi.sensor_magnet",
+        "LUMI.SENSOR_MAGNET",
+        "lumi.sensor_magnet.aq2",
+        "LUMI.SENSOR_MAGNET.AQ2",
+        "Lumi.sensor_magnet",
+        "Lumi.sensor_magnet.aq2"
+      ],
+      "capabilities": [
+        "alarm_contact",
+        "measure_battery",
+        "alarm_tamper",
+        "measure_luminance",
+        "button.1"
+      ],
+      "batteries": [
+        "CR2032",
+        "CR1632",
+        "AAA"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "contact_sensor_curtain": {
       "id": "contact_sensor_curtain",
       "class": "windowcoverings",
@@ -3592,7 +3668,7 @@
     "contact_sensor_dimmer": {
       "id": "contact_sensor_dimmer",
       "class": "sensor",
-      "name": "Contact Sensor Dimmer",
+      "name": "Contact sensor dimmer",
       "protocol": "zcl",
       "productIds": [
         "TS0601",
@@ -3619,7 +3695,7 @@
     "contact_sensor_plug": {
       "id": "contact_sensor_plug",
       "class": "socket",
-      "name": "Contact Sensor Plug",
+      "name": "Contact sensor plug",
       "protocol": "zcl",
       "productIds": [
         "TS0601",
@@ -3683,7 +3759,9 @@
       "name": "Contact Sensor Zigbee",
       "protocol": "tuya_ef00",
       "productIds": [
-        "TS0601"
+        "TS0601",
+        "ZG-102ZL",
+        "zg-102zl"
       ],
       "manufacturerCount": 28,
       "manufacturersSample": [
@@ -3945,7 +4023,7 @@
         "ts0105",
         "Ts0105"
       ],
-      "manufacturerCount": 1102,
+      "manufacturerCount": 1069,
       "manufacturersSample": [
         "_TZE204_5slehgeo",
         "_tze204_5slehgeo",
@@ -4379,6 +4457,46 @@
         "Z2M cover family — TZE284 sibling was stolen by climate_sensor"
       ]
     },
+    "curtain_motor_2": {
+      "id": "curtain_motor_2",
+      "class": "windowcoverings",
+      "name": "Cover Controller (2)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "ts0601",
+        "Ts0601",
+        "TS0601"
+      ],
+      "manufacturerCount": 16,
+      "manufacturersSample": [
+        "_TZE200_eegnwoyw",
+        "_TZE200_cpbo62rn",
+        "_tze200_eegnwoyw",
+        "_tze200_cpbo62rn",
+        "_TZE200_CPBO62RN",
+        "_TZE200_EEGNWOYW",
+        "_tze200_EEGNWOYW",
+        "_tze200_CPBO62RN"
+      ],
+      "capabilities": [
+        "windowcoverings_state",
+        "windowcoverings_set",
+        "windowcoverings_tilt_set",
+        "measure_luminance",
+        "measure_battery",
+        "button",
+        "dim",
+        "button.1"
+      ],
+      "batteries": [
+        "OTHER"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": true,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "curtain_motor_shutter": {
       "id": "curtain_motor_shutter",
       "class": "windowcoverings",
@@ -4430,16 +4548,16 @@
         "lumi.sensor_ht.agl02",
         "lumi.weather"
       ],
-      "manufacturerCount": 92,
+      "manufacturerCount": 60,
       "manufacturersSample": [
-        "_TZ3000_bs93npae",
-        "_TZ3000_8h7wgocw",
-        "_TZ3000_5iixzdo7",
         "_TZ3000_yruungrl",
-        "_TZ3000_74hsp7qy",
-        "_TZ3000_vw8pawxa",
-        "_TZ3210_xbpt8ewc",
-        "_TZ3000_cet6ch1r"
+        "_TZ3000_cet6ch1r",
+        "_TZE200_9caxna4s",
+        "_TZE200_9vpe3fl1",
+        "_TZE200_p6vz3wzt",
+        "_TZE284_uqfph8ah",
+        "_TZE200_jhkttplm",
+        "_TZE200_5nldle7w"
       ],
       "capabilities": [
         "windowcoverings_state",
@@ -4547,6 +4665,28 @@
       "batteries": [],
       "mainsPowered": true,
       "hasEf00Cluster": true,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
+    "curtain_sonoff_mini_zbrbs": {
+      "id": "curtain_sonoff_mini_zbrbs",
+      "class": "windowcoverings",
+      "name": "Roller Shutter Switch (SONOFF MINI-ZBRBS)",
+      "protocol": "zcl",
+      "productIds": [
+        "MINI-ZBRBS"
+      ],
+      "manufacturerCount": 1,
+      "manufacturersSample": [
+        "SONOFF"
+      ],
+      "capabilities": [
+        "windowcoverings_set"
+      ],
+      "batteries": [],
+      "mainsPowered": true,
+      "hasEf00Cluster": false,
       "endpointCount": 1,
       "locks": [],
       "peculiarities": []
@@ -4724,29 +4864,7 @@
       "name": "Device Air Purifier Plug",
       "protocol": "tuya_ef00",
       "productIds": [
-        "0x8040",
-        "BASICZBR3",
-        "BSP-EZ2",
-        "BSP-FZ2",
-        "Battery switch, 1 button",
-        "Battery switch, 2 buttons",
-        "PJ-1203A",
-        "S26R2ZB",
-        "S31ZB",
-        "S40ZBTPB",
-        "TRV001",
-        "TRV003",
-        "TS0026",
-        "TS0041A",
-        "TS0044",
-        "TS004F",
-        "TS0052",
-        "TS0105",
         "TS011F",
-        "TS0224",
-        "TS0601",
-        "TS0601_meter",
-        "TS0901",
         "ZBMINI",
         "ZBMINIL2",
         "ZIGSTAR",
@@ -4776,17 +4894,12 @@
         "SNZB-04",
         "SNZB-04P",
         "SNZB-06P",
-        "SNZB-09P",
-        "TS0601_curtain_tilt"
+        "SNZB-09P"
       ],
-      "manufacturerCount": 8,
+      "manufacturerCount": 4,
       "manufacturersSample": [
-        "_TZE200_7bztmfm1",
-        "_tze200_7bztmfm1",
         "_TZE204_7bztmfm1",
         "_tze204_7bztmfm1",
-        "_TZE200_7BZTMFM1",
-        "_tze200_7BZTMFM1",
         "_TZE204_7BZTMFM1",
         "_tze204_7BZTMFM1"
       ],
@@ -5103,33 +5216,15 @@
       "name": "Device Din Rail",
       "protocol": "tuya_ef00",
       "productIds": [
-        "E11-G13",
-        "E11-G14",
-        "E11-G23",
-        "GL-C-006",
         "LCT001",
-        "LCT002",
-        "LCT003",
-        "LCT007",
-        "LCT010",
-        "LCT011",
-        "LCT012",
-        "LCT014",
-        "LCT015",
-        "LCT016",
-        "RB 185 C",
-        "RB 285 C",
         "TS0001",
         "TS0002",
         "TS011F",
-        "TS0503A",
         "TS0503B",
-        "TS0504B",
         "TS0505A",
         "TS0505B",
         "TS0601",
-        "ZB-CL01",
-        "ZBT-ColorLight"
+        "ZB-CL01"
       ],
       "manufacturerCount": 12,
       "manufacturersSample": [
@@ -5420,7 +5515,6 @@
       "name": "Device Plug Energy Monitor",
       "protocol": "zcl",
       "productIds": [
-        "TS0601",
         "TS004F",
         "TS011F"
       ],
@@ -5453,7 +5547,6 @@
         "TS0101",
         "TS011F",
         "TS0222",
-        "TS0601",
         "TS1201"
       ],
       "manufacturerCount": 0,
@@ -5514,7 +5607,7 @@
         "eaxp72v",
         "TS0601"
       ],
-      "manufacturerCount": 389,
+      "manufacturerCount": 405,
       "manufacturersSample": [
         "_TYST11_jeaxp72v",
         "_tyst11_jeaxp72v",
@@ -5613,70 +5706,48 @@
           ],
           "protocol": "tuya_dp",
           "notes": "Forum#2261 marosk ANTIK ATK-TRV02 — paired as virtual socket; fingerprint → device_radiator_valve Profile A until Z2M DP map proven."
+        },
+        {
+          "caseId": "p3283-gh632-trv602z-not-climate",
+          "mfr": [
+            "_TZE204_ltwbm23f",
+            "_TZE284_ltwbm23f"
+          ],
+          "productId": [
+            "TS0601"
+          ],
+          "forbidden": [
+            "climate_sensor",
+            "radiator_valve"
+          ],
+          "protocol": "tuya_ef00",
+          "notes": "GH#632 TRV602Z. Z2M/zhc tuya.ts#L12037. climate_sensor was the wrong class and compaction dropped the couple. Do not cross-product onto _TZE200_ltwbm23f."
         }
       ],
       "peculiarities": [
         "z2m TRV06 family thermostatic radiator valve. generic_diy is the DIY catch-all (CC2530, PTVO, ESP32) and does not declare TS0601 — a commercial Tuya TRV does not belong there.",
         "Z2M#32931 TRV soft lock — no invented DPs",
         "P2278 me167 + DP47 cal ÷10; P2569 Michaelp #2244 ZG253 TZE284 — compose EF00-only [0,4,5,61184] (Homey Unknown when OnOff 6 required)",
-        "Forum#2261 marosk ANTIK ATK-TRV02 — paired as virtual socket; fingerprint → device_radiator_valve Profile A until Z2M DP map proven."
+        "Forum#2261 marosk ANTIK ATK-TRV02 — paired as virtual socket; fingerprint → device_radiator_valve Profile A until Z2M DP map proven.",
+        "GH#632 TRV602Z. Z2M/zhc tuya.ts#L12037. climate_sensor was the wrong class and compaction dropped the couple. Do not cross-product onto _TZE200_ltwbm23f."
       ]
     },
     "device_radiator_valve_smart": {
       "id": "device_radiator_valve_smart",
       "class": "thermostat",
-      "name": "Device Radiator Valve Smart",
+      "name": "Device Radiator Valve Smart (TS0044)",
       "protocol": "tuya_ef00",
       "productIds": [
-        "0x8040",
         "BASICZBR3",
-        "BSP-EZ2",
-        "BSP-FZ2",
-        "Battery switch, 1 button",
-        "Battery switch, 2 buttons",
-        "S26R2ZB",
-        "S31ZB",
-        "S40ZBTPB",
-        "TRV001",
-        "TRV003",
-        "TS0026",
-        "TS0041A",
         "TS0044",
         "TS0052",
-        "TS0105",
-        "TS0224",
         "TS0601",
-        "TS0901",
-        "ZBMINI",
-        "ZBMINIL2",
-        "ZIGSTAR",
-        "eT093WRG",
-        "eT093WRO",
-        "eTRV0100",
-        "eTRV0101",
-        "eTRV0103",
-        "CC2530",
-        "CC2531",
-        "CC2652",
         "CUSTOM",
-        "DIY",
-        "EFEKTA",
-        "ESP32",
-        "MAKER",
-        "PTVO",
         "RELAY",
         "ROUTER",
         "SENSOR",
-        "SNZB-01",
-        "SNZB-01P",
         "SNZB-02",
-        "SNZB-02P",
-        "SNZB-03",
-        "SNZB-03P",
-        "SNZB-04",
-        "SNZB-04P",
-        "SNZB-06P",
-        "SNZB-09P"
+        "SNZB-03"
       ],
       "manufacturerCount": 8,
       "manufacturersSample": [
@@ -5708,32 +5779,6 @@
       "locks": [],
       "peculiarities": []
     },
-    "device_radiator_valve_thermostat": {
-      "id": "device_radiator_valve_thermostat",
-      "class": "thermostat",
-      "name": "Device Radiator Valve Thermostat",
-      "protocol": "zcl",
-      "productIds": [
-        "TS0601"
-      ],
-      "manufacturerCount": 0,
-      "manufacturersSample": [],
-      "capabilities": [
-        "target_temperature",
-        "measure_temperature",
-        "thermostat_mode",
-        "onoff",
-        "measure_humidity",
-        "child_lock",
-        "button.1"
-      ],
-      "batteries": [],
-      "mainsPowered": true,
-      "hasEf00Cluster": false,
-      "endpointCount": 1,
-      "locks": [],
-      "peculiarities": []
-    },
     "dimmable_led_strip": {
       "id": "dimmable_led_strip",
       "class": "light",
@@ -5751,16 +5796,16 @@
         "ZBMINI-DIM",
         "ZBMINID"
       ],
-      "manufacturerCount": 80,
+      "manufacturerCount": 68,
       "manufacturersSample": [
         "_tz3000_8uaoilu9",
         "_tz3000_gek6snaj",
         "_tz3000_iystcadi",
         "_tz3000_n",
         "_tz3000_odygigth",
-        "_tz3000_q50zhdsc",
-        "_tz3000_qd7hej8u",
-        "_tz3210_mja6r5ix"
+        "_tz3210_x13bu7za",
+        "_tz3210_zexrfbzd",
+        "_tze200_2gtsuokt"
       ],
       "capabilities": [
         "onoff",
@@ -5830,7 +5875,7 @@
     "dimmer_1_gang": {
       "id": "dimmer_1_gang",
       "class": "light",
-      "name": "1 Gang Dimmer Module",
+      "name": "1 Gang Dimmer Module (dimmer 1 gang)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS110F",
@@ -5898,11 +5943,10 @@
     "dimmer_1_gang_2": {
       "id": "dimmer_1_gang_2",
       "class": "light",
-      "name": "1 Gang Dimmer Module",
+      "name": "1 Gang Dimmer Module (TS110E)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS110E",
-        "TS0601",
         "TS0505B",
         "TS0215A",
         "TS0002",
@@ -5933,7 +5977,7 @@
     "dimmer_1_gang_tuya": {
       "id": "dimmer_1_gang_tuya",
       "class": "light",
-      "name": "1 Gang Dimmer Module",
+      "name": "1 Gang Dimmer Module (dimmer 1 gang tuya)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS110F",
@@ -5949,7 +5993,7 @@
         "TS0001",
         "TS0726"
       ],
-      "manufacturerCount": 55,
+      "manufacturerCount": 47,
       "manufacturersSample": [
         "_TZE200_0hb4rdnp",
         "_tze200_0hb4rdnp",
@@ -6001,7 +6045,7 @@
     "dimmer_2_gang": {
       "id": "dimmer_2_gang",
       "class": "light",
-      "name": "2 Gang Dimmer Module",
+      "name": "2 Gang Dimmer Module (dimmer 2 gang)",
       "protocol": "tuya_ef00",
       "productIds": [
         "01MINIZB",
@@ -6069,7 +6113,7 @@
     "dimmer_2_gang_tuya": {
       "id": "dimmer_2_gang_tuya",
       "class": "light",
-      "name": "2 Gang Dimmer Module",
+      "name": "2 Gang Dimmer Module (dimmer 2 gang tuya)",
       "protocol": "tuya_ef00",
       "productIds": [
         "01MINIZB",
@@ -6107,7 +6151,7 @@
         "ZBMINIR2",
         "ZBMINIR2-R2"
       ],
-      "manufacturerCount": 86,
+      "manufacturerCount": 90,
       "manufacturersSample": [
         "_tze284_nthhgkd6",
         "_TZE204_jtbgusdc",
@@ -6261,7 +6305,7 @@
     "dimmer_air_purifier": {
       "id": "dimmer_air_purifier",
       "class": "light",
-      "name": "Dimmer Air Purifier",
+      "name": "Dimmer for an air purifier",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601"
@@ -6285,7 +6329,7 @@
     "dimmer_bulb_dimmable": {
       "id": "dimmer_bulb_dimmable",
       "class": "light",
-      "name": "Dimmer Bulb Dimmable",
+      "name": "Dimmable bulb dimmer",
       "protocol": "zcl",
       "productIds": [
         "TS0601",
@@ -6317,8 +6361,7 @@
       "name": "2-Channel Dimmer Module",
       "protocol": "tuya_ef00",
       "productIds": [
-        "TS1101",
-        "TS0601"
+        "TS1101"
       ],
       "manufacturerCount": 0,
       "manufacturersSample": [],
@@ -6382,7 +6425,7 @@
     "dimmer_wall_1gang": {
       "id": "dimmer_wall_1gang",
       "class": "light",
-      "name": "Dimmer 1gang",
+      "name": "1-gang wall dimmer",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0001",
@@ -6406,7 +6449,7 @@
         "ZBMINID",
         "TS011F"
       ],
-      "manufacturerCount": 98,
+      "manufacturerCount": 66,
       "manufacturersSample": [
         "TS110E",
         "TS110F",
@@ -6415,7 +6458,7 @@
         "_TZ3000_5rpu3r0d",
         "_TZ3000_bwlvyjwk",
         "_TZ3000_hurauima",
-        "_TZ3000_j2w1dw29"
+        "_TZ3000_r2fgo9ks"
       ],
       "capabilities": [
         "dim",
@@ -6435,7 +6478,7 @@
     "dimmer_wall_plug": {
       "id": "dimmer_wall_plug",
       "class": "socket",
-      "name": "Dimmer Wall Plug",
+      "name": "Wall-plug dimmer",
       "protocol": "zcl",
       "productIds": [
         "TS0601"
@@ -6521,7 +6564,7 @@
     "din_rail_meter": {
       "id": "din_rail_meter",
       "class": "sensor",
-      "name": "DIN Rail Energy Meter",
+      "name": "DIN Rail Energy Meter (din rail meter)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601",
@@ -6692,15 +6735,11 @@
         "CC2530_SENSOR",
         "CC2530_SWITCH",
         "CC2531_ROUTER",
-        "CC2531_USB",
         "CC2652P_DEV",
         "CC2652RB_DEV",
         "CC2652R_DEV",
         "CC2652_DEV",
         "COD.M",
-        "CONBEE",
-        "CONBEE II",
-        "CONBEE III",
         "CUSTOM",
         "DEBUG",
         "DEMO",
@@ -6726,9 +6765,7 @@
         "ESP32-H2",
         "ESP32C6_DEV",
         "ESP32H2_DEV",
-        "HUE_BRIDGE",
         "LIGHT",
-        "PHOSCON_GATEWAY",
         "PLATFORMIO_ZIGBEE",
         "PROTOTYPE",
         "PTVO.DIMMER",
@@ -6736,27 +6773,15 @@
         "PTVO.ROUTER",
         "PTVO.SENSOR",
         "PTVO.SWITCH",
-        "RASPBEE",
-        "RASPBEE II",
         "ROUTER",
         "SAMPLE",
         "SENSOR",
-        "SLZB-06",
-        "SLZB-07",
-        "SONOFF_ZBBRIDGE",
         "SWITCH",
         "TASMOTA",
         "TEST",
         "TUBE",
         "Z2T",
-        "ZBBRIDGE",
-        "ZIGBEE_DEV_KIT",
-        "ZIGSTAR",
-        "ZIGSTAR_LAN",
-        "ZIGSTAR_POE",
-        "ZIGSTAR_STICK",
-        "ZZH",
-        "ZZH!"
+        "ZIGBEE_DEV_KIT"
       ],
       "manufacturerCount": 306,
       "manufacturersSample": [
@@ -6791,7 +6816,7 @@
     "door_controller": {
       "id": "door_controller",
       "class": "lock",
-      "name": "Door Controller",
+      "name": "Door controller",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601_door",
@@ -6929,7 +6954,7 @@
     "doorwindowsensor": {
       "id": "doorwindowsensor",
       "class": "sensor",
-      "name": "Door & Window Sensor",
+      "name": "Door & Window Sensor (TS0203)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "RH3001",
@@ -6955,14 +6980,12 @@
     "doorwindowsensor_2": {
       "id": "doorwindowsensor_2",
       "class": "sensor",
-      "name": "Door & Window Sensor",
+      "name": "Door & Window Sensor (TS0601)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0601",
         "RH3001",
-        "TS0203",
-        "DoorWindow-Sensor-ZB3.0",
-        "MCT-340 E"
+        "TS0203"
       ],
       "manufacturerCount": 2,
       "manufacturersSample": [
@@ -6987,17 +7010,12 @@
     "doorwindowsensor_3": {
       "id": "doorwindowsensor_3",
       "class": "sensor",
-      "name": "Door & Window Sensor",
+      "name": "Door & Window Sensor (TS0001)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "01MINIZB",
         "BASICZBR3",
-        "S26R2ZB",
-        "S31ZB",
         "TS0001",
-        "TS0001_power",
-        "TS0001_switch",
-        "TS0001_switch_module",
         "TS0002",
         "TS0003",
         "TS000F",
@@ -7005,23 +7023,13 @@
         "TS0012",
         "TS0014",
         "TS0101",
-        "TS0111",
         "TS011F",
         "TS0203",
         "TS0601",
         "TS0726",
         "TS110E",
         "TS130F",
-        "TS4100",
-        "ZBM5-1C-120",
-        "ZBM5-2C-120",
-        "ZBM5-3C-120",
-        "ZBMINI",
-        "ZBMINIL2",
-        "ZBMINIL2-R2",
-        "ZBMINIR",
-        "ZBMINIR2",
-        "ZBMINIR2-R2"
+        "ZBMINIR2"
       ],
       "manufacturerCount": 4,
       "manufacturersSample": [
@@ -7048,27 +7056,11 @@
     "doorwindowsensor_4": {
       "id": "doorwindowsensor_4",
       "class": "sensor",
-      "name": "Door & Window Sensor",
+      "name": "Door & Window Sensor (DS01)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "DS01",
-        "Excellux",
-        "RH3052",
-        "SM0201",
-        "THS317-ET",
-        "TS0201",
-        "TS0202",
-        "TS0203",
-        "TS0222",
-        "TS0601",
-        "TS1201",
-        "TY0201",
-        "WSDCGQ01LM",
-        "WSDCGQ11LM",
-        "WSDCGQ12LM",
-        "lumi.sensor_ht",
-        "lumi.sensor_ht.agl02",
-        "lumi.weather"
+        "Excellux"
       ],
       "manufacturerCount": 9,
       "manufacturersSample": [
@@ -7102,7 +7094,6 @@
       "name": "Double Power Point - With Metering",
       "protocol": "zcl",
       "productIds": [
-        "TS0601",
         "TS011F"
       ],
       "manufacturerCount": 0,
@@ -7131,7 +7122,7 @@
         "TS0601",
         "TS011F"
       ],
-      "manufacturerCount": 12,
+      "manufacturerCount": 16,
       "manufacturersSample": [
         "_tz3000_K6FVKNRR",
         "_TZ3000_K6FVKNRR",
@@ -7196,6 +7187,48 @@
         "2-endpoint TS011F without metering clusters (JohanBendz PR #1437)."
       ]
     },
+    "energy_meter_3ch_bidirectional": {
+      "id": "energy_meter_3ch_bidirectional",
+      "class": "socket",
+      "name": "3-channel bidirectional energy meter with relay",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 6,
+      "manufacturersSample": [
+        "_TZE20C1000000_p3g8xiug",
+        "_tze20c1000000_p3g8xiug",
+        "_TZE20C1000000_P3G8XIUG",
+        "_tze20c1000000_P3G8XIUG",
+        "_TZE20C1000000_9segdjw4",
+        "_tze20c1000000_9segdjw4"
+      ],
+      "capabilities": [
+        "meter_power",
+        "meter_power.produced",
+        "measure_power",
+        "onoff",
+        "measure_voltage",
+        "measure_current.a",
+        "measure_current.b",
+        "measure_current.c",
+        "measure_power.a",
+        "measure_power.b",
+        "measure_power.c",
+        "measure_power_factor.a",
+        "measure_power_factor.b",
+        "measure_power_factor.c",
+        "meter_power.a",
+        "meter_power.reverse_a"
+      ],
+      "batteries": [],
+      "mainsPowered": true,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "energy_meter_3phase": {
       "id": "energy_meter_3phase",
       "class": "sensor",
@@ -7214,7 +7247,7 @@
         "_tze200_s4sa1mcx",
         "_tze200_x8diwkqb",
         "_tze204_jrcfsaa3",
-        "_tze204_sdykkwsu"
+        "_TZE200_D2ZFGTIJ"
       ],
       "capabilities": [
         "measure_power",
@@ -7313,12 +7346,12 @@
     "energy_meter_din": {
       "id": "energy_meter_din",
       "class": "socket",
-      "name": "DIN Rail Energy Meter",
+      "name": "DIN Rail Energy Meter (energy meter din)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601"
       ],
-      "manufacturerCount": 50,
+      "manufacturerCount": 52,
       "manufacturersSample": [
         "_TZE204_d2zfgtij",
         "_tze204_d2zfgtij",
@@ -7408,6 +7441,32 @@
         "GitHub #536 — Z2M/Blakadder Lerlink 5-speed fan. Was wrongly on water_valve_smart. DP1 on/off, DP3 enum 0-4."
       ]
     },
+    "fan_light_tuya_5_levels": {
+      "id": "fan_light_tuya_5_levels",
+      "class": "fan",
+      "name": "Fan + light, 5 levels (Tuya TS0601)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 2,
+      "manufacturersSample": [
+        "_TZE284_ikul00sx",
+        "_tze284_ikul00sx"
+      ],
+      "capabilities": [
+        "onoff",
+        "dim",
+        "onoff.light",
+        "dim.light"
+      ],
+      "batteries": [],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "fingerbot": {
       "id": "fingerbot",
       "class": "button",
@@ -7421,7 +7480,7 @@
         "TS0011",
         "TS000F"
       ],
-      "manufacturerCount": 28,
+      "manufacturerCount": 40,
       "manufacturersSample": [
         "_TZ3210_232nryqh",
         "_TZ3210_d3m9v8p6",
@@ -7671,7 +7730,7 @@
         "TS0601",
         "TS0603"
       ],
-      "manufacturerCount": 52,
+      "manufacturerCount": 54,
       "manufacturersSample": [
         "_TZE200_wfxuoxia",
         "_TZE20C_3oycaicw",
@@ -7737,7 +7796,7 @@
     "gas_sensor": {
       "id": "gas_sensor",
       "class": "sensor",
-      "name": "Gas Sensor Ts0601",
+      "name": "Gas sensor (TS0601)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0225",
@@ -7756,7 +7815,7 @@
         "Ts0601_gas",
         "zg-225z"
       ],
-      "manufacturerCount": 54,
+      "manufacturerCount": 49,
       "manufacturersSample": [
         "_tze200_uo8qcagc",
         "_TZE200_uo8qcagc",
@@ -7821,57 +7880,10 @@
     "gas_sensor_switch": {
       "id": "gas_sensor_switch",
       "class": "socket",
-      "name": "Gas Sensor Switch",
+      "name": "Gas sensor switch",
       "protocol": "tuya_ef00",
       "productIds": [
-        "01MINIZB",
-        "3315-S",
-        "3315-Seu",
-        "BASICZBR3",
-        "CK-TLSR8656-SS5-01(7019)",
-        "HS1WL",
-        "LS21001",
-        "S26R2ZB",
-        "S31ZB",
-        "SJCGQ11LM",
-        "SJCGQ12LM",
-        "SJCGQ13LM",
-        "SQ510A",
-        "TS0001",
-        "TS0001_power",
-        "TS0001_switch",
-        "TS0001_switch_module",
-        "TS0002",
-        "TS0003",
-        "TS0004",
-        "TS000F",
-        "TS0011",
-        "TS0012",
-        "TS0014",
-        "TS0041",
-        "TS0101",
-        "TS0111",
-        "TS011F",
-        "TS0203",
-        "TS0601",
-        "TS0601_generic",
-        "TS0603",
-        "TS0726",
-        "TS110E",
-        "TS130F",
-        "TS4100",
-        "ZBM5-1C-120",
-        "ZBM5-2C-120",
-        "ZBM5-3C-120",
-        "ZBMINI",
-        "ZBMINIL2",
-        "ZBMINIL2-R2",
-        "ZBMINIR",
-        "ZBMINIR2",
-        "ZBMINIR2-R2",
-        "_tz3000_eit6l5",
-        "_tz3000_kyb656no",
-        "lumi.sensor_wleak.aq1"
+        "TS011F"
       ],
       "manufacturerCount": 4,
       "manufacturersSample": [
@@ -8058,6 +8070,71 @@
       "locks": [],
       "peculiarities": []
     },
+    "gpo_double_light_mg_au03": {
+      "id": "gpo_double_light_mg_au03",
+      "class": "socket",
+      "name": "Double GPO + light switch (MakeGood MG-AU03)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 4,
+      "manufacturersSample": [
+        "_TZE200_4jvmbiph",
+        "_tze200_4jvmbiph",
+        "_TZE200_4JVMBIPH",
+        "_tze200_4JVMBIPH"
+      ],
+      "capabilities": [
+        "onoff.l1",
+        "onoff.l2",
+        "onoff.l3",
+        "meter_power",
+        "measure_current",
+        "measure_power",
+        "measure_voltage",
+        "child_lock",
+        "onoff"
+      ],
+      "batteries": [],
+      "mainsPowered": true,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
+    "gpo_double_mg_gpo02z": {
+      "id": "gpo_double_mg_gpo02z",
+      "class": "socket",
+      "name": "Double GPO (MakeGood MG-GPO02Z)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 4,
+      "manufacturersSample": [
+        "_TZE200_lq0ffndf",
+        "_tze200_lq0ffndf",
+        "_TZE200_LQ0FFNDF",
+        "_tze200_LQ0FFNDF"
+      ],
+      "capabilities": [
+        "onoff.l1",
+        "onoff.l2",
+        "meter_power",
+        "measure_current",
+        "measure_power",
+        "measure_voltage",
+        "child_lock",
+        "onoff"
+      ],
+      "batteries": [],
+      "mainsPowered": true,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "handheld_remote_4_buttons": {
       "id": "handheld_remote_4_buttons",
       "class": "remote",
@@ -8159,16 +8236,16 @@
         "TS0601_humid",
         "TS0601"
       ],
-      "manufacturerCount": 20,
+      "manufacturerCount": 16,
       "manufacturersSample": [
         "_tze200_k7qgyrrb",
         "_tze200_nt5dgejc",
         "_tze204_k7qgyrrb",
         "_tze204_nt5dgejc",
-        "_TZE284_ikul00sx",
         "_TZE200_K7QGYRRB",
         "_TZE200_NT5DGEJC",
-        "_TZE204_K7QGYRRB"
+        "_TZE204_K7QGYRRB",
+        "_TZE204_NT5DGEJC"
       ],
       "capabilities": [
         "onoff",
@@ -8467,12 +8544,7 @@
       "productIds": [
         "01MINIZB",
         "BASICZBR3",
-        "S26R2ZB",
-        "S31ZB",
         "TS0001",
-        "TS0001_power",
-        "TS0001_switch",
-        "TS0001_switch_module",
         "TS0002",
         "TS0003",
         "TS000F",
@@ -8481,23 +8553,13 @@
         "TS0014",
         "TS0041",
         "TS0101",
-        "TS0111",
         "TS011F",
         "TS0201",
         "TS0601",
         "TS0726",
         "TS110E",
         "TS130F",
-        "TS4100",
-        "ZBM5-1C-120",
-        "ZBM5-2C-120",
-        "ZBM5-3C-120",
-        "ZBMINI",
-        "ZBMINIL2",
-        "ZBMINIL2-R2",
-        "ZBMINIR",
-        "ZBMINIR2",
-        "ZBMINIR2-R2"
+        "ZBMINIR2"
       ],
       "manufacturerCount": 4,
       "manufacturersSample": [
@@ -8582,7 +8644,7 @@
         "Ts0601",
         "zg-106z"
       ],
-      "manufacturerCount": 29,
+      "manufacturerCount": 27,
       "manufacturersSample": [
         "hobeian",
         "Hobeian",
@@ -8630,16 +8692,16 @@
         "TS0601_REPEATER",
         "Ts0601_repeater"
       ],
-      "manufacturerCount": 157,
+      "manufacturerCount": 143,
       "manufacturersSample": [
         "_TZ3290_xjpbcxn92aaxvmlz",
-        "_TZ3290_acv1iuslxi3shaaj",
         "_TZ3210_JIC09I9A",
         "_TZ3210_OGX8U9IT",
         "_TZ3290_0XK5DGCV",
         "_TZ3290_5LUHABKC",
         "_TZ3290_785FBXIK",
-        "_TZ3290_7V1K4VUF"
+        "_TZ3290_7V1K4VUF",
+        "_TZ3290_AI4V11WR0MYCYH7K"
       ],
       "capabilities": [
         "onoff",
@@ -8684,6 +8746,51 @@
         "Z2M#32756/#32836 Zigbee RF Cloner — soft ir_blaster; no invented RF DPs"
       ]
     },
+    "ir_blaster_zs06": {
+      "id": "ir_blaster_zs06",
+      "class": "remote",
+      "name": "IR Blaster ZS06 (TS1201)",
+      "protocol": "zcl_sleepy",
+      "productIds": [
+        "TS1201",
+        "ts1201",
+        "Ts1201"
+      ],
+      "manufacturerCount": 24,
+      "manufacturersSample": [
+        "_TZ3290_8xzb2ghn",
+        "_tz3290_8xzb2ghn",
+        "_TZ3290_8XZB2GHN",
+        "_tz3290_8XZB2GHN",
+        "_TZ3290_uc8lwbi2",
+        "_tz3290_uc8lwbi2",
+        "_TZ3290_UC8LWBI2",
+        "_tz3290_UC8LWBI2"
+      ],
+      "capabilities": [
+        "onoff",
+        "measure_battery",
+        "volume_up",
+        "volume_down",
+        "channel_up",
+        "channel_down",
+        "button.mute",
+        "button.source",
+        "button.menu",
+        "button.enter",
+        "button.learn_ir",
+        "button.1"
+      ],
+      "batteries": [
+        "CR2450",
+        "CR2032"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "ir_remote": {
       "id": "ir_remote",
       "class": "other",
@@ -8702,6 +8809,36 @@
       "mainsPowered": false,
       "hasEf00Cluster": false,
       "endpointCount": 0,
+      "locks": [],
+      "peculiarities": []
+    },
+    "keypad_alarm_wke502z": {
+      "id": "keypad_alarm_wke502z",
+      "class": "homealarm",
+      "name": "Alarm keypad (Daewoo WKE502Z)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 4,
+      "manufacturersSample": [
+        "_TZE200_rt5dklro",
+        "_tze200_rt5dklro",
+        "_TZE200_RT5DKLRO",
+        "_tze200_RT5DKLRO"
+      ],
+      "capabilities": [
+        "measure_battery",
+        "alarm_tamper",
+        "homealarm_state",
+        "alarm_generic"
+      ],
+      "batteries": [
+        "OTHER"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
       "locks": [],
       "peculiarities": []
     },
@@ -8769,7 +8906,7 @@
     "lcdtemphumidsensor": {
       "id": "lcdtemphumidsensor",
       "class": "sensor",
-      "name": "LCD Temperature & Humidity Sensor",
+      "name": "LCD Temperature & Humidity Sensor (TS0201)",
       "protocol": "zcl",
       "productIds": [
         "TS0201",
@@ -8791,7 +8928,7 @@
         "EXCELLUX",
         "zg-227z"
       ],
-      "manufacturerCount": 104,
+      "manufacturerCount": 99,
       "manufacturersSample": [
         "_TZ2000_avdnvykf",
         "_TZ2000_hjsgdkfl",
@@ -8887,7 +9024,7 @@
     "lcdtemphumidsensor_2": {
       "id": "lcdtemphumidsensor_2",
       "class": "sensor",
-      "name": "LCD Temperature & Humidity Sensor",
+      "name": "LCD Temperature & Humidity Sensor (lcdtemphumidsensor 2)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0601",
@@ -8920,22 +9057,28 @@
     "lcdtemphumidsensor_3": {
       "id": "lcdtemphumidsensor_3",
       "class": "sensor",
-      "name": "LCD Temperature & Humidity Sensor",
+      "name": "LCD Temperature & Humidity Sensor (lcdtemphumidsensor 3)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601",
-        "Excellux"
+        "Excellux",
+        "ZG-227Z",
+        "zg-227z",
+        "ZG-227ZL",
+        "zg-227zl",
+        "AY201Z",
+        "ay201z"
       ],
-      "manufacturerCount": 40,
+      "manufacturerCount": 42,
       "manufacturersSample": [
         "_TZ3000_yujem9ee",
         "_tze204_ga1maeof",
-        "_TZE204_lb0fsvba",
         "_tze2841000000_0ints6wl",
         "dht0001",
         "dhta001",
         "ntcht01",
-        "ntcht02"
+        "ntcht02",
+        "DHT0001"
       ],
       "capabilities": [
         "measure_temperature",
@@ -8998,16 +9141,16 @@
         "TS0601_led",
         "TS0601"
       ],
-      "manufacturerCount": 16,
+      "manufacturerCount": 12,
       "manufacturersSample": [
         "_tz3210_p9ao60da",
-        "_tz3210_r0xgkft5",
         "_tzb210_endmggws",
         "_tzb210_ngnt8kni",
         "_TZ3210_P9AO60DA",
-        "_TZ3210_R0XGKFT5",
         "_TZB210_ENDMGGWS",
-        "_TZB210_NGNT8KNI"
+        "_TZB210_NGNT8KNI",
+        "_TZ3210_p9ao60da",
+        "_TZB210_endmggws"
       ],
       "capabilities": [
         "onoff",
@@ -9034,7 +9177,7 @@
         "TRI-C1ZR",
         "TRI-K1ZR"
       ],
-      "manufacturerCount": 20,
+      "manufacturerCount": 24,
       "manufacturersSample": [
         "_tzb210_3dxbg9ks",
         "_TZ3000_iystcadi",
@@ -9093,7 +9236,7 @@
         "TS0504",
         "TS0601"
       ],
-      "manufacturerCount": 20,
+      "manufacturerCount": 22,
       "manufacturersSample": [
         "_tz3000_iystcadi",
         "_TZ3000_iystcadi",
@@ -9211,35 +9354,18 @@
       "name": "Led Strip Rgbw",
       "protocol": "zcl",
       "productIds": [
-        "E11-G13",
-        "E11-G14",
-        "E11-G23",
-        "GL-C-006",
         "LCT001",
-        "LCT002",
-        "LCT003",
-        "LCT007",
-        "LCT010",
-        "LCT011",
-        "LCT012",
-        "LCT014",
-        "LCT015",
-        "LCT016",
-        "RB 185 C",
-        "RB 285 C",
         "TS0502A",
         "TS0502B",
         "TS0503A",
         "TS0503B",
-        "TS0504A",
         "TS0504B",
         "TS0505A",
         "TS0505B",
         "TS0601_strip_rgbw",
-        "ZB-CL01",
-        "ZBT-ColorLight"
+        "ZB-CL01"
       ],
-      "manufacturerCount": 36,
+      "manufacturerCount": 40,
       "manufacturersSample": [
         "_tz3210_0zabbfa",
         "_tz3210_a5fxguxr",
@@ -9313,12 +9439,8 @@
         "TS0502A",
         "TS0502B",
         "TS0601",
-        "TS0601_dim1",
         "TS1101",
         "TS110E",
-        "TS110F",
-        "ZBMINI-DIM",
-        "ZBMINID",
         "ZBT-CCTLight"
       ],
       "manufacturerCount": 28,
@@ -9544,7 +9666,7 @@
         "TS0501A",
         "TS0601"
       ],
-      "manufacturerCount": 152,
+      "manufacturerCount": 156,
       "manufacturersSample": [
         "_TZ3210_B8JDOSXO",
         "_TZ3210_C0S1XLOA",
@@ -9617,7 +9739,7 @@
       "productIds": [
         "TS0502B"
       ],
-      "manufacturerCount": 8,
+      "manufacturerCount": 18,
       "manufacturersSample": [
         "_TZ3210_jtifm80b",
         "_tz3210_jtifm80b",
@@ -9674,7 +9796,7 @@
       "productIds": [
         "TS0505B"
       ],
-      "manufacturerCount": 40,
+      "manufacturerCount": 42,
       "manufacturersSample": [
         "_TZ3210_p9ao60da",
         "_tz3210_p9ao60da",
@@ -9738,7 +9860,7 @@
     "lock_smart": {
       "id": "lock_smart",
       "class": "lock",
-      "name": "Lock Smart",
+      "name": "Smart lock",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601_smartlock",
@@ -9804,7 +9926,7 @@
     "module_mini_switch": {
       "id": "module_mini_switch",
       "class": "socket",
-      "name": "Mini Switch",
+      "name": "Mini switch",
       "protocol": "tuya_ef00",
       "productIds": [
         "ZBMINI",
@@ -9846,7 +9968,7 @@
     "motion_sensor": {
       "id": "motion_sensor",
       "class": "sensor",
-      "name": "Motion Sensor",
+      "name": "Motion Sensor (TS0001)",
       "protocol": "ias_zone",
       "productIds": [
         "3305-S",
@@ -9962,7 +10084,7 @@
     "motion_sensor_2": {
       "id": "motion_sensor_2",
       "class": "sensor",
-      "name": "Motion Sensor",
+      "name": "Motion Sensor (TS0601)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601",
@@ -9987,6 +10109,33 @@
       ],
       "mainsPowered": false,
       "hasEf00Cluster": true,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
+    "motion_sensor_excellux_zg104plv": {
+      "id": "motion_sensor_excellux_zg104plv",
+      "class": "sensor",
+      "name": "PIR motion + light sensor (Excellux ZG-104PLV)",
+      "protocol": "zcl_sleepy",
+      "productIds": [
+        "Excellux"
+      ],
+      "manufacturerCount": 2,
+      "manufacturersSample": [
+        "PIRIV01",
+        "piriv01"
+      ],
+      "capabilities": [
+        "alarm_motion",
+        "measure_battery",
+        "measure_luminance"
+      ],
+      "batteries": [
+        "OTHER"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
       "endpointCount": 1,
       "locks": [],
       "peculiarities": []
@@ -10112,16 +10261,16 @@
         "TS0225",
         "TS0601"
       ],
-      "manufacturerCount": 10,
+      "manufacturerCount": 8,
       "manufacturersSample": [
         "_tze284_pislt0wa",
         "_TZE284_pislt0wa",
-        "piriv01",
-        "vabrate",
-        "PIRIV01",
-        "VABRATE",
         "_TZE284_PISLT0WA",
-        "_tze284_PISLT0WA"
+        "_tze284_PISLT0WA",
+        "_tze200_khzbklyh",
+        "_TZE200_khzbklyh",
+        "_TZE200_KHZBKLYH",
+        "_tze200_KHZBKLYH"
       ],
       "capabilities": [
         "onoff",
@@ -10142,8 +10291,53 @@
       "mainsPowered": true,
       "hasEf00Cluster": false,
       "endpointCount": 1,
-      "locks": [],
-      "peculiarities": []
+      "locks": [
+        {
+          "caseId": "hobeian-zg302zl-khzbklyh-motion-switch",
+          "mfr": [
+            "_TZE200_khzbklyh",
+            "_tze200_khzbklyh",
+            "_TZE200_KHZBKLYH",
+            "_tze200_KHZBKLYH"
+          ],
+          "productId": [
+            "TS0601"
+          ],
+          "forbidden": [
+            "vibration_sensor",
+            "power_clamp_meter",
+            "motion_sensor",
+            "switch_3gang"
+          ],
+          "protocol": "tuya_ef00",
+          "notes": "P3718 forum #2381: HOBEIAN motion sensing switch. EP1 has no cluster 61184, so pair with motion_sensor_switch. Existing presence_sensor_radar devices keep their runtime fallback."
+        },
+        {
+          "caseId": "hobeian-zg302zm-1ch-zcl-motion-switch",
+          "mfr": [
+            "_TZE200_KHZBKLYH",
+            "_TZE200_khzbklyh",
+            "_tze200_KHZBKLYH",
+            "_tze200_khzbklyh"
+          ],
+          "productId": [
+            "TS0601"
+          ],
+          "forbidden": [
+            "presence_sensor_radar",
+            "vibration_sensor",
+            "power_clamp_meter",
+            "motion_sensor",
+            "switch_3gang"
+          ],
+          "protocol": "zcl_ias_onoff",
+          "notes": "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented."
+        }
+      ],
+      "peculiarities": [
+        "P3718 forum #2381: HOBEIAN motion sensing switch. EP1 has no cluster 61184, so pair with motion_sensor_switch. Existing presence_sensor_radar devices keep their runtime fallback.",
+        "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented."
+      ]
     },
     "outdoor_2_socket": {
       "id": "outdoor_2_socket",
@@ -10151,7 +10345,6 @@
       "name": "Outdoor Smart Socket",
       "protocol": "zcl",
       "productIds": [
-        "TS0601",
         "TS011F"
       ],
       "manufacturerCount": 0,
@@ -10210,12 +10403,14 @@
       "productIds": [
         "TS0601"
       ],
-      "manufacturerCount": 4,
+      "manufacturerCount": 6,
       "manufacturersSample": [
         "_TZE200_rgeapp2c",
         "_tze200_rgeapp2c",
         "_TZE200_RGEAPP2C",
-        "_tze200_RGEAPP2C"
+        "_tze200_RGEAPP2C",
+        "_TZE204_pxbjch8m",
+        "_tze204_pxbjch8m"
       ],
       "capabilities": [
         "windowcoverings_state.c1",
@@ -10309,14 +10504,17 @@
         "ZP-301Z",
         "TS0601",
         "TS110E",
-        "TS0004"
+        "TS0004",
+        "TS0202"
       ],
-      "manufacturerCount": 4,
+      "manufacturerCount": 6,
       "manufacturersSample": [
         "_TZ3000_3towulqd",
         "_TZ3000_3TOWULQD",
         "_tz3000_3towulqd",
-        "_tz3000_3TOWULQD"
+        "_tz3000_3TOWULQD",
+        "_TZD200_sjjp9bti",
+        "_tzd200_sjjp9bti"
       ],
       "capabilities": [
         "alarm_motion",
@@ -10373,7 +10571,10 @@
         "ZBMINIL2-R2",
         "ZBMINIR",
         "ZBMINIR2",
-        "ZBMINIR2-R2"
+        "ZBMINIR2-R2",
+        "TS020C",
+        "ts020c",
+        "Ts020c"
       ],
       "manufacturerCount": 48,
       "manufacturersSample": [
@@ -10429,7 +10630,7 @@
     "plug": {
       "id": "plug",
       "class": "socket",
-      "name": "Smart Plug without metering",
+      "name": "Smart plug (no metering)",
       "protocol": "zcl",
       "productIds": [
         "TS0001",
@@ -10439,7 +10640,7 @@
         "TS0011",
         "TS011F"
       ],
-      "manufacturerCount": 48,
+      "manufacturerCount": 46,
       "manufacturersSample": [
         "_tz3000_jcqs2mrv",
         "_TZ3000_JCQS2MRV",
@@ -10464,7 +10665,7 @@
     "plug_energy_monitor": {
       "id": "plug_energy_monitor",
       "class": "socket",
-      "name": "Plug Energy Monitor",
+      "name": "Energy-monitoring plug",
       "protocol": "zcl",
       "productIds": [
         "TS0601",
@@ -10545,16 +10746,16 @@
         "lumi.plug.maeu01",
         "lumi.plug.mmeu01"
       ],
-      "manufacturerCount": 244,
+      "manufacturerCount": 242,
       "manufacturersSample": [
-        "_TZ3000_okaz9tjs",
-        "_TZ3210_fgwhjm9j",
-        "CK-BL702-SWP-01(7020)",
-        "E-WELINK",
-        "_TZ3000_5ct6e7ye",
-        "_TZ3000_6l1pjfqe",
-        "_TZ3000_fqoynhku",
-        "_TZ3000_oxv67pno"
+        "_TS3000_gwkzibhs",
+        "_ts3000_gwkzibhs",
+        "_TZ3000_2IIIMQS9",
+        "_TZ3000_2iiimqs9",
+        "_tz3000_2IIIMQS9",
+        "_tz3000_2iiimqs9",
+        "_TZ3000_2UOLLQ9D",
+        "_TZ3000_2uollq9d"
       ],
       "capabilities": [
         "measure_power",
@@ -10919,7 +11120,7 @@
         "TS110E",
         "ZP-301Z"
       ],
-      "manufacturerCount": 36,
+      "manufacturerCount": 38,
       "manufacturersSample": [
         "_tze200_sur36rju",
         "_tze204_sur36rju",
@@ -10993,14 +11194,15 @@
       "id": "power_meter",
       "class": "sensor",
       "name": "Power Meter",
-      "protocol": "zcl",
+      "protocol": "tuya_ef00",
       "productIds": [
         "TS0601_meter",
         "PJ-1203A",
         "TS004F",
-        "ts0601"
+        "ts0601",
+        "TS0601"
       ],
-      "manufacturerCount": 56,
+      "manufacturerCount": 82,
       "manufacturersSample": [
         "_TZ3000_BYFDWKTR",
         "_TZ3000_VSN4QAL7",
@@ -11052,11 +11254,15 @@
       "name": "Presence Radar (AOYAN AY204T)",
       "protocol": "zcl",
       "productIds": [
-        "AY204T"
+        "AY204T",
+        "AY-204ZX",
+        "AY205Z",
+        "AY208Z"
       ],
-      "manufacturerCount": 1,
+      "manufacturerCount": 2,
       "manufacturersSample": [
-        "AOYAN  "
+        "AOYAN  ",
+        "AOYAN"
       ],
       "capabilities": [
         "alarm_motion",
@@ -11131,6 +11337,7 @@
         "CK-BL702-MWS-01(7016)",
         "EDM-1ZBA-EU",
         "Excellux",
+        "HS204ZL",
         "lumi.sensor_ht",
         "lumi.sensor_ht.agl02",
         "lumi.weather",
@@ -11188,6 +11395,7 @@
         "edm-1zba-eu",
         "excellux",
         "EXCELLUX",
+        "hs204zl",
         "mg1_5rz",
         "rh3052",
         "sm0201",
@@ -11246,9 +11454,13 @@
         "zg-302zm",
         "zp-301z",
         "zg-205w",
-        "zg-210z"
+        "zg-210z",
+        "HS204ZX",
+        "hs204zx",
+        "HS204ZV",
+        "hs204zv"
       ],
-      "manufacturerCount": 999,
+      "manufacturerCount": 1004,
       "manufacturersSample": [
         "_TZE204_gkfbdvyx",
         "_tze204_gkfbdvyx",
@@ -11507,12 +11719,12 @@
         {
           "caseId": "hobeian-zg302zl-sensing-switch",
           "mfr": [
-            "_TZE200_khzbklyh",
-            "_tze200_khzbklyh",
-            "_TZE200_KHZBKLYH",
-            "_tze200_KHZBKLYH",
             "_TZE200_df04ghrb",
-            "_tze200_df04ghrb"
+            "_tze200_df04ghrb",
+            "_TZE200_DF04GHRB",
+            "_tze200_DF04GHRB",
+            "_TZE200_toeldckg",
+            "_tze200_toeldckg"
           ],
           "productId": [
             "TS0601",
@@ -11525,7 +11737,7 @@
             "switch_3gang"
           ],
           "protocol": "tuya_ef00",
-          "notes": "Z2M ZG-302ZL motion sensing switch: DP101 presence, DP1-3 switches. Not vibration/clamp."
+          "notes": "Z2M ZG-302ZL motion sensing switch: DP101 presence, DP1-3 switches. Not vibration/clamp. P3718: _TZE200_khzbklyh split out to motion_sensor_switch (ZCL IAS/OnOff variant, no 61184)."
         },
         {
           "caseId": "p2432-dze204-qasjif9e-presence",
@@ -11630,10 +11842,40 @@
         "P2583: paired as Homey virtualdriverzigbee with 0 caps — lock presence_sensor_radar only."
       ]
     },
+    "presence_sensor_radar_zg205za": {
+      "id": "presence_sensor_radar_zg205za",
+      "class": "sensor",
+      "name": "Presence Sensor Radar ZG-205Z/A (TS0225)",
+      "protocol": "zcl",
+      "productIds": [
+        "TS0225",
+        "ts0225",
+        "Ts0225"
+      ],
+      "manufacturerCount": 4,
+      "manufacturersSample": [
+        "_TZD200_sjq0qok6",
+        "_tzd200_sjq0qok6",
+        "_TZD200_1a9lu9iy",
+        "_tzd200_1a9lu9iy"
+      ],
+      "capabilities": [
+        "alarm_motion",
+        "measure_luminance",
+        "alarm_human",
+        "measure_luminance.distance"
+      ],
+      "batteries": [],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "radar_sensor": {
       "id": "radar_sensor",
       "class": "sensor",
-      "name": "Radar Sensor",
+      "name": "Radar Sensor (radar sensor)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601"
@@ -11665,13 +11907,11 @@
     "radar_sensor_2": {
       "id": "radar_sensor_2",
       "class": "sensor",
-      "name": "Radar Sensor",
+      "name": "Radar Sensor (radar sensor 2)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601",
         "TS0225",
-        "CK-BL702-MWS-01(7016)",
-        "ZP-301Z",
         "TS110E",
         "TS0004"
       ],
@@ -11816,7 +12056,7 @@
         "eTRV0101",
         "eTRV0103"
       ],
-      "manufacturerCount": 611,
+      "manufacturerCount": 631,
       "manufacturersSample": [
         "_TZE200_p3dbf6qs",
         "_TZE200_P3DBF6QS",
@@ -11924,9 +12164,13 @@
         "Ts0207_rain",
         "ts0601",
         "Ts0601",
-        "zg-223z"
+        "zg-223z",
+        "HS118Z",
+        "hs118z",
+        "AY-223Z",
+        "ay-223z"
       ],
-      "manufacturerCount": 47,
+      "manufacturerCount": 52,
       "manufacturersSample": [
         "_tz3000_k1msavlx",
         "_tz3000_K1MSAVLX",
@@ -12202,7 +12446,7 @@
     "remote_button_wireless_fingerbot": {
       "id": "remote_button_wireless_fingerbot",
       "class": "socket",
-      "name": "Remote Button Wireless Fingerbot",
+      "name": "Wireless Fingerbot button",
       "protocol": "zcl",
       "productIds": [
         "TS0601"
@@ -12318,7 +12562,6 @@
       "name": "Remote Button Wireless Smart",
       "protocol": "tuya_ef00",
       "productIds": [
-        "TS0601",
         "TS0215A"
       ],
       "manufacturerCount": 0,
@@ -12427,12 +12670,14 @@
       "productIds": [
         "TS1001"
       ],
-      "manufacturerCount": 4,
+      "manufacturerCount": 6,
       "manufacturersSample": [
         "_TYZB01_BNGWDJSR",
         "_tyzb01_bngwdjsr",
         "_TYZB01_bngwdjsr",
-        "_tyzb01_BNGWDJSR"
+        "_tyzb01_BNGWDJSR",
+        "_tyzb01_hww2py6b",
+        "_TYZB01_hww2py6b"
       ],
       "capabilities": [
         "measure_battery",
@@ -12946,7 +13191,7 @@
         "Ts1002",
         "ZG-101ZS"
       ],
-      "manufacturerCount": 60,
+      "manufacturerCount": 59,
       "manufacturersSample": [
         "_tz3000_zgyzgdua",
         "_tz3000_jckxip3g",
@@ -13113,6 +13358,23 @@
           ],
           "protocol": null,
           "notes": "2026-10-11 user decision: same hardware as HOBEIAN ZG-101ZS (TLSR8253 battery 4-button, single/double/hold); both couples in scene_switch_4."
+        },
+        {
+          "caseId": "p3034-pd9mpyh4-ts0044-scene",
+          "mfr": [
+            "_TZ3000_pd9mpyh4",
+            "_tz3000_pd9mpyh4"
+          ],
+          "productId": [
+            "TS0044"
+          ],
+          "forbidden": [
+            "button_wireless_4",
+            "smart_knob",
+            "wall_dimmer_tuya"
+          ],
+          "protocol": "zcl",
+          "notes": "Daily KB 2026-10-25: battery 4-button scene remote, EP1 0/1/6/0xE000 + EP2-4 genOnOff, same layout as zgyzgdua/wkai4ga5. One reliable source (user interview)."
         }
       ],
       "peculiarities": [
@@ -13231,16 +13493,16 @@
       "productIds": [
         "TS0601"
       ],
-      "manufacturerCount": 12,
+      "manufacturerCount": 8,
       "manufacturersSample": [
         "_TZE200_aycxwiau",
-        "_TZE200_cxakecfo",
         "_TZE204_khoqss0a",
         "_TZE200_AYCXWIAU",
         "_tze200_aycxwiau",
-        "_TZE200_CXAKECFO",
-        "_tze200_cxakecfo",
-        "_TZE204_KHOQSS0A"
+        "_TZE204_KHOQSS0A",
+        "_tze204_khoqss0a",
+        "_tze200_AYCXWIAU",
+        "_tze204_KHOQSS0A"
       ],
       "capabilities": [
         "measure_temperature",
@@ -13440,7 +13702,7 @@
     "sensor_contact_climate": {
       "id": "sensor_contact_climate",
       "class": "sensor",
-      "name": "Sensor Contact Climate",
+      "name": "Contact and climate sensor",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0601",
@@ -13506,7 +13768,7 @@
     "sensor_contact_plug": {
       "id": "sensor_contact_plug",
       "class": "socket",
-      "name": "Sensor Contact Plug",
+      "name": "Contact sensor on a plug",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601",
@@ -13710,7 +13972,7 @@
         "ts130f",
         "Ts130f"
       ],
-      "manufacturerCount": 171,
+      "manufacturerCount": 166,
       "manufacturersSample": [
         "_tyzb01_ncdapbwy",
         "_tyzb01_NCDAPBWY",
@@ -13834,7 +14096,6 @@
         "CK-BL702-MWS-01(7016)",
         "TS0004",
         "TS011F",
-        "TS0209",
         "TS0210",
         "TS0222",
         "TS0225",
@@ -13846,8 +14107,6 @@
         "Ts0004",
         "ts011f",
         "Ts011f",
-        "ts0209",
-        "Ts0209",
         "ts0210",
         "Ts0210",
         "ts0222",
@@ -13936,7 +14195,7 @@
     "sensor_lcdtemphumidsensor_temphumidsensor": {
       "id": "sensor_lcdtemphumidsensor_temphumidsensor",
       "class": "sensor",
-      "name": "Sensor Lcdtemphumidsensor Temphumidsensor",
+      "name": "LCD temperature and humidity sensor",
       "protocol": "tuya_ef00",
       "productIds": [
         "RH3052",
@@ -13944,7 +14203,6 @@
         "TH01",
         "THS317-ET",
         "TS0201",
-        "TS0601",
         "TS0601_lcd",
         "TY0201",
         "WSDCGQ01LM",
@@ -13997,7 +14255,7 @@
         "lumi.sensor_ht.agl02",
         "lumi.weather"
       ],
-      "manufacturerCount": 92,
+      "manufacturerCount": 82,
       "manufacturersSample": [
         "_tze200_bj9m6v91",
         "_TZ3000_mcxw5ehu",
@@ -14125,7 +14383,7 @@
     "shutter_roller_controller": {
       "id": "shutter_roller_controller",
       "class": "windowcoverings",
-      "name": "Roller Shutter Controller",
+      "name": "Roller shutter controller",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601_shutter",
@@ -14174,7 +14432,7 @@
         "TS0224",
         "ts0224"
       ],
-      "manufacturerCount": 134,
+      "manufacturerCount": 137,
       "manufacturersSample": [
         "_tyzb01_8scntis1",
         "_tyzb01_8SCNTIS1",
@@ -14338,12 +14596,12 @@
       "id": "slim_motion_sensor",
       "class": "sensor",
       "name": "Slim motion sensor",
-      "protocol": "zcl_sleepy",
+      "protocol": "ias_zone",
       "productIds": [
         "TS0202",
         "LH02121"
       ],
-      "manufacturerCount": 11,
+      "manufacturerCount": 15,
       "manufacturersSample": [
         "_TZ3000_lf56vpxj",
         "_TZ3000_LF56VPXJ",
@@ -14366,8 +14624,28 @@
       "mainsPowered": false,
       "hasEf00Cluster": false,
       "endpointCount": 1,
-      "locks": [],
-      "peculiarities": []
+      "locks": [
+        {
+          "caseId": "p2240-mwd3c2at-irrigation-valve-ts0202",
+          "mfr": [
+            "_TZ3000_mwd3c2at",
+            "_tz3000_mwd3c2at"
+          ],
+          "productId": [
+            "TS0202"
+          ],
+          "forbidden": [
+            "motion_sensor",
+            "sensor_motion_presence",
+            "pir_sensor_2"
+          ],
+          "protocol": "ias_zone",
+          "notes": "P3041x (25/10/2026 Paris): Z2M/ZHC list _TZ3000_mwd3c2at|TS0202 as RTX ZMS4 'Zigbee PIR sensor' (battery_low, occupancy), so P3039d lot B moved the couple to slim_motion_sensor; canonical realigned (it pointed at smart_irrigation_valve since P2240). The couple is kept; generic motion drivers stay forbidden."
+        }
+      ],
+      "peculiarities": [
+        "P3041x (25/10/2026 Paris): Z2M/ZHC list _TZ3000_mwd3c2at|TS0202 as RTX ZMS4 'Zigbee PIR sensor' (battery_low, occupancy), so P3039d lot B moved the couple to slim_motion_sensor; canonical realigned (it pointed at smart_irrigation_valve since P2240). The couple is kept; generic motion drivers stay forbidden."
+      ]
     },
     "smartPlug_DinRail": {
       "id": "smartPlug_DinRail",
@@ -14440,16 +14718,16 @@
         "TS0601_breaker",
         "TS0601"
       ],
-      "manufacturerCount": 28,
+      "manufacturerCount": 42,
       "manufacturersSample": [
+        "_TZE204_lb0fsvba",
+        "_tze204_lb0fsvba",
         "_TZE200_4ma5pufe",
         "_TZE200_4MA5PUFE",
         "_tze200_4ma5pufe",
         "_tze200_4MA5PUFE",
         "_TZE284_kv1nvirl",
-        "_tze284_kv1nvirl",
-        "_TZE284_KV1NVIRL",
-        "_tze284_KV1NVIRL"
+        "_tze284_kv1nvirl"
       ],
       "capabilities": [
         "onoff",
@@ -14690,12 +14968,8 @@
         "TS0202",
         "TS0049"
       ],
-      "manufacturerCount": 8,
+      "manufacturerCount": 4,
       "manufacturersSample": [
-        "_TZ3000_mwd3c2at",
-        "_tz3000_mwd3c2at",
-        "_TZ3000_MWD3C2AT",
-        "_tz3000_MWD3C2AT",
         "_TZ3290_ixd9mvv4",
         "_tz3290_ixd9mvv4",
         "_TZ3290_IXD9MVV4",
@@ -14710,46 +14984,26 @@
       "mainsPowered": false,
       "hasEf00Cluster": true,
       "endpointCount": 1,
-      "locks": [
-        {
-          "caseId": "p2240-mwd3c2at-irrigation-valve-ts0202",
-          "mfr": [
-            "_TZ3000_mwd3c2at",
-            "_tz3000_mwd3c2at"
-          ],
-          "productId": [
-            "TS0202"
-          ],
-          "forbidden": [
-            "motion_sensor",
-            "sensor_motion_presence",
-            "pir_sensor_2"
-          ],
-          "protocol": "tuya_ef00",
-          "notes": "Z2M irrigation/water valve — TS0202 must not cartesian to motion PIR default (P2231 CI-safe without z2m.json index)."
-        }
-      ],
-      "peculiarities": [
-        "Z2M irrigation/water valve — TS0202 must not cartesian to motion PIR default (P2231 CI-safe without z2m.json index)."
-      ]
+      "locks": [],
+      "peculiarities": []
     },
     "smart_knob": {
       "id": "smart_knob",
       "class": "button",
-      "name": "Smart Knob",
+      "name": "Smart rotary knob (TS004F)",
       "protocol": "zcl",
       "productIds": [
         "TS004F",
         "ERS-10TZBVK-AA",
-        "ZG-101ZD",
         "ZG-101Z",
         "ZG-101ZE",
         "ts004f",
         "Ts004f",
         "ers-10tzbvk-aa",
-        "zg-101zd",
         "zg-101z",
-        "zg-101ze"
+        "zg-101ze",
+        "ZG-101ZL",
+        "zg-101zl"
       ],
       "manufacturerCount": 48,
       "manufacturersSample": [
@@ -14872,14 +15126,13 @@
     "smart_knob_rotary": {
       "id": "smart_knob_rotary",
       "class": "button",
-      "name": "Smart Knob / Scene Switch",
+      "name": "Smart rotary knob / scene switch",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS004F",
         "ERS-10TZBVK-AA",
         "TS0044",
         "TS0601",
-        "ZG-101ZD",
         "ZG-101Z",
         "ts004f",
         "Ts004f",
@@ -14888,19 +15141,18 @@
         "Ts0044",
         "ts0601",
         "Ts0601",
-        "zg-101zd",
         "zg-101z"
       ],
-      "manufacturerCount": 24,
+      "manufacturerCount": 20,
       "manufacturersSample": [
         "_TZ3000_gwkzibhs",
         "_TZ3000_qja6nq5z",
         "_tz3000_csflgqj2",
         "_tz3000_gwkzibhs",
-        "_tz3000_pzui3skt",
         "_tz3000_qja6nq5z",
         "_TZ3000_ugi8ky6u",
-        "_TZ3000_UGI8KY6U"
+        "_TZ3000_UGI8KY6U",
+        "_TZ3000_GWKZIBHS"
       ],
       "capabilities": [
         "button.rotate_left",
@@ -14960,9 +15212,10 @@
       "name": "Smart knob ZG-101ZD (rotary)",
       "protocol": "zcl_sleepy",
       "productIds": [
-        "TS004F"
+        "TS004F",
+        "ZG-101ZD"
       ],
-      "manufacturerCount": 8,
+      "manufacturerCount": 11,
       "manufacturersSample": [
         "_TZ3000_abrsvsou",
         "_tz3000_abrsvsou",
@@ -15078,10 +15331,12 @@
     "smart_remote_1_button": {
       "id": "smart_remote_1_button",
       "class": "remote",
-      "name": "1 button Smart Remote Controller",
+      "name": "1 button Smart Remote Controller (smart remote 1 button)",
       "protocol": "zcl_sleepy",
       "productIds": [
-        "TS004F"
+        "TS004F",
+        "ZG-101ZL",
+        "zg-101zl"
       ],
       "manufacturerCount": 8,
       "manufacturersSample": [
@@ -15126,7 +15381,7 @@
     "smart_remote_1_button_2": {
       "id": "smart_remote_1_button_2",
       "class": "remote",
-      "name": "1 button Smart Remote Controller",
+      "name": "1 button Smart Remote Controller (smart remote 1 button 2)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS004F"
@@ -15357,7 +15612,7 @@
     "smoke_detector_advanced": {
       "id": "smoke_detector_advanced",
       "class": "sensor",
-      "name": "Smart Smoke Detector Advanced",
+      "name": "Advanced smoke detector",
       "protocol": "tuya_ef00",
       "productIds": [
         "GS361A-H04",
@@ -15409,14 +15664,14 @@
     "smoke_sensor": {
       "id": "smoke_sensor",
       "class": "sensor",
-      "name": "Smoke Sensor",
+      "name": "Smoke Sensor (smoke sensor)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0205",
         "TS0601",
         "SMD9300"
       ],
-      "manufacturerCount": 32,
+      "manufacturerCount": 34,
       "manufacturersSample": [
         "_TZE284_aoah6bv8",
         "_TZE284_AOAH6BV8",
@@ -15444,7 +15699,7 @@
     "smoke_sensor2": {
       "id": "smoke_sensor2",
       "class": "sensor",
-      "name": "Smoke Sensor",
+      "name": "Smoke Sensor (smoke sensor2)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0205",
@@ -15514,21 +15769,21 @@
     "smoke_sensor3": {
       "id": "smoke_sensor3",
       "class": "sensor",
-      "name": "Smoke Sensor",
+      "name": "Smoke Sensor (smoke sensor3)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0205"
       ],
-      "manufacturerCount": 44,
+      "manufacturerCount": 32,
       "manufacturersSample": [
         "_TYZB01_wqcac7lo",
         "_TZ3000_qtyyuaq6",
         "_TZ3210_up3pngle",
-        "_TZE200_0zaf1cr8",
         "_TZE200_yh7aoahi",
         "_TZE204_qaxkdgyt",
-        "_TZE284_0zaf1cr8",
-        "_TZE284_6ycgarab"
+        "_tze204_dq1mfjug",
+        "_tze204_uebojraa",
+        "_TYZB01_WQCAC7LO"
       ],
       "capabilities": [
         "measure_battery",
@@ -15539,6 +15794,39 @@
       "batteries": [
         "AAA",
         "AAA"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
+    "smoke_sensor_ts0601_dp": {
+      "id": "smoke_sensor_ts0601_dp",
+      "class": "sensor",
+      "name": "Smoke detector (Tuya TS0601 DP)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 32,
+      "manufacturersSample": [
+        "_TZE200_yh7aoahi",
+        "_tze200_yh7aoahi",
+        "_TZE200_YH7AOAHI",
+        "_tze200_YH7AOAHI",
+        "_TZE200_t5p1vj8r",
+        "_tze200_t5p1vj8r",
+        "_TZE200_T5P1VJ8R",
+        "_tze200_T5P1VJ8R"
+      ],
+      "capabilities": [
+        "alarm_smoke",
+        "alarm_tamper",
+        "measure_battery"
+      ],
+      "batteries": [
+        "OTHER"
       ],
       "mainsPowered": false,
       "hasEf00Cluster": false,
@@ -15649,7 +15937,7 @@
     "socket_power_strip_four_three": {
       "id": "socket_power_strip_four_three",
       "class": "socket",
-      "name": "Power Strip 4 Sockets",
+      "name": "Power Strip 4 Sockets (TS0601)",
       "protocol": "zcl",
       "productIds": [
         "JZ-ZB-004",
@@ -15657,16 +15945,16 @@
         "TS011F",
         "TS0115"
       ],
-      "manufacturerCount": 19,
+      "manufacturerCount": 15,
       "manufacturersSample": [
         "_TZ3000_9tg32trw",
         "_TZ3000_djgzdba9",
         "_TZ3000_cfnprab5",
         "_TZ3000_CFNPRAB5",
         "_tz3000_cfnprab5",
-        "_TZE204_ntcy3xu1",
-        "_tze204_ntcy3xu1",
-        "_TZ3000_9TG32TRW"
+        "_TZ3000_9TG32TRW",
+        "_tz3000_9tg32trw",
+        "_TZ3000_DJGZDBA9"
       ],
       "capabilities": [
         "onoff",
@@ -15704,7 +15992,7 @@
     "socket_power_strip_four_two": {
       "id": "socket_power_strip_four_two",
       "class": "socket",
-      "name": "Power Strip 4 Sockets",
+      "name": "Power Strip 4 Sockets (TS0111)",
       "protocol": "zcl",
       "productIds": [
         "TS0111",
@@ -15756,9 +16044,11 @@
         "ts0601",
         "zg-303z",
         "Arteco",
-        "arteco"
+        "arteco",
+        "HS303Z",
+        "hs303z"
       ],
-      "manufacturerCount": 320,
+      "manufacturerCount": 342,
       "manufacturersSample": [
         "_TZE200_9cqcpkgb",
         "_tze200_9cqcpkgb",
@@ -16016,7 +16306,7 @@
     "soilsensor": {
       "id": "soilsensor",
       "class": "sensor",
-      "name": "Soil Sensor",
+      "name": "Soil Sensor (TS0601)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601"
@@ -16047,7 +16337,7 @@
     "soilsensor_2": {
       "id": "soilsensor_2",
       "class": "sensor",
-      "name": "Soil Sensor",
+      "name": "Soil Sensor (TS0001)",
       "protocol": "tuya_ef00",
       "productIds": [
         "Arteco",
@@ -16083,7 +16373,7 @@
     "sound_sensor_tuya": {
       "id": "sound_sensor_tuya",
       "class": "sensor",
-      "name": "Sound Level Sensor (Tuya ZY-N1)",
+      "name": "Sound Level Sensor (Tuya ZY-N1 / TZ-SC)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601"
@@ -16329,7 +16619,7 @@
         "zbminir2-r2",
         "zg-302z1"
       ],
-      "manufacturerCount": 1380,
+      "manufacturerCount": 1398,
       "manufacturersSample": [
         "HOBEIAN",
         "_TZ3000_raytv4q5",
@@ -16541,7 +16831,6 @@
       "protocol": "zcl",
       "productIds": [
         "TS0601",
-        "TS004F",
         "TS0002"
       ],
       "manufacturerCount": 3,
@@ -17257,7 +17546,7 @@
         "zbminir2-r2",
         "zg-302z3"
       ],
-      "manufacturerCount": 313,
+      "manufacturerCount": 315,
       "manufacturersSample": [
         "_TZ3000_kl72oake",
         "_tz3000_kl72oake",
@@ -17460,7 +17749,7 @@
         "ts0014",
         "Ts0014"
       ],
-      "manufacturerCount": 334,
+      "manufacturerCount": 330,
       "manufacturersSample": [
         "_TZ3000_ltt60asa",
         "_tyzb01_bagt1e4o",
@@ -17685,7 +17974,7 @@
       "productIds": [
         "TS0601"
       ],
-      "manufacturerCount": 8,
+      "manufacturerCount": 10,
       "manufacturersSample": [
         "_TZE204_3Z6HCA0Q",
         "_TZE284_4AR89TR1",
@@ -17898,7 +18187,7 @@
     "switch_wall": {
       "id": "switch_wall",
       "class": "socket",
-      "name": "Switch Wall",
+      "name": "Wall switch",
       "protocol": "zcl",
       "productIds": [
         "TS0601"
@@ -17925,7 +18214,7 @@
     "switch_wall_5gang": {
       "id": "switch_wall_5gang",
       "class": "socket",
-      "name": "Wall Switch 5gang",
+      "name": "5-gang wall switch",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0015",
@@ -17971,7 +18260,7 @@
         "TS0726",
         "TS0006"
       ],
-      "manufacturerCount": 60,
+      "manufacturerCount": 72,
       "manufacturersSample": [
         "_TZE204_8eazvzo6",
         "_TZ3000_CZIEW6EU",
@@ -18172,23 +18461,23 @@
     "switch_wireless": {
       "id": "switch_wireless",
       "class": "sensor",
-      "name": "Wireless Switch",
+      "name": "Wireless switch",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601_wirelesssw",
         "TS0601",
         "TS0215A"
       ],
-      "manufacturerCount": 60,
+      "manufacturerCount": 44,
       "manufacturersSample": [
         "_TZE200_7HFCUDW5",
         "_TZE200_9QAYZQA8",
-        "_TZE200_DQ1MFJUG",
         "_TZE200_I0B1DBQU",
         "_TZE200_KAGKGK0I",
         "_TZE200_LGSTEPHA",
         "_TZE200_NSLR42TT",
-        "_TZE200_T5P1VJ8R"
+        "_TZE200_YOJQA8XN",
+        "_tze200_7hfcudw5"
       ],
       "capabilities": [
         "measure_battery",
@@ -18273,12 +18562,18 @@
     "temphumidsensor2": {
       "id": "temphumidsensor2",
       "class": "sensor",
-      "name": "Temperature & Humidity Sensor",
+      "name": "Temperature & Humidity Sensor (temphumidsensor2)",
       "protocol": "tuya_ef00",
       "productIds": [
         "RH3052",
         "TS0201",
-        "TS0601"
+        "TS0601",
+        "ZG-227Z",
+        "zg-227z",
+        "ZG-227ZL",
+        "zg-227zl",
+        "AY201Z",
+        "ay201z"
       ],
       "manufacturerCount": 28,
       "manufacturersSample": [
@@ -18309,16 +18604,19 @@
     "temphumidsensor3": {
       "id": "temphumidsensor3",
       "class": "sensor",
-      "name": "Temperature & Humidity Sensor",
+      "name": "Temperature & Humidity Sensor (temphumidsensor3)",
       "protocol": "tuya_ef00",
       "productIds": [
         "SNTZ003",
         "TS0201",
         "SNZB-02",
-        "SNZB-02B",
-        "SNZB-02D",
-        "SNZB-02P",
-        "TS0601"
+        "TS0601",
+        "ZG-227Z",
+        "zg-227z",
+        "ZG-227ZL",
+        "zg-227zl",
+        "AY201Z",
+        "ay201z"
       ],
       "manufacturerCount": 20,
       "manufacturersSample": [
@@ -18380,7 +18678,7 @@
     "temphumidsensor4": {
       "id": "temphumidsensor4",
       "class": "sensor",
-      "name": "Temperature & Humidity Sensor",
+      "name": "Temperature & Humidity Sensor (TS0601)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601"
@@ -18406,7 +18704,7 @@
     "temphumidsensor5": {
       "id": "temphumidsensor5",
       "class": "sensor",
-      "name": "Temperature & Humidity Sensor",
+      "name": "Temperature & Humidity Sensor (temphumidsensor5)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TY0201",
@@ -18443,7 +18741,10 @@
       "name": "Temperature & Humidity Sensor (Zbeacon TH01)",
       "protocol": "zcl_sleepy",
       "productIds": [
-        "TH01"
+        "TH01",
+        "TS0201",
+        "TS0202",
+        "TS0203"
       ],
       "manufacturerCount": 3,
       "manufacturersSample": [
@@ -18562,6 +18863,36 @@
         "OTHER"
       ],
       "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
+    "thermostat_vrf_bvrf_l001": {
+      "id": "thermostat_vrf_bvrf_l001",
+      "class": "thermostat",
+      "name": "VRF air-conditioning controller (Beca BVRF-L001)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 4,
+      "manufacturersSample": [
+        "_TZE204_6ewjlefg",
+        "_tze204_6ewjlefg",
+        "_TZE204_6EWJLEFG",
+        "_tze204_6EWJLEFG"
+      ],
+      "capabilities": [
+        "onoff",
+        "hvac_system_mode",
+        "target_temperature",
+        "measure_temperature",
+        "child_lock",
+        "fan_mode"
+      ],
+      "batteries": [],
+      "mainsPowered": true,
       "hasEf00Cluster": false,
       "endpointCount": 1,
       "locks": [],
@@ -18732,6 +19063,79 @@
       "locks": [],
       "peculiarities": []
     },
+    "ufh_controller_ch8z": {
+      "id": "ufh_controller_ch8z",
+      "class": "heater",
+      "name": "Underfloor heating controller, 8 zones (AutomatOn CH8Z)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 4,
+      "manufacturersSample": [
+        "_TZE284_1oft6qso",
+        "_tze284_1oft6qso",
+        "_TZE284_1OFT6QSO",
+        "_tze284_1OFT6QSO"
+      ],
+      "capabilities": [
+        "onoff.l1",
+        "onoff.l2",
+        "onoff.l3",
+        "onoff.l4",
+        "onoff.l5",
+        "onoff.l6",
+        "onoff.l7",
+        "onoff.l8",
+        "child_lock"
+      ],
+      "batteries": [],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
+    "ufh_controller_pro_line_x10": {
+      "id": "ufh_controller_pro_line_x10",
+      "class": "heater",
+      "name": "Underfloor heating controller, 8 zones (Tervix Pro Line X10)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 8,
+      "manufacturersSample": [
+        "_TZE204_rfpyqax9",
+        "_tze204_rfpyqax9",
+        "_TZE204_RFPYQAX9",
+        "_tze204_RFPYQAX9",
+        "_TZE284_rfpyqax9",
+        "_tze284_rfpyqax9",
+        "_TZE284_RFPYQAX9",
+        "_tze284_RFPYQAX9"
+      ],
+      "capabilities": [
+        "onoff",
+        "onoff.z1",
+        "onoff.z2",
+        "onoff.z3",
+        "onoff.z4",
+        "onoff.z5",
+        "onoff.z6",
+        "onoff.z7",
+        "onoff.z8",
+        "alarm_generic.pump",
+        "alarm_generic.boiler",
+        "hvac_system_mode"
+      ],
+      "batteries": [],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "ultrasonic_heat_meter": {
       "id": "ultrasonic_heat_meter",
       "class": "sensor",
@@ -18887,7 +19291,7 @@
         "TS110F",
         "TS130F"
       ],
-      "manufacturerCount": 125,
+      "manufacturerCount": 127,
       "manufacturersSample": [
         "_tz",
         "_tzb",
@@ -18982,16 +19386,16 @@
         "TS011F_plug_1",
         "TS011F"
       ],
-      "manufacturerCount": 108,
+      "manufacturerCount": 104,
       "manufacturersSample": [
         "_tz1800_akzvkzqq",
         "_tz1800_ho6i0zk9",
         "_tz3000_00mk2xzy",
         "_tz3000_266azbg3",
         "_tz3000_5f43h46r",
-        "_tz3000_cicwjqth",
         "_tz3000_g1pzicmq",
-        "_tz3000_mvvw8wnx"
+        "_tz3000_mvvw8wnx",
+        "_tz3000_upjrxmsr"
       ],
       "capabilities": [
         "onoff",
@@ -19385,7 +19789,7 @@
         "zg-103zl",
         "zg-228z"
       ],
-      "manufacturerCount": 135,
+      "manufacturerCount": 141,
       "manufacturersSample": [
         "LUMI",
         "_tyzb01_3zv6oleo",
@@ -19497,6 +19901,33 @@
         "P2519 — vibration couple; curtain enrich dual-claim"
       ]
     },
+    "vibration_sensor_excellux_zg103v": {
+      "id": "vibration_sensor_excellux_zg103v",
+      "class": "sensor",
+      "name": "Vibration sensor (Excellux ZG-103V)",
+      "protocol": "zcl_sleepy",
+      "productIds": [
+        "Excellux"
+      ],
+      "manufacturerCount": 3,
+      "manufacturersSample": [
+        "VABRATE",
+        "vabrate",
+        "Vabrate"
+      ],
+      "capabilities": [
+        "alarm_vibration",
+        "measure_battery"
+      ],
+      "batteries": [
+        "OTHER"
+      ],
+      "mainsPowered": false,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "wall_curtain_switch": {
       "id": "wall_curtain_switch",
       "class": "curtain",
@@ -19595,10 +20026,7 @@
       "protocol": "zcl",
       "productIds": [
         "TS004F",
-        "TS0501B",
-        "TRI-C1ZR",
-        "TRI-K1ZR",
-        "EDM-1ZBA-EU"
+        "TS0501B"
       ],
       "manufacturerCount": 4,
       "manufacturersSample": [
@@ -19639,7 +20067,7 @@
     "wall_dimmer_tuya": {
       "id": "wall_dimmer_tuya",
       "class": "light",
-      "name": "Wall Dimmer",
+      "name": "Wall dimmer",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601",
@@ -19657,16 +20085,16 @@
         "TS0001",
         "TS0013"
       ],
-      "manufacturerCount": 536,
+      "manufacturerCount": 530,
       "manufacturersSample": [
         "_TZE284_m1cvyneb",
+        "_TZE200_jowqowye",
+        "_tze200_jowqowye",
         "_tze284_m1cvyneb",
         "_TZE204_m1cvyneb",
         "_tze204_m1cvyneb",
         "_TZE200_m1cvyneb",
-        "_tze200_m1cvyneb",
-        "_TZ3000_ktuoyvt5",
-        "_TZ3000_mgusv51k"
+        "_tze200_m1cvyneb"
       ],
       "capabilities": [
         "onoff",
@@ -19972,7 +20400,7 @@
     "wall_remote_4_gang": {
       "id": "wall_remote_4_gang",
       "class": "remote",
-      "name": "4 Gang Wall Remote",
+      "name": "4 Gang Wall Remote (wall remote 4 gang)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0043",
@@ -20000,7 +20428,7 @@
     "wall_remote_4_gang_2": {
       "id": "wall_remote_4_gang_2",
       "class": "remote",
-      "name": "4 Gang Wall Remote",
+      "name": "4 Gang Wall Remote (wall remote 4 gang 2)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0043",
@@ -20028,7 +20456,7 @@
     "wall_remote_4_gang_3": {
       "id": "wall_remote_4_gang_3",
       "class": "remote",
-      "name": "4 Gang Wall Remote",
+      "name": "4 Gang Wall Remote (wall remote 4 gang 3)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0043",
@@ -20126,7 +20554,7 @@
     "wall_switch_1_gang": {
       "id": "wall_switch_1_gang",
       "class": "socket",
-      "name": "1 Gang Wall Switch",
+      "name": "1 Gang Wall Switch (wall switch 1 gang)",
       "protocol": "zcl_sleepy",
       "productIds": [
         "TS0001",
@@ -20161,7 +20589,7 @@
     "wall_switch_1_gang_tuya": {
       "id": "wall_switch_1_gang_tuya",
       "class": "socket",
-      "name": "1 Gang Wall Switch",
+      "name": "1 Gang Wall Switch (wall switch 1 gang tuya)",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0001",
@@ -20230,7 +20658,7 @@
         "TS0003",
         "TS0726"
       ],
-      "manufacturerCount": 36,
+      "manufacturerCount": 38,
       "manufacturersSample": [
         "_TZ3000_OVYAISIP",
         "_TZ3000_PK8TGTDB",
@@ -20831,7 +21259,7 @@
       "productIds": [
         "TS0601"
       ],
-      "manufacturerCount": 32,
+      "manufacturerCount": 66,
       "manufacturersSample": [
         "_tze200_shkxsgis",
         "_tze200_SHKXSGIS",
@@ -21119,6 +21547,31 @@
         "Hejhome Pika 3/6 gang EF00 — same mfr+pid; 6-gang driver is superset. T26439 #5388 P2571."
       ]
     },
+    "wall_switch_rf_ews1154z": {
+      "id": "wall_switch_rf_ews1154z",
+      "class": "socket",
+      "name": "Wall switch with RF remote (Box EWS1154-Z)",
+      "protocol": "tuya_ef00",
+      "productIds": [
+        "TS0601"
+      ],
+      "manufacturerCount": 4,
+      "manufacturersSample": [
+        "_TZE200_yp5tsi3y",
+        "_tze200_yp5tsi3y",
+        "_TZE200_YP5TSI3Y",
+        "_tze200_YP5TSI3Y"
+      ],
+      "capabilities": [
+        "onoff"
+      ],
+      "batteries": [],
+      "mainsPowered": true,
+      "hasEf00Cluster": false,
+      "endpointCount": 1,
+      "locks": [],
+      "peculiarities": []
+    },
     "wall_thermostat": {
       "id": "wall_thermostat",
       "class": "thermostat",
@@ -21128,7 +21581,7 @@
         "TS0003",
         "TS0601"
       ],
-      "manufacturerCount": 188,
+      "manufacturerCount": 200,
       "manufacturersSample": [
         "_TZE200_2ekuz3dz",
         "_TZE200_aoclfnxz",
@@ -21402,11 +21855,9 @@
     "water_leak_sensor": {
       "id": "water_leak_sensor",
       "class": "sensor",
-      "name": "Water Leak Sensor",
+      "name": "Water leak sensor",
       "protocol": "ias_zone",
       "productIds": [
-        "_tz3000_eit6l5",
-        "_tz3000_kyb656no",
         "3315-S",
         "3315-Seu",
         "CK-TLSR8656-SS5-01(7019)",
@@ -21426,8 +21877,6 @@
         "ZG-226Z",
         "CK-TLSR8656-Z23SE11HW-01(7019)",
         "AY222Z",
-        "_TZ3000_eit6l5",
-        "_TZ3000_kyb656no",
         "3315-s",
         "3315-seu",
         "3315-SEU",
@@ -21448,7 +21897,7 @@
         "zg-226z",
         "ay222z"
       ],
-      "manufacturerCount": 142,
+      "manufacturerCount": 148,
       "manufacturersSample": [
         "_tz3000_k4ej3ww2",
         "_tyzb01_sqmd19i1",
@@ -21672,14 +22121,12 @@
     "water_leak_sensor_tuya": {
       "id": "water_leak_sensor_tuya",
       "class": "sensor",
-      "name": "Water Leak Sensor",
+      "name": "Water leak sensor (Tuya)",
       "protocol": "tuya_ef00",
       "productIds": [
         "q9mpfhw",
         "ZG-222Z",
         "LS21001",
-        "_tz3000_eit6l5",
-        "_tz3000_kyb656no",
         "lumi.sensor_wleak.aq1",
         "SJCGQ11LM",
         "SJCGQ12LM",
@@ -21695,8 +22142,6 @@
         "Q9MPFHW",
         "zg-222z",
         "ls21001",
-        "_TZ3000_eit6l5",
-        "_TZ3000_kyb656no",
         "sjcgq11lm",
         "sjcgq12lm",
         "sjcgq13lm",
@@ -21710,16 +22155,16 @@
         "sq510a",
         "snzb-05p"
       ],
-      "manufacturerCount": 137,
+      "manufacturerCount": 125,
       "manufacturersSample": [
         "TUYATEC-BDUZ1XXP",
         "TUYATEC-H4WNRTCK",
         "TUYATEC-KTEV3UWQ",
         "_TYST11_qq9mpfhw",
         "_TZ3000_eit7p838",
-        "_TZ3000_fxvjhdyl",
-        "_TZ3000_kstbkt6a",
-        "_TZ3000_kyb656no"
+        "_TZE200_qq9mpfhw",
+        "_tyst11_qq9mpfhw",
+        "_tyzb01_o63ssaah"
       ],
       "capabilities": [
         "alarm_water",
@@ -21752,9 +22197,9 @@
         "_tze200_8ygqkfpo",
         "_tze200_do4ckv7k",
         "_tze200_lvkk0hdg",
-        "_tze200_ojzhk75b",
         "_tze200_rgfzq1fl",
-        "_tze200_wcnjrsjf"
+        "_tze200_wcnjrsjf",
+        "_tze204_htnnfasr"
       ],
       "capabilities": [
         "measure_water_level",
@@ -21856,7 +22301,7 @@
     "water_valve_smart": {
       "id": "water_valve_smart",
       "class": "other",
-      "name": "Water Valve Smart",
+      "name": "Smart water valve",
       "protocol": "tuya_ef00",
       "productIds": [
         "TS0601_watervalve",
@@ -21864,7 +22309,7 @@
         "TS0111",
         "TS0001"
       ],
-      "manufacturerCount": 97,
+      "manufacturerCount": 143,
       "manufacturersSample": [
         "_TZ3000_YZ38GDRA",
         "_TZ3290_IXD9MVV4",

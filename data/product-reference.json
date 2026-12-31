@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28T12:29:04.405Z",
- "count": 4410,
+ "generated": "2026-12-31T10:51:18.586Z",
+ "count": 4411,
  "reference": {
   "_TZE200_qpn5q17m": {
    "driverId": "air_purifier",
@@ -62153,7 +62153,7 @@
    "source": "auto-sync"
   },
   "_TZE200_dq8bu0pt": {
-   "driverId": "curtain_motor",
+   "driverId": "wall_switch_4_gang_tuya",
    "modelIds": null,
    "vendor": null,
    "model": null,
@@ -62162,17 +62162,15 @@
    "description": null,
    "productPage": null,
    "imageCandidates": [],
-   "batteries": [
-    "OTHER"
-   ],
-   "batteryTypical": "OTHER",
+   "batteries": [],
+   "batteryTypical": null,
    "energy": {
-    "nominalW": 8,
-    "standbyW": 0.8
+    "nominalW": 5,
+    "standbyW": 0.5
    },
-   "deviceClass": "windowcoverings",
+   "deviceClass": "socket",
    "capabilities": null,
-   "source": "auto-sync"
+   "source": "compose-exclusive"
   },
   "_TZE200_mlglxwp3": {
    "driverId": "curtain_motor",
@@ -142048,10 +142046,9 @@
    "source": "registry:hobeian-zg302zm-sensing-switch"
   },
   "_TZE200_khzbklyh": {
-   "driverId": "presence_sensor_radar",
+   "driverId": "motion_sensor_switch",
    "modelIds": [
-    "TS0601",
-    "ZG-302ZL"
+    "TS0601"
    ],
    "vendor": null,
    "model": null,
@@ -142060,17 +142057,15 @@
    "description": null,
    "productPage": null,
    "imageCandidates": [],
-   "batteries": [
-    "Li-ion"
-   ],
-   "batteryTypical": "Li-ion",
+   "batteries": [],
+   "batteryTypical": null,
    "energy": {
-    "nominalW": null,
-    "standbyW": null
+    "nominalW": 5,
+    "standbyW": 0.5
    },
-   "deviceClass": "sensor",
+   "deviceClass": "socket",
    "capabilities": null,
-   "source": "registry:hobeian-zg302zl-sensing-switch"
+   "source": "registry:hobeian-zg302zl-khzbklyh-motion-switch"
   },
   "_TZE200_df04ghrb": {
    "driverId": "presence_sensor_radar",
@@ -171081,7 +171076,7 @@
    "source": "sync-compose-add"
   },
   "_TZE204_dq8bu0pt": {
-   "driverId": "curtain_motor",
+   "driverId": "wall_switch_4_gang_tuya",
    "modelIds": [
     "01MINIZB",
     "AM02",
@@ -171139,20 +171134,18 @@
    "description": null,
    "productPage": null,
    "imageCandidates": [],
-   "batteries": [
-    "OTHER"
-   ],
-   "batteryTypical": "OTHER",
+   "batteries": [],
+   "batteryTypical": null,
    "energy": {
-    "nominalW": 8,
-    "standbyW": 0.8
+    "nominalW": 5,
+    "standbyW": 0.5
    },
-   "deviceClass": "windowcoverings",
+   "deviceClass": "socket",
    "capabilities": null,
-   "source": "sync-compose-add"
+   "source": "compose-exclusive"
   },
   "_TZE284_dq8bu0pt": {
-   "driverId": "curtain_motor",
+   "driverId": "wall_switch_4_gang_tuya",
    "modelIds": [
     "01MINIZB",
     "AM02",
@@ -171210,17 +171203,15 @@
    "description": null,
    "productPage": null,
    "imageCandidates": [],
-   "batteries": [
-    "OTHER"
-   ],
-   "batteryTypical": "OTHER",
+   "batteries": [],
+   "batteryTypical": null,
    "energy": {
-    "nominalW": 8,
-    "standbyW": 0.8
+    "nominalW": 5,
+    "standbyW": 0.5
    },
-   "deviceClass": "windowcoverings",
+   "deviceClass": "socket",
    "capabilities": null,
-   "source": "sync-compose-add"
+   "source": "compose-exclusive"
   },
   "_TZE204_cpbo62rn": {
    "driverId": "curtain_motor",
@@ -185428,6 +185419,26 @@
     "standbyW": 0
    },
    "deviceClass": "sensor",
+   "capabilities": null,
+   "source": null
+  },
+  "_TZ3000_6ycqll7a": {
+   "driverId": "double_power_point_2",
+   "modelIds": null,
+   "vendor": null,
+   "model": null,
+   "title": null,
+   "category": null,
+   "description": null,
+   "productPage": null,
+   "imageCandidates": [],
+   "batteries": [],
+   "batteryTypical": null,
+   "energy": {
+    "nominalW": 8,
+    "standbyW": 0.6
+   },
+   "deviceClass": "socket",
    "capabilities": null,
    "source": null
   },

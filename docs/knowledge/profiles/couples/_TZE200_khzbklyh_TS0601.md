@@ -1,8 +1,8 @@
 # Couple profile — `_TZE200_khzbklyh+TS0601`
 
 
-- Driver: **presence_sensor_radar**
-- Case: hobeian-zg302zl-sensing-switch
+- Driver: **motion_sensor_switch**
+- Case: hobeian-zg302zl-khzbklyh-motion-switch
 - Sources: registry; auto-seed-p2247
 
 ## DPs

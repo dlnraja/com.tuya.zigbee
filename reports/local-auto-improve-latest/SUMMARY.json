@@ -32,7 +32,7 @@
       "skipped": false,
       "rel": "tools/ci/local-workflow-learn.js",
       "status": 0,
-      "outTail": "      \"failStreak\": 0,\n      \"lastOk\": true,\n      \"lastAt\": 1791884781538,\n      \"lastConclusion\": \"success\"\n    }\n  }\n}\n"
+      "outTail": "      \"failStreak\": 0,\n      \"lastOk\": true,\n      \"lastAt\": 1798714274334,\n      \"lastConclusion\": \"success\"\n    }\n  }\n}\n"
     },
     {
       "ok": true,
@@ -46,7 +46,7 @@
       "skipped": false,
       "rel": "tools/ci/align-mfs-db-intelligent.js",
       "status": 0,
-      "outTail": "  registry_driver_missing p2517-krwtzhfd-ts004f-not-leak  \n  registry_empty_mfr z2m-o4mkahkc-ts0202-motion  \n  registry_empty_mfr z2m-ksz749x8-ts0601-climate  \n  registry_empty_mfr z2m-ksz749x8-tze204-ts0601-climate  \n  registry_empty_mfr p2630-axpdxqgu-ts0041-interview-clusters  \n  registry_empty_mfr p2631-ewelink-7014-climate-only-mesh  \n  registry_empty_mfr p2633-adndolvx-ts0041-phantom-ep-firmware  \n"
+      "outTail": "  registry_empty_mfr p2415-zs301z-soil  \n  registry_driver_missing p2432-tz3000-wkai4ga5-button-2  \n  registry_driver_missing p2517-krwtzhfd-ts004f-not-leak  \n  registry_empty_mfr z2m-o4mkahkc-ts0202-motion  \n  registry_empty_mfr z2m-ksz749x8-ts0601-climate  \n  registry_empty_mfr z2m-ksz749x8-tze204-ts0601-climate  \n  registry_empty_mfr p2630-axpdxqgu-ts0041-interview-clusters  \n"
     },
     {
       "ok": true,
@@ -60,29 +60,29 @@
       "skipped": false,
       "rel": "tools/ci/l99-dual-app-enrich-gates.js",
       "status": 0,
-      "outTail": "[BOTH] OK scripts/validation/check-energy-divisor.js —    Drivers without divisor: 0 |  | ✅ All energy drivers have proper divisor settings\n[BOTH] OK tools/ci/smart-features-brand-scrub-gate.js — smart-features-brand-scrub-gate: OK (no commercial UI tokens in .homeycompose/flow)\n[BOTH] OK test/critical/l99-energy-jump-divisor.test.js — # skipped 0 | # todo 0 | # duration_ms 43.434567\n[MASTER_ONLY] OK test/critical/l99-daylight-atmosphere.test.js — # skipped 0 | # todo 0 | # duration_ms 40.975201\n[MASTER_ONLY] OK test/hue-smart-features.test.js — # skipped 0 | # todo 0 | # duration_ms 94.739443\n[MASTER_ONLY] OK tools/ci/flow-l99-orchestrator.js —   ], |   \"failCount\": 0 | }\nl99-dual-app-enrich-gates: all green\n"
+      "outTail": "[BOTH] OK scripts/validation/check-energy-divisor.js —    Drivers without divisor: 0 |  | ✅ All energy drivers have proper divisor settings\n[BOTH] OK tools/ci/smart-features-brand-scrub-gate.js — smart-features-brand-scrub-gate: OK (no commercial UI tokens in .homeycompose/flow)\n[BOTH] OK test/critical/l99-energy-jump-divisor.test.js — # skipped 0 | # todo 0 | # duration_ms 29.160518\n[MASTER_ONLY] OK test/critical/l99-daylight-atmosphere.test.js — # skipped 0 | # todo 0 | # duration_ms 26.695085\n[MASTER_ONLY] OK test/hue-smart-features.test.js — # skipped 0 | # todo 0 | # duration_ms 70.00877\n[MASTER_ONLY] OK tools/ci/flow-l99-orchestrator.js —   ], |   \"failCount\": 0 | }\nl99-dual-app-enrich-gates: all green\n"
     },
     {
       "ok": true,
       "skipped": false,
       "rel": "tools/ci/case-variant-fixer.js",
       "status": 0,
-      "outTail": "[case-variant-fixer] mode=DRY-RUN | drivers concernés: 30 | variantes à ajouter: 125 | placeholders ignorés: 5\n"
+      "outTail": "[case-variant-fixer] mode=DRY-RUN | drivers concernés: 0 | variantes à ajouter: 0 | placeholders ignorés: 5\n"
     },
     {
       "ok": true,
       "skipped": false,
       "rel": "tools/ci/discovery-lineage-enrich-gate.js",
       "status": 0,
-      "outTail": "  ✅ validate.yml hard P2138\n  ✅ syntax-check.yml hard P2138\n  ✅ code-quality.yml hard P2138\n  ✅ auto-publish-on-push.yml hard P2138\n  ✅ WORKFLOW_GUIDELINES discovery lineage\n\nPASS: discovery-lineage enrich gate\n"
+      "outTail": "  ✅ validate.yml hard P2138 (shared rules-gates)\n  ✅ syntax-check.yml hard P2138 (shared rules-gates)\n  ✅ code-quality.yml hard P2138 (shared rules-gates)\n  ✅ auto-publish-on-push.yml hard P2138 (shared rules-gates)\n  ✅ WORKFLOW_GUIDELINES discovery lineage\n\nPASS: discovery-lineage enrich gate\n"
     },
     {
       "ok": true,
       "skipped": false,
       "rel": "tools/ci/battery-button-intelligence-gate.js",
       "status": 0,
-      "outTail": "[battery-button-gate] errors=0 warnings=44\n  B5: 14\n  F1: 23\n  C2: 7\n[battery-button-gate] report: reports/BATTERY_BUTTON_INTELLIGENCE.md\n"
+      "outTail": "[battery-button-gate] errors=0 warnings=54\n  B5: 14\n  F1: 30\n  C2: 10\n[battery-button-gate] report: reports/BATTERY_BUTTON_INTELLIGENCE.md\n"
     }
   ],
-  "ts": "2026-10-13T09:46:27.151Z"
+  "ts": "2026-12-31T10:51:18.298Z"
 }

@@ -1,6 +1,6 @@
 # Enrichment profiles index
 
-Generated: 2026-09-19T16:47:48 · manifest `config/enrichment/manifest.json`
+Generated: 2026-12-31T10:51:45 · manifest `config/enrichment/manifest.json`
 
 ## Users
 
@@ -8,28 +8,28 @@ Generated: 2026-09-19T16:47:48 · manifest `config/enrichment/manifest.json`
 |---|---:|---:|---|---|
 | SunBeech | 25 | 5 | stub | [profile](users/SunBeech.md) |
 | SergeP | 24 | 2 | stub | [profile](users/SergeP.md) |
-| Peter_van_Werkhoven | 15 | 5 | yes | [profile](users/Peter_van_Werkhoven.md) |
-| dlnraja | 13 | 1 | stub | [profile](users/dlnraja.md) |
+| Peter_van_Werkhoven | 17 | 5 | yes | [profile](users/Peter_van_Werkhoven.md) |
+| dlnraja | 14 | 2 | stub | [profile](users/dlnraja.md) |
 | Gabriel_Pedrosa_Mach | 10 | 19 | yes | [profile](users/Gabriel_Pedrosa_Mach.md) |
 | VicHY | 8 | 2 | yes | [profile](users/VicHY.md) |
 | smarthomesven | 8 | 0 | stub | [profile](users/smarthomesven.md) |
+| Peter_Kawa | 7 | 1 | stub | [profile](users/Peter_Kawa.md) |
 | Zemismart_Official | 6 | 2 | stub | [profile](users/Zemismart_Official.md) |
-| Peter_Kawa | 6 | 0 | stub | [profile](users/Peter_Kawa.md) |
 | Relax_swe | 5 | 8 | stub | [profile](users/Relax_swe.md) |
 | melectro | 5 | 5 | stub | [profile](users/melectro.md) |
 | Michael_Edholm | 5 | 1 | stub | [profile](users/Michael_Edholm.md) |
 | Chaf_Elmar | 4 | 0 | stub | [profile](users/Chaf_Elmar.md) |
 | Rudi_Hendrix | 4 | 0 | stub | [profile](users/Rudi_Hendrix.md) |
+| johan_bendz | 4 | 12 | stub | [profile](users/johan_bendz.md) |
 | meter91 | 3 | 2 | yes | [profile](users/meter91.md) |
+| Pascal_Nohl | 3 | 0 | stub | [profile](users/Pascal_Nohl.md) |
 | Michael_Hadjicosta | 3 | 1 | stub | [profile](users/Michael_Hadjicosta.md) |
 | Chris_M | 3 | 1 | stub | [profile](users/Chris_M.md) |
 | drenso | 3 | 0 | stub | [profile](users/drenso.md) |
 | kaylan | 3 | 0 | stub | [profile](users/kaylan.md) |
 | Florian_Truck | 3 | 0 | stub | [profile](users/Florian_Truck.md) |
 | Arie_J_Godschalk | 3 | 0 | stub | [profile](users/Arie_J_Godschalk.md) |
-| johan_bendz | 3 | 12 | stub | [profile](users/johan_bendz.md) |
 | A_Tas | 2 | 2 | yes | [profile](users/A_Tas.md) |
-| Pascal_Nohl | 2 | 0 | stub | [profile](users/Pascal_Nohl.md) |
 | Dijker | 2 | 0 | stub | [profile](users/Dijker.md) |
 | Kaspars_Smits | 2 | 0 | stub | [profile](users/Kaspars_Smits.md) |
 | Primordial | 2 | 1 | stub | [profile](users/Primordial.md) |
@@ -88,7 +88,7 @@ Generated: 2026-09-19T16:47:48 · manifest `config/enrichment/manifest.json`
 | `_TZE284_tgeqdjgk+TS0601` | wall_dimmer_tuya | 12 | [profile](couples/_TZE284_tgeqdjgk_TS0601.md) |
 | `_TZ3210_jaap6jeb+TS0505B` | bulb_rgbw | 11 | [profile](couples/_TZ3210_jaap6jeb_TS0505B.md) |
 | `_TZE200_2aaelwxk+TS0601` | presence_sensor_radar | 10 | [profile](couples/_TZE200_2aaelwxk_TS0601.md) |
-| `_TZE200_khzbklyh+TS0601` | presence_sensor_radar | 10 | [profile](couples/_TZE200_khzbklyh_TS0601.md) |
+| `_TZE200_khzbklyh+TS0601` | motion_sensor_switch | 10 | [profile](couples/_TZE200_khzbklyh_TS0601.md) |
 | `_TZE204_r0jdjrvi+TS0601` | curtain_motor_tilt | 9 | [profile](couples/_TZE204_r0jdjrvi_TS0601.md) |
 | `_TZE200_icka1clh+TS0601` | curtain_motor | 9 | [profile](couples/_TZE200_icka1clh_TS0601.md) |
 | `_TZE284_fhvpaltk+TS0601` | valve_dual_irrigation | 9 | [profile](couples/_TZE284_fhvpaltk_TS0601.md) |
@@ -134,6 +134,7 @@ Generated: 2026-09-19T16:47:48 · manifest `config/enrichment/manifest.json`
 | `_TZE204_cjbofhxw+TS0601` | power_clamp_meter | 4 | [profile](couples/_TZE204_cjbofhxw_TS0601.md) |
 | `_TZE284_bjoccxbi+TS0601` | led_controller_rgb | 4 | [profile](couples/_TZE284_bjoccxbi_TS0601.md) |
 | `_TZ3218_hdc8bbha+TS000F` | switch_1gang | 4 | [profile](couples/_TZ3218_hdc8bbha_TS000F.md) |
+| `_TZE200_1n2zev06+TS0601` | water_valve_smart | 4 | [profile](couples/_TZE200_1n2zev06_TS0601.md) |
 | `_TZ3000_v5498kdm+TS0001` | switch_1gang | 4 | [profile](couples/_TZ3000_v5498kdm_TS0001.md) |
 | `_TZE200_r32ctezx+TS0601` | fan_controller | 4 | [profile](couples/_TZE200_r32ctezx_TS0601.md) |
 | `_TZE200_jfw0a4aa+TS0601` | vibration_sensor | 4 | [profile](couples/_TZE200_jfw0a4aa_TS0601.md) |
@@ -141,7 +142,6 @@ Generated: 2026-09-19T16:47:48 · manifest `config/enrichment/manifest.json`
 | `_TZE200_mexisfik+TS0601` | switch_4gang | 4 | [profile](couples/_TZE200_mexisfik_TS0601.md) |
 | `_TYZB01_qeqvmvti+TS0011` | switch_1gang | 4 | [profile](couples/_TYZB01_qeqvmvti_TS0011.md) |
 | `_TZE284_6uyu20xu+TS0601` | climate_sensor | 3 | [profile](couples/_TZE284_6uyu20xu_TS0601.md) |
-| `_TZE200_1n2zev06+TS0601` | water_valve_smart | 3 | [profile](couples/_TZE200_1n2zev06_TS0601.md) |
 | `_TZE204_81yrt3lo+TS0601` | power_clamp_meter | 3 | [profile](couples/_TZE204_81yrt3lo_TS0601.md) |
 | `_TZB210_rkgngb5o+TS0502B` | bulb_tunable_white | 3 | [profile](couples/_TZB210_rkgngb5o_TS0502B.md) |
 | `_TZE200_wt9agwf3+TS0601` | water_valve_smart | 3 | [profile](couples/_TZE200_wt9agwf3_TS0601.md) |
@@ -262,3 +262,4 @@ Generated: 2026-09-19T16:47:48 · manifest `config/enrichment/manifest.json`
 | `_TZE284_c8ipbljq+TS0601` | wall_switch_6_gang_tuya | 0 | [profile](couples/_TZE284_c8ipbljq_TS0601.md) |
 
 Regenerate: `npm run enrich:profiles`
+

@@ -1,6 +1,6 @@
 # Max coverage investigate (P177/P179)
 
-Generated: 2026-10-13T09:46:30.431Z
+Generated: 2026-12-31T10:51:20.655Z
 
 ## Mode
 
@@ -18,19 +18,19 @@ Generated: 2026-10-13T09:46:30.431Z
 
 | Phase | OK | Hard | ms |
 |-------|----|------|----|
-| dual-claim | ✓ | yes | 103 |
-| dual-claim-brands | ✓ | yes | 104 |
-| align-mfs | ✓ | yes | 1769 |
-| sacred-registry | ✓ | yes | 11271 |
-| sacred-class | ✓ | yes | 767 |
-| energy | ✓ | yes | 61 |
-| heap | ✓ | yes | 89 |
-| gmail-patterns | ✓ | yes | 29 |
-| layers | ✓ | yes | 123 |
-| forum-paste | ✓ | yes | 30 |
-| blakadder-dry | ✓ | no | 29 |
-| multi-source | ✓ | yes | 138980 |
-| analyze-diag-locally smoke | ✓ | yes | 39 |
+| dual-claim | ✓ | yes | 79 |
+| dual-claim-brands | ✓ | yes | 71 |
+| align-mfs | ✓ | yes | 1229 |
+| sacred-registry | ✓ | yes | 7897 |
+| sacred-class | ✓ | yes | 528 |
+| energy | ✓ | yes | 57 |
+| heap | ✓ | yes | 65 |
+| gmail-patterns | ✓ | yes | 24 |
+| layers | ✓ | yes | 85 |
+| forum-paste | ✓ | yes | 22 |
+| blakadder-dry | ✓ | no | 20 |
+| multi-source | ✓ | yes | 22158 |
+| analyze-diag-locally smoke | ✓ | yes | 28 |
 
 ## Recommendations
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-19T16:47:48.645Z",
+  "generatedAt": "2026-12-31T10:51:45.578Z",
   "users": [
     {
       "username": "SunBeech",
@@ -17,15 +17,15 @@
     },
     {
       "username": "Peter_van_Werkhoven",
-      "posts": 15,
+      "posts": 17,
       "devices": 5,
       "autoStub": false,
       "file": "users/Peter_van_Werkhoven.md"
     },
     {
       "username": "dlnraja",
-      "posts": 13,
-      "devices": 1,
+      "posts": 14,
+      "devices": 2,
       "autoStub": true,
       "file": "users/dlnraja.md"
     },
@@ -51,18 +51,18 @@
       "file": "users/smarthomesven.md"
     },
     {
+      "username": "Peter_Kawa",
+      "posts": 7,
+      "devices": 1,
+      "autoStub": true,
+      "file": "users/Peter_Kawa.md"
+    },
+    {
       "username": "Zemismart_Official",
       "posts": 6,
       "devices": 2,
       "autoStub": true,
       "file": "users/Zemismart_Official.md"
-    },
-    {
-      "username": "Peter_Kawa",
-      "posts": 6,
-      "devices": 0,
-      "autoStub": true,
-      "file": "users/Peter_Kawa.md"
     },
     {
       "username": "Relax_swe",
@@ -100,11 +100,25 @@
       "file": "users/Rudi_Hendrix.md"
     },
     {
+      "username": "johan_bendz",
+      "posts": 4,
+      "devices": 12,
+      "autoStub": true,
+      "file": "users/johan_bendz.md"
+    },
+    {
       "username": "meter91",
       "posts": 3,
       "devices": 2,
       "autoStub": false,
       "file": "users/meter91.md"
+    },
+    {
+      "username": "Pascal_Nohl",
+      "posts": 3,
+      "devices": 0,
+      "autoStub": true,
+      "file": "users/Pascal_Nohl.md"
     },
     {
       "username": "Michael_Hadjicosta",
@@ -149,25 +163,11 @@
       "file": "users/Arie_J_Godschalk.md"
     },
     {
-      "username": "johan_bendz",
-      "posts": 3,
-      "devices": 12,
-      "autoStub": true,
-      "file": "users/johan_bendz.md"
-    },
-    {
       "username": "A_Tas",
       "posts": 2,
       "devices": 2,
       "autoStub": false,
       "file": "users/A_Tas.md"
-    },
-    {
-      "username": "Pascal_Nohl",
-      "posts": 2,
-      "devices": 0,
-      "autoStub": true,
-      "file": "users/Pascal_Nohl.md"
     },
     {
       "username": "Dijker",
@@ -294,6 +294,20 @@
       "devices": 0,
       "autoStub": true,
       "file": "users/Rens_Brandwijk.md"
+    },
+    {
+      "username": "Drako74",
+      "posts": 2,
+      "devices": 0,
+      "autoStub": true,
+      "file": "users/Drako74.md"
+    },
+    {
+      "username": "Michaelp",
+      "posts": 2,
+      "devices": 2,
+      "autoStub": true,
+      "file": "users/Michaelp.md"
     },
     {
       "username": "dsdevries",
@@ -812,6 +826,27 @@
       "devices": 2,
       "autoStub": true,
       "file": "users/Eduard_Martirosyan.md"
+    },
+    {
+      "username": "EdP",
+      "posts": 1,
+      "devices": 0,
+      "autoStub": true,
+      "file": "users/EdP.md"
+    },
+    {
+      "username": "Dragan_Todorovic",
+      "posts": 1,
+      "devices": 1,
+      "autoStub": true,
+      "file": "users/Dragan_Todorovic.md"
+    },
+    {
+      "username": "Mates1134",
+      "posts": 1,
+      "devices": 1,
+      "autoStub": true,
+      "file": "users/Mates1134.md"
     }
   ],
   "couples": [
@@ -1076,7 +1111,7 @@
     },
     {
       "couple": "_TZE200_khzbklyh|TS0601",
-      "driver": "presence_sensor_radar",
+      "driver": "motion_sensor_switch",
       "autoStub": false,
       "dpCount": 10,
       "file": "couples/_TZE200_khzbklyh_TS0601.md"
@@ -1397,6 +1432,13 @@
       "file": "couples/_TZ3218_hdc8bbha_TS000F.md"
     },
     {
+      "couple": "_TZE200_1n2zev06|TS0601",
+      "driver": "water_valve_smart",
+      "autoStub": false,
+      "dpCount": 4,
+      "file": "couples/_TZE200_1n2zev06_TS0601.md"
+    },
+    {
       "couple": "_TZ3000_v5498kdm|TS0001",
       "driver": "switch_1gang",
       "autoStub": false,
@@ -1444,13 +1486,6 @@
       "autoStub": false,
       "dpCount": 3,
       "file": "couples/_TZE284_6uyu20xu_TS0601.md"
-    },
-    {
-      "couple": "_TZE200_1n2zev06|TS0601",
-      "driver": "water_valve_smart",
-      "autoStub": false,
-      "dpCount": 3,
-      "file": "couples/_TZE200_1n2zev06_TS0601.md"
     },
     {
       "couple": "_TZE204_81yrt3lo|TS0601",
