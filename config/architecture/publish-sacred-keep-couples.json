@@ -2701,6 +2701,12 @@
       "pid": "TS0601",
       "driverId": "wall_switch_4_gang_tuya",
       "note": "P3718: Moes SFL02-Z-4 4-gang switch, Z2M moes.ts."
+    },
+    {
+      "mfr": "_TZE200_ahpcyzth",
+      "pid": "TS0601",
+      "driverId": "motion_sensor_switch",
+      "note": "Forum #2402: HOBEIAN ZG-302ZM two-channel motion sensing switch, Z2M hobeian.ts + SmartThings Edge."
     }
   ]
 }

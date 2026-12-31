@@ -1758,6 +1758,24 @@
         "git_history": "3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
         "sibling_pids": "_TZE200_dq8bu0pt|TS0601"
       }
+    },
+    {
+      "couple": "_TZE200_ahpcyzth|TS0601",
+      "driver": "presence_sensor_radar",
+      "pr": "forum-2402",
+      "verdict": "Moved from presence_sensor_radar to motion_sensor_switch (forum #2402). Two-channel HOBEIAN ZG-302ZM; EP1 advertises [0,3,4,5,6,10,32,1280] and EP2 [0,3,4,5,6], without 61184. Runtime fallback added to the radar driver for existing paired devices.",
+      "sources": {
+        "z2m": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/hobeian.ts; https://www.zigbee2mqtt.io/devices/ZG-302ZM.html (ZG-302ZM)",
+        "zha": "not listed for this couple in data/kb/couples.json",
+        "deconz": "not listed for this couple in data/kb/couples.json",
+        "blakadder": "not listed for this couple in data/kb/couples.json",
+        "hubitat": "no Hubitat entry in data/kb/couples.json; SmartThings Edge https://github.com/wonjj6768/smartthings-zigbee-edge-drivers/blob/a02fefeaa8879664361db6e4925ebd758be88698/source/src/contracts/families/ef00/presence/switch.lua",
+        "johan": "not listed for this couple in data/kb/couples.json",
+        "forum": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2402 (Marcos_Babalawo interview; EP1 OnOff confirmed)",
+        "diags": "no diagnostic report used; user interview provides the cluster list",
+        "git_history": "3f72a195f7 chore(xr): cross-research forum [auto:xr-forum-poll] [skip ci]",
+        "sibling_pids": "_TZE200_ahpcyzth|TS0601"
+      }
     }
   ]
 }

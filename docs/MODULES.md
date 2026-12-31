@@ -471,6 +471,10 @@
 - **File**: `lib/zigbee/GreenPowerManager.js`
 - **Purpose**: Zigbee Green Power device support
 
+### HobeianTwoChannelSwitch
+- **File**: `lib/zigbee/HobeianTwoChannelSwitch.js`
+- **Purpose**: HOBEIAN ZG-302ZM two-channel motion switch (`_TZE200_ahpcyzth` / `TS0601`, forum 140352 #2402): standard OnOff on EP1 and EP2, IAS Zone presence on EP1, alternative Tuya datapoints as fallback; no polling (end device, receiveWhenIdle=false). Used by `motion_sensor_switch`, runtime compatibility kept in `presence_sensor_radar`.
+
 ---
 
 ## Integration Guide
