@@ -1,42 +1,44 @@
-# Routine feed (generated 2026-12-31T13:21:30.324Z, run 52971838244, hash 2c436767e009)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/52971838244
+# Routine feed (generated 2026-12-31T18:57:02.317Z, run 53020803955, hash 9ee8a415b92a)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/53020803955
 
 ## CI (latest run per workflow; red only)
-- master: tip 8fcf106cc6 by github-actions[bot] at 2026-12-31T13:19:07.000Z; in progress 2; red 0; fresh non-automation commit <2h: YES
+- master: tip 0be0bdb3f8 by github-actions[bot] at 2026-12-31T15:50:55.000Z; in progress 2; red 1; fresh non-automation commit <2h: no
+  - RED Node 22 runtime tests run 52983851420 @d557c6d417
+  - commit a3e7695463 dlnraja 2026-12-31T14:59:23.000Z: docs(kb): P3731 document HobeianTwoChannelSwitch lib module (Doc Coverage gate red on master)
+  - commit d557c6d417 dlnraja 2026-12-31T14:20:36.000Z: test: update golden snapshot for HOBEIAN two-channel driver move
+  - commit fc5b6019a8 dlnraja 2026-12-31T14:20:36.000Z: fix(motion-switch): support two-channel HOBEIAN ZG-302ZM (forum #2402)
   - commit 8fcf106cc6 github-actions[bot] 2026-12-31T13:19:07.000Z: chore(resilience): inventory + critical-first audit [skip ci]
-  - commit 6d38c41178 dlnraja 2026-12-31T12:16:08.000Z: fix(wifi): try other Tuya data centers and guide QR pairing (forum #2399-#2401)
-  - commit 719b75ab24 github-actions[bot] 2026-12-31T11:06:59.000Z: ?? self-improve: product-reference, case variants, docs 2026-12-31 [skip ci]
-  - commit 1b266a2242 github-actions[bot] 2026-12-31T09:52:13.000Z: chore(sources): registry ingestion cursors + proposals [skip ci]
-- stable-v5: tip 0107da6f8f by dlnraja at 2026-12-31T12:16:12.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
-  - commit 0107da6f8f dlnraja 2026-12-31T12:16:12.000Z: fix(wifi): guide users to QR pairing when automatic pairing fails (forum #2399-#2401)
-  - commit b2429392ba dlnraja 2026-12-31T08:20:21.000Z: docs(kb): P3730 document modules on stable-v5 [skip ci]
-- bastien-home: tip c0a4a56fcc by dlnraja at 2026-12-31T08:21:26.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
-  - commit c0a4a56fcc dlnraja 2026-12-31T08:21:26.000Z: docs(kb): P3730 document modules on bastien-home [skip ci]
+- stable-v5: tip 6ed2d51374 by dlnraja at 2026-12-31T17:22:33.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
+  - commit 6ed2d51374 dlnraja 2026-12-31T17:22:33.000Z: fix(ssot): record external evidence URLs for two-channel HOBEIAN switch
+  - commit 04f7866d9d dlnraja 2026-12-31T17:07:22.000Z: fix(motion-switch): port two-channel HOBEIAN ZG-302ZM support to stable-v5 (forum #2402)
+- bastien-home: tip c627e84b6a by dlnraja at 2026-12-31T17:22:38.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
+  - commit c627e84b6a dlnraja 2026-12-31T17:22:38.000Z: fix(ssot): record external evidence URLs for two-channel HOBEIAN switch
+  - commit 7e61cca613 dlnraja 2026-12-31T17:07:44.000Z: fix(motion-switch): port two-channel HOBEIAN ZG-302ZM support to bastien-home (forum #2402)
 
-## Publish: master Auto-Publish runs 24h 1 (success 1, other publish runs 4), Test write-backs 24h 0, in progress 0, slot free
+## Publish: master Auto-Publish runs 24h 3 (success 3, other publish runs 6), Test write-backs 24h 0, in progress 0, slot free
+- 2026-12-31T17:52:50.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 53011983722)
+- 2026-12-31T17:35:12.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 53009485604)
+- 2026-12-31T17:35:12.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 53009485574)
+- 2026-12-31T15:27:44.000Z Auto-Publish on Push master push by dlnraja: success (run 52990610025)
+- 2026-12-31T15:27:44.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 52990609951)
+- 2026-12-31T14:42:12.000Z Auto-Publish on Push master push by dlnraja: success (run 52983851494)
+- 2026-12-31T14:42:12.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 52983851618)
+- 2026-12-31T13:59:28.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 52977539594)
 - 2026-12-31T12:49:01.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 52967544837)
 - 2026-12-31T12:49:01.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 52967544911)
-- 2026-12-31T12:36:48.000Z Auto-Publish on Push master push by dlnraja: success (run 52965839835)
-- 2026-12-31T12:36:48.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 52965840054)
-- 2026-12-31T11:54:29.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by github-actions[bot]: success (run 52959938725)
-- 2026-12-31T11:54:28.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by github-actions[bot]: success (run 52959935318)
-- 2026-12-31T05:24:40.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 52908298154)
-- 2026-12-31T00:52:38.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by github-actions[bot]: success (run 52874041858)
-- 2026-12-31T00:52:36.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by github-actions[bot]: success (run 52874038110)
-- 2026-12-30T23:21:13.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 52861078552)
 
-## GitHub (since 2026-12-30T20:20:57.764Z)
+## GitHub (since 2026-12-31T13:21:30.324Z)
 - open PRs 0: none
 
-## Forum 140352: highest #2403, previous feed #2399, new 4; last 8 below (NEW = past the previous feed)
+## Forum 140352: highest #2403, previous feed #2403, new 0; last 8 below (NEW = past the previous feed)
 - #2396 Seba 2026-12-29T20:51:03.644Z img2
 - #2397 Seba 2026-12-29T21:44:18.939Z
 - #2398 Seba 2026-12-29T22:39:49.523Z
 - #2399 Victor_Bicknese 2026-12-30T20:06:24.152Z img2
-- #2400 NEW Seba 2026-12-30T23:10:03.673Z
-- #2401 NEW Victor_Bicknese 2026-12-30T23:21:28.646Z img1
-- #2402 NEW Marcos_Babalawo 2026-12-31T09:53:21.890Z ids _TZE200_ahpcyzth TS0601
-- #2403 NEW Seba 2026-12-31T11:28:30.170Z img2
+- #2400 Seba 2026-12-30T23:10:03.673Z
+- #2401 Victor_Bicknese 2026-12-30T23:21:28.646Z img1
+- #2402 Marcos_Babalawo 2026-12-31T09:53:21.890Z ids _TZE200_ahpcyzth TS0601
+- #2403 Seba 2026-12-31T11:28:30.170Z img2
 
 ## Athom builds
 - com.dlnraja.tuya.zigbee.bastien: latest n/a; failed in list 0
