@@ -3,6 +3,9 @@
 Human-readable log for this branch. Machine state: data/progress/ledger.json. The master branch keeps the full journal. Newest entries first. Times Europe/Paris.
 
 
+## 2026-12-31
+- 2026-12-31 09:21 (Paris) - Daily resume P3730 (bastien-home) doc coverage batch: new hand-written `docs/knowledge/KB/DOC_COVERAGE_BATCH_P3730.md` describes 30 previously undocumented lib modules, the first ones in the generated list. It is linked from `KB/INDEX.md` and added to the label map in `scripts/kb/build-homey-kb.js`. DOC_COVERAGE missing: lib 104 -> 74, gates and CI scripts 308 -> 308, workflows 0 -> 0, env flags 161 -> 161, drivers 0 -> 0, KB index 0 -> 0, total 573 -> 543. Docs only, no runtime change.
+
 ## 2026-12-30
 - 2026-12-30 09:18 (Paris) - Daily resume P3729 (bastien-home) doc coverage batch: new hand-written `docs/knowledge/KB/DOC_COVERAGE_BATCH_P3729.md` describes 30 previously undocumented lib modules, the first ones in the generated list. It is linked from `KB/INDEX.md` and added to the label map in `scripts/kb/build-homey-kb.js`. DOC_COVERAGE missing: lib 134 -> 104, gates and CI scripts 308 -> 308, workflows 0 -> 0, env flags 162 -> 161, drivers 0 -> 0, KB index 0 -> 0, total 604 -> 573. Docs only, no runtime change.
 
