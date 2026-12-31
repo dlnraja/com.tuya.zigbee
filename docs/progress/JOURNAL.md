@@ -3,6 +3,9 @@
 Human-readable log. Machine state: `data/progress/ledger.json` (read it before working, record after; helper `scripts/lib/ledger.js`, CLI `scripts/progress/ledger-cli.js`). Linked checkpoints: `data/leads/resume-checkpoint.json`, `data/leads/deep-read-checkpoint.json`, `data/leads/johan-deep-read-log.json`. Newest entries first. Times Europe/Paris.
 
 
+## 2026-12-31
+- 13:16 (Paris) - Wi-Fi pairing (master), https://community.homey.app/t/140352/2399 : automatic pairing tries other official Tuya data centers when the first returns no local key, respecting the automatic-region setting, and the pairing UI guides users to QR pairing. Test test/critical/wifi-auto-pair-region-2399.test.js: 9 passing. Simulated tests only; no real Tuya account test.
+
 ## 2026-12-28
 - **P3717** (master) Doc coverage gate on master only: `.github/workflows/doc-coverage.yml` gets a step `Doc coverage gate (master only, P3717)` that runs `node scripts/kb/doc-coverage.js --strict` only when `github.ref` is `refs/heads/master`, so a master run fails when any area has missing items. Other branches keep the report-only steps. Master is at 0 missing in all six areas. The about header (`.github/workflow-about.json`) was updated to match. Test `test/critical/p3717-doc-coverage-master-gate.test.js` checks the strict exit codes, the master-only condition and the master tree. Sweep safety net: the 30 oldest needs-info items were re-read against master and the forum raw posts; none had an exact couple backed by Z2M/ZHA/Blakadder, so no code change. Curtain couple `_TZE2841000000_r3szw0xr` (9a370773aa) confirmed in zigbee-herdsman-converters tuya.ts line 28324 (PR #14012, commit 9813686).
 

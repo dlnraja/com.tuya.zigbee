@@ -44,4 +44,4 @@ Written 2026-11-17 for the documentation coverage work (P3359, queue item 5), co
 ## P3721 forum fixes (140352 #2388-#2390)
 
 - `lib/tuya-local/FanLightProfile.js` - detects WiFi fans whose light uses DP15, brightness DP16 and color temperature DP17 (make-all/tuya-local ovlaim_ceiling_fan_light.yaml; LocalTuya Fanco report), keeps DP9 for legacy fans, persists the profile and relabels the leftover target_temperature slider as a fan speed control without removing it.
-- `lib/tuya-local/AutoPairFallback.js` - when one-click pairing gets no local key, queries LAN-discovered devices directly in the Tuya cloud, then tries a saved Smart Life session, and returns an explanation with Tuya error codes. `TuyaSmartLifeAuth` also falls back to GET /v2.0/cloud/thing/device.
+- `lib/tuya-local/AutoPairFallback.js` - when one-click pairing gets no local key, queries LAN-discovered devices directly in the Tuya cloud, then tries a saved Smart Life session, then other official Tuya data centers (unless automatic regions are disabled), and returns an explanation with Tuya error codes. `TuyaSmartLifeAuth` also falls back to GET /v2.0/cloud/thing/device.
