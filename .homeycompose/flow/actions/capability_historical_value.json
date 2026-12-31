@@ -7,9 +7,10 @@
     "fr": "Récupérer la valeur historique de la capacité"
   },
   "hint": {
-    "en": "Retrieve a capability value from X minutes ago. Works on any device of this app (P2687).",
-    "nl": "Haal een capaciteitswaarde op van X minuten geleden. Alle apparaten van deze app (P2687).",
-    "fr": "Valeur d'une capacité il y a X minutes. Tous les appareils de cette app (P2687)."
+    "en": "Value X minutes ago and statistics; 0 = all stored history.",
+    "fr": "Valeur il y a X minutes et statistiques ; 0 = tout l'historique.",
+    "nl": "Waarde van X minuten geleden en statistieken; 0 = volledige historie.",
+    "de": "Wert vor X Minuten und Statistiken; 0 = gesamter Verlauf."
   },
   "args": [
     {
@@ -63,6 +64,72 @@
         "nl": "Waarde"
       },
       "example": "21.5"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "title": {
+        "en": "Minimum",
+        "fr": "Minimum",
+        "nl": "Minimum",
+        "de": "Minimum"
+      },
+      "example": 18.5
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "title": {
+        "en": "Maximum",
+        "fr": "Maximum",
+        "nl": "Maximum",
+        "de": "Maximum"
+      },
+      "example": 23.1
+    },
+    {
+      "name": "avg",
+      "type": "number",
+      "title": {
+        "en": "Average",
+        "fr": "Moyenne",
+        "nl": "Gemiddelde",
+        "de": "Durchschnitt"
+      },
+      "example": 21.2
+    },
+    {
+      "name": "samples",
+      "type": "number",
+      "title": {
+        "en": "Samples",
+        "fr": "Échantillons",
+        "nl": "Metingen",
+        "de": "Messwerte"
+      },
+      "example": 12
+    },
+    {
+      "name": "changes",
+      "type": "number",
+      "title": {
+        "en": "Changes",
+        "fr": "Changements",
+        "nl": "Wijzigingen",
+        "de": "Änderungen"
+      },
+      "example": 3
+    },
+    {
+      "name": "seconds_since_change",
+      "type": "number",
+      "title": {
+        "en": "Seconds since last change (-1 unknown)",
+        "fr": "Secondes depuis le dernier changement (-1 inconnu)",
+        "nl": "Seconden sinds laatste wijziging (-1 onbekend)",
+        "de": "Sekunden seit letzter Änderung (-1 unbekannt)"
+      },
+      "example": 95
     }
   ],
   "titleFormatted": {

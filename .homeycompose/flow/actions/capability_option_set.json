@@ -1,0 +1,138 @@
+{
+  "id": "capability_option_set",
+  "title": {
+    "en": "Change a capability option",
+    "fr": "Modifier une option de capacité",
+    "nl": "Een capaciteitsoptie wijzigen",
+    "de": "Eine Fähigkeitsoption ändern"
+  },
+  "titleFormatted": {
+    "en": "Set [[option]] of [[capability]] of [[device]] to [[value]]",
+    "fr": "Régler [[option]] de [[capability]] de [[device]] sur [[value]]",
+    "nl": "Zet [[option]] van [[capability]] van [[device]] op [[value]]",
+    "de": "Setze [[option]] von [[capability]] von [[device]] auf [[value]]"
+  },
+  "hint": {
+    "en": "Units are labels only. Empty value restores the original.",
+    "fr": "Les unités sont des libellés. Valeur vide = valeur d'origine.",
+    "nl": "Eenheden zijn alleen labels. Lege waarde = oorspronkelijke waarde.",
+    "de": "Einheiten sind nur Bezeichnungen. Leerer Wert = ursprünglicher Wert."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "title": {
+        "en": "Device",
+        "fr": "Appareil",
+        "nl": "Apparaat",
+        "de": "Gerät"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "capability",
+      "title": {
+        "en": "Capability",
+        "fr": "Capacité",
+        "nl": "Capaciteit",
+        "de": "Fähigkeit"
+      },
+      "placeholder": {
+        "en": "Search, e.g. measure_power",
+        "fr": "Rechercher, ex. measure_power",
+        "nl": "Zoeken, bijv. measure_power",
+        "de": "Suchen, z. B. measure_power"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "option",
+      "title": {
+        "en": "Option",
+        "fr": "Option",
+        "nl": "Optie",
+        "de": "Option"
+      },
+      "values": [
+        {
+          "id": "decimals",
+          "label": {
+            "en": "Decimals (0-4)",
+            "fr": "Décimales (0-4)",
+            "nl": "Decimalen (0-4)",
+            "de": "Dezimalen (0-4)"
+          },
+          "title": {
+            "en": "Decimals (0-4)",
+            "fr": "Décimales (0-4)",
+            "nl": "Decimalen (0-4)",
+            "de": "Dezimalen (0-4)"
+          }
+        },
+        {
+          "id": "units",
+          "label": {
+            "en": "Units",
+            "fr": "Unités",
+            "nl": "Eenheid",
+            "de": "Einheit"
+          },
+          "title": {
+            "en": "Units",
+            "fr": "Unités",
+            "nl": "Eenheid",
+            "de": "Einheit"
+          }
+        },
+        {
+          "id": "insights",
+          "label": {
+            "en": "Insights (on/off)",
+            "fr": "Insights (on/off)",
+            "nl": "Insights (aan/uit)",
+            "de": "Insights (an/aus)"
+          },
+          "title": {
+            "en": "Insights (on/off)",
+            "fr": "Insights (on/off)",
+            "nl": "Insights (aan/uit)",
+            "de": "Insights (an/aus)"
+          }
+        },
+        {
+          "id": "tag",
+          "label": {
+            "en": "Flow tag (on/off)",
+            "fr": "Tag Flow (on/off)",
+            "nl": "Flow-tag (aan/uit)",
+            "de": "Flow-Tag (an/aus)"
+          },
+          "title": {
+            "en": "Flow tag (on/off)",
+            "fr": "Tag Flow (on/off)",
+            "nl": "Flow-tag (aan/uit)",
+            "de": "Flow-Tag (an/aus)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "value",
+      "required": false,
+      "title": {
+        "en": "Value",
+        "fr": "Valeur",
+        "nl": "Waarde",
+        "de": "Wert"
+      },
+      "placeholder": {
+        "en": "e.g. 1, kW, off (empty = original)",
+        "fr": "ex. 1, kW, off (vide = original)",
+        "nl": "bijv. 1, kW, uit (leeg = origineel)",
+        "de": "z. B. 1, kW, aus (leer = Original)"
+      }
+    }
+  ]
+}
