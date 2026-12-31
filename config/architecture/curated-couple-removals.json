@@ -1402,6 +1402,17 @@
       ],
       "why": "P3718: Moes SFL02-Z-4 is a 4-gang Star Feather switch, not a curtain motor. Moved from curtain_motor to wall_switch_4_gang_tuya.",
       "source": "Z2M moes.ts SFL02-Z-4 + Hubitat velkovb/hubitat-drivers + ZHA custom quirk"
+    },
+    {
+      "driver": "presence_sensor_radar",
+      "mfr": [
+        "_tze200_ahpcyzth",
+        "_TZE200_ahpcyzth",
+        "_TZE200_AHPCYZTH",
+        "_tze200_AHPCYZTH"
+      ],
+      "why": "Forum #2402 (2026-12-31): HOBEIAN ZG-302ZM two-channel switch moved from presence_sensor_radar to motion_sensor_switch; device has no cluster 61184.",
+      "source": "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2402 + Z2M hobeian.ts ZG-302ZM + SmartThings Edge"
     }
   ]
 }

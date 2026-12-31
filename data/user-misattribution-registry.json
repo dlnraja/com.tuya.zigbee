@@ -6264,10 +6264,6 @@
         "_tze200_bfmfhxra",
         "_TZE200_BFMFHXRA",
         "_tze200_BFMFHXRA",
-        "_TZE200_ahpcyzth",
-        "_tze200_ahpcyzth",
-        "_TZE200_AHPCYZTH",
-        "_tze200_AHPCYZTH",
         "_TZE200_kijxnb8q",
         "_tze200_kijxnb8q",
         "_TZE200_KIJXNB8Q",
@@ -9621,6 +9617,45 @@
         "z2m-hobeian.ts-ZG-302ZL",
         "P3718"
       ]
+    },
+    {
+      "id": "hobeian-zg302zm-ahpcyzth-motion-switch",
+      "mfr": [
+        "_tze200_ahpcyzth",
+        "_TZE200_ahpcyzth",
+        "_TZE200_AHPCYZTH",
+        "_tze200_AHPCYZTH"
+      ],
+      "productId": [
+        "TS0601",
+        "ZG-302ZM"
+      ],
+      "canonicalDriver": "motion_sensor_switch",
+      "forbiddenDrivers": [
+        "vibration_sensor",
+        "power_clamp_meter",
+        "motion_sensor",
+        "switch_3gang",
+        "presence_sensor_radar"
+      ],
+      "forbidMode": "couple",
+      "protocol": "zcl_ias_onoff",
+      "notes": "Forum #2402: two-channel HOBEIAN ZG-302ZM uses standard OnOff on EP1/EP2 and IAS Zone on EP1. Existing presence_sensor_radar devices receive a runtime fallback.",
+      "sources": [
+        "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/hobeian.ts",
+        "https://github.com/wonjj6768/smartthings-zigbee-edge-drivers/blob/a02fefeaa8879664361db6e4925ebd758be88698/source/src/contracts/families/ef00/presence/switch.lua",
+        "https://community.homey.app/t/app-pro-universal-tuya-zigbee-device-app-test/140352/2402"
+      ],
+      "tracks": {
+        "master": {
+          "static": true,
+          "dynamic": true
+        },
+        "stable": {
+          "static": true,
+          "dynamic": false
+        }
+      }
     }
   ],
   "entries": {

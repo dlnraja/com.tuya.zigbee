@@ -695,6 +695,14 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
       }, 15_000);
     } catch (_eP3458) { /* soft */ }
     this._registerRadarCapabilityListeners();
+    // WHY(forum #2402): keep existing radar devices working without re-pairing.
+    {
+      const hobeian = require('../../lib/zigbee/HobeianTwoChannelSwitch');
+      if (zclNode && hobeian.matches(this)) {
+        this.zclNode = zclNode;
+        await hobeian.setup(this, zclNode).catch((e) => this.log('[RADAR] ZG-302ZM fallback:', e.message));
+      }
+    }
     // WHY(P2597): Homey may keep compose onoff until strip - soft listener stops
     // "Missing capability Listener: onoff" on no-relay ceiling tiles (GH#550).
     this._registerPhantomRelaySoftListeners();
@@ -1886,6 +1894,13 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
 
     try {
       this.registerCapabilityListener('onoff', async (value) => {
+        const hobeian = require('../../lib/zigbee/HobeianTwoChannelSwitch');
+        if (hobeian.matches(this) && (config.relayDp === 101)) {
+          const ep = this.zclNode?.endpoints?.[1];
+          if (ep?.clusters && (ep.clusters.onOff || ep.clusters.genOnOff)) {
+            return hobeian.send(this, 1, value);
+          }
+        }
         const dp = Number(config.relayDp || 108);
         let sent = await this._sendRadarDP(dp, value ? 1 : 0, config.relayType || 'enum');
         // WHY(P3711 / forum #2381): ZCL onOff (cluster 6) fallback when EF00 is absent (e.g. _TZE200_khzbklyh)
@@ -3788,6 +3803,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
    */
 
   onUninit() {
+    if (this._hobeianWired) {require('../../lib/zigbee/HobeianTwoChannelSwitch').cleanup(this);}
     if (this._pollingInterval) {this.homey.clearInterval(this._pollingInterval);}
     this._clearRadarPhantomHealInterval();
     this._clearStickyPresenceWatchdog();
@@ -3796,6 +3812,7 @@ class PresenceSensorRadarDevice extends UnifiedSensorBase {
   }
 
   onDeleted() {
+    if (this._hobeianWired) {require('../../lib/zigbee/HobeianTwoChannelSwitch').cleanup(this);}
     this.log('[RADAR] Device deleted');
     this._clearRadarPhantomHealInterval();
     this._clearStickyPresenceWatchdog();

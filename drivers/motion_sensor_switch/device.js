@@ -23,7 +23,11 @@ const SleepyInit = require('../../lib/utils/SleepyDeviceInit');
  */
 class Switch1GangDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedSwitchBase)) {
 
-  get gangCount() { return 1; }
+  _isHobeianTwoChannel() {
+    return require('../../lib/zigbee/HobeianTwoChannelSwitch').matches(this);
+  }
+
+  get gangCount() { return this._isHobeianTwoChannel() ? 2 : 1; }
 
   get sceneMode() { return this.getSetting('scene_mode') || 'auto'; }
 
@@ -36,6 +40,15 @@ class Switch1GangDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedSw
    * EXTEND parent dpMappings with energy monitoring DPs
    */
   get dpMappings() {
+    // WHY(forum #2402): ZG-302ZM uses DP1 for presence and DP101/102 for relays;
+    // the single-channel ZG-302ZL in this driver uses a different layout.
+    if (this._isHobeianTwoChannel()) {
+      return {
+        1: { capability: 'alarm_motion', type: 'bool' },
+        101: { capability: 'onoff', type: 'bool' },
+        102: { capability: 'onoff.gang2', type: 'bool' }
+      };
+    }
     const parentMappings = Object.getPrototypeOf(Object.getPrototypeOf(this)).dpMappings || {};
     return {
       ...parentMappings,
@@ -48,7 +61,36 @@ class Switch1GangDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedSw
     };
   }
 
+  _handleDP(dpId, value) {
+    if (this._isHobeianTwoChannel()) {
+      return require('../../lib/zigbee/HobeianTwoChannelSwitch').receiveDp(this, dpId, value);
+    }
+    return super._handleDP(dpId, value);
+  }
+
+  _setupTuyaDPPhysicalDetection(zclNode, gang) {
+    // WHY: DP1/DP2 are presence/sensitivity on this couple, not physical relay states.
+    if (this._isHobeianTwoChannel()) {return;}
+    return super._setupTuyaDPPhysicalDetection(zclNode, gang);
+  }
+
+  async _setGangOnOff(gang, value) {
+    if (this._isHobeianTwoChannel()) {
+      return require('../../lib/zigbee/HobeianTwoChannelSwitch').send(this, gang, value);
+    }
+    return super._setGangOnOff(gang, value);
+  }
+
   async onNodeInit({ zclNode }) {
+    if (this._isHobeianTwoChannel()) {
+      // WHY: the reported end device can sleep (receiveWhenIdle=false); avoid extra reporting setup.
+      this.zclNode = zclNode;
+      await super.onNodeInit({ zclNode });
+      await this.initPhysicalButtonDetection(zclNode);
+      await this.initVirtualButtons();
+      await require('../../lib/zigbee/HobeianTwoChannelSwitch').setup(this, zclNode);
+      return;
+    }
     // v9.0.251 (P60): Fire-and-forget for sleepy EndDevices
     const reportingPayload = [
         {
@@ -203,8 +245,14 @@ class Switch1GangDevice extends PhysicalButtonMixin(VirtualButtonMixin(UnifiedSw
   }
 
 
+  onUninit() {
+    if (this._hobeianWired) {require('../../lib/zigbee/HobeianTwoChannelSwitch').cleanup(this);}
+    if (typeof super.onUninit === 'function') {return super.onUninit();}
+  }
+
   async onDeleted() {
     this._destroyed = true;
+    if (this._hobeianWired) {require('../../lib/zigbee/HobeianTwoChannelSwitch').cleanup(this);}
     await super.onDeleted();
     this.log('Device deleted, cleaning up');
   }

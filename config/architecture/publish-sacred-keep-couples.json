@@ -3643,6 +3643,12 @@
       "pid": "TS011F",
       "driverId": "double_power_point_2",
       "note": "P3720 2026-12-28: promoted from provisional-couples.json (zhc tuya.ts#L5731 57528d8, EyZEE TS011F-GPO Zigbee double power outlet; tuyaOnOff endpoints left/right right:1 left:2, no metering; same family as _TZ3000_k6fvknrr/_TZ3000_46vasa5h on double_power_point_2)."
+    },
+    {
+      "mfr": "_TZE200_ahpcyzth",
+      "pid": "TS0601",
+      "driverId": "motion_sensor_switch",
+      "note": "Forum #2402: HOBEIAN ZG-302ZM two-channel motion sensing switch, Z2M hobeian.ts + SmartThings Edge."
     }
   ]
 }
