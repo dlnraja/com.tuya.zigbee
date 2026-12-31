@@ -1,21 +1,20 @@
-# Routine feed (generated 2026-12-31T18:57:02.317Z, run 53020803955, hash 9ee8a415b92a)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/53020803955
+# Routine feed (generated 2026-12-31T20:37:58.024Z, run 53034492416, hash 75492de09f0a)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/53034492416
 
 ## CI (latest run per workflow; red only)
-- master: tip 0be0bdb3f8 by github-actions[bot] at 2026-12-31T15:50:55.000Z; in progress 2; red 1; fresh non-automation commit <2h: no
+- master: tip 8ada0b1ee8 by github-actions[bot] at 2026-12-31T20:17:32.000Z; in progress 1; red 1; fresh non-automation commit <2h: no
   - RED Node 22 runtime tests run 52983851420 @d557c6d417
   - commit a3e7695463 dlnraja 2026-12-31T14:59:23.000Z: docs(kb): P3731 document HobeianTwoChannelSwitch lib module (Doc Coverage gate red on master)
-  - commit d557c6d417 dlnraja 2026-12-31T14:20:36.000Z: test: update golden snapshot for HOBEIAN two-channel driver move
-  - commit fc5b6019a8 dlnraja 2026-12-31T14:20:36.000Z: fix(motion-switch): support two-channel HOBEIAN ZG-302ZM (forum #2402)
-  - commit 8fcf106cc6 github-actions[bot] 2026-12-31T13:19:07.000Z: chore(resilience): inventory + critical-first audit [skip ci]
-- stable-v5: tip 6ed2d51374 by dlnraja at 2026-12-31T17:22:33.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
+- stable-v5: tip 6ed2d51374 by dlnraja at 2026-12-31T17:22:33.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
   - commit 6ed2d51374 dlnraja 2026-12-31T17:22:33.000Z: fix(ssot): record external evidence URLs for two-channel HOBEIAN switch
   - commit 04f7866d9d dlnraja 2026-12-31T17:07:22.000Z: fix(motion-switch): port two-channel HOBEIAN ZG-302ZM support to stable-v5 (forum #2402)
-- bastien-home: tip c627e84b6a by dlnraja at 2026-12-31T17:22:38.000Z; in progress 0; red 0; fresh non-automation commit <2h: YES
+- bastien-home: tip c627e84b6a by dlnraja at 2026-12-31T17:22:38.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
   - commit c627e84b6a dlnraja 2026-12-31T17:22:38.000Z: fix(ssot): record external evidence URLs for two-channel HOBEIAN switch
   - commit 7e61cca613 dlnraja 2026-12-31T17:07:44.000Z: fix(motion-switch): port two-channel HOBEIAN ZG-302ZM support to bastien-home (forum #2402)
 
 ## Publish: master Auto-Publish runs 24h 3 (success 3, other publish runs 6), Test write-backs 24h 0, in progress 0, slot free
+- 2026-12-31T19:28:43.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by github-actions[bot]: success (run 53025460367)
+- 2026-12-31T19:28:41.000Z ?? Publish Stable to Test stable-v5 workflow_dispatch by github-actions[bot]: success (run 53025457050)
 - 2026-12-31T17:52:50.000Z Publish Zigbee Bastien bastien-home push by dlnraja: success (run 53011983722)
 - 2026-12-31T17:35:12.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 53009485604)
 - 2026-12-31T17:35:12.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 53009485574)
@@ -24,10 +23,8 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - 2026-12-31T14:42:12.000Z Auto-Publish on Push master push by dlnraja: success (run 52983851494)
 - 2026-12-31T14:42:12.000Z ?? Auto-Fix + Publish Pipeline master push by dlnraja: success (run 52983851618)
 - 2026-12-31T13:59:28.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 52977539594)
-- 2026-12-31T12:49:01.000Z ?? Auto-Fix + Publish Pipeline stable-v5 push by dlnraja: success (run 52967544837)
-- 2026-12-31T12:49:01.000Z ?? Publish Stable to Test stable-v5 push by dlnraja: success (run 52967544911)
 
-## GitHub (since 2026-12-31T13:21:30.324Z)
+## GitHub (since 2026-12-31T18:57:02.317Z)
 - open PRs 0: none
 
 ## Forum 140352: highest #2403, previous feed #2403, new 0; last 8 below (NEW = past the previous feed)
