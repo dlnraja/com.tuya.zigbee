@@ -6,70 +6,6 @@
    "at": "2026-10-28T11:18:38.043Z",
    "source": "zha-quirks",
    "kind": "commit",
-   "ref": "c02cd64a92",
-   "title": "Add iHseno TS0601 human presence sensor (_TZE284_debczeci, _TZE204_debczeci, _TZE284_1lvln0x6) (#456",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/c02cd64a92da9cc845b29cf9f4f300a582a9a308"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "cd2d8b097b",
-   "title": "Add Off control status to Schneider Electric thermostats (#5391)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/cd2d8b097b6aef6a994a309d3c8e8113c9d86f8d"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "97016b618b",
-   "title": "Add Zemismart TS0726 2-gang switch (_TZ3000_icoxotza) (#5403)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/97016b618b5b295ba4894f7e41428f96f539cb54"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "52f5767798",
-   "title": "Add PushOk POK002 soil moisture and POK006 valve quirks (#5088)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/52f5767798e430c414ecf604c0403fc6e4f83d70"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "0f64169e48",
-   "title": "Add Tuya water leak sensor _TYST11_qq9mpfhw / _TZE200_qq9mpfhw (#5524)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/0f64169e488763e2ac847e0127290f47edae5e0e"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "8de0b5a7d1",
-   "title": "Verify learned TS1201 IR codes (#5517)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/8de0b5a7d19319c68bd936f0f3cf39549b636dc1"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "c95f45a997",
-   "title": "Add quirks for CTM Lyng outlets/relays and cooktop guard (#4126)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/c95f45a997ae27c41700d3329f4171eb9eb2677c"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
-   "ref": "83eda2266c",
-   "title": "Add quirk for Namron 4512793 Simplify wireless remote (#5315)",
-   "url": "https://github.com/zigpy/zha-device-handlers/commit/83eda2266cd3e8a8fa73eefa4365131d0d7d7b70"
-  },
-  {
-   "at": "2026-10-28T11:18:38.043Z",
-   "source": "zha-quirks",
-   "kind": "commit",
    "ref": "5950c9afa6",
    "title": "Add support for SETTI+ TRV001 (#5469)",
    "url": "https://github.com/zigpy/zha-device-handlers/commit/5950c9afa67e633e31fd7fded508c8406bbc2909"
@@ -2401,6 +2337,70 @@
    "ref": "1863ad8a61",
    "title": "Fix GL-C-009P quirk for devices with the light on endpoint 1 (#5611)",
    "url": "https://github.com/zigpy/zha-device-handlers/commit/1863ad8a618473a5a8d588e169394093291df1cd"
+  },
+  {
+   "at": "2026-12-31T12:59:28.769Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "d8891afda6",
+   "title": "fix: Tuya AR331 and AR331Pro: restore value reporting after rejoining the network (#14320)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/d8891afda6952d48f314b64c4d221e09926a04fa"
+  },
+  {
+   "at": "2026-12-31T12:59:28.769Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "da244df7fc",
+   "title": "fix(detect): Detect `_TZE204_pj4eax8z` as Nous D2Z (#14328)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/da244df7fcb93b15b7d9e0f6969853ebca9edba7"
+  },
+  {
+   "at": "2026-12-31T12:59:28.769Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "c4fd0c857e",
+   "title": "fix: Tuya AR331: report heat mode (#14330)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/c4fd0c857e5e83d61beae2a629061f9d0d7719ce"
+  },
+  {
+   "at": "2026-12-31T12:59:28.769Z",
+   "source": "zhc",
+   "kind": "commit",
+   "ref": "9f330bc82e",
+   "title": "feat: Tuya TS0601_din_2: expose `energy_today` (#14335)",
+   "url": "https://github.com/Koenkk/zigbee-herdsman-converters/commit/9f330bc82ed9f35baf67d68b2adcc40e0fc15ae2"
+  },
+  {
+   "at": "2026-12-31T12:59:28.769Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "870eca0ef0",
+   "title": "IR heat pump: expose DP 201 as a raw IR command text entity",
+   "url": "https://github.com/make-all/tuya-local/commit/870eca0ef031bd71cdaa3383bacfc699c92b6562"
+  },
+  {
+   "at": "2026-12-31T12:59:28.769Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "5f1b4026c9",
+   "title": "tests(diagnostics): add necessary mockup to handle new sensitive dp search",
+   "url": "https://github.com/make-all/tuya-local/commit/5f1b4026c9c1327693236a24585c0faf895580b5"
+  },
+  {
+   "at": "2026-12-31T12:59:28.769Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "860a8ed6f8",
+   "title": "dep: upgrade to tinytuya 1.22.1",
+   "url": "https://github.com/make-all/tuya-local/commit/860a8ed6f815b0de9d41691359b38638af0c3324"
+  },
+  {
+   "at": "2026-12-31T12:59:28.769Z",
+   "source": "tuya-local",
+   "kind": "commit",
+   "ref": "3e65b6a57c",
+   "title": "feat(devices): add a multi-outlet power strip with energy monitoring",
+   "url": "https://github.com/make-all/tuya-local/commit/3e65b6a57c7936080ee4f64e4236fd7b69e8ca1e"
   }
  ]
 }

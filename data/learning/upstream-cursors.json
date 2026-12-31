@@ -3,36 +3,36 @@
  "note": "P3073 upstream cursors: last thing seen per source (read-only watch).",
  "sources": {
   "zhc": {
-   "last": "221f24f7ded52dd52bfb49485c5f1de4917e288c",
-   "checkedAt": "2026-12-30T12:44:40.536Z",
+   "last": "025db75e2c065ea4404e8f5668847205739ed098",
+   "checkedAt": "2026-12-31T12:59:28.769Z",
    "kind": "commits",
    "what": "Koenkk/zigbee-herdsman-converters",
-   "changedAt": "2026-12-30T12:44:40.536Z"
+   "changedAt": "2026-12-31T12:59:28.769Z"
   },
   "zhc-rel": {
    "last": "v26.148.0",
-   "checkedAt": "2026-12-30T12:44:40.536Z",
+   "checkedAt": "2026-12-31T12:59:28.769Z",
    "kind": "releases",
    "what": "Koenkk/zigbee-herdsman-converters",
    "changedAt": "2026-12-30T12:44:40.536Z"
   },
   "zha-quirks": {
-   "last": "09c51185d554f206c92694992567ae93ea1f3a7d",
-   "checkedAt": "2026-12-30T12:44:40.536Z",
+   "last": "2aac296847aa24ae295039995ee283be4a3d4e71",
+   "checkedAt": "2026-12-31T12:59:28.769Z",
    "kind": "commits",
    "what": "zigpy/zha-device-handlers",
-   "changedAt": "2026-12-30T12:44:40.536Z"
+   "changedAt": "2026-12-31T12:59:28.769Z"
   },
   "deconz": {
    "last": "23fcd7679c5e7d04a537e6d82621f6fb3808e3ad",
-   "checkedAt": "2026-12-28T14:06:32.160Z",
+   "checkedAt": "2026-12-31T12:59:28.769Z",
    "kind": "commits",
    "what": "dresden-elektronik/deconz-rest-plugin",
    "changedAt": "2026-12-20T10:45:03.062Z"
   },
   "johan": {
    "last": "67c25a6d3ff14fa33bad951218ecc909333724da",
-   "checkedAt": "2026-12-30T12:44:40.536Z",
+   "checkedAt": "2026-12-31T12:59:28.769Z",
    "kind": "commits",
    "what": "JohanBendz/com.tuya.zigbee",
    "changedAt": "2026-12-04T05:52:10.100Z"
@@ -63,11 +63,11 @@
    "what": "athombv/homey-apps-sdk-issues"
   },
   "tuya-local": {
-   "last": "e0d30ae0d8ea9bf609a30739d2c82a603e6ee6cf",
-   "checkedAt": "2026-12-28T14:06:32.160Z",
+   "last": "870eca0ef031bd71cdaa3383bacfc699c92b6562",
+   "checkedAt": "2026-12-31T12:59:28.769Z",
    "kind": "commits",
    "what": "make-all/tuya-local",
-   "changedAt": "2026-12-28T14:06:32.160Z"
+   "changedAt": "2026-12-31T12:59:28.769Z"
   },
   "localtuya": {
    "last": "59c95cd06c2696afc98f6bc52d5fa060f3c517da",
@@ -217,5 +217,5 @@
    }
   }
  },
- "updatedAt": "2026-12-30T12:44:40.536Z"
+ "updatedAt": "2026-12-31T12:59:28.769Z"
 }

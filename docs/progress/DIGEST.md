@@ -1,6 +1,6 @@
 # Digest automatique (P3048)
 
-_Généré le 30/12/2026 13:46:12 (heure de Paris) par `scripts/automation/digest.cjs`, sans IA, sans envoi : ni mail, ni post, ni commentaire._
+_Généré le 31/12/2026 14:00:57 (heure de Paris) par `scripts/automation/digest.cjs`, sans IA, sans envoi : ni mail, ni post, ni commentaire._
 
 ## Versions
 
@@ -30,11 +30,11 @@ _Généré le 30/12/2026 13:46:12 (heure de Paris) par `scripts/automation/diges
 
 ## Santé (7 jours)
 
-- Combinaisons du paquet publié (platform-budget run 52742675865 du 2026-12-30) : **20114** / 17000 (marge -3114) ; plus gros driver climate_sensor = 1998 / 1008 (marge -990)
+- Combinaisons du paquet publié (platform-budget run 52965839820 du 2026-12-31) : **20114** / 17000 (marge -3114) ; plus gros driver climate_sensor = 1998 / 1008 (marge -990)
 - Combinaisons brutes des sources (avant élagage prepare-publish, indicatif) : 843568 ; plus gros driver switch_1gang = 143994 ; 41 driver(s) au-dessus de 1008 avant élagage.
 - Plafonds actifs dans auto-publish-on-push.yml : total 15500, par driver 1500, top-up 20000.
 - Workflows rattrapés par une simple relance (instables) : aucun
-- Échecs répétés (même signature ≥ 2) : Node 22 runtime tests 57f650364735 ×5, Node 22 runtime tests 351d901e2c87 ×2, Autonomous review 6b7f6cfbf7a6 ×4
+- Échecs répétés (même signature ≥ 2) : Autonomous review 6b7f6cfbf7a6 ×4, Node 22 runtime tests 57f650364735 ×5, Node 22 runtime tests 351d901e2c87 ×2
 - Watchdog : 72 workflows planifiés, 2 alerte(s)
   - repeated-failure `.github/workflows/node22-tests.yml` : 5 failures in 72 h: Node 22 runtime tests failed on fix/lot-20261228-marcos-wifi-curtain-crash (strict / node:test strict (P3057-3): no-log)
   - repeated-failure `.github/workflows/autonomous-review.yml` : 4 failures in 72 h: Autonomous review failed on master (critical tests / Full critical suite: no-log)
@@ -45,5 +45,5 @@ Aucun.
 
 ## Journal
 
-66 ligne(s) sur 72 h dans `data/progress/automation-journal.jsonl`.
+69 ligne(s) sur 72 h dans `data/progress/automation-journal.jsonl`.
 
