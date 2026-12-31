@@ -52,7 +52,7 @@ These apps run on the Tuya cloud but under their own account space, so the QR li
 Note: re-adding a device generates a new local key — fetch keys after the last re-pair.
 </details>
 </div>
-<div class="fg"><label>User Code (Smart Life / Tuya Smart)</label><input type="text" id="sl_uc" placeholder="e.g. AbCdEf12" autocomplete="off"/><div class="hint">Leave Access ID/Secret empty to use the QR account link.</div></div>
+<div class="fg"><label>User Code (Smart Life / Tuya Smart)</label><input type="text" id="sl_uc" placeholder="e.g. AbCdEf12" autocomplete="off"/><div class="hint">Leave Access ID/Secret empty to use the QR account link.</div><button class="btn btn-p" id="btn-qr-only" type="button" onclick="doQrOnly()">Show QR code</button></div>
 <div class="box">
 <b>Or: IoT Platform keys</b> — fill Access ID/Secret instead of the User Code.
 <details><summary>How to get Access ID/Secret (free, 5 min)</summary>
@@ -227,8 +227,65 @@ function goList(){var gone=false;function go(){if(!gone){gone=true;_goListNow()}
 function spin(id){var b=document.getElementById(id);b.disabled=true;b.dataset.orig=b.innerHTML;b.innerHTML='<span class="sp"></span>Scanning...'}
 function unspin(id){var b=document.getElementById(id);b.disabled=false;b.innerHTML=b.dataset.orig||'Scan'}
 
+/* Forum #2399: saved IoT credentials prefill the QR tab, so pressing SmartLink
+   without a User Code repeats the failed cloud login. Always offer a separate QR path. */
+var qrGuideLanguage='';
+function qrText(texts){
+  var l=qrGuideLanguage||(typeof navigator!=='undefined'&&navigator.language)||'en';
+  l=String(l).toLowerCase().slice(0,2);
+  return texts[l]||texts.en;
+}
+var qrLabels={nl:'QR-code tonen',fr:'Afficher le QR code',de:'QR-Code anzeigen',en:'Show QR code'};
+function doQrOnly(){
+  hide('sl-err');hide('sl-ok');
+  var uc=document.getElementById('sl_uc').value.trim();
+  if(!uc){
+    show('sl-err',qrText({
+      nl:'Voer eerst je gebruikerscode in. Open Tuya Smart of Smart Life en ga naar Ik → Instellingen → Account en beveiliging → Gebruikerscode.',
+      fr:'Saisissez d’abord votre code utilisateur. Ouvrez Tuya Smart ou Smart Life, puis Moi → Paramètres → Compte et sécurité → Code utilisateur.',
+      de:'Gib zuerst deinen Benutzercode ein. Öffne Tuya Smart oder Smart Life und gehe zu Ich → Einstellungen → Konto und Sicherheit → Benutzercode.',
+      en:'Enter your User Code first. In Tuya Smart or Smart Life, open Me → Settings → Account and Security → User Code.'
+    }));
+    document.getElementById('sl_uc').focus();
+    return;
+  }
+  // Dedicated QR action ignores saved IoT credentials; restore the fields afterwards.
+  var aid=document.getElementById('sl_aid'),secret=document.getElementById('sl_as');
+  var oldAid=aid.value,oldSecret=secret.value;
+  aid.value='';secret.value='';
+  try{doSmartLife();}finally{aid.value=oldAid;secret.value=oldSecret;}
+}
+function showQrFallback(){
+  var e=document.getElementById('auto-qr');
+  if(!e){
+    e=document.createElement('button');e.id='auto-qr';e.type='button';e.className='btn btn-p';
+    e.textContent=qrText({nl:'Koppelen met een QR-code van Tuya Smart / Smart Life',fr:'Associer avec un QR code Tuya Smart / Smart Life',de:'Mit QR-Code von Tuya Smart / Smart Life koppeln',en:'Connect with a Tuya Smart / Smart Life QR code'});
+    e.onclick=function(){
+      var tab=document.querySelector('.tab[data-t="sl"]');
+      if(tab)tab.click();
+      var guide=document.getElementById('qr-guide');
+      if(!guide){
+        guide=document.createElement('div');guide.id='qr-guide';guide.className='box2';
+        var field=document.getElementById('sl_uc');
+        field.parentNode.insertBefore(guide,field.parentNode.firstChild);
+      }
+      guide.textContent=qrText({
+        nl:'1. Open Tuya Smart of Smart Life. 2. Ga naar Ik → Instellingen → Account en beveiliging en kopieer de Gebruikerscode. 3. Plak de code hieronder en druk op “QR-code tonen”. 4. Scan de QR-code met dezelfde app. Je hoeft geen Local Key te zoeken.',
+        fr:'1. Ouvrez Tuya Smart ou Smart Life. 2. Allez dans Moi → Paramètres → Compte et sécurité et copiez le code utilisateur. 3. Collez le code ci-dessous et appuyez sur « Afficher le QR code ». 4. Scannez le QR code avec la même application. Vous n’avez pas besoin de chercher la clé locale.',
+        de:'1. Öffne Tuya Smart oder Smart Life. 2. Gehe zu Ich → Einstellungen → Konto und Sicherheit und kopiere den Benutzercode. 3. Füge den Code unten ein und tippe auf „QR-Code anzeigen“. 4. Scanne den QR-Code mit derselben App. Du musst keinen Local Key suchen.',
+        en:'1. Open Tuya Smart or Smart Life. 2. Go to Me → Settings → Account and Security and copy the User Code. 3. Paste the code below and press “Show QR code”. 4. Scan the QR code with the same app. You do not need to find a Local Key.'
+      });
+      if(guide.scrollIntoView)guide.scrollIntoView({block:'start'});
+      document.getElementById('sl_uc').focus();
+    };
+    document.getElementById('auto-box').appendChild(e);
+  }
+  e.style.display='block';
+}
+
 function doAutoPair(){
   hide('auto-err');hide('auto-ok');
+  var qrFallback=document.getElementById('auto-qr');if(qrFallback)qrFallback.style.display='none';
   var btn=document.getElementById('btn-auto');
   btn.disabled=true;btn.innerHTML='<span class="sp"></span>Pairing in progress…';
   _emitSafe('one_click_auto_pair',{},function(err,r){
@@ -240,9 +297,10 @@ function doAutoPair(){
       }else{
         show('auto-err',(r&&(r.error||r.message))||'Auto-pair failed');
       }
+      showQrFallback();
       return;
     }
-    if(!r.count){show('auto-err','No device found (cloud: '+(r.cloud_count||0)+', LAN: '+(r.lan_count||0)+'). '+(r.message||'Check that devices are powered and on the same network.'));return}
+    if(!r.count){show('auto-err','No device found (cloud: '+(r.cloud_count||0)+', LAN: '+(r.lan_count||0)+'). '+(r.message||'Check that devices are powered and on the same network.'));showQrFallback();return}
     done=true;
     show('auto-ok','✅ '+r.count+' device(s) ready. Opening the list…');
     goList();
@@ -389,7 +447,7 @@ function _bootHomey(Homey){
   H=Homey;
   if(typeof Homey.ready==='function'){try{Homey.ready();}catch(e){}}
   Homey.emit('getSavedCredentials',{},function(err,r){
-    if(!err&&r){savedSecret=!!r.hasSecret}
+    if(!err&&r){savedSecret=!!r.hasSecret;if(r.language){qrGuideLanguage=r.language;}document.getElementById('btn-qr-only').textContent=qrText(qrLabels);}
     if(!err&&r&&r.hasSaved){
       document.getElementById('sl_aid').value=r.accessId||'';
       document.getElementById('iot_aid').value=r.accessId||'';
@@ -408,6 +466,7 @@ function _bootHomey(Homey){
   });
 }
 function onHomeyReady(Homey){_bootHomey(Homey);}
+document.getElementById('btn-qr-only').textContent=qrText(qrLabels);
 if(typeof Homey!=='undefined'){_bootHomey(Homey);}else{document.addEventListener('DOMContentLoaded',function(){if(typeof Homey!=='undefined')_bootHomey(Homey);});}
 </script>
 </body></html>
