@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31T14:52:09.735Z",
+ "updated": "2026-12-31T14:59:13.388Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -63527,6 +63527,15 @@
     "leadsAdded": 0
    },
    "lastChangeRun": "52343926621"
+  },
+  "P3731": {
+   "status": "done",
+   "date": "2026-12-31",
+   "by": "homey-ci-prs",
+   "note": "Doc Coverage strict gate red on master d557c6d417: new lib/zigbee/HobeianTwoChannelSwitch.js (fc5b6019a8) not mentioned in docs. Documented in docs/MODULES.md, DOC_COVERAGE regenerated.",
+   "signature": "doc-coverage.yml|report|doc-coverage: 1 undocumented item(s) lib/zigbee/HobeianTwoChannelSwitch.js",
+   "attempts24h": 1,
+   "failingRun": "52983851411"
   }
  }
 }
