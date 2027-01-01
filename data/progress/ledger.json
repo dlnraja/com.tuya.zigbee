@@ -85,6 +85,15 @@
    "attempts24h": 1,
    "failingRun": "41487197830"
   },
+  "P3732": {
+   "status": "done",
+   "date": "2027-01-01",
+   "by": "homey-ci-prs",
+   "note": "AI Monthly Audit Create Pull Request red: pre-push rules-gates hook p3320-latin1 could not load 'ignore' after npm ci --production. Workflow now does a full npm ci; test p3732 forbids --production/--omit=dev in hook-pushing workflows.",
+   "signature": "ai-monthly-audit.yml|Create Pull Request|Cannot find module 'ignore'",
+   "attempts24h": 1,
+   "failingRun": "53105231989"
+  },
   "P3731": {
    "status": "done",
    "date": "2026-12-31",

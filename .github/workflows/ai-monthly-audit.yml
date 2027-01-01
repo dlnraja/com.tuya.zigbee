@@ -81,7 +81,7 @@ jobs:
           cache-dependency-path: .github/npm-cache-key.sha256  # P3026: version-free key, one npm cache per dependency set
 
       - name: Install dependencies
-        run: npm ci --production 2>/dev/null || npm install --production
+        run: npm ci --no-audit --no-fund 2>/dev/null || npm install --no-audit --no-fund  # P3732: full install, pre-push rules-gates need devDeps (ignore)
 
       # ──────────────────────────────────────────────
       # LAYER 2: Load Knowledge Cache
