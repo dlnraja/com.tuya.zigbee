@@ -1,8 +1,8 @@
-# Routine feed (generated 2027-01-01T18:58:41.420Z, run 53184148171, hash 31957d1be1b5)
-Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/53184148171
+# Routine feed (generated 2027-01-01T20:56:44.542Z, run 53198401124, hash 97099edd0669)
+Public data only. Read this first; collect nothing the feed already holds. Source: https://github.com/dlnraja/com.tuya.zigbee/actions/runs/53198401124
 
 ## CI (latest run per workflow; red only)
-- master: tip b4bf263f47 by github-actions[bot] at 2027-01-01T16:00:01.000Z; in progress 1; red 1; fresh non-automation commit <2h: no
+- master: tip 529f4b6cd2 by github-actions[bot] at 2027-01-01T20:14:51.000Z; in progress 1; red 1; fresh non-automation commit <2h: no
   - RED AI Monthly Audit (TITAN Protocol v2) run 53105231989 @6553fa4c03
 - stable-v5: tip c5782e0da3 by github-actions[bot] at 2027-01-01T14:30:20.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
 - bastien-home: tip a9bfc67268 by dlnraja at 2027-01-01T08:13:50.000Z; in progress 0; red 0; fresh non-automation commit <2h: no
@@ -19,21 +19,18 @@ Public data only. Read this first; collect nothing the feed already holds. Sourc
 - 2026-12-31T23:14:18.000Z ?? Auto-Fix + Publish Pipeline master schedule by dlnraja: success (run 53053895659)
 - 2026-12-31T19:28:43.000Z Publish Zigbee Bastien bastien-home workflow_dispatch by github-actions[bot]: success (run 53025460367)
 
-## GitHub (since 2026-12-31T20:37:58.024Z)
+## GitHub (since 2027-01-01T18:58:41.420Z)
 - open PRs 0: none
-- issue #857 upd open by github-actions[bot]: Upstream watch digest
-- issue #861 NEW closed by github-actions[bot]: [Auto] New Tuya devices found in zigbee2mqtt
-- comment on #861 by dlnraja (owner) 2027-01-01T14:46:08.000Z
 
-## Forum 140352: highest #2406, previous feed #2403, new 3; last 8 below (NEW = past the previous feed)
+## Forum 140352: highest #2406, previous feed #2406, new 0; last 8 below (NEW = past the previous feed)
 - #2399 Victor_Bicknese 2026-12-30T20:06:24.152Z img2
 - #2400 Seba 2026-12-30T23:10:03.673Z
 - #2401 Victor_Bicknese 2026-12-30T23:21:28.646Z img1
 - #2402 Marcos_Babalawo 2026-12-31T09:53:21.890Z ids _TZE200_ahpcyzth TS0601
 - #2403 Seba 2026-12-31T11:28:30.170Z img2
-- #2404 NEW Seba 2027-01-01T12:34:51.263Z ids _TZE204_nklqjk62 TS0601 img2
-- #2405 NEW Victor_Bicknese 2027-01-01T12:44:19.467Z img1
-- #2406 NEW Mike_Nono 2027-01-01T13:20:35.263Z
+- #2404 Seba 2027-01-01T12:34:51.263Z ids _TZE204_nklqjk62 TS0601 img2
+- #2405 Victor_Bicknese 2027-01-01T12:44:19.467Z img1
+- #2406 Mike_Nono 2027-01-01T13:20:35.263Z
 
 ## Athom builds
 - com.dlnraja.tuya.zigbee.bastien: latest n/a; failed in list 0
