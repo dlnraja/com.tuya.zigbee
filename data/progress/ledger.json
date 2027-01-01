@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31T20:02:20.060Z",
+ "updated": "2027-01-01T04:53:01.345Z",
  "checkpoints": {
   "resume": "data/leads/resume-checkpoint.json",
   "deepRead": "data/leads/deep-read-checkpoint.json",
@@ -8950,6 +8950,28 @@
    "kind": "general",
    "mailDate": "2026-12-15T20:36:10.000Z"
   },
+  "diag:1d11cd467cb00105": {
+   "status": "pending",
+   "date": "2027-01-01",
+   "hash": "0ca4092c509d640a",
+   "note": "diagnostic mail; 4 error line(s)",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2027-01-01T01:44:28.000Z",
+   "appVersion": "9.0.1772",
+   "logIdShort": "eaf043ef",
+   "drivers": [
+    "button_wireless_2",
+    "illuminance_sensor",
+    "wall_dimmer_tuya",
+    "button_wireless_1",
+    "dimmable_recessed_led",
+    "garage_door_opener",
+    "module_mini_switch",
+    "wall_curtain_switch"
+   ],
+   "errors": 4
+  },
   "diag:1d1af20f1f0a958e": {
    "status": "done",
    "date": "2026-12-21",
@@ -16163,6 +16185,28 @@
    "by": "fetch-diags",
    "kind": "general",
    "mailDate": "2026-12-05T17:40:15.000Z"
+  },
+  "diag:7d601aa01875ec84": {
+   "status": "pending",
+   "date": "2027-01-01",
+   "hash": "d0007ea7801898b5",
+   "note": "diagnostic mail; 4 error line(s)",
+   "by": "gmail-diagnostics",
+   "kind": "diagnostic",
+   "mailDate": "2027-01-01T01:53:08.000Z",
+   "appVersion": "9.0.1772",
+   "logIdShort": "1d8126cf",
+   "drivers": [
+    "button_wireless_2",
+    "button_wireless_1",
+    "wall_dimmer_tuya",
+    "illuminance_sensor",
+    "dimmable_recessed_led",
+    "garage_door_opener",
+    "module_mini_switch",
+    "wall_curtain_switch"
+   ],
+   "errors": 4
   },
   "diag:7d6e6af2f095502a": {
    "status": "done",
