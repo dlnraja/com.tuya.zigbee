@@ -2,6 +2,9 @@
 
 Human-readable log for this branch. Machine state: data/progress/ledger.json. The master branch keeps the full journal. Newest entries first. Times Europe/Paris.
 
+## 2027-01-01
+- 2027-01-01 09:13 (Paris) - Daily resume P3733 (stable-v5) doc coverage batch: new hand-written `docs/knowledge/KB/DOC_COVERAGE_BATCH_P3733.md` describes 30 previously undocumented CI scripts, the first ones in the generated list, plus one similarly named script (`tools/ci/z2m-gap-audit.js`) whose name is contained in another documented name. It is linked from `KB/INDEX.md` and added to the label map in `scripts/kb/build-homey-kb.js`. DOC_COVERAGE missing: lib 0 -> 0, gates and CI scripts 317 -> 286, workflows 0 -> 0, env flags 143 -> 135, drivers 0 -> 0, KB index 0 -> 0, total 460 -> 421. Docs only, no runtime change.
+
 ## 2026-12-31
 - 13:16 (Paris) - Wi-Fi pairing (stable-v5), https://community.homey.app/t/140352/2399 : the pairing UI guides users to QR pairing when automatic pairing fails. Test test/critical/wifi-auto-pair-region-2399.test.js: 4 passing. Simulated tests only; no real Tuya account test.
 - 2026-12-31 09:20 (Paris) - Daily resume P3730 (stable-v5) doc coverage batch: new hand-written `docs/knowledge/KB/DOC_COVERAGE_BATCH_P3730.md` describes 30 previously undocumented items (11 lib modules and 19 CI scripts), the first ones in the generated list. It is linked from `KB/INDEX.md` and added to the label map in `scripts/kb/build-homey-kb.js`. DOC_COVERAGE missing: lib 11 -> 0, gates and CI scripts 336 -> 317, workflows 0 -> 0, env flags 152 -> 143, drivers 0 -> 0, KB index 0 -> 0, total 499 -> 460. Docs only, no runtime change.
