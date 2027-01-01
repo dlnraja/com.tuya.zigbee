@@ -1,0 +1,199 @@
+{
+  "generatedAt": "2027-01-01T10:51:07.642Z",
+  "mode": "dry-run",
+  "driversTouched": 23,
+  "orphanTokensFixed": 28,
+  "triggersAdded": 23,
+  "actionsAdded": 12,
+  "appJsonDedupe": {
+    "mode": "dry-run"
+  },
+  "z2mCrossRef": {
+    "count": 27
+  },
+  "subtools": [],
+  "topChanges": [
+    {
+      "driver": "air_conditioner_aetz01",
+      "orphans": 0,
+      "triggers": [
+        "air_conditioner_aetz01_target_temperature_changed",
+        "air_conditioner_aetz01_measure_power_changed",
+        "air_conditioner_aetz01_meter_power_changed"
+      ],
+      "actions": []
+    },
+    {
+      "driver": "appartme_aprm04005",
+      "orphans": 2,
+      "triggers": [
+        "appartme_aprm04005_target_temperature_changed"
+      ],
+      "actions": [
+        "appartme_aprm04005_enable_child_lock",
+        "appartme_aprm04005_disable_child_lock"
+      ]
+    },
+    {
+      "driver": "button_wireless_1",
+      "orphans": 1,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "button_wireless_2",
+      "orphans": 1,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "button_wireless_3",
+      "orphans": 1,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "button_wireless_4",
+      "orphans": 7,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "button_wireless_smart",
+      "orphans": 4,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "button_wireless_usb",
+      "orphans": 1,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "curtain_sonoff_mini_zbrbs",
+      "orphans": 0,
+      "triggers": [
+        "curtain_sonoff_mini_zbrbs_position_changed"
+      ],
+      "actions": []
+    },
+    {
+      "driver": "energy_meter_3ch_bidirectional",
+      "orphans": 0,
+      "triggers": [
+        "energy_meter_3ch_bidirectional_meter_power_changed",
+        "energy_meter_3ch_bidirectional_voltage_changed",
+        "energy_meter_3ch_bidirectional_temperature_changed"
+      ],
+      "actions": []
+    },
+    {
+      "driver": "fan_light_tuya_5_levels",
+      "orphans": 0,
+      "triggers": [
+        "fan_light_tuya_5_levels_brightness_changed"
+      ],
+      "actions": []
+    },
+    {
+      "driver": "gpo_double_light_mg_au03",
+      "orphans": 0,
+      "triggers": [
+        "gpo_double_light_mg_au03_meter_power_changed",
+        "gpo_double_light_mg_au03_current_changed",
+        "gpo_double_light_mg_au03_voltage_changed"
+      ],
+      "actions": [
+        "gpo_double_light_mg_au03_enable_child_lock",
+        "gpo_double_light_mg_au03_disable_child_lock"
+      ]
+    },
+    {
+      "driver": "gpo_double_mg_gpo02z",
+      "orphans": 0,
+      "triggers": [
+        "gpo_double_mg_gpo02z_meter_power_changed",
+        "gpo_double_mg_gpo02z_current_changed",
+        "gpo_double_mg_gpo02z_voltage_changed"
+      ],
+      "actions": [
+        "gpo_double_mg_gpo02z_enable_child_lock",
+        "gpo_double_mg_gpo02z_disable_child_lock"
+      ]
+    },
+    {
+      "driver": "motion_sensor_excellux_zg104plv",
+      "orphans": 0,
+      "triggers": [
+        "motion_sensor_excellux_zg104plv_motion_alarm"
+      ],
+      "actions": []
+    },
+    {
+      "driver": "presence_radar_aoyan_ay204t",
+      "orphans": 0,
+      "triggers": [
+        "presence_radar_aoyan_ay204t_motion_alarm",
+        "presence_radar_aoyan_ay204t_illuminance_changed"
+      ],
+      "actions": []
+    },
+    {
+      "driver": "presence_sensor_radar_zg205za",
+      "orphans": 1,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "remote_button_wireless_wall",
+      "orphans": 5,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "sauna_thermostat_ae5503",
+      "orphans": 0,
+      "triggers": [
+        "sauna_thermostat_ae5503_target_temperature_changed"
+      ],
+      "actions": [
+        "sauna_thermostat_ae5503_enable_child_lock",
+        "sauna_thermostat_ae5503_disable_child_lock"
+      ]
+    },
+    {
+      "driver": "smart_knob",
+      "orphans": 1,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "smart_knob_zg101zd",
+      "orphans": 4,
+      "triggers": [],
+      "actions": []
+    },
+    {
+      "driver": "switch_wall_6gang_metering",
+      "orphans": 0,
+      "triggers": [
+        "switch_wall_6gang_metering_measure_power_changed",
+        "switch_wall_6gang_metering_voltage_changed",
+        "switch_wall_6gang_metering_current_changed"
+      ],
+      "actions": []
+    },
+    {
+      "driver": "thermostat_vrf_bvrf_l001",
+      "orphans": 0,
+      "triggers": [
+        "thermostat_vrf_bvrf_l001_target_temperature_changed"
+      ],
+      "actions": [
+        "thermostat_vrf_bvrf_l001_enable_child_lock",
+        "thermostat_vrf_bvrf_l001_disable_child_lock"
+      ]
+    }
+  ]
+}

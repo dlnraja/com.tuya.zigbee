@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T10:51:18.586Z",
+ "generated": "2027-01-01T10:51:10.690Z",
  "count": 4411,
  "reference": {
   "_TZE200_qpn5q17m": {
@@ -141996,7 +141996,7 @@
    "source": "registry:hobeian-zg302zm-sensing-switch"
   },
   "_TZE200_ahpcyzth": {
-   "driverId": "presence_sensor_radar",
+   "driverId": "motion_sensor_switch",
    "modelIds": [
     "TS0601",
     "ZG-302ZM"
@@ -142008,15 +142008,13 @@
    "description": null,
    "productPage": null,
    "imageCandidates": [],
-   "batteries": [
-    "Li-ion"
-   ],
-   "batteryTypical": "Li-ion",
+   "batteries": [],
+   "batteryTypical": null,
    "energy": {
-    "nominalW": null,
-    "standbyW": null
+    "nominalW": 5,
+    "standbyW": 0.5
    },
-   "deviceClass": "sensor",
+   "deviceClass": "socket",
    "capabilities": null,
    "source": "registry:hobeian-zg302zm-sensing-switch"
   },

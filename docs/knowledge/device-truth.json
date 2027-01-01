@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T10:51:57.051Z",
+  "generatedAt": "2027-01-01T10:51:57.201Z",
   "source": "tools/ci/build-device-truth.js",
   "doctrine": "Fingerprint = manufacturerName + productId. Never invent a pid. Never POST on Homey forum.",
   "driverCount": 479,
-  "lockCount": 338,
+  "lockCount": 339,
   "lookup": {
     "byDriver": "drivers.<driverId>",
     "byCouple": "scan locks[].mfr + locks[].productId, or Grep compose"
@@ -10261,7 +10261,7 @@
         "TS0225",
         "TS0601"
       ],
-      "manufacturerCount": 8,
+      "manufacturerCount": 12,
       "manufacturersSample": [
         "_tze284_pislt0wa",
         "_TZE284_pislt0wa",
@@ -10332,11 +10332,34 @@
           ],
           "protocol": "zcl_ias_onoff",
           "notes": "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented."
+        },
+        {
+          "caseId": "hobeian-zg302zm-ahpcyzth-motion-switch",
+          "mfr": [
+            "_tze200_ahpcyzth",
+            "_TZE200_ahpcyzth",
+            "_TZE200_AHPCYZTH",
+            "_tze200_AHPCYZTH"
+          ],
+          "productId": [
+            "TS0601",
+            "ZG-302ZM"
+          ],
+          "forbidden": [
+            "vibration_sensor",
+            "power_clamp_meter",
+            "motion_sensor",
+            "switch_3gang",
+            "presence_sensor_radar"
+          ],
+          "protocol": "zcl_ias_onoff",
+          "notes": "Forum #2402: two-channel HOBEIAN ZG-302ZM uses standard OnOff on EP1/EP2 and IAS Zone on EP1. Existing presence_sensor_radar devices receive a runtime fallback."
         }
       ],
       "peculiarities": [
         "P3718 forum #2381: HOBEIAN motion sensing switch. EP1 has no cluster 61184, so pair with motion_sensor_switch. Existing presence_sensor_radar devices keep their runtime fallback.",
-        "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented."
+        "P3718 2026-12-28: HOBEIAN ZG-302ZM-1CH (_TZE200_khzbklyh/TS0601, forum 140352 #2381 Marcos) advertises EP1 clusters [0,3,4,5,6,10,32,1280] without 61184, so presence_sensor_radar (endpoints [0,61184]) could never match at pairing; moved to motion_sensor_switch (endpoints [0,6], IAS Zone 1280 + DP101 alarm_motion). 2CH variant not attested, not invented.",
+        "Forum #2402: two-channel HOBEIAN ZG-302ZM uses standard OnOff on EP1/EP2 and IAS Zone on EP1. Existing presence_sensor_radar devices receive a runtime fallback."
       ]
     },
     "outdoor_2_socket": {
@@ -11460,7 +11483,7 @@
         "HS204ZV",
         "hs204zv"
       ],
-      "manufacturerCount": 1004,
+      "manufacturerCount": 1000,
       "manufacturersSample": [
         "_TZE204_gkfbdvyx",
         "_tze204_gkfbdvyx",

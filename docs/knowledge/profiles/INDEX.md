@@ -1,6 +1,6 @@
 # Enrichment profiles index
 
-Generated: 2026-12-31T10:51:45 · manifest `config/enrichment/manifest.json`
+Generated: 2027-01-01T10:51:41 · manifest `config/enrichment/manifest.json`
 
 ## Users
 

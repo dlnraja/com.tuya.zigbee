@@ -1,6 +1,6 @@
 # Rules Enforcement Matrix
 
-Generated: 2026-12-31T10:51:53.161Z
+Generated: 2027-01-01T10:51:54.346Z
 
 Machine-checkable rules tracked: **50** — enforced **40**, unenforced **10**, broken references **0** (coverage **80%**).
 

@@ -28,7 +28,7 @@
 4. Cross-check rules: `AI_CONTEXT_MANDATE.md`, `docs/ARCHITECTURE_AI.md`, `docs/rules/WHY_INTERROGATION.md`, `docs/rules/DUAL_APP_VISION.md`, `docs/rules/FORUM_SILENT_HUMANIZE.md`, `.cursorrules`.
 5. **Publish** means Homey App Store (master Test 9.0.x). **Do not post** means no Homey Community / PM replies.
 
-Catalog: **479** drivers, **338** locked community cases.
+Catalog: **479** drivers, **339** locked community cases.
 
 ## Locked couples (canonical, 1 by 1)
 
@@ -372,6 +372,7 @@ Catalog: **479** drivers, **338** locked community cases.
 | p3034-pd9mpyh4-ts0044-scene | `scene_switch_4` | `_TZ3000_pd9mpyh4` + TS0044 | button_wireless_4, smart_knob, wall_dimmer_tuya | zcl |
 | p3283-gh632-trv602z-not-climate | `device_radiator_valve` | `_TZE204_ltwbm23f` + TS0601 | climate_sensor, radiator_valve | tuya_ef00 |
 | hobeian-zg302zm-1ch-zcl-motion-switch | `motion_sensor_switch` | `_TZE200_KHZBKLYH` + TS0601 | presence_sensor_radar, vibration_sensor, power_clamp_meter, motion_sensor | zcl_ias_onoff |
+| hobeian-zg302zm-ahpcyzth-motion-switch | `motion_sensor_switch` | `_tze200_ahpcyzth` + TS0601, ZG-302ZM | vibration_sensor, power_clamp_meter, motion_sensor, switch_3gang | zcl_ias_onoff |
 
 ## All drivers (1 by 1)
 
@@ -581,7 +582,7 @@ Catalog: **479** drivers, **338** locked community cases.
 | `motion_sensor_2` | sensor | tuya_ef00 | TS0601, TS0225, Excellux, TS0001 | CR2450 | 3 | 0 |  |
 | `motion_sensor_excellux_zg104plv` | sensor | zcl_sleepy | Excellux | OTHER | 2 | 0 |  |
 | `motion_sensor_radar_mmwave` | sensor | tuya_ef00 | TS0601, TS0601_mmwave, TS0225, CK-BL702-MWS-01(7016), ZP-301Z, TS110E | CR2450/AAA | 40 | 3 | Linptech ES1ZZ / Moes ZSS-LP-HP02-MS — settings via 0xE002 attrs 57348/57349/57355 (fallba |
-| `motion_sensor_switch` | socket | tuya_ef00 | Excellux, TS0001, TS0202, TS0225, TS0601 | mains | 8 | 2 | P3718 forum #2381: HOBEIAN motion sensing switch. EP1 has no cluster 61184, so pair with m |
+| `motion_sensor_switch` | socket | tuya_ef00 | Excellux, TS0001, TS0202, TS0225, TS0601 | mains | 12 | 3 | P3718 forum #2381: HOBEIAN motion sensing switch. EP1 has no cluster 61184, so pair with m |
 | `outdoor_2_socket` | socket | zcl | TS011F | mains | 0 | 0 |  |
 | `outdoor_plug` | socket | zcl | TS0101, TS0049 | mains | 8 | 0 |  |
 | `panel_switch_cover_tuya` | windowcoverings | tuya_ef00 | TS0601 | mains | 6 | 0 |  |
@@ -600,7 +601,7 @@ Catalog: **479** drivers, **338** locked community cases.
 | `presence_detector` | sensor | zcl |  | unknown | 0 | 0 |  |
 | `presence_radar_aoyan_ay204t` | sensor | zcl | AY204T, AY-204ZX, AY205Z, AY208Z | unknown | 2 | 0 |  |
 | `presence_sensor_ceiling` | sensor | tuya_ef00 | TS0601_ceiling, TS0601, TS0225, CK-BL702-MWS-01(7016), ZP-301Z, TS110E | unknown | 20 | 0 |  |
-| `presence_sensor_radar` | sensor | tuya_ef00 | TS0601, AY-204ZX, AY204T, AY205Z, AY208Z, CK-BL702-MWS-01 | unknown | 1004 | 16 | VicHY #2224/#2227/#2242/#2246 MTG075 220V AC ceiling mmWave. Dual Contre quoi: (1) Homey R |
+| `presence_sensor_radar` | sensor | tuya_ef00 | TS0601, AY-204ZX, AY204T, AY205Z, AY208Z, CK-BL702-MWS-01 | unknown | 1000 | 16 | VicHY #2224/#2227/#2242/#2246 MTG075 220V AC ceiling mmWave. Dual Contre quoi: (1) Homey R |
 | `presence_sensor_radar_zg205za` | sensor | zcl | TS0225, ts0225, Ts0225 | unknown | 4 | 0 |  |
 | `radar_sensor` | sensor | tuya_ef00 | TS0601 | unknown | 8 | 0 |  |
 | `radar_sensor_2` | sensor | tuya_ef00 | TS0601, TS0225, TS110E, TS0004 | unknown | 0 | 0 |  |

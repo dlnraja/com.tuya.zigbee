@@ -41,7 +41,7 @@ Search your device by manufacturer name or model: **[supported devices](https://
 | 1 | `climate_sensor` | sensor | 479 | `AY201Z`, `CK-TLSR8656-SS5-01(7014)`, `CK-TLSR8656-SS5-02(7014)`, `lumi.sensor_ht` … |
 | 2 | `switch_1gang` | socket | 359 | `01MINIZB`, `BASICZBR3`, `S26R2ZB`, `S31ZB` … |
 | 3 | `curtain_motor` | windowcoverings | 270 | `01minizb`, `am02`, `AM43-0.45/40-ES-EB`, `AM43-0.45/40-ES-EZ` … |
-| 4 | `presence_sensor_radar` | sensor | 256 | `AY-204ZX`, `AY204T`, `AY205Z`, `AY208Z` … |
+| 4 | `presence_sensor_radar` | sensor | 255 | `AY-204ZX`, `AY204T`, `AY205Z`, `AY208Z` … |
 | 5 | `generic_tuya` | other | 190 | `TS0203`, `TS0601_generic`, `TS0603` |
 | 6 | `radiator_valve` | thermostat | 166 | `014G2461`, `014G2463`, `BASICZBR3`, `BSP-EZ2` … |
 | 7 | `wall_dimmer_tuya` | light | 133 | `TS0001`, `TS0002`, `TS0003`, `TS0004` … |
