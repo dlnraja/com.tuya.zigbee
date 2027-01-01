@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T11:49:51.946Z",
+  "updated": "2027-01-01T13:18:38.599Z",
   "threads": {
     "21313": {
       "lastPost": 2825,
@@ -120553,7 +120553,15 @@
         "https://github.com/dlnraja/com.tuya.zigbee/issues/840"
       ],
       "author": "vladivdv-bot",
-      "comments": 4
+      "comments": 4,
+      "crossResearch": {
+        "at": "2027-01-01",
+        "verdict": "no-action",
+        "confidence": 0,
+        "couples": [],
+        "candidates": [],
+        "sources": 5
+      }
     },
     {
       "id": "forum:26439#5554",

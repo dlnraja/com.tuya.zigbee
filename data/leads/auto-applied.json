@@ -106,6 +106,63 @@
    ],
    "via": "cross-research",
    "date": "2026-12-09"
+  },
+  {
+   "mfr": "_TZ3000_iwtpbrvn",
+   "pid": "TS0011",
+   "driver": "switch_1gang",
+   "source": "dlnraja-issue:861",
+   "refs": [
+    "https://www.zigbee2mqtt.io/devices/TS0011_switch_module.html"
+   ],
+   "via": "cross-research",
+   "date": "2027-01-01"
+  },
+  {
+   "mfr": "_TZ3000_sbnmv2rr",
+   "pid": "TS0215A",
+   "driver": "button_wireless_2",
+   "source": "dlnraja-issue:861",
+   "refs": [
+    "https://www.zigbee2mqtt.io/devices/TS0215A_remote.html"
+   ],
+   "via": "cross-research",
+   "date": "2027-01-01"
+  },
+  {
+   "mfr": "_TZ3008_bp9q2g03",
+   "pid": "TS011F",
+   "driver": "plug_energy_monitor",
+   "source": "dlnraja-issue:861",
+   "refs": [
+    "https://www.zigbee2mqtt.io/devices/TS011F_plug_1.html"
+   ],
+   "via": "cross-research",
+   "date": "2027-01-01"
+  },
+  {
+   "mfr": "_TZ3290_au0ygnao",
+   "pid": "TS1201",
+   "driver": "ir_blaster",
+   "source": "dlnraja-issue:861",
+   "refs": [
+    "https://www.zigbee2mqtt.io/devices/ZS06.html",
+    "https://github.com/zigpy/zha-device-handlers/blob/dev/zhaquirks/tuya/ts1201.py"
+   ],
+   "via": "cross-research",
+   "date": "2027-01-01"
+  },
+  {
+   "mfr": "_TZ3290_mayan6ep",
+   "pid": "TS1201",
+   "driver": "ir_blaster",
+   "source": "dlnraja-issue:861",
+   "refs": [
+    "https://www.zigbee2mqtt.io/devices/ZS06.html",
+    "https://github.com/zigpy/zha-device-handlers/blob/dev/zhaquirks/tuya/ts1201.py"
+   ],
+   "via": "cross-research",
+   "date": "2027-01-01"
   }
  ]
 }

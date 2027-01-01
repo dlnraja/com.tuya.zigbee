@@ -362,6 +362,50 @@
    "since": "2026-12-09",
    "reason": "manufacturerName now on appartme_aprm04005; TS0042 pairing unconfirmed (bot entry, confidence 0.4, no reference)",
    "at": "2026-12-10"
+  },
+  {
+   "mfr": "_TZ3000_a8mhmsol",
+   "pid": "TS0002",
+   "host": "universal_zigbee",
+   "status": "provisional",
+   "confidence": 0.6,
+   "item": "dlnraja-issue:861",
+   "evidence": "mfr in evidence + unique productId in references",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/ed29f80014f11cd3234e0e7371d1aace44e08982/src/devices/tuya.ts#L9787",
+    "https://www.zigbee2mqtt.io/devices/_TZ3000_a8mhmsol.html"
+   ],
+   "why": "no sibling manufacturerName of the reference is on a specific driver with this productId",
+   "since": "2027-01-01"
+  },
+  {
+   "mfr": "_TZ3210_z1kba38n",
+   "pid": "TS011F",
+   "host": "universal_zigbee",
+   "status": "provisional",
+   "confidence": 0.6,
+   "item": "dlnraja-issue:861",
+   "evidence": "mfr in evidence + unique productId in references",
+   "refs": [
+    "https://github.com/Koenkk/zigbee-herdsman-converters/blob/ed29f80014f11cd3234e0e7371d1aace44e08982/src/devices/tuya.ts#L5371",
+    "https://www.zigbee2mqtt.io/devices/SA-T2.html"
+   ],
+   "why": "no sibling manufacturerName of the reference is on a specific driver with this productId",
+   "since": "2027-01-01"
+  },
+  {
+   "mfr": "_TZ3210_zvuvj9uf",
+   "pid": "TS011F",
+   "host": "universal_zigbee",
+   "status": "provisional",
+   "confidence": 0.6,
+   "item": "dlnraja-issue:861",
+   "evidence": "mfr in evidence + unique productId in references",
+   "refs": [
+    "https://www.zigbee2mqtt.io/devices/TS011F_2_gang_usb_wall.html"
+   ],
+   "why": "no sibling manufacturerName of the reference is on a specific driver with this productId",
+   "since": "2027-01-01"
   }
  ]
 }
