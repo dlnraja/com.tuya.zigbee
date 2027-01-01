@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31T13:28:33.403Z",
+ "updated": "2027-01-01T13:57:08.986Z",
  "entries": {
   "oom-heap|com.dlnraja.tuya.zigbee.bastien|1.0.229": {
    "sig": "oom-heap",
@@ -31,6 +31,31 @@
    "drivers": [
     "device_radiator_valve",
     "switch_2gang"
+   ]
+  },
+  "oom-heap|com.dlnraja.tuya.zigbee|9.0.1772": {
+   "sig": "oom-heap",
+   "appId": "com.dlnraja.tuya.zigbee",
+   "version": "9.0.1772",
+   "firstSeen": "2026-12-31T11:20:20.000Z",
+   "lastSeen": "2027-01-01T01:53:08.000Z",
+   "count": 3,
+   "ids": [
+    "edcebf8a",
+    "eaf043ef",
+    "1d8126cf"
+   ],
+   "drivers": [
+    "wifi_fan",
+    "button_wireless_2",
+    "illuminance_sensor",
+    "garage_door_opener",
+    "button_wireless_1",
+    "switch_2gang",
+    "wall_dimmer_tuya",
+    "wall_curtain_switch",
+    "dimmable_recessed_led",
+    "module_mini_switch"
    ]
   }
  }
