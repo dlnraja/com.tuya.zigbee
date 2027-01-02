@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T10:49:06.024Z",
+  "updated": "2027-01-02T11:50:01.476Z",
   "threads": {
     "21313": {
       "lastPost": 2825,
@@ -120555,7 +120555,7 @@
       "author": "vladivdv-bot",
       "comments": 4,
       "crossResearch": {
-        "at": "2027-01-01",
+        "at": "2027-01-02",
         "verdict": "no-action",
         "confidence": 0,
         "couples": [],
@@ -120929,7 +120929,19 @@
       "comments": 8,
       "pids": [
         "TS0201"
-      ]
+      ],
+      "crossResearch": {
+        "at": "2027-01-02",
+        "verdict": "lead",
+        "confidence": 0.2,
+        "couples": [],
+        "candidates": [
+          "https://zigbee.blakadder.com/Sonoff_SNZB-04.html",
+          "https://zigbee.blakadder.com/Zemismart_ZMDS01.html",
+          "https://www.zigbee2mqtt.io/devices/ZB-DS01.html"
+        ],
+        "sources": 9
+      }
     },
     {
       "id": "dlnraja-issue:845",
