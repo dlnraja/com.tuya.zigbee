@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T13:35:06.365Z",
+  "generated": "2027-01-02T12:06:41.981Z",
   "note": "P3048: candidates only. No workflow posts, comments or reacts. A human (or the Grok Bot anti-flood routine) decides.",
   "limits": {
     "autoPost": false,
@@ -26,7 +26,7 @@
   },
   "scanned": {
     "commits": 300,
-    "issues": 21
+    "issues": 20
   },
   "candidates": [],
   "skipped": [
@@ -122,10 +122,6 @@
     },
     {
       "issue": 2375,
-      "reason": "not found"
-    },
-    {
-      "issue": 2372,
       "reason": "not found"
     }
   ]

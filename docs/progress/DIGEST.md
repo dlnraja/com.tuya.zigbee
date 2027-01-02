@@ -1,6 +1,6 @@
 # Digest automatique (P3048)
 
-_Généré le 01/01/2027 14:35:07 (heure de Paris) par `scripts/automation/digest.cjs`, sans IA, sans envoi : ni mail, ni post, ni commentaire._
+_Généré le 02/01/2027 13:06:42 (heure de Paris) par `scripts/automation/digest.cjs`, sans IA, sans envoi : ni mail, ni post, ni commentaire._
 
 ## Versions
 
@@ -31,5 +31,5 @@ Aucun.
 
 ## Journal
 
-12 ligne(s) sur 72 h dans `data/progress/automation-journal.jsonl`.
+15 ligne(s) sur 72 h dans `data/progress/automation-journal.jsonl`.
 

@@ -1,10 +1,7 @@
 {
  "version": 1,
- "watermark": "2027-01-01T13:33:40.545Z",
+ "watermark": "2027-01-02T12:05:15.526Z",
  "seen": [
-  "ci-fail:46167521568:1",
-  "ci-fail:46166706662:1",
-  "watch:ci-e5b3caf7e01a",
   "watchdog-run:2026-11-29",
   "automation-loop:2026-11-29",
   "self-maintain:2026-11-30",
@@ -601,15 +598,18 @@
   "self-maintain:2027-01-01",
   "ci-fail:53105231989:1",
   "ci-fail:52983851411:1",
-  "ci-fail:52983851420:2"
+  "ci-fail:52983851420:2",
+  "watchdog-run:2027-01-01",
+  "automation-loop:2027-01-01",
+  "self-maintain:2027-01-02"
  ],
  "workflows": {
   "self-maintain": {
-   "ok": 66,
+   "ok": 67,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 66,
+   "okStreak": 67,
    "failStreak": 0,
    "last": [
     "ok",
@@ -623,7 +623,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2027-01-01T13:33:35.261Z",
+   "lastAt": "2027-01-02T12:05:15.526Z",
    "hint": "relax"
   },
   "ci-self-check.yml": {
@@ -817,11 +817,11 @@
    "hint": "backoff"
   },
   "workflow-watchdog": {
-   "ok": 16,
+   "ok": 17,
    "fail": 0,
    "transient": 0,
    "warn": 49,
-   "okStreak": 16,
+   "okStreak": 17,
    "failStreak": 0,
    "last": [
     "ok",
@@ -829,21 +829,21 @@
     "ok",
     "ok",
     "ok",
-    "ok",
     "warn",
     "warn",
     "warn",
-    "warn"
+    "warn",
+    "ok"
    ],
-   "lastAt": "2026-12-31T13:00:43.679Z",
+   "lastAt": "2027-01-01T13:34:53.978Z",
    "hint": "relax"
   },
   "automation-loop": {
-   "ok": 65,
+   "ok": 66,
    "fail": 0,
    "transient": 0,
    "warn": 0,
-   "okStreak": 65,
+   "okStreak": 66,
    "failStreak": 0,
    "last": [
     "ok",
@@ -857,7 +857,7 @@
     "ok",
     "ok"
    ],
-   "lastAt": "2026-12-31T13:00:58.145Z",
+   "lastAt": "2027-01-01T13:35:07.122Z",
    "hint": "relax"
   },
   "publish-stable.yml": {
